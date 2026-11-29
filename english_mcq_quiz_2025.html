@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Half Yearly Exam 2025 · English MCQ Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1140;--plum:#2b1a5c;--card:#fffdf7;--sun:#ffd23f;--coral:#ff6b6b;--mint:#2ed3a0;--sky:#4cc9f0;--grape:#b56cff;--pink:#ff5fa2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:#fff;min-height:100vh;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);background:radial-gradient(1200px 600px at 10% -10%,#7b2ff7 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#ff5fa2 0,transparent 55%),radial-gradient(800px 600px at 50% 120%,#2ed3a0 0,transparent 60%),var(--plum)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 0 40px}
+header h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(26px,5vw,38px);margin:8px 0 4px;line-height:1.1}
+.sub{opacity:.85;margin:0 0 14px}
+.year{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;padding:4px 12px;border-radius:999px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
+.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;font:700 14px Nunito,sans-serif;color:var(--ink);background:#fff;cursor:pointer;opacity:.9}
+.chip[aria-pressed=true]{outline:3px solid #fff;opacity:1}
+.meta{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px;flex-wrap:wrap;margin-top:4px}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pink),var(--sky));transition:width .4s}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:26px 24px;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--cc,var(--sun))}
+.tag{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:var(--cc,var(--sun));padding:4px 12px;border-radius:999px}
+.qno{float:right;font-weight:800;color:#8a7bb0;font-size:14px}
+.stem{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.5vw,25px);line-height:1.4;margin:16px 0 18px;font-weight:700}
+mark{background:linear-gradient(transparent 55%,#ffd23f 55%);color:inherit;padding:0 2px;border-radius:3px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid #e5defa;background:#fff;border-radius:16px;padding:12px 14px;font:700 16px Nunito,sans-serif;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.opt:hover:not(:disabled){transform:translateX(4px);border-color:var(--grape)}
+.opt b{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cc);color:#fff}
+.opt.ok{background:#d7fbea;border-color:var(--mint)}
+.opt.bad{background:#ffe0e0;border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.hintbtn{border:0;border-radius:12px;background:var(--sun);color:var(--ink);font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer}
+.hint{margin-top:12px;background:#fff4c2;border-radius:14px;padding:12px 14px;font-weight:700;color:#5b4300}
+.fb{margin-top:12px;font-weight:800;border-radius:14px;padding:12px 14px}
+.fb.ok{background:#d7fbea;color:#0b5e44}
+.fb.bad{background:#ffe0e0;color:#8a1f1f}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.btn{flex:1;border:0;border-radius:16px;padding:14px;font:800 17px Nunito,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pink),var(--grape));box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn.alt{background:linear-gradient(135deg,var(--sky),#3a86ff)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.res{text-align:center}
+.big{font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:900;margin:8px 0;color:var(--ink)}
+.catrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #e5defa;font-weight:700;color:var(--ink);text-align:left;gap:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="year">Half Yearly Exam · 2025</span>
+    <h1>English One-Mark MCQ Quiz</h1>
+    <p class="sub">Part I questions from 38 district papers · Std 10. Pick an answer, use the hint if stuck. Keys: ← → to move, 1–4 to answer.</p>
+  </header>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="meta"><span id="pos"></span><span id="score"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <main id="app"></main>
+</div>
+
+<script>
+const CATS=[["Synonyms","#ff5fa2"],["Antonyms","#ff8a3d"],["Plurals","#ffb020"],["Word formation","#2ed3a0"],["Abbreviations","#4cc9f0"],["Compound words","#3a86ff"],["Prepositions","#b56cff"],["Tenses","#ff6b6b"],["Linkers","#00c2a8"],["Phrasal verbs & idioms","#f15bb5"]];
+const OPTC=["#ff5fa2","#3a86ff","#2ed3a0","#ffb020"];
+
+// [question (**word** = highlighted), options, correct index, hint, category index]
+const Q=[
+["The whole family was laughing at his **cowardice**.",["Strength","Bravery","Courage","Lack of bravery"],3,"Cowardice means having no courage, so its synonym is lack of bravery.",0],
+["He was **delirious** with fever.",["Sick","Disappointed","Troubled","Forced"],0,"Delirium is a confused state that often comes with high fever.",0],
+["They continue to **grapple** with the challenges.",["Settle","Fight","Move","Grumble"],1,"To grapple means to struggle hard against something.",0],
+["The teacher's great ruler was **rapping** on the table.",["Tapping","Hanging","Rolling","Idling"],0,"To rap means to knock sharply and lightly.",0],
+["Then I sat in silent **dejection**.",["Success","Happiness","Confidence","Sorrow"],3,"Dejection is a low, sad state of mind.",0],
+["It is a 55-foot sailing vessel built **indigenously** in India.",["Unsafely","Spuriously","Domestically","Globally"],2,"Indigenous means made locally, within the country.",0],
+["Holmes's hand **twitched** all the time.",["Jerked","Crossed","Strong","Folded"],0,"A twitch is a quick, sudden jerk.",0],
+["We **ascertained** the location of his house.",["Doubted","Confirmed","Contradicted","Unconfirmed"],1,"To ascertain means to find out for certain.",0],
+["They were **beckoning** to him, calling shrilly.",["Following","Inviting","Dismissing","Signalling"],3,"To beckon means to gesture someone closer.",0],
+["The lady seems **hysterical**.",["Calm","Serious","Emotional","Missing"],2,"Here hysterical means overwhelmed by strong emotion.",0],
+["They can control a computer screen with **eye gaze**.",["Control","Shape","Colour","Stare"],3,"A gaze is a long, fixed look.",0],
+["We had reached a point where the road **bifurcated**.",["Ended","Divided into two","Connected","Collapsed"],1,"Bi- means two: a fork splits a road into two.",0],
+["The little seagull even **gnawed** at the dried pieces of eggshell.",["Chewed","Cackled","Swallowed","Craved"],0,"To gnaw means to bite and chew repeatedly.",0],
+["Today's women have the **potential** of doing great things.",["Powerful","Capable","Educated","Advised"],1,"Potential means ability or capacity.",0],
+["There was a great **bustle** when school started.",["Noise","Commotion","Rumour","Change"],1,"A bustle is busy, noisy activity.",0],
+["The young seagull called his parents **plaintively**.",["Eagerly","Unnecessarily","Deliberately","Sadly"],3,"Plaintively means in a sad, mournful way.",0],
+["With eyes **dilated**, Sanyal began to recite a poem.",["Closed","Shrunk","Widened","Whimsical"],2,"Dilated eyes grow wider.",0],
+["They were **apprehensive** and supportive too.",["Confident","Anxious","Angry","Happy"],1,"Apprehensive means worried about what may happen.",0],
+["The birds were **chirping** at the edge of the woods.",["High-pitched sound","Crying","Low-pitched sound","Highly screaming"],0,"A chirp is a short, high-pitched bird call.",0],
+["Herman rushed to his room and **slammed** the door.",["Closed","Locked","Banged","Opened"],2,"To slam means to shut something forcefully with a loud noise.",0],
+["Boost the **morale** in the country.",["Violence","Tolerance","Confidence","Expedition"],2,"Morale is the confidence and spirit of a group.",0],
+["The seagull's brother and sister were **dozing**.",["Shouting","Flying","Sleeping","Jumping"],2,"Dozing means sleeping lightly.",0],
+["The narrator's grandfather created **chaos**.",["Crowd","Chorus","Alone","Disorder"],3,"Chaos is complete disorder.",0],
+["They began to **ransack** the floor.",["Search","Hide","Close","Clean"],0,"To ransack means to search a place thoroughly.",0],
+["The spoilt child of **affluent** parents.",["Influenced","Wealthy","Happy","Poor"],1,"Affluent means rich.",0],
+["They **trotted** back and forth.",["Flew","Walked briskly","Ran fast","Walked slowly"],1,"A trot is a brisk, light pace.",0],
+
+["How **ignorant** you are!",["Illiterate","Uneducated","Rude","Well informed"],3,"Ignorant means lacking knowledge; its opposite is well informed.",1],
+["I had even counted on the **commotion** to get my desk.",["Confusion","Disturbance","Unrest","Calmness"],3,"Commotion is noise and chaos; calmness is its opposite.",1],
+["We can now look **forward** to a more inclusive way of learning.",["Further","Ahead","Proceed","Backward"],3,"Forward and backward are opposites.",1],
+["Those are the times we have to be **active**.",["Dynamic","Lively","Inactive","Energetic"],2,"Inactive is the direct opposite of active.",1],
+["He uttered a **delightful** scream.",["Plentiful","Beautiful","Hopeful","Sorrowful"],3,"Delightful means joyful; sorrowful is the opposite.",1],
+["Lesson repeated in **unison**.",["Harmony","Disharmony","Accordance","Unity"],1,"Unison means together; disharmony is its opposite.",1],
+["\u201cNothing,\u201d he said **gruffly**.",["Sadly","Happily","Angrily","Slowly"],1,"Gruffly means in a rough tone; happily is the opposite.",1],
+["The spoilt child of **affluent** parents.",["Poor","Healthy","Happy","Wealthy"],0,"Affluent means rich; its opposite is poor.",1],
+["I saw a **frail** man sitting.",["Strong","Delicate","Weak","Feeble"],0,"Frail means weak; its opposite is strong.",1],
+["The project was taken in **consonance** with the National policy.",["Agreement","Constant","Disagreement","Harmony"],2,"Consonance means agreement; the opposite is disagreement.",1],
+["We look forward to a more inclusive way of learning instead of the **cloistered** existence.",["Enclosed","Opened","Detached","United"],1,"Cloistered means shut away; opened is its opposite.",1],
+["His father was **preening** his feathers.",["Cleaning","Clearing","Dirtying","Colouring"],2,"Preening means cleaning; dirtying is the opposite.",1],
+["We witnessed the **bright** lights from the sea.",["Famous","Superb","Night","Dull"],3,"Bright means shining; dull is its opposite.",1],
+["The steps of a man walking **rapidly** around the table.",["Timidly","Silently","Slowly","Decently"],2,"Rapidly means fast; slowly is the opposite.",1],
+["Technology is a **boon** to the disabled.",["Gift","Curse","Detestable","Loathsome"],1,"A boon is a blessing; a curse is the opposite.",1],
+["Aditya's nerves seemed **overwrought**.",["Upset","Calm","Nervous","Banged"],1,"Overwrought means agitated; calm is the opposite.",1],
+["Franz seemed to be **cranky**.",["Cheerful","Perturbed","Eager","Anxious"],0,"Cranky means grumpy; cheerful is the opposite.",1],
+["I guess technology makes your life **easier**.",["Interesting","Upsetting","Harder","Benefiting"],2,"Easier's opposite is harder.",1],
+
+["Choose the plural of **alga**.",["Algum","Algi","Algae","Algas"],2,"Algae is the irregular plural of alga.",2],
+["Choose the plural of **advice**.",["Advices","Advise","Advises","Advice"],3,"Advice is uncountable, so it has no plural.",2],
+["Choose the plural of **lorry**.",["Lorrys","Lorryies","Lorries","Lorry"],2,"A consonant + y changes to -ies.",2],
+["Choose the plural of **eskimo**.",["Eskimoss","Eskimos","Eskimose","Eskimo"],1,"Most nouns simply add -s.",2],
+["Choose the plural of **alumnus**.",["Alumna","Alumni","Alumnum","Alumnae"],1,"Latin -us words change to -i.",2],
+["Choose the plural of **accessory**.",["Accessorys","Accessories","Accessoryes","Accessoris"],1,"A consonant + y changes to -ies.",2],
+["Choose the plural of **loaf**.",["Loafies","Loafes","Loafs","Loaves"],3,"Many words ending in -f change to -ves.",2],
+["Choose the plural of **hero**.",["Heros","Herose","Heroes","Hero"],2,"Many nouns ending in -o take -es.",2],
+["Choose the plural of **tongs**.",["Tongs","Tong","Tonges","Tongess"],0,"Tongs is always plural, because it has two parts.",2],
+["Choose the plural of **criterion**.",["Criterion","Criterions","Criteriones","Criteria"],3,"The Greek -on ending changes to -a.",2],
+["Choose the plural of **policeman**.",["Policemen","Policemans","Policesmen","Policemens"],0,"Man changes to men.",2],
+["Choose the plural of **larva**.",["Larvi","Larva","Larvas","Larvae"],3,"Latin -a changes to -ae.",2],
+["Choose the plural of **analysis**.",["Analysises","Analyses","Analysi","Analysies"],1,"The Greek -is ending changes to -es.",2],
+
+["Add a suffix to **refresh** to form a noun.",["-ory","-ment","-ation","-ly"],1,"Refreshment is the noun form.",3],
+["Add a suffix to **child** to form a noun.",["-hood","-ment","-ure","-ion"],0,"Childhood is the state of being a child.",3],
+["Add a suffix to **fail** to form a noun.",["-ory","-ure","-hood","-ly"],1,"Failure is the noun form.",3],
+["Add a suffix to **technology**.",["-tion","-ment","-ate","-ist"],3,"A technologist works with technology.",3],
+["Add a suffix to **eat**.",["-ous","-tion","-able","-ful"],2,"Eatable means fit to be eaten.",3],
+["Add a suffix to **origin**.",["-al","-tion","-ment","-ish"],0,"Original is the adjective form.",3],
+["Add a prefix to **large**.",["En-","Non-","Dis-","De-"],0,"Enlarge means to make large.",3],
+["Add a prefix to **literate**.",["In-","Ir-","Im-","Il-"],3,"Il- is used before words starting with l.",3],
+["Add a prefix to **nutrition**.",["Mal-","Un-","In-","Ly-"],0,"Malnutrition means poor nutrition.",3],
+["Add a prefix to **appear**.",["Dis-","Mis-","Un-","Il-"],0,"Disappear is the opposite of appear.",3],
+["Add a prefix to **urban**.",["Mis-","Dis-","Sub-","Un-"],2,"Suburban means on the edge of a city.",3],
+["Add a prefix to **legal**.",["Un-","By-","En-","Il-"],3,"Illegal is the opposite of legal.",3],
+
+["Expand the abbreviation **BPO**.",["Business Process Outsourcing","Business Process Outsource","Business Programme Outsourcing","Business Process Outgoing"],0,"It means outsourcing business processes.",4],
+["Expand the abbreviation **TET**.",["Teacher Eligibility Test","Teaching Eligibility Test","Teacher Eligible Test","Teaching Eligible Training"],0,"A test teachers must pass to be eligible.",4],
+["Expand the abbreviation **AAC**.",["Augmentative and Alternative Communication","Accumulative and Alternative Communication","Augmentative and Assessive Communication","Augmentative and Artificial Computer"],0,"Aids for people with speech difficulties.",4],
+["Expand the abbreviation **IIT**.",["Indian International Technology","International Indian Teaching","Indian Institute of Technology","International Institute of Technology"],2,"Indian Institute of Technology.",4],
+["Expand the abbreviation **GPS**.",["Global Processing System","Global Positioning System","Globe Processing System","Globe Processing Structure"],1,"It finds locations using satellites.",4],
+["Expand the abbreviation **GCSE**.",["Government Certificate of Secondary Education","General Certificate of Secondary Education","Government Certificate of School Education","General Certificate of School Education"],1,"A UK secondary school examination.",4],
+["Expand the abbreviation **NASA**.",["National Aeronautics and Space Administration","National Airline and Ship Administration","National Airforce and Satellite Administration","National Astro and Space Administration"],0,"The US space agency.",4],
+["Expand the abbreviation **HDMI**.",["High Definition Multimedia Interval","High Design Multimedia Interval","High Definition Multimedia Interface","High Definition Multi Interface"],2,"A cable standard for audio and video.",4],
+["Expand the abbreviation **CRY**.",["Christian Rights and Youth","Child Rights and Youth","Child Rights and You","Children Rules and Youth"],2,"An organisation working for children's rights.",4],
+["Expand the abbreviation **BPT**.",["Bachelor of Paratherapy","Bachelor of Past Treatment","Bachelor of Psychological Treatment","Bachelor of Physiotherapy"],3,"A degree in physical therapy.",4],
+["Expand the abbreviation **VCR**.",["Video Cassette Recorder","Video Compact Recorder","Video Cassette Retarder","Video Cassette Reader"],0,"A machine that records on tape.",4],
+["Expand the abbreviation **NOC**.",["National Optical Company","Name of the Company","No Objection Certificate","Nation Oriented Company"],2,"A letter giving permission.",4],
+["Expand the abbreviation **IMF**.",["International Monetary Fund","International Money Fund","International Monetary Force","Indian Monetary Fund"],0,"A global financial organisation.",4],
+["Expand the abbreviation **SIM**.",["Subscriber Innovative Module","Subscriber Identification Module","Subscribe Identification Module","Subscriber Identify Module"],1,"The card inside a mobile phone.",4],
+["Expand the abbreviation **p.m.**",["Post morning","Prime minute","Post meridiem","Past minute"],2,"Used for times after noon.",4],
+
+["Pair **sun** with a word to form a compound.",["Thin","Hole","Glasses","Hand"],2,"Sunglasses.",5],
+["Pair **hand** with a word to form a compound.",["Paint","Cook","Made","Clean"],2,"Handmade.",5],
+["Pair **dry** with a word to form a compound.",["Wash","Clean","Brush","Powder"],1,"Dry clean.",5],
+["Pair **draw** with a word to form a compound.",["Ball","Light","Back","Fall"],2,"A drawback is a disadvantage.",5],
+["Pair **alarm** with a word to form a compound.",["Prize","Clock","Piece","Size"],1,"An alarm clock.",5],
+["Pair **kitchen** with a word to form a compound.",["House","Cook","Man","Garden"],3,"A kitchen garden grows vegetables.",5],
+["Pair **court** with a word to form a compound.",["Room","Yard","Place","Gate"],1,"A courtyard is an open space surrounded by buildings.",5],
+["Pair **air** with a word to form a compound.",["Set","Port","Light","Fall"],1,"An airport.",5],
+["Pair **mile** with a word to form a compound.",["Park","Gate","Wall","Stone"],3,"A milestone marks a distance.",5],
+["Pair **under** with a word to form a compound.",["Cooking","World","Burst","Crack"],1,"The underworld.",5],
+["Pair **over** with a word to form a compound.",["Paste","Dress","Coat","Wash"],2,"An overcoat is a heavy outer garment.",5],
+["Pair **boarding** with a word to form a compound.",["Pause","Pass","Fast","Parts"],1,"A boarding pass lets you board a plane.",5],
+["Pair **tooth** with a word to form a compound.",["Powder","Paste","Ache","All the above"],1,"Toothpaste.",5],
+["Pair **income** with a word to form a compound.",["Out","Door","Tax","Pay"],2,"Income tax is paid on earnings.",5],
+
+["I have been working **___** 10 a.m.",["By","From","At","For"],1,"Use from for a starting time.",6],
+["Keep the books **___** the table.",["On","To","Into","With"],0,"On means resting on a surface.",6],
+["Peter closed the hole **___** his finger.",["In","On","With","Into"],2,"With shows the tool or means used.",6],
+["There was a small misunderstanding **___** all the players.",["Among","Between","By","Since"],0,"Among is used for more than two.",6],
+["Francis Bennett went **___** the reporter's room.",["On","Above","Into","With"],2,"Into shows movement inside a place.",6],
+["The horse jumped **___** the fence.",["Across","On","Over","Beyond"],2,"Over shows movement above and across.",6],
+["There was pin-drop silence **___** the room.",["In","To","Near","With"],0,"In shows location within a space.",6],
+["Ramesh hails **___** a good family.",["From","On","To","At"],0,"Hail from means come from.",6],
+["She was married **___** her will.",["From","Around","Against","Into"],2,"Against her will means unwillingly.",6],
+["Mt. Everest is the highest peak **___** the world.",["Off","For","On","In"],3,"We say in the world.",6],
+["He gnawed at the dried pieces **___** eggshell.",["To","Off","By","Of"],3,"We say pieces of something.",6],
+["Dhanush jumped **___** the bench.",["In","Over","On","To"],1,"Over shows movement across.",6],
+["**___** the weatherman, we can expect more cold weather.",["In case of","Result of","According to","Owing to"],2,"According to names a source.",6],
+
+["Ramu **___** his work already.",["Will finish","Finish","Was finishing","Had finished"],3,"Already signals a completed action.",7],
+["If I were a bird, I **___** around the world.",["Would have flown","Would fly","Flew","Can fly"],1,"Second conditional: would + base verb.",7],
+["If Charu failed in the exam, she **___** a bad name.",["Will get","Would get","Was getting","Had got"],1,"Second conditional again.",7],
+["My mother **___** the books when the guests arrived.",["Arranged","Will arrange","Arranges","Was arranging"],3,"Past continuous shows an action in progress.",7],
+["After he **___** his lunch, he went across to the window.",["Will finish","Finish","Had finished","Was finishing"],2,"Past perfect shows the earlier action.",7],
+["The students **___** the test now.",["Is writing","Are writing","Were writing","Write"],1,"Plural subject with now: present continuous.",7],
+["If he **___** her, she would have waited for him.",["Has informed","Had informed","Have informed","Informed"],1,"Third conditional: had + past participle.",7],
+["The children **___** in the ground when the teacher arrived.",["Played","Were playing","Had played","Are playing"],1,"Past continuous for an ongoing past action.",7],
+["Dhanush **___** since morning.",["Has studied","Has been studying","Studies","Will have studied"],1,"Since with an ongoing action: present perfect continuous.",7],
+["If you worked hard, you **___** the relay match.",["Would have won","Would win","Will win","Would won"],1,"Second conditional.",7],
+["The medal **___** in the attic for twenty-nine years.",["Hide","Hidden","Had hidden","Had been hidden"],3,"A passive form with a long duration.",7],
+["We **___** with some theoretical courses.",["Start","Starts","Starting","Started"],3,"Simple past for a completed event.",7],
+
+["**___** he is ninety years old, he is in the pink of health.",["Since","Though","When","Yet"],1,"A contrast: old, yet healthy.",8],
+["The child was ill **___** he was admitted to hospital.",["For","So","Yet","Or"],1,"Result: ill, so admitted.",8],
+["Take an umbrella **___** you will get drenched.",["As soon as","Or else","While","And so"],1,"Or else means otherwise.",8],
+["They faced many hardships, **___** they are always cheerful.",["Although","Nevertheless","Whenever","Otherwise"],0,"A contrast linker.",8],
+["We stayed at home **___** bad weather.",["Though","But","Because of","In case of"],2,"Because of gives the reason.",8],
+["Wait **___** I return.",["And","That","Till","So"],2,"Till means until.",8],
+["The passengers rushed to board the bus **___** it arrived.",["Before","Even though","If","As soon as"],3,"This shows timing.",8],
+["Finish your work **___** you will not be sent home.",["But","Or","And","Yet"],2,"This is a positive condition.",8],
+
+["The crew **___** water and food before they could complete their expedition.",["Got along with","Stood up for","Ran out of","Looked up to"],2,"Ran out of means used up.",9],
+["The mother instructed the maid to **___** the child carefully.",["Warm up","Shut down","Look after","Take off"],2,"Look after means take care of.",9],
+["The sports meet was **___** due to the rain.",["Called up","Called on","Called for","Called off"],3,"It was cancelled.",9],
+["Walking helps to **___** the calories.",["Put on","Get through","Burn out","Burn off"],3,"Burn off means use up energy.",9],
+["My trainer made me **___** in the gym.",["Work on","Work out","Work of","Work for"],1,"Work out means exercise.",9],
+["The wealthy residents often **___** on the service workers.",["Look down","Look for","Look after","Look at"],0,"Look down on means feel superior to.",9],
+["He **___** a rare book in the library yesterday.",["Come of","Come in","Come to","Come across"],3,"Come across means find by chance.",9],
+["Never **___** until tomorrow what you can do today.",["Continue","Finish","Halt","Postpone"],3,"Postpone means delay.",9],
+["Venkat felt happy to **___** the neighbours.",["Get along with","Take off","Look after","Warm up"],0,"Get along with means be friendly with.",9],
+["Mr. Hamel **___** the blackboard and took a piece of chalk.",["Turned up","Turned to","Turned for","Turned with"],1,"Turned to means faced towards.",9],
+["Once in a **blue moon** means:",["Happens rarely","Happens regularly","Happens frequently","Happens never"],0,"A blue moon is something rare.",9],
+["Which idiom means to **listen**?",["Lend an ear","The cat is out","Find one's voice","Over the moon"],0,"Lend an ear means listen carefully.",9],
+["Dedicated and sure to **___** in her field.",["Go away","Go far","Go out","Go off"],1,"Go far means succeed.",9]
+];
+
+let filt="all", list=[], pos=0, ans={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+
+function setList(){
+  list=Q.map((q,i)=>i).filter(i=>filt==="all"||Q[i][4]===filt);
+  if(pos>list.length) pos=0;
+}
+function chips(){
+  const c=$("chips"); c.innerHTML="";
+  const all=[["all","All questions",Q.length,"#ffffff"]].concat(CATS.map((x,i)=>[i,x[0],Q.filter(q=>q[4]===i).length,x[1]]));
+  all.forEach(([k,n,cnt,col])=>{
+    const b=document.createElement("button");
+    b.className="chip";
+    b.style.borderLeft="8px solid "+col;
+    b.setAttribute("aria-pressed",String(filt===k));
+    b.textContent=n+" ("+cnt+")";
+    b.onclick=()=>{filt=k;pos=0;setList();chips();render();};
+    c.appendChild(b);
+  });
+}
+function updScore(){
+  const ids=Object.keys(ans).map(Number);
+  const ok=ids.filter(i=>ans[i]===Q[i][2]).length;
+  $("score").textContent="⭐ Score: "+ok+" / "+ids.length;
+}
+function render(){
+  const app=$("app");
+  const n=list.length;
+  if(!n){app.innerHTML='<section class="card"><p>No questions in this category.</p></section>';return;}
+  if(pos>=n){results();return;}
+  $("pos").textContent="Question "+(pos+1)+" of "+n;
+  $("prog").style.width=(pos/n*100)+"%";
+  updScore();
+  const gi=list[pos], q=Q[gi], cat=q[4], col=CATS[cat][1], chosen=ans[gi], done=chosen!==undefined;
+  app.innerHTML=`
+  <section class="card" style="--cc:${col}">
+    <span class="qno">Q ${pos+1} / ${n}</span>
+    <span class="tag">${CATS[cat][0]} · 2025</span>
+    <p class="stem">${fmt(q[0])}</p>
+    <div class="opts">${q[1].map((o,i)=>{
+      let c="";
+      if(done){ if(i===q[2]) c="ok"; else if(i===chosen) c="bad"; }
+      return `<button class="opt ${c}" style="--cc:${OPTC[i]}" data-i="${i}" ${done?"disabled":""}><b>${"ABCD"[i]}</b>${esc(o)}</button>`;
+    }).join("")}</div>
+    <div class="row"><button class="hintbtn" id="hb">💡 Hint</button></div>
+    <div class="hint hidden" id="ht">💡 ${esc(q[3])}</div>
+    ${done?`<div class="fb ${chosen===q[2]?"ok":"bad"}">${chosen===q[2]?"🎉 Correct!":"❌ Not quite."} Answer: ${"ABCD"[q[2]]}) ${esc(q[1][q[2]])}</div>`:""}
+  </section>
+  <div class="nav">
+    <button class="btn alt" id="pv" ${pos===0?"disabled":""}>← Previous</button>
+    <button class="btn" id="nx">${pos===n-1?"See results 🏆":"Next →"}</button>
+  </div>`;
+  $("hb").onclick=()=>$("ht").classList.toggle("hidden");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[gi]=+b.dataset.i;render();});
+  $("pv").onclick=()=>{if(pos>0){pos--;render();}};
+  $("nx").onclick=()=>{pos++;render();};
+}
+function results(){
+  const n=list.length;
+  const ids=list.filter(i=>ans[i]!==undefined);
+  const ok=ids.filter(i=>ans[i]===Q[i][2]).length;
+  const pct=ids.length?Math.round(ok/ids.length*100):0;
+  const msg=pct>=80?"Excellent work! 🌟":pct>=50?"Good effort, keep practising! 💪":"Keep going, every attempt teaches you something! 📚";
+  const rows=CATS.map((c,ci)=>{
+    const t=list.filter(i=>Q[i][4]===ci); if(!t.length) return "";
+    const r=t.filter(i=>ans[i]===Q[i][2]).length;
+    return `<div class="catrow"><span><i class="dot" style="background:${c[1]}"></i>${c[0]}</span><span>${r} / ${t.length}</span></div>`;
+  }).join("");
+  $("pos").textContent="Quiz complete";
+  $("prog").style.width="100%";
+  updScore();
+  $("app").innerHTML=`
+  <section class="card res" style="--cc:#ffd23f">
+    <p class="stem" style="margin-bottom:4px">Your score</p>
+    <div class="big">${ok} / ${ids.length}</div>
+    <p style="font-weight:800;color:#5b4300;margin:4px 0 16px">${pct}% correct · ${msg}</p>
+    <div style="text-align:left;margin:0 auto;max-width:420px">${rows}</div>
+  </section>
+  <div class="nav"><button class="btn alt" id="pv">← Review last question</button><button class="btn" id="rs">Restart 🔁</button></div>`;
+  $("pv").onclick=()=>{pos=Math.max(0,n-1);render();};
+  $("rs").onclick=()=>{ans={};pos=0;render();};
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="BUTTON"&&e.key==="Enter") return;
+  const gi=list[pos];
+  if(e.key==="ArrowRight"&&pos<list.length){pos++;render();}
+  else if(e.key==="ArrowLeft"&&pos>0){pos--;render();}
+  else if(/^[1-4]$/.test(e.key)&&gi!==undefined&&ans[gi]===undefined&&pos<list.length){ans[gi]=+e.key-1;render();}
+});
+setList(); chips(); render();
+</script>
+</body>
+</html>

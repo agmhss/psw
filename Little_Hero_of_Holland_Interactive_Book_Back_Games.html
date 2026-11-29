@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Hero of Holland | Class 10 English Games</title>
+<style>
+:root{--navy:#10254b;--blue:#1769aa;--cyan:#22b8cf;--gold:#ffca3a;--pink:#ef476f;--green:#20a464;--paper:#fffdf6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#dff6ff,#fff2d8);color:#17233d}
+header{background:linear-gradient(110deg,#092b58,#087e9b);color:white;padding:24px 16px;text-align:center;border-bottom:6px solid var(--gold)}
+header h1{font-size:clamp(1.7rem,4vw,2.8rem);margin:6px 0;text-shadow:2px 3px #06213e}header p{margin:6px}
+.badge{display:inline-block;background:var(--gold);color:#17233d;font-weight:bold;border-radius:30px;padding:7px 15px}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.stat{background:white;border:2px solid #c6e7f2;border-radius:14px;padding:10px 18px;font-weight:bold;box-shadow:0 3px 8px #183b5a18}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;background:#1769aa;color:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #0c416d}
+nav button.active{background:#e85d75}button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.panel{display:none;background:var(--paper);border:3px solid #b8dce9;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 8px 22px #183b5a20}
+.panel.active{display:block}.panel h2{color:#075985;margin-top:0}
+.question{background:#f0f8ff;border-left:6px solid var(--cyan);padding:15px;border-radius:12px;margin:13px 0}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px}
+.opt{background:white;color:#17324e;border:2px solid #b9d7e8;border-radius:11px;padding:12px;text-align:left;cursor:pointer;font-size:1rem}
+.opt.correct{border-color:var(--green);background:#e1f8eb}.opt.wrong{border-color:var(--pink);background:#ffe6ec}
+.feedback{font-weight:bold;min-height:25px;margin:10px 0}.good{color:#087d43}.bad{color:#c52e50}
+input,textarea,select{font:inherit;padding:11px;border:2px solid #b8dce9;border-radius:10px;width:100%;margin:7px 0}
+textarea{min-height:90px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.small{font-size:.92rem;color:#52647a}.btn.secondary{background:#53657b;box-shadow:0 3px 0 #334154}.btn.gold{background:#e6a900;color:#17233d;box-shadow:0 3px 0 #a87900}
+.progress{height:12px;background:#dceaf2;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#20a464,#b6df3d);transition:width .3s}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:9px 0}
+.matchrow label{font-weight:bold;background:#e9f5ff;padding:12px;border-radius:9px}
+footer{text-align:center;padding:18px;color:#53657b;font-weight:bold}
+.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0bd;font-weight:bold;margin:3px}
+#certificate{display:none;border:4px double #d19b00;padding:20px;text-align:center;background:#fff8d9;border-radius:15px}
+@media print{nav,.btn,header p,.stats{display:none!important}.panel{display:block!important;box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <span class="badge">TAMIL NADU STATE BOARD • CLASS 10 • ENGLISH</span>
+ <h1>🌊 THE LITTLE HERO OF HOLLAND 🇳🇱</h1>
+ <p>Interactive Book-Back Practice Arcade | Story by Mary Mapes Dodge</p>
+ <p>Learn • Play • Practise • Score</p>
+</header>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat">⭐ Score: <span id="score">0</span></div>
+  <div class="stat">🎯 Correct: <span id="correctCount">0</span></div>
+  <div class="stat">🔥 Streak: <span id="streak">0</span></div>
+ </div>
+ <div class="progress"><div class="bar" id="progress"></div></div>
+ <nav>
+  <button class="active" onclick="showTab('mcq',this)">1. Quiz Challenge</button>
+  <button onclick="showTab('speaker',this)">2. Who Said It?</button>
+  <button onclick="showTab('sequence',this)">3. Story Order</button>
+  <button onclick="showTab('short',this)">4. Short Answers</button>
+  <button onclick="showTab('organiser',this)">5. Graphic Organiser</button>
+  <button onclick="showTab('paragraph',this)">6. Hero Paragraph</button>
+ </nav>
+
+ <section class="panel active" id="mcq">
+  <h2>🏆 Game 1 – Book-Back Quiz Challenge</h2>
+  <p class="small">Choose the best answer. Questions are based on the story and its textbook exercises.</p>
+  <div id="quizArea"></div>
+  <button class="btn" onclick="nextQuiz()">Next Question ➜</button>
+  <button class="btn secondary" onclick="restartQuiz()">Restart Quiz</button>
+ </section>
+
+ <section class="panel" id="speaker">
+  <h2>🎤 Game 2 – Who Said It? / Identify the Character</h2>
+  <p>Match each textbook quotation with the correct speaker.</p>
+  <div id="speakerArea"></div>
+  <button class="btn" onclick="checkSpeakers()">Check Answers</button>
+  <button class="btn secondary" onclick="resetSpeakers()">Reset</button>
+  <div class="feedback" id="speakerFeedback"></div>
+ </section>
+
+ <section class="panel" id="sequence">
+  <h2>🧩 Game 3 – Put the Story in the Correct Order</h2>
+  <p class="small">Select the correct event for each numbered position in the plot.</p>
+  <div id="sequenceArea"></div>
+  <button class="btn" onclick="checkSequence()">Check Story Order</button>
+  <button class="btn secondary" onclick="resetSequence()">Reset</button>
+  <div class="feedback" id="sequenceFeedback"></div>
+ </section>
+
+ <section class="panel" id="short">
+  <h2>✍️ Game 4 – Book-Back Short Answer Practice</h2>
+  <p>Answer each question in one or two sentences. Compare your response with the key points. This is a practice aid, not an automatic language-quality mark.</p>
+  <div id="shortArea"></div>
+  <button class="btn" onclick="revealShort()">Reveal Key Points</button>
+  <button class="btn secondary" onclick="hideShort()">Hide Key Points</button>
+ </section>
+
+ <section class="panel" id="organiser">
+  <h2>🗺️ Game 5 – Complete the Graphic Organiser</h2>
+  <p>Fill in the textbook headings: Title, Setting, Characters, Theme, Plot, Climax and Values.</p>
+  <div class="row" id="organiserArea"></div>
+  <button class="btn" onclick="revealOrganiser()">Show Suggested Answers</button>
+  <button class="btn secondary" onclick="clearOrganiser()">Clear</button>
+  <div id="organiserKey" class="question" style="display:none"></div>
+ </section>
+
+ <section class="panel" id="paragraph">
+  <h2>📝 Game 6 – 100–150 Word Hero Paragraph</h2>
+  <p><b>Textbook task:</b> “Narrate in your own words the circumstances that led Peter to be a brave little hero.”</p>
+  <div class="question">
+   <b>Writing ladder – include these points:</b><br>
+   <span class="pill">Peter's errand</span><span class="pill">Blind friend</span><span class="pill">Leak in the dike</span><span class="pill">Finger plugs hole</span><span class="pill">All night</span><span class="pill">Man finds him</span><span class="pill">Villagers repair dike</span><span class="pill">Courage and responsibility</span>
+  </div>
+  <textarea id="essay" placeholder="Write your 100–150 word answer here..."></textarea>
+  <p>Word count: <b id="wordCount">0</b> <span id="wordHint" class="small"> (Aim for 100–150 words.)</span></p>
+  <button class="btn" onclick="showModel()">Show Model Answer</button>
+  <button class="btn secondary" onclick="clearEssay()">Clear Writing</button>
+  <div id="model" class="question" style="display:none"></div>
+ </section>
+
+ <div id="certificate">
+  <h2>🏅 HOLLAND HERO LEARNING STAR</h2>
+  <p>Congratulations! You have completed the interactive practice arcade.</p>
+  <p>Keep reading, revising and writing in your own words.</p>
+ </div>
+ <div class="question">
+  <b>Teacher's note:</b> Encourage students to attempt every activity before viewing the answer keys. Accept equivalent answers that express the correct idea. For the long answer, assess sequence, relevance, grammar and clarity.
+ </div>
+</div>
+<footer>Created by G M Senthil Kumar • PGT English • Villupuram</footer>
+<script>
+const quiz=[
+ {q:"What are the little children of Holland aware of?",o:["The dikes must be watched every moment.","Ships must stop at night.","The canals must remain empty.","The windmills must be repaired daily."],a:0,e:"Children know that even a small hole in a dike can be dangerous and the dikes must be watched every moment."},
+ {q:"What work was assigned to Peter's father?",o:["He repaired windmills.","He tended the gates (sluices) in the dikes.","He sailed ships across the sea.","He guarded the village houses."],a:1,e:"Peter's father tended the sluices, opening and closing them so ships could pass through the canals."},
+ {q:"Why did Peter's mother call him?",o:["To fetch water.","To repair the dike.","To take cakes to her blind friend.","To close the sluice gates."],a:2,e:"She asked Peter to take cakes to her blind friend."},
+ {q:"How did Peter spend his time with his blind friend?",o:["He played chess.","He told him about his walk along the dike and the sights around him.","He repaired the friend's house.","He taught him to swim."],a:1,e:"Peter stayed with his blind friend and described what he had seen on his walk."},
+ {q:"Why did Peter's father refer to the waters as 'angry waters'?",o:["The water was boiling.","The sea beat fiercely against the dike and threatened the land.","The water was polluted.","The sea was unusually warm."],a:1,e:"The strong, forceful sea pressed against the dike and could flood the land if the wall failed."},
+ {q:"What did Peter see when he stopped near the dikes?",o:["A ship in the canal.","A small stream of water trickling through a hole in the dike.","A broken windmill.","A group of fishermen."],a:1,e:"He heard a trickling sound and noticed water escaping through a small hole."},
+ {q:"What did Peter do to stop the water?",o:["He put his finger into the hole.","He covered it with a blanket.","He ran to close a gate.","He filled it with stones."],a:0,e:"Peter plugged the hole with his finger to hold back the water."},
+ {q:"How long did Peter remain at the dike?",o:["A few minutes.","Until sunset.","All night long.","For two days."],a:2,e:"He stayed there throughout the night, keeping his finger in the hole."},
+ {q:"Who found Peter the next morning?",o:["His father.","A man going to work.","His blind friend.","The village head."],a:1,e:"A man going to work heard Peter groan and found him clinging to the dike."},
+ {q:"How did the villagers mend the hole?",o:["They used paper and cloth.","They carried Peter home and left the hole alone.","They came with shovels and repaired the hole.","They opened all the sluices."],a:2,e:"The people came quickly with shovels and repaired the hole."},
+ {q:"Which value is most clearly shown by Peter?",o:["Jealousy","Courage and selflessness","Pride in wealth","Carelessness"],a:1,e:"Peter shows courage, presence of mind, responsibility and love for his community."}
+];
+let qi=0,score=0,correct=0,streak=0,answered={};
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('correctCount').textContent=correct;document.getElementById('streak').textContent=streak;document.getElementById('progress').style.width=(correct/quiz.length*100)+'%'}
+function renderQuiz(){let q=quiz[qi];document.getElementById('quizArea').innerHTML=`<div class="question"><b>Question ${qi+1} of ${quiz.length}</b><h3>${q.q}</h3><div class="options">${q.o.map((x,i)=>`<button class="opt" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('')}</div><div id="qfeedback" class="feedback"></div></div>`}
+function answerQuiz(i){if(answered[qi])return;answered[qi]=true;let q=quiz[qi],buttons=document.querySelectorAll('#quizArea .opt');buttons[q.a].classList.add('correct');if(i===q.a){score+=10;correct++;streak++;document.getElementById('qfeedback').innerHTML='<span class="good">Correct! +10 points. '+q.e+'</span>'}else{streak=0;buttons[i].classList.add('wrong');document.getElementById('qfeedback').innerHTML='<span class="bad">Not quite. '+q.e+'</span>'}updateStats()}
+function nextQuiz(){qi=(qi+1)%quiz.length;renderQuiz()}
+function restartQuiz(){qi=0;score=0;correct=0;streak=0;answered={};updateStats();renderQuiz()}
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+const speakers=[
+ ['“I want you to go across the dike and take these cakes to your friend, the blind man.”','Peter’s mother'],
+ ['“I am glad they are so strong.”','Peter'],
+ ['“Holland shall not be drowned while I am here.”','Peter'],
+ ['“What’s the matter?” he called. “Are you hurt?”','A man going to work'],
+ ['“Tell them to come quickly!”','Peter']
+];
+function buildSpeakers(){document.getElementById('speakerArea').innerHTML=speakers.map((s,i)=>`<div class="matchrow"><label>${i+1}. ${s[0]}</label><select id="sp${i}"><option value="">Choose speaker…</option>${["Peter","Peter’s mother","A man going to work","Peter’s father","The blind man"].map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('')}
+function checkSpeakers(){let n=0;speakers.forEach((s,i)=>{if(document.getElementById('sp'+i).value===s[1])n++});document.getElementById('speakerFeedback').innerHTML=`${n}/5 correct. ${n===5?'Excellent identification!':'Review the speakers and try again.'}`}
+function resetSpeakers(){buildSpeakers();document.getElementById('speakerFeedback').textContent=''}
+const events=["Peter’s mother sends him with cakes to visit her blind friend.","Peter notices the swollen canal waters and hears water trickling through the dike.","Peter plugs the hole with his finger.","Peter stays at the dike through the cold night.","A man going to work discovers Peter and calls for help.","The villagers repair the hole with shovels and carry Peter home."];
+function buildSequence(){document.getElementById('sequenceArea').innerHTML=events.map((e,i)=>`<div class="matchrow"><label>Position ${i+1}</label><select id="seq${i}"><option value="">Choose event…</option>${events.map((v,j)=>`<option value="${j}">${v}</option>`).join('')}</select></div>`).join('')}
+function checkSequence(){let n=0;events.forEach((e,i)=>{if(document.getElementById('seq'+i).value==String(i))n++});document.getElementById('sequenceFeedback').textContent=`${n}/6 in the correct position. ${n===6?'Story sequence mastered!':'Check the order of events and try again.'}`}
+function resetSequence(){buildSequence();document.getElementById('sequenceFeedback').textContent=''}
+const shortQA=[
+["What are the little children of Holland aware of?","They know that the dikes must be watched every moment because even a tiny hole can cause a dangerous flood."],
+["What was the work assigned to Peter’s father?","He tended the sluice gates in the dikes, opening and closing them to allow ships to pass through the canals."],
+["Why did Peter’s mother call him?","She asked him to take cakes across the dike to her blind friend."],
+["How did Peter spend his time with his blind friend?","He stayed with him for a while and described his walk and the things he had seen."],
+["Why did the father always say ‘angry waters’?","The sea water beat fiercely against the dike and threatened to flood the low-lying land."],
+["What did Peter see when he stopped near the dikes?","He noticed a small hole in the dike and saw water trickling through it."],
+["What were the thoughts of the mother when Peter didn’t return home?","She became worried and wondered why Peter had not returned; she feared something might have happened to him."],
+["How did Peter spend his night at the dikes?","He crouched beside the dike with his finger plugging the hole and stayed there all night to hold back the sea."],
+["Who found Peter in the dikes and what did he do?","A man going to work heard Peter groan, found him clinging to the dike and spread the alarm for help."],
+["How did the villagers mend the hole?","They came quickly with shovels and repaired the hole in the dike; then they carried Peter home."]
+];
+function buildShort(){document.getElementById('shortArea').innerHTML=shortQA.map((x,i)=>`<div class="question"><b>${i+1}. ${x[0]}</b><textarea placeholder="Type your answer here..."></textarea><div class="key small" style="display:none"><b>Key points:</b> ${x[1]}</div></div>`).join('')}
+function revealShort(){document.querySelectorAll('.key').forEach(x=>x.style.display='block')}
+function hideShort(){document.querySelectorAll('.key').forEach(x=>x.style.display='none')}
+const org=[["Title","The Little Hero of Holland"],["Setting","Holland; beside a dike protecting the low-lying land from the North Sea."],["Characters","Peter, Peter’s mother and father, the blind friend, the man going to work and the villagers."],["Theme","Courage, presence of mind, selflessness and responsibility towards the community."],["Plot","Peter goes to deliver cakes, notices a leak in the dike, plugs it with his finger and stays there through the night until help arrives."],["Climax","Peter keeps the hole plugged with his finger through the cold night, preventing the sea from flooding the land."],["Values highlighted","Courage, alertness, sacrifice, love for one’s community and responsibility."]];
+function buildOrg(){document.getElementById('organiserArea').innerHTML=org.map((x,i)=>`<div><label><b>${x[0]}</b></label><textarea placeholder="Write the ${x[0].toLowerCase()}..."></textarea></div>`).join('')}
+function revealOrganiser(){let k=document.getElementById('organiserKey');k.style.display='block';k.innerHTML='<h3>Suggested answers</h3>'+org.map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join('')}
+function clearOrganiser(){buildOrg();document.getElementById('organiserKey').style.display='none'}
+const essay=document.getElementById('essay');essay.addEventListener('input',()=>{let n=essay.value.trim()?essay.value.trim().split(/\s+/).length:0;document.getElementById('wordCount').textContent=n;document.getElementById('wordHint').textContent=n<100?' (Add more details to reach 100–150 words.)':n>150?' (Shorten to 100–150 words.)':' (Good length!)'});
+function showModel(){document.getElementById('model').style.display='block';document.getElementById('model').innerHTML='<b>Model answer (about 125 words):</b><p>Peter was a brave eight-year-old boy who lived in Holland. One afternoon, his mother sent him across the dike with cakes for her blind friend. After visiting him, Peter walked home beside the canal. He noticed that the sea was rough and heard water trickling through a small hole in the dike. He understood that the hole could grow and flood the village. Without wasting time, he put his little finger into the hole to stop the water. Though the night was cold and his hand became numb, Peter stayed there until morning. A man going to work heard him and called the villagers. They repaired the hole with shovels and carried Peter home. His courage and presence of mind saved the people of Holland.</p><p class="small">Use this as a model. Practise expressing the answer independently.</p>'}
+function clearEssay(){essay.value='';essay.dispatchEvent(new Event('input'));document.getElementById('model').style.display='none'}
+renderQuiz();buildSpeakers();buildSequence();buildShort();buildOrg();updateStats();
+</script>
+</body></html>

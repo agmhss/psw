@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figure of Speech Quiz - Class X English</title>
+<style>
+:root{
+  --indigo:#2b2d7e; --ink:#1d1a3a; --marigold:#ffb703; --coral:#ff6b6b;
+  --teal:#2ec4b6; --paper:#fffdf6; --ok:#16a34a; --bad:#e11d48; --partial:#f59e0b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);min-height:100vh;padding:18px 12px 40px;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,183,3,.55) 0,transparent 30%),
+    radial-gradient(circle at 90% 20%,rgba(46,196,182,.5) 0,transparent 32%),
+    radial-gradient(circle at 50% 100%,rgba(255,107,107,.45) 0,transparent 38%),
+    linear-gradient(160deg,#2b2d7e,#5b3fa0 55%,#8e3f9c);
+  background-attachment:fixed;
+}
+.wrap{max-width:880px;margin:0 auto}
+.hidden{display:none!important}
+header{text-align:center;color:#fff;margin:8px 0 18px}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.6rem,4.5vw,2.5rem);margin:0;letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.92;font-size:1rem}
+.panel{background:var(--paper);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 60px rgba(10,5,40,.35);margin-bottom:18px}
+.btn{
+  appearance:none;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,var(--coral),var(--marigold));
+  box-shadow:0 8px 18px rgba(255,107,107,.35);cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(255,107,107,.4)}
+.btn:focus-visible,.opt:focus-visible,.dot:focus-visible,.gcard:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#3b82f6);box-shadow:0 8px 18px rgba(46,196,182,.35)}
+.btn.line{background:#fff;color:var(--indigo);box-shadow:inset 0 0 0 2px var(--indigo)}
+.btn.small{padding:8px 14px;font-size:.9rem}
+
+/* start screen */
+.section-title{font-family:Georgia,serif;font-size:1.3rem;margin:4px 0 12px}
+.modes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mode{flex:1 1 220px;border:3px solid transparent;border-radius:18px;padding:16px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.08);transition:transform .15s}
+.mode:hover{transform:translateY(-3px)}
+.mode.on{border-color:var(--indigo);background:#eef0ff}
+.mode b{display:block;font-size:1.1rem;margin-bottom:4px}
+.mode span{font-size:.9rem;opacity:.75}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.gcard{border:0;border-radius:18px;padding:16px;color:#fff;cursor:pointer;text-align:left;font:inherit;min-height:104px;box-shadow:0 8px 18px rgba(0,0,0,.18);transition:transform .15s}
+.gcard:hover{transform:translateY(-3px) rotate(-.4deg)}
+.gcard b{display:block;font-size:1.05rem;line-height:1.3}
+.gcard span{font-size:.85rem;opacity:.95}
+.gcard.on{outline:4px solid var(--ink);outline-offset:2px}
+.note{font-size:.9rem;opacity:.8;margin:12px 0 0}
+.start-row{text-align:center;margin-top:8px}
+
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-weight:700}
+.chip{background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:.88rem}
+.progress{height:12px;background:#e5e7f5;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--marigold),var(--coral));transition:width .4s}
+.qhead{font-size:.9rem;color:var(--indigo);font-weight:700;margin-bottom:6px}
+.qtext{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,2.6vw,1.4rem);line-height:1.6;white-space:pre-line;background:#fff;border-left:6px solid var(--marigold);padding:16px 18px;border-radius:14px;margin:0 0 16px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{appearance:none;border:2px solid #d9dcf5;background:#fff;border-radius:16px;padding:14px 14px;font:inherit;font-size:1rem;color:var(--ink);text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;transition:transform .12s,border-color .12s,background .12s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--indigo)}
+.opt .let{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--indigo)}
+.opt.right{border-color:var(--ok);background:#dcfce7}
+.opt.right .let{background:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#ffe4e6}
+.opt.wrong .let{background:var(--bad)}
+.opt.partial{border-color:var(--partial);background:#fef3c7}
+.opt.partial .let{background:var(--partial)}
+.opt:disabled{cursor:default}
+.hintrow{margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{background:#fff7d6;border:2px dashed var(--marigold);border-radius:14px;padding:12px 14px;margin-top:12px}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:14px;font-weight:700;min-height:0}
+.feedback.good{background:#dcfce7;color:#14532d}
+.feedback.bad{background:#ffe4e6;color:#881337}
+.feedback.part{background:#fef3c7;color:#78350f}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;justify-content:center}
+.dot{width:30px;height:30px;border-radius:50%;border:0;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;background:#e5e7f5;color:var(--ink)}
+.dot.done{background:var(--indigo);color:#fff}
+.dot.ok{background:var(--ok);color:#fff}
+.dot.bad{background:var(--bad);color:#fff}
+.dot.part{background:var(--partial);color:#fff}
+.dot.cur{outline:3px solid var(--marigold);outline-offset:2px}
+
+/* result */
+.score-hero{text-align:center;padding:10px 0 4px}
+.score-hero .big{font-family:Georgia,serif;font-size:clamp(2.6rem,8vw,4.2rem);color:var(--indigo);line-height:1}
+.score-hero .msg{font-size:1.3rem;font-weight:700;margin:10px 0 4px}
+.trophies{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.5;margin:12px 0;word-break:break-word}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.stat{background:#fff;border-radius:16px;padding:12px 18px;min-width:120px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.stat b{display:block;font-size:1.5rem;color:var(--indigo)}
+.stat span{font-size:.85rem;opacity:.75}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.table-wrap{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:var(--indigo);color:#fff;text-align:left;padding:10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid #e3e5f7;vertical-align:top}
+tr:nth-child(even) td{background:#f7f8ff}
+td.ok{color:var(--ok);font-weight:700}
+td.bad{color:var(--bad);font-weight:700}
+td.part{color:#b45309;font-weight:700}
+.review-title{font-family:Georgia,serif;font-size:1.2rem;margin:22px 0 4px}
+
+/* celebration canvas */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@media (max-width:620px){.opts{grid-template-columns:1fr}.navrow .btn{flex:1}}
+
+@media print{
+  body{background:#fff!important;padding:0}
+  .no-print{display:none!important}
+  .panel{box-shadow:none;border-radius:0;padding:0}
+  header{color:#000}
+  th{background:#e0e7ff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #confetti{display:none}
+  td.ok,td.bad,td.part{color:#000!important}
+  table{font-size:11pt}
+  tr{page-break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" class="no-print"></canvas>
+<div class="wrap">
+  <header class="no-print">
+    <h1>Figure of Speech Quiz</h1>
+    <p>Class X English &middot; Tamil Nadu State Board &middot; 60 marks</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <section id="start" class="panel">
+    <div class="section-title">1. Choose how you want to practise</div>
+    <div class="modes">
+      <button class="mode on" id="mode-poem" onclick="setMode('poem')"><b>Poem-wise</b><span>Pick one poem group and answer its questions in order.</span></button>
+      <button class="mode" id="mode-random" onclick="setMode('random')"><b>Random</b><span>All 60 questions from every poem, shuffled.</span></button>
+    </div>
+    <div id="groupBox">
+      <div class="section-title">2. Choose a poem group</div>
+      <div class="groups" id="groups"></div>
+    </div>
+    <p class="note">Each question carries 1 mark. Choosing a listed alternate answer earns half a mark. Options are shuffled every time you start.</p>
+    <div class="start-row"><button class="btn teal" id="startBtn" onclick="startQuiz()">Start Quiz</button></div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz" class="panel hidden">
+    <div class="topbar">
+      <span id="qcount" class="chip"></span>
+      <span id="marksNow" style="color:var(--indigo)"></span>
+    </div>
+    <div class="progress"><div id="pbar"></div></div>
+    <div class="qhead" id="qhead"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="hintrow">
+      <button class="btn line small" id="hintBtn" onclick="toggleHint()">Show hint</button>
+    </div>
+    <div class="hint hidden" id="hint"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="navrow">
+      <button class="btn line" id="prevBtn" onclick="go(-1)">&larr; Previous</button>
+      <button class="btn" id="nextBtn" onclick="go(1)">Next &rarr;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="start-row no-print" style="margin-top:18px"><button class="btn line small" onclick="backToStart()">Change poem or mode</button></div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="result" class="panel hidden">
+    <div class="score-hero">
+      <div class="big" id="bigScore"></div>
+      <div class="msg" id="msg"></div>
+      <div class="trophies" id="trophies"></div>
+      <div class="stats">
+        <div class="stat"><b id="sRight"></b><span>Fully correct</span></div>
+        <div class="stat"><b id="sPart"></b><span>Alternate answers</span></div>
+        <div class="stat"><b id="sWrong"></b><span>Wrong / skipped</span></div>
+        <div class="stat"><b id="sPct"></b><span>Percentage</span></div>
+      </div>
+      <div class="actions no-print">
+        <button class="btn teal" onclick="printPage()">Print / Save as PDF</button>
+        <button class="btn" onclick="backToStart()">Play again</button>
+      </div>
+    </div>
+    <div class="review-title">Question and answer review</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>No.</th><th>Poem group</th><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Marks</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"groups": ["Life", "The Grumble Family", "I Am Every Woman", "The Ant and the Cricket", "The Secret of the Machines", "No Men Are Foreign", "The House on Elm Street"], "qs": [{"n": 1, "g": 0, "q": "With forward face and unreluctant soul.\nNot hurrying to, nor turning from the goal.", "a": "Couplet", "alts": [], "h": "Two lines that rhyme together and form one complete thought."}, {"n": 2, "g": 1, "q": "The river of discontent beside.", "a": "Personification", "alts": [], "h": "A river cannot feel discontent. Which human feeling is given to it?"}, {"n": 3, "g": 1, "q": "The grumble family.", "a": "Personification", "alts": ["Epithet"], "h": "Can a family grumble like a person? Also, 'grumble' describes the family."}, {"n": 4, "g": 3, "q": "A silly young cricket, accustomed to sing.", "a": "Personification", "alts": [], "h": "Silly is a human trait. Here it is given to an insect."}, {"n": 5, "g": 2, "q": "The summer of life she's ready to see in.", "a": "Metaphor", "alts": [], "h": "Life is called a season directly, without using 'like' or 'as'."}, {"n": 6, "g": 0, "q": "In the dim past, nor holding back in fear.", "a": "Metaphor", "alts": [], "h": "The past is described as dim, as if it were a dark place."}, {"n": 7, "g": 6, "q": "What happened inside that house?", "a": "Rhetorical Question", "alts": [], "h": "The question is asked for effect, not to get an answer."}, {"n": 8, "g": 6, "q": "And inside you can tell it has a ton of space.", "a": "Hyperbole", "alts": [], "h": "Look for an exaggerated claim: a ton of space."}, {"n": 9, "g": 5, "q": "Are fed by peaceful harvests, by war's long winter starv'd.", "a": "Metaphor", "alts": ["Transferred Epithet"], "h": "War is described as having a long winter that starves people."}, {"n": 10, "g": 4, "q": "Though our smoke may hide the Heavens from your eyes.", "a": "Connotation", "alts": [], "h": "Smoke suggests industry and pollution. Look for a meaning beyond the literal words."}, {"n": 11, "g": 4, "q": "We were taken from the ore-bed and the mine.\nWe were melted in the furnace and the pit.", "a": "Anaphora", "alts": [], "h": "Notice how the same opening words start each line."}, {"n": 12, "g": 3, "q": "Cricket, \"I'm your servant and friend.\"", "a": "Personification", "alts": [], "h": "A cricket speaks as a servant, a human role."}, {"n": 13, "g": 2, "q": "Persistence is the key to everything.", "a": "Metaphor", "alts": [], "h": "Persistence is called a key. It is not a real key."}, {"n": 14, "g": 3, "q": "Go then, says the ant, and dance the winter away.", "a": "Personification", "alts": [], "h": "An ant is given the human ability to speak."}, {"n": 15, "g": 1, "q": "And whether their station be high or humble.", "a": "Contrast", "alts": [], "h": "Look for two opposite ideas placed side by side: high and humble."}, {"n": 16, "g": 6, "q": "How could this be?", "a": "Rhetorical Question", "alts": [], "h": "The speaker asks a question without expecting an answer."}, {"n": 17, "g": 6, "q": "It is a very mysterious place.", "a": "Metaphor", "alts": [], "h": "The place is called mysterious directly, as if it were the thing itself."}, {"n": 18, "g": 5, "q": "They, too aware of sun and air and water.", "a": "Transferred Epithet", "alts": [], "h": "The adjective 'aware' logically belongs to people, but it is applied to 'sun and air and water'."}, {"n": 19, "g": 4, "q": "We can neither love nor pity nor forgive.", "a": "Personification", "alts": [], "h": "Can a machine love, pity or forgive? Human feelings are given to things."}, {"n": 20, "g": 3, "q": "Not a flower could he see.\nNot a leaf on a tree.", "a": "Anaphora", "alts": [], "h": "Look for the repeated opening words 'Not a'."}, {"n": 21, "g": 2, "q": "A symbol of power and strength.", "a": "Metaphor", "alts": [], "h": "Something is called a symbol of power directly, without 'like' or 'as'."}, {"n": 22, "g": 1, "q": "They growl at that and they growl at this.", "a": "Repetition", "alts": [], "h": "Look for the same word or phrase used again and again."}, {"n": 23, "g": 1, "q": "And before he dreams of the terrible jumble.", "a": "Metaphor", "alts": [], "h": "Confusion is directly described as a jumble, without 'like' or 'as'."}, {"n": 24, "g": 2, "q": "She's today's woman, today's woman dear.", "a": "Repetition", "alts": [], "h": "A phrase is repeated twice in one line."}, {"n": 25, "g": 3, "q": "Away he set off to a miserly ant.", "a": "Personification", "alts": [], "h": "Miserly is a human quality given to an ant."}, {"n": 26, "g": 3, "q": "Some crickets have four legs, and some have two.", "a": "Metaphor", "alts": [], "h": "Think about the comparison between insects and people, which is implied, not stated with 'like'."}, {"n": 27, "g": 4, "q": "And a thousandth of an inch to give us play.", "a": "Hyperbole", "alts": [], "h": "An extreme exaggeration of how small the measurement is."}, {"n": 28, "g": 5, "q": "Like ours: the land our brothers walk upon.", "a": "Simile", "alts": [], "h": "Look for the word 'like' comparing two things."}, {"n": 29, "g": 3, "q": "But tell me, dear cricket, did you lay anything by.", "a": "Personification", "alts": [], "h": "The cricket is spoken to as if it could save money like a person."}, {"n": 30, "g": 5, "q": "Or sleep, and strength that can be won.", "a": "Contrast", "alts": [], "h": "Look for two opposite states: wake and sleep."}, {"n": 31, "g": 6, "q": "Beside the house sits a tree.", "a": "Personification", "alts": [], "h": "A tree is given the human action of sitting."}, {"n": 32, "g": 0, "q": "From what the future veils, but with a whole.", "a": "Personification", "alts": [], "h": "The future is given the human ability to hide or veil things."}, {"n": 33, "g": 4, "q": "We are not built to comprehend a lie.", "a": "Personification", "alts": [], "h": "Machines are given the human ability to understand."}, {"n": 34, "g": 6, "q": "Lights flicker on and off.", "a": "Contrast", "alts": ["Onomatopoeia"], "h": "Look for the opposite words 'on' and 'off'. The word 'flicker' also sounds like its action."}, {"n": 35, "g": 6, "q": "It sat alone.", "a": "Personification", "alts": [], "h": "Sitting is a human action given to a thing or creature."}, {"n": 36, "g": 2, "q": "She's a lioness; don't mess with her.", "a": "Metaphor", "alts": [], "h": "A woman is directly called a lioness, without 'like' or 'as'."}, {"n": 37, "g": 5, "q": "Our hells of fire and dust outrage the innocence.", "a": "Metaphor", "alts": [], "h": "Hells are described directly as made of fire and dust."}, {"n": 38, "g": 5, "q": "Remember, no men are foreign and no countries strange.", "a": "Repetition", "alts": ["Anaphora"], "h": "Notice the word 'no' repeated at the start of each part."}, {"n": 39, "g": 3, "q": "That I sang day and night.", "a": "Personification", "alts": [], "h": "Singing is a human action, here given to a creature."}, {"n": 40, "g": 1, "q": "The weather is always too hot or cold.", "a": "Contrast", "alts": [], "h": "Look for opposites: hot and cold."}, {"n": 41, "g": 5, "q": "Their hands are ours, and in their lines we read.", "a": "Metaphor", "alts": [], "h": "Hands are directly equated with 'ours', a direct comparison."}, {"n": 42, "g": 0, "q": "And happy heart, that pays its toll.", "a": "Personification", "alts": [], "h": "A heart is given the human quality of happiness and the act of paying a toll."}, {"n": 43, "g": 3, "q": "He'd repay it tomorrow.", "a": "Personification", "alts": [], "h": "Repaying a debt is a human action."}, {"n": 44, "g": 1, "q": "They live, it is said, on complaining street.", "a": "Personification", "alts": [], "h": "A street is given the human ability to complain."}, {"n": 45, "g": 1, "q": "They growl at the rain and they growl at the sun.", "a": "Repetition", "alts": [], "h": "The phrase 'they growl at' is repeated."}, {"n": 46, "g": 0, "q": "To youth and age, and travels on with cheer.", "a": "Contrast", "alts": [], "h": "Youth and age are opposites placed side by side."}, {"n": 47, "g": 0, "q": "So let the way wind up the hill or down.", "a": "Contrast", "alts": [], "h": "Look for opposite directions: up and down."}, {"n": 48, "g": 3, "q": "He wished only to borrow.", "a": "Personification", "alts": [], "h": "Wishing and borrowing are human actions given to an insect."}, {"n": 49, "g": 0, "q": "O'er rough or smooth, the journey will be joy.", "a": "Contrast", "alts": [], "h": "Rough and smooth are opposites."}, {"n": 50, "g": 1, "q": "In the city of Never - Are - Satisfied.", "a": "Personification", "alts": [], "h": "A city is described with a human attitude: never being satisfied."}, {"n": 51, "g": 6, "q": "But at the same time, it is bare to the bone.", "a": "Metaphor", "alts": ["Personification", "Synecdoche"], "h": "The phrase describes something in body terms, which can be read in more than one way."}, {"n": 52, "g": 2, "q": "She'll not spare you if you're a prankster.", "a": "Metaphor", "alts": [], "h": "A woman is directly described as a force, not literally."}, {"n": 53, "g": 0, "q": "New friendship, high adventure and a crown.", "a": "Metaphor", "alts": [], "h": "Friendship and adventure are directly equated with a crown."}, {"n": 54, "g": 3, "q": "On the snow - covered ground.", "a": "Epithet", "alts": [], "h": "Look for the descriptive word added to a noun: snow-covered ground."}, {"n": 55, "g": 4, "q": "We are nothing more than children of your brain.", "a": "Hyperbole", "alts": [], "h": "An extreme exaggeration: machines are called nothing more than children of a brain."}, {"n": 56, "g": 1, "q": "Summer and winter alike they scold.", "a": "Contrast", "alts": [], "h": "Summer and winter are opposite seasons."}, {"n": 57, "g": 0, "q": "And hope the road's last turn will be the best.", "a": "Metaphor", "alts": [], "h": "Life's journey is described directly as a road, without 'like' or 'as'."}, {"n": 58, "g": 1, "q": "Down on that gloomy complaining street.", "a": "Epithet", "alts": [], "h": "Look for the descriptive word 'gloomy' used with the noun 'street'."}, {"n": 59, "g": 3, "q": "For all nature looked gay.\nFor all nature looked gay.", "a": "Repetition", "alts": [], "h": "The same line appears twice."}, {"n": 60, "g": 4, "q": "We can pull and haul and push and lift and drive,\nWe can print and plough and weave and heat and light,\nWe can run and race and swim and fly and dive,\nWe can see and hear and count and read and write.", "a": "Imagery", "alts": ["Eurhythmic"], "h": "Notice the vivid picture built from the senses and actions described."}]};
+const POOL=["Simile","Metaphor","Personification","Hyperbole","Anaphora","Rhetorical Question","Contrast","Repetition","Imagery","Epithet","Onomatopoeia","Synecdoche","Couplet","Transferred Epithet","Alliteration","Irony"];
+const GCOL=["#ec4899","#f97316","#0d9488","#4f46e5","#65a30d","#c026d3","#0284c7"];
+const $=id=>document.getElementById(id);
+let mode='poem', group=0, order=[], idx=0, opts={}, resp={};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildOpts(q){
+  const correct=[q.a,...q.alts];
+  const pool=shuffle(POOL.filter(p=>!correct.includes(p)));
+  const all=correct.slice();
+  let k=0; while(all.length<4) all.push(pool[k++]);
+  return shuffle(all);
+}
+function scoreOf(q,choice){ if(choice===q.a) return 1; if(q.alts.includes(choice)) return 0.5; return 0; }
+function fmt(n){return (Number.isInteger(n)?n:n.toFixed(1))}
+
+/* ---------- start ---------- */
+function renderGroups(){
+  const box=$('groups'); box.innerHTML='';
+  DATA.groups.forEach((g,i)=>{
+    const count=DATA.qs.filter(q=>q.g===i).length;
+    const b=document.createElement('button');
+    b.className='gcard'+(i===group?' on':'');
+    b.style.background=GCOL[i%GCOL.length];
+    b.innerHTML=`<b>${g}</b><span>${count} questions &middot; ${count} marks</span>`;
+    b.onclick=()=>{group=i;renderGroups()};
+    box.appendChild(b);
+  });
+}
+function setMode(m){
+  mode=m;
+  $('mode-poem').classList.toggle('on',m==='poem');
+  $('mode-random').classList.toggle('on',m==='random');
+  $('groupBox').classList.toggle('hidden',m==='random');
+}
+function startQuiz(){
+  let list=DATA.qs.map((q,i)=>i);
+  if(mode==='poem'){ list=list.filter(i=>DATA.qs[i].g===group); }
+  order = mode==='random' ? shuffle(list) : list;
+  idx=0; opts={}; resp={};
+  show('quiz'); render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToStart(){ show('start'); window.scrollTo({top:0}); }
+function show(id){ ['start','quiz','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); }
+
+/* ---------- quiz ---------- */
+function render(){
+  const qi=order[idx], q=DATA.qs[qi], total=order.length;
+  if(!opts[qi]) opts[qi]=buildOpts(q);
+  $('pbar').style.width=((idx+1)/total*100)+'%';
+  $('qcount').textContent=`Question ${idx+1} of ${total}`;
+  $('qhead').textContent=`Q${q.n} \u00b7 ${DATA.groups[q.g]} \u00b7 1 mark`;
+  $('qtext').textContent=q.q;
+  $('hint').textContent='\ud83d\udca1 Hint: '+q.h;
+  $('hint').classList.add('hidden');
+  $('hintBtn').textContent='Show hint';
+  const box=$('opts'); box.innerHTML='';
+  const answered=resp[qi]!==undefined;
+  opts[qi].forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="let">${'ABCD'[i]}</span><span>${o}</span>`;
+    if(answered){
+      b.disabled=true;
+      if(o===q.a) b.classList.add('right');
+      else if(resp[qi].choice===o) b.classList.add(q.alts.includes(o)?'partial':'wrong');
+    } else b.onclick=()=>choose(qi,o);
+    box.appendChild(b);
+  });
+  const fb=$('feedback');
+  if(answered){
+    const r=resp[qi];
+    fb.classList.remove('hidden','good','bad','part','pop'); void fb.offsetWidth; fb.classList.add('pop');
+    if(r.score===1){ fb.classList.add('good'); fb.textContent='\ud83c\udf89 Excellent! Correct answer. +1 mark'; }
+    else if(r.score===0.5){ fb.classList.add('part'); fb.textContent=`\u2728 Alternate answer accepted. +0.5 mark. Main answer: ${q.a}`; }
+    else { fb.classList.add('bad'); fb.textContent=`Not quite. The correct answer is: ${q.a}. +0 marks`; }
+  } else fb.classList.add('hidden');
+  $('prevBtn').disabled = idx===0;
+  $('nextBtn').textContent = idx===total-1 ? 'Finish & see trophies \ud83c\udfc6' : 'Next \u2192';
+  renderDots();
+  updateMarks();
+}
+function renderDots(){
+  const d=$('dots'); d.innerHTML='';
+  order.forEach((qi,i)=>{
+    const b=document.createElement('button');
+    let cls='dot';
+    if(resp[qi]){ const s=resp[qi].score; cls+= s===1?' ok':(s===0.5?' part':' bad'); }
+    if(i===idx) cls+=' cur';
+    b.className=cls; b.textContent=i+1; b.setAttribute('aria-label','Go to question '+(i+1));
+    b.onclick=()=>{idx=i;render()};
+    d.appendChild(b);
+  });
+}
+function updateMarks(){
+  let s=0; Object.values(resp).forEach(r=>s+=r.score);
+  $('marksNow').textContent=`Marks so far: ${fmt(s)} / ${order.length}`;
+}
+function choose(qi,o){
+  if(resp[qi]!==undefined) return;
+  const q=DATA.qs[qi], sc=scoreOf(q,o);
+  resp[qi]={choice:o,score:sc};
+  if(sc===1) celebrate(); else if(sc===0.5) burst(18,false);
+  render();
+}
+function toggleHint(){
+  const h=$('hint'), hidden=h.classList.toggle('hidden');
+  $('hintBtn').textContent = hidden ? 'Show hint' : 'Hide hint';
+}
+function go(step){
+  const next=idx+step;
+  if(next<0) return;
+  if(next>=order.length){ results(); return; }
+  idx=next; render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- results ---------- */
+function results(){
+  let total=0, full=0, part=0, wrong=0;
+  const rows=[];
+  order.forEach((qi,i)=>{
+    const q=DATA.qs[qi], r=resp[qi];
+    const sc=r?r.score:0; total+=sc;
+    if(sc===1) full++; else if(sc===0.5) part++; else wrong++;
+    const cls = !r?'bad':(sc===1?'ok':(sc===0.5?'part':'bad'));
+    const yours = r? r.choice : 'Not answered';
+    const note = !r? ' (skipped)' : (sc===0.5?' (alternate)':'');
+    rows.push(`<tr><td>${q.n}</td><td>${DATA.groups[q.g]}</td><td>${q.q.replace(/\n/g,'<br>')}</td><td class="${cls}">${yours}${note}</td><td>${q.a}${q.alts.length?' <small>(alt: '+q.alts.join(', ')+')</small>':''}</td><td class="${cls}">${fmt(sc)}</td></tr>`);
+  });
+  $('rows').innerHTML=rows.join('');
+  const max=order.length, pct=Math.round(total/max*100);
+  $('bigScore').textContent=`${fmt(total)} / ${max}`;
+  $('sRight').textContent=full; $('sPart').textContent=part; $('sWrong').textContent=wrong; $('sPct').textContent=pct+'%';
+  let msg='Keep practising!';
+  if(pct>=90) msg='Outstanding! You are a figure-of-speech champion \ud83c\udf1f';
+  else if(pct>=75) msg='Brilliant work! Almost perfect \ud83c\udf89';
+  else if(pct>=50) msg='Good effort! A little more revision and you will shine \ud83d\udc4f';
+  $('msg').textContent=msg;
+  const t=Math.min(full,60);
+  $('trophies').textContent = t>0 ? '\ud83c\udfc6'.repeat(t) : 'Your trophy shelf is waiting for you!';
+  show('result');
+  window.scrollTo({top:0});
+  shower();
+}
+function printPage(){ window.print(); }
+
+/* ---------- celebration canvas ---------- */
+const cv=$('confetti'), ctx=cv.getContext('2d');
+let parts=[], raf=null;
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+addEventListener('resize',resize); resize();
+const PAPER=['#ffd700','#ffc300','#f4c430','#ffe066'];
+const COLS=['#ff6b6b','#2ec4b6','#ffb703','#6c63ff','#ff8fab','#4cc9f0','#90be6d'];
+function makePaper(x,y,vx,vy,life,gold){
+  return {x,y,vx,vy,w:7+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.25,
+          c: gold ? PAPER[Math.floor(Math.random()*PAPER.length)] : COLS[Math.floor(Math.random()*COLS.length)],
+          flip:Math.random()*6, life};
+}
+function burst(n,gold){
+  for(let i=0;i<n;i++) parts.push(makePaper(innerWidth/2+(Math.random()-.5)*160, innerHeight*.45,
+    (Math.random()-.5)*11, -Math.random()*12-4, 160, gold||Math.random()<.5));
+  kick();
+}
+function celebrate(){ burst(40,true); }
+function shower(){
+  for(let i=0;i<260;i++) parts.push(makePaper(Math.random()*innerWidth, -Math.random()*innerHeight*.6,
+    (Math.random()-.5)*1.6, 1.6+Math.random()*2.6, 900, Math.random()<.55));
+  kick();
+}
+function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0 && p.y<cv.height+40);
+  for(const p of parts){
+    p.x+=p.vx+Math.sin(p.flip)*.6; p.y+=p.vy; p.vy+=.12; p.vx*=.99;
+    p.r+=p.vr; p.flip+=.08; p.life--;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.scale(1,Math.abs(Math.cos(p.flip)));
+    ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(loop) : null;
+}
+
+renderGroups(); setMode('poem');
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Machine Express: Tenses Super League 2027</title>
+<style>
+:root{--ink:#2b1b4a;--gold:#ffc23c;--red:#ff5a5f;--grn:#2fbf71}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nirmala UI','Noto Sans Tamil','Latha',system-ui,sans-serif;background:#1d1240;color:#fff;min-height:100vh}
+.scr{display:none;padding:14px;max-width:760px;margin:auto;text-align:center}
+.scr.on{display:block}
+h1{font-size:clamp(26px,7vw,42px);margin:6px 0;color:var(--gold);text-shadow:0 3px 0 #7a3b00}
+h2{margin:0}
+.btn{display:block;width:100%;margin:10px 0;padding:16px;font-size:20px;font-weight:700;border:0;border-radius:16px;background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #b87d00;cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b87d00}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.o{background:#fff;box-shadow:0 5px 0 #a99bd0}
+.btn.g{background:var(--grn);box-shadow:0 5px 0 #15803d;color:#fff}
+.btn.r{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3262b}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:16px;margin:4px}
+canvas{width:100%;border-radius:16px;display:block;background:#000}
+.hud{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:8px 2px}
+.q{background:#fff;color:var(--ink);border-radius:16px;padding:16px;font-size:clamp(20px,5vw,28px);font-weight:700;margin:10px 0}
+.q b{color:#e0245e;border-bottom:3px dashed #e0245e}
+.fb{min-height:64px;background:#ffffff26;border-radius:12px;padding:10px;margin:8px 0;font-size:17px;text-align:left;line-height:1.5}
+.modal{position:fixed;inset:0;background:#000c;display:none;overflow:auto;padding:14px;z-index:9}
+.modal.on{display:block}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:14px;max-width:700px;margin:auto;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid #ccc;padding:6px}
+input{font-size:20px;padding:12px;border-radius:12px;border:0;width:100%;text-align:center;font-family:inherit}
+.star{font-size:44px;margin:10px}
+.cert{border:8px double #b87d00;background:#fffbea;color:#5a3500;padding:18px;text-align:center}
+.cert h1{color:#b87d00;text-shadow:none;font-size:28px}
+#bd{text-align:left;max-width:360px;margin:auto;font-size:18px}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}}
+</style></head><body>
+
+<div id="home" class="scr on">
+<div style="font-size:56px">🚂💨</div>
+<h1>Time Machine Express</h1>
+<h2>Tenses Super League 2027</h2>
+<p data-k="sub"></p>
+<p style="margin:0">Class XII English · Tamil Nadu State Board</p>
+<p></p>
+<input id="nm" maxlength="20">
+<button class="btn" id="go" data-k="start"></button>
+<button class="btn sm o" id="lg" data-k="lang"></button>
+<button class="btn sm o" id="mt"></button>
+<button class="btn sm o" id="ms"></button>
+<button class="btn sm o" id="ch1" data-k="chart"></button>
+<h3 data-k="board"></h3><div id="bd"></div>
+<p style="font-size:14px;opacity:.8">G M Senthil Kumar, PGT English, Villupuram</p>
+</div>
+
+<div id="lvs" class="scr">
+<h1 data-k="lv"></h1><div id="ll"></div>
+<button class="btn g" id="ce"></button>
+<button class="btn o" id="bk" data-k="back"></button>
+</div>
+
+<div id="gm" class="scr">
+<div class="hud"><span id="hl"></span><span id="hs"></span><span id="hc"></span></div>
+<canvas id="cv" width="640" height="240"></canvas>
+<div class="q" id="qq"></div>
+<div id="op"></div>
+<div><button class="btn sm o" id="hn" data-k="hint"></button><button class="btn sm o" id="ch2" data-k="chart"></button><button class="btn sm o" id="qt" data-k="menu"></button><button class="btn sm o" id="rd">🔊 Read</button><button class="btn sm o" id="ex">🔊 Explain</button><button class="btn sm o" id="mt2"></button><button class="btn sm o" id="ms2"></button></div>
+<div class="fb" id="fb"></div>
+</div>
+
+<div id="en" class="scr">
+<h1 data-k="done"></h1><div class="star" id="sr"></div><h2 id="et"></h2>
+<button class="btn g" id="nx" data-k="next"></button>
+<button class="btn o" id="ag" data-k="again"></button>
+<button class="btn o" id="mn" data-k="menu"></button>
+</div>
+
+<div class="modal" id="mc"><div class="card"><h2>📋 Tense Chart · காலங்கள்</h2><table id="tb"></table>
+<button class="btn" onclick="$('mc').classList.remove('on')" data-k="close"></button></div></div>
+
+<div class="modal" id="mce"><div class="card"><div class="cert" id="cc"></div>
+<button class="btn g" onclick="window.print()" data-k="print"></button>
+<button class="btn o" onclick="$('mce').classList.remove('on')" data-k="close"></button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const S={en:{start:"▶ Start Journey",lv:"Choose Your Level",hint:"💡 Clue",chart:"📋 Tense Chart",next:"Next ▶",back:"⬅ Back",name:"Your name",board:"🏅 Leaderboard",lang:"தமிழ்",sub:"Learn tenses by riding the train!",done:"Level Complete!",again:"🔁 Play Again",menu:"Levels",print:"🖨 Print",close:"✖ Close",locked:"Finish levels 1 to 4 to unlock the certificate",cert:"🏆 Certificate",st:"Station",retry:"Try again!"},
+ta:{start:"▶ பயணம் தொடங்கு",lv:"நிலையைத் தேர்ந்தெடுக்கவும்",hint:"💡 குறிப்பு",chart:"📋 காலங்கள் அட்டவணை",next:"அடுத்தது ▶",back:"⬅ பின்",name:"உங்கள் பெயர்",board:"🏅 முன்னணி பட்டியல்",lang:"English",sub:"ரயிலில் பயணித்து காலங்களைக் கற்போம்!",done:"நிலை முடிந்தது!",again:"🔁 மீண்டும் விளையாடு",menu:"நிலைகள்",print:"🖨 அச்சிடு",close:"✖ மூடு",locked:"1 முதல் 4 நிலைகளை முடித்தால் சான்றிதழ் திறக்கும்",cert:"🏆 சான்றிதழ்",st:"நிலையம்",retry:"மீண்டும் முயற்சி செய்யுங்கள்!"}};
+let lang="en",mute=false,mutS=false;
+
+/* key: [English name, formula, Tamil name, Tamil rule, zone] */
+const TN={
+sp:["Simple Past","V2 (finished action)","எளிய இறந்தகாலம்","முடிந்துபோன செயலுக்கு V2 பயன்படுத்துங்கள்","p"],
+pc:["Past Continuous","was/were + V-ing","இறந்தகால தொடர்ச்சி","இறந்த காலத்தில் நடந்துகொண்டிருந்த செயல்: was/were + V-ing","p"],
+pp:["Past Perfect","had + V3","இறந்தகால நிறைவு","இறந்த காலத்தில் ஒரு செயலுக்கு முன் முடிந்த செயல்: had + V3","p"],
+spr:["Simple Present","V1 / V1+s (habit, fact)","எளிய நிகழ்காலம்","பழக்கம், உண்மைக்கு V1 அல்லது V1+s","n"],
+prc:["Present Continuous","is/am/are + V-ing","நிகழ்கால தொடர்ச்சி","இப்போது நடந்துகொண்டிருக்கும் செயல்: is/am/are + V-ing","n"],
+prp:["Present Perfect","has/have + V3","நிகழ்கால நிறைவு","இப்போது முடிந்த அல்லது தொடரும் செயல்: has/have + V3","n"],
+sf:["Simple Future","will + V1","எளிய எதிர்காலம்","வரப்போகும் செயலுக்கு will + V1","f"],
+fc:["Future Continuous","will be + V-ing","எதிர்கால தொடர்ச்சி","எதிர்காலத்தில் நடந்துகொண்டிருக்கும் செயல்: will be + V-ing","f"],
+fp:["Future Perfect","will have + V3","எதிர்கால நிறைவு","எதிர்காலத்தில் ஒரு நேரத்துக்குள் முடியும் செயல்: will have + V3","f"]};
+
+/* [sentence, options, answer index, tense key, signal-word clue] */
+const LV=[
+["1. Simple Tenses",[
+["Yesterday, Kumar ___ to the temple.",["went","goes","will go"],0,"sp","yesterday = past"],
+["The farmers ___ paddy every year.",["plant","planted","will plant"],0,"spr","every year = habit"],
+["Tomorrow we ___ Pongal.",["celebrated","celebrate","will celebrate"],2,"sf","tomorrow = future"],
+["She ___ tea every morning.",["drinks","drank","will drink"],0,"spr","every morning = habit"],
+["Last week, the bus ___ late.",["comes","came","will come"],1,"sp","last week = past"],
+["Next month, I ___ my exam.",["wrote","write","will write"],2,"sf","next month = future"],
+["The sun ___ in the east.",["rises","rose","will rise"],0,"spr","always true = fact"],
+["Ravi ___ his homework last night.",["does","did","will do"],1,"sp","last night = past"],
+["My mother ___ sambar tomorrow.",["cooked","cooks","will cook"],2,"sf","tomorrow = future"],
+["Birds ___ in the sky.",["fly","flew","will fly"],0,"spr","general fact"]]],
+["2. Continuous Tenses",[
+["Look! The train ___ now.",["is coming","was coming","will be coming"],0,"prc","look / now = present"],
+["At 8 last night, I ___ TV.",["am watching","was watching","will be watching"],1,"pc","at 8 last night = past"],
+["This time tomorrow, we ___ to Chennai.",["are travelling","were travelling","will be travelling"],2,"fc","tomorrow = future"],
+["The students ___ the lesson now.",["are learning","were learning","will be learning"],0,"prc","now = present"],
+["It ___ when I left home.",["is raining","was raining","will be raining"],1,"pc","left = past"],
+["Tomorrow at 10 a.m., she ___ in the school.",["is teaching","was teaching","will be teaching"],2,"fc","tomorrow = future"],
+["Listen! The teacher ___ a story.",["is telling","was telling","will be telling"],0,"prc","listen = happening now"],
+["When you called, I ___ my lunch.",["am eating","was eating","will be eating"],1,"pc","called = past"],
+["Next Sunday, they ___ cricket.",["are playing","were playing","will be playing"],2,"fc","next Sunday = future"],
+["Kavin ___ his bike at the moment.",["is riding","was riding","will be riding"],0,"prc","at the moment = present"]]],
+["3. Perfect Tenses",[
+["I ___ my lunch already.",["have eaten","had eaten","will have eaten"],0,"prp","already = present perfect"],
+["The train ___ before we reached the station.",["has left","had left","will have left"],1,"pp","before + past = earlier action"],
+["By next March, we ___ the syllabus.",["have finished","had finished","will have finished"],2,"fp","by next March = future"],
+["She ___ in Villupuram since 2015.",["has lived","had lived","will have lived"],0,"prp","since = present perfect"],
+["When I reached, the film ___.",["has started","had started","will have started"],1,"pp","reached = past"],
+["By 5 p.m. tomorrow, he ___ the work.",["has completed","had completed","will have completed"],2,"fp","by tomorrow = future"],
+["We ___ this song many times.",["have heard","had heard","will have heard"],0,"prp","many times = so far"],
+["The rain ___ before the match began.",["has stopped","had stopped","will have stopped"],1,"pp","before + began = past"],
+["By next year, Priya ___ her degree.",["has got","had got","will have got"],2,"fp","by next year = future"],
+["He ___ never seen a tiger so far.",["has","had","will have"],0,"prp","so far = present perfect"]]],
+["4. Mixed Revision",[
+["Every day, Anbu ___ to school by bus.",["goes","went","will go"],0,"spr","every day = habit"],
+["Yesterday it ___ heavily.",["rains","rained","will rain"],1,"sp","yesterday = past"],
+["Look! The children ___ in the rain.",["are playing","were playing","will play"],0,"prc","look = now"],
+["I ___ my book already.",["have found","had found","will find"],0,"prp","already = present perfect"],
+["By tomorrow evening, I ___ the project.",["finish","will have finished","finished"],1,"fp","by tomorrow = future perfect"],
+["At 6 yesterday, they ___ dinner.",["were having","are having","had had"],0,"pc","at 6 yesterday = past continuous"],
+["Next week, the teacher ___ the results.",["announced","has announced","will announce"],2,"sf","next week = future"],
+["She ___ the door before the guest arrived.",["has closed","had closed","closes"],1,"pp","before + past = earlier action"],
+["Tomorrow at this time, I ___ the exam.",["am writing","wrote","will be writing"],2,"fc","tomorrow at this time = future"],
+["The earth ___ round the sun.",["moves","moved","will move"],0,"spr","scientific fact"]]],
+["5. Signal Word Match",[
+["“Yesterday” is a signal word for ___",["Past Valley","Present Town","Future City"],0,"sp","happened before now"],
+["“Every day” is a signal word for ___",["Past Valley","Present Town","Future City"],1,"spr","habit"],
+["“Tomorrow” is a signal word for ___",["Past Valley","Present Town","Future City"],2,"sf","not yet happened"],
+["“Two days ago” is a signal word for ___",["Past Valley","Present Town","Future City"],0,"sp","ago = past"],
+["“Now” is a signal word for ___",["Past Valley","Present Town","Future City"],1,"prc","happening at this moment"],
+["“Next week” is a signal word for ___",["Past Valley","Present Town","Future City"],2,"sf","coming time"],
+["“Last year” is a signal word for ___",["Past Valley","Present Town","Future City"],0,"sp","last = past"],
+["“Always” is a signal word for ___",["Past Valley","Present Town","Future City"],1,"spr","habit"]]]];
+
+/* saved progress */
+let P={name:"",stars:[0,0,0,0,0],coins:[0,0,0,0,0],board:{}};
+try{Object.assign(P,JSON.parse(localStorage.getItem("tmx")||"{}"))}catch(e){}
+const sv=()=>{try{localStorage.setItem("tmx",JSON.stringify(P))}catch(e){}};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const tot=()=>P.coins.reduce((a,b)=>a+b,0);
+
+/* sound + voice */
+let ac,ns,vs=[];
+const PE=["Excellent!","Super!","Well done!","Great job!"],PT=["அருமை!","மிகச் சிறப்பு!","சபாஷ்!","நன்று!"];
+function actx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();return ac}
+function snd(f,d,ty,v){if(mutS)return;try{const a=actx(),o=a.createOscillator(),g=a.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function chuff(v){if(mutS)return;try{const a=actx();if(!ns){ns=a.createBuffer(1,Math.floor(a.sampleRate*.12),a.sampleRate);const d=ns.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=ns;f.type="bandpass";f.frequency.value=650;g.gain.value=v;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+function toot(){if(mutS)return;try{const a=actx(),t=a.currentTime;[698,880].forEach(f=>{const o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();o.type="triangle";o.frequency.value=f;l.frequency.value=7;lg.gain.value=6;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.setValueAtTime(.12,t+.4);g.gain.linearRampToValueAtTime(0,t+.65);o.connect(g);g.connect(a.destination);o.start(t);l.start(t);o.stop(t+.7);l.stop(t+.7)})}catch(e){}}
+function bell(){snd(1320,.18,"sine",.08);setTimeout(()=>snd(1320,.18,"sine",.08),200)}
+function loadV(){vs=window.speechSynthesis?speechSynthesis.getVoices():[]}
+if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+let sg=0,lastExp=["",""];
+const hasTa=()=>!vs.length||vs.some(x=>x.lang.toLowerCase().startsWith("ta"));
+const tamilNote=()=>hasTa()?"":"<br><small>🔇 Tamil voice is not installed on this device. Android: Settings › Text-to-speech › Google › Tamil. On a computer, use Microsoft Edge.</small>";
+const sp=t=>t.replace(/V-ing/g,"verb ing").replace(/V1/g,"verb one").replace(/V2/g,"verb two").replace(/V3/g,"verb three").replace(/\//g," or ").replace(/\+/g," plus ").replace(/=/g," means ");
+const explEn=k=>"This needs "+k[0]+". Rule: "+sp(k[1])+". Clue: "+sp(cur[4])+".";
+function say(t,l,keep){if(mute||!window.speechSynthesis)return;if(l=="ta-IN"&&!hasTa())return;try{if(!keep){sg++;speechSynthesis.cancel()}const g=sg;setTimeout(()=>{if(g!=sg)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=l=="ta-IN"?.8:.85;const p=l.slice(0,2),v=vs.find(x=>x.lang.replace("_","-")==l)||vs.find(x=>x.lang.toLowerCase().startsWith(p));if(v)u.voice=v;speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}},keep?160:120)}catch(e){}}
+function explain(){say(lastExp[0],"en-IN");say(lastExp[1],"ta-IN",1)}
+if(window.speechSynthesis)setInterval(()=>{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume()}},10000);
+function readQ(k){if(!cur)return;say(cur[0].replace("___","blank")+". "+lastO.map((x,i)=>"ABC"[i]+". "+x.t).join(". "),"en-IN",k)}
+
+/* screens */
+function show(id){document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on",e.id==id))}
+function ap(){document.querySelectorAll("[data-k]").forEach(e=>e.textContent=S[lang][e.dataset.k]);$("nm").placeholder=S[lang].name;$("ce").textContent=S[lang][done()?"cert":"locked"]}
+const done=()=>P.stars.slice(0,4).every(x=>x>0);
+function board(){const a=Object.entries(P.board).sort((x,y)=>y[1]-x[1]).slice(0,5);$("bd").innerHTML=a.length?a.map((e,i)=>["🥇","🥈","🥉","4.","5."][i]+" "+esc(e[0])+" — 🪙 "+e[1]).join("<br>"):"—"}
+function menu(){tok++;if(window.speechSynthesis)speechSynthesis.cancel();$("ll").innerHTML="";LV.forEach((l,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=l[0]+"  "+("⭐".repeat(P.stars[i])||"☆☆☆");b.onclick=()=>play(i);$("ll").appendChild(b)});$("ce").disabled=!done();ap();show("lvs")}
+function chart(){let h="<tr><th>Tense</th><th>Formula · விதி</th></tr>";for(const k in TN){const v=TN[k];h+="<tr><td><b>"+v[0]+"</b><br>"+v[2]+"</td><td>"+v[1]+"<br>"+v[3]+"</td></tr>"}$("tb").innerHTML=h;$("mc").classList.add("on")}
+function cert(){$("cc").innerHTML="<h1>🏆 Certificate of Achievement</h1><p>This is to certify that</p><h2>"+esc(P.name||"Student")+"</h2><p>has successfully completed <b>Time Machine Express – Tenses Super League 2027</b> (Class XII English, Tamil Nadu State Board) and collected <b>"+tot()+" coins</b>.</p><p>"+new Date().toLocaleDateString("en-IN")+"</p><p><i>G M Senthil Kumar, PGT English, Villupuram</i></p>";$("mce").classList.add("on")}
+
+/* game logic */
+let lv=0,qi=0,first=0,coins=0,tried=false,cur,tok=0,lastO=[],fq=0;
+function play(i){tok++;lv=i;qi=0;first=0;coins=0;$("hl").textContent=LV[i][0];show("gm");toot();
+say("Level: "+LV[i][0].replace(/^\d\.\s*/,"")+". Choose the correct answer and help the train reach every station.","en-IN");
+say("சரியான விடையைத் தேர்ந்தெடுத்து ரயிலை ஒவ்வொரு நிலையத்துக்கும் கொண்டு செல்லுங்கள்.","ta-IN",1);fq=1;nq()}
+function hud(){$("hs").textContent=S[lang].st+" "+Math.min(qi+1,LV[lv][1].length)+"/"+LV[lv][1].length;$("hc").textContent="🪙 "+coins}
+function nq(){const d=LV[lv][1];if(qi>=d.length)return fin();cur=d[qi];tried=false;zone=TN[cur[3]][4];
+$("qq").innerHTML=cur[0].replace("___","<b>&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</b>");
+const o=cur[1].map((t,i)=>({t,c:i==cur[2]})).sort(()=>Math.random()-.5);
+$("op").innerHTML="";o.forEach(x=>{const b=document.createElement("button");b.className="btn o";b.textContent=x.t;b.onclick=()=>pick(b,x);$("op").appendChild(b)});
+$("fb").innerHTML="";hud();if(qi>0)bell();lastO=o;readQ(fq);fq=0}
+function pick(b,x){const k=TN[cur[3]];
+if(x.c){if(!tried){first++;coins++}b.className="btn g";[...$("op").children].forEach(e=>e.disabled=true);
+tgt=7;snd(660,.15);setTimeout(()=>snd(880,.3),150);toot();burst();
+const full=cur[0].replace("___",x.t);
+$("fb").innerHTML="✅ <b>"+full+"</b><br>"+k[0]+" · "+k[2];lastExp=[explEn(k),k[2]+". "+k[3]];const q=Math.floor(Math.random()*4);say(PE[q]+" "+full,"en-IN");say(PT[q],"ta-IN",1);hud();
+const t=tok;setTimeout(()=>{if(t!=tok)return;tgt=2;qi++;nq()},4800)}
+else{tried=true;b.className="btn r";b.disabled=true;tgt=.4;snd(150,.4,"sawtooth");
+$("fb").innerHTML="❌ "+S[lang].retry+"<br><b>"+k[0]+":</b> "+k[1]+"<br><b>"+k[2]+":</b> "+k[3]+tamilNote();
+lastExp=[S.en.retry+" "+explEn(k),S.ta.retry+" "+k[2]+". "+k[3]];explain();const t=tok;setTimeout(()=>{if(t==tok)tgt=2},1800)}}
+function fin(){tgt=2;const n=LV[lv][1].length,r=first/n,s=r>=.8?3:r>=.5?2:r>.2?1:0;
+P.stars[lv]=Math.max(P.stars[lv],s);P.coins[lv]=Math.max(P.coins[lv],coins);
+if(P.name)P.board[P.name]=tot();sv();
+$("sr").textContent="⭐".repeat(s)||"💪";
+$("et").textContent="🪙 "+coins+" / "+n+"   "+["","🥉 Bronze","🥈 Silver","🥇 Gold"][s];
+$("nx").style.display=lv<4?"block":"none";
+snd(523,.15);setTimeout(()=>snd(659,.15),160);setTimeout(()=>snd(784,.35),320);toot();say(s?"Level complete. Well done! You earned "+s+(s>1?" stars.":" star."):"Keep trying. You can do it!","en-IN");say(s?"நிலை முடிந்தது. சபாஷ்!":"மீண்டும் முயற்சி செய்யுங்கள்.","ta-IN",1);show("en")}
+
+/* animated scene */
+const cv=$("cv"),cx=cv.getContext("2d");
+let off=0,spd=2,tgt=2,zone="n",fr=0,cg=0,puffs=[],cf=[];
+const ZC={p:["#c98b4a","#f6dcae","Past Valley · இறந்தகாலம்","#7a5a2e"],n:["#4fb3ff","#e6f6ff","Present Town · நிகழ்காலம்","#2e8b57"],f:["#5a3fd8","#c4b5ff","Future City · எதிர்காலம்","#2d2a6e"]};
+function burst(){for(let i=0;i<40;i++)cf.push({x:320,y:120,vx:(Math.random()-.5)*10,vy:-Math.random()*8-2,c:["#ffc23c","#ff5a5f","#2fbf71","#fff"][i%4]})}
+function sc(x){if(zone=="p"){cx.fillStyle="#8b5a2b";cx.fillRect(x,150,40,30);cx.fillStyle="#c0392b";cx.beginPath();cx.moveTo(x-6,150);cx.lineTo(x+20,128);cx.lineTo(x+46,150);cx.fill()}
+else if(zone=="n"){cx.fillStyle="#6b4423";cx.fillRect(x+16,150,8,30);cx.fillStyle="#1e8449";cx.beginPath();cx.arc(x+20,140,22,0,7);cx.fill()}
+else{cx.fillStyle="#8e7dff";cx.fillRect(x,110,30,70);cx.fillStyle="#ffe66d";for(let j=0;j<4;j++){cx.fillRect(x+6,118+j*16,6,8);cx.fillRect(x+18,118+j*16,6,8)}}}
+function draw(){requestAnimationFrame(draw);if(!$("gm").classList.contains("on"))return;
+fr++;spd+=(tgt-spd)*.05;off+=spd;cg+=spd;if(cg>=26){cg=0;chuff(.05+Math.min(spd,7)*.012)}const c=ZC[zone],W=640,H=240;
+const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+cx.fillStyle="#fff8";cx.beginPath();cx.arc(540,60,28,0,7);cx.fill();
+cx.fillStyle="#0003";cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=10)cx.lineTo(x,140+Math.sin((x+off*.3)/60)*25);cx.lineTo(W,H);cx.fill();
+cx.fillStyle=c[3];cx.fillRect(0,180,W,60);
+for(let i=0;i<6;i++)sc(((i*150-off*.8)%900+900)%900-120);
+cx.fillStyle="#444";cx.fillRect(0,196,W,6);cx.fillStyle="#6b4423";for(let x=-(off%30);x<W;x+=30)cx.fillRect(x,202,14,8);
+if(fr%8==0)puffs.push({x:259,y:128,r:5,a:.8});
+puffs=puffs.filter(p=>p.a>0);puffs.forEach(p=>{p.x-=1+spd*.5;p.y-=.6;p.r+=.25;p.a-=.01;cx.fillStyle="rgba(255,255,255,"+p.a+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
+const b=Math.sin(off/6)*1.2;cx.save();cx.translate(0,b);
+[0,1].forEach(i=>{const x=60+i*92;cx.fillStyle=i?"#2f80ed":"#f2994a";cx.fillRect(x,146,84,40);cx.fillStyle="#fff";for(let j=0;j<3;j++)cx.fillRect(x+8+j*26,154,18,14);cx.fillStyle="#555";cx.fillRect(x+84,174,10,4)});
+cx.fillStyle="#d62839";cx.fillRect(246,156,84,30);cx.fillRect(296,136,38,50);cx.fillStyle="#222";cx.fillRect(252,136,14,22);cx.fillRect(290,130,50,8);
+cx.fillStyle="#ffe66d";cx.fillRect(304,144,20,14);cx.beginPath();cx.arc(334,170,7,0,7);cx.fill();
+[80,126,172,218,266,312].forEach(x=>{cx.fillStyle="#222";cx.beginPath();cx.arc(x,189,9,0,7);cx.fill();cx.strokeStyle="#fff";cx.lineWidth=2;cx.beginPath();cx.moveTo(x,189);cx.lineTo(x+Math.cos(off/10)*8,189+Math.sin(off/10)*8);cx.stroke()});
+cx.restore();
+cf=cf.filter(p=>p.y<H);cf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,6,6)});
+const n=LV[lv][1].length;for(let i=0;i<n;i++){cx.fillStyle=i<qi?"#ffc23c":i==qi?"#fff":"#ffffff55";cx.beginPath();cx.arc(40+i*(560/Math.max(n-1,1)),20,i==qi?8:5,0,7);cx.fill()}
+cx.fillStyle="#fff";cx.font="bold 18px 'Nirmala UI',sans-serif";cx.fillText(c[2],10,232)}
+
+/* events */
+$("go").onclick=()=>{P.name=$("nm").value.trim()||"Student";sv();toot();say("Welcome aboard the Time Machine Express, "+P.name+"!","en-IN");say("வணக்கம் "+P.name+"! ரயிலில் ஏறுங்கள்!","ta-IN",1);menu()};
+$("lg").onclick=()=>{lang=lang=="en"?"ta":"en";ap();hud()};
+function txt(){$("mt").textContent="🗣 Voice: "+(mute?"Off":"On");$("ms").textContent="🎵 Sound: "+(mutS?"Off":"On");$("mt2").textContent=mute?"🗣✖":"🗣";$("ms2").textContent=mutS?"🎵✖":"🎵"}
+$("mt").onclick=$("mt2").onclick=()=>{mute=!mute;txt();if(mute&&window.speechSynthesis)speechSynthesis.cancel()};
+$("ms").onclick=$("ms2").onclick=()=>{mutS=!mutS;txt()};
+$("rd").onclick=()=>readQ();$("ex").onclick=explain;
+$("ch1").onclick=$("ch2").onclick=chart;
+$("bk").onclick=()=>{board();show("home")};
+$("ce").onclick=cert;
+$("qt").onclick=menu;$("mn").onclick=menu;
+$("ag").onclick=()=>play(lv);
+$("nx").onclick=()=>play(lv+1);
+$("hn").onclick=()=>{$("fb").innerHTML="💡 <b>"+cur[4]+"</b>"};
+$("nm").value=P.name;ap();board();txt();draw();
+</script>
+</body></html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tempest Quiz – Miranda’s Island</title>
+<style>
+:root{--ink:#2b1b4d;--card:#fffaf0;--card2:#fff;--gold:#f5b700;--pink:#e84a8a;--teal:#12a5a0;--sea1:#3a1c71;--sea2:#d76d77;--sea3:#ffaf7b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#2b1b4d;--card:#fffaf0}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:"Baloo 2","Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--sea1),var(--sea2) 60%,var(--sea3));background-attachment:fixed}
+.wrap{max-width:900px;margin:auto;padding:14px 14px 70px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 12px 0 rgba(43,27,77,.25),0 20px 40px rgba(0,0,0,.25)}
+h1{font-family:"Georgia",serif;margin:0;font-size:clamp(24px,5vw,38px);text-align:center;color:var(--sea1)}
+.school{text-align:center;font-weight:700;letter-spacing:.5px;color:var(--pink);margin:2px 0 8px}
+.chars{display:flex;justify-content:center;gap:10px;perspective:700px}
+.chars svg{width:min(42vw,200px);height:auto;filter:drop-shadow(0 14px 8px rgba(0,0,0,.3));transform-style:preserve-3d;animation:sway 4s ease-in-out infinite}
+.chars svg+svg{animation-delay:-2s}
+@keyframes sway{50%{transform:rotateY(14deg) translateY(-6px)}0%,100%{transform:rotateY(-14deg)}}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:10px 14px;border-radius:14px;border:3px solid var(--gold);background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.go{font:inherit;font-weight:800;font-size:20px;margin-top:16px;width:100%;padding:12px;border:0;border-radius:18px;color:#fff;background:linear-gradient(#ff6fa5,var(--pink));box-shadow:0 6px 0 #a8255c;cursor:pointer}
+button.go:active{transform:translateY(4px);box-shadow:0 2px 0 #a8255c}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.2);padding:4px 14px;border-radius:99px}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.stage{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;position:relative}
+.stage svg{width:min(26vw,150px);flex:none;filter:drop-shadow(0 10px 6px rgba(0,0,0,.3))}
+#mir{transition:transform .3s}#mir.joy{animation:hop .6s 2}
+@keyframes hop{50%{transform:translateY(-20px) scale(1.08)}}
+#fer.no{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.q{flex:1;background:var(--card);border-radius:20px;padding:14px;font-weight:700;font-size:clamp(15px,3.6vw,20px);box-shadow:0 6px 0 rgba(43,27,77,.25);align-self:stretch;display:flex;align-items:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opt{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;font-weight:700;font-size:clamp(14px,3.4vw,18px);padding:10px 12px;border-radius:18px;border:3px solid #fff;background:var(--card2);color:var(--ink);box-shadow:0 6px 0 rgba(43,27,77,.28);cursor:pointer;touch-action:manipulation;min-height:64px}
+.opt:hover{border-color:var(--gold)}
+.opt .f{font-size:34px;filter:drop-shadow(0 4px 2px rgba(0,0,0,.3))}
+.opt.bad{background:#ffd9d9;animation:shake .4s}
+.opt:disabled{cursor:default}
+.fly{position:fixed;font-size:44px;z-index:50;transition:all .8s cubic-bezier(.5,-.3,.5,1.2);pointer-events:none}
+#msg{min-height:30px;text-align:center;color:#fff;font-weight:800;margin-top:12px;font-size:18px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.cert{background:#fffdf5;border:10px double var(--gold);border-radius:12px;padding:22px 16px;text-align:center;position:relative}
+.cert h2{font-family:Georgia,serif;font-size:clamp(24px,6vw,40px);margin:4px 0;color:var(--pink)}
+.cert .name{font-family:"Brush Script MT",cursive,Georgia;font-size:clamp(30px,7vw,48px);color:var(--sea1);border-bottom:2px dashed var(--gold);display:inline-block;padding:0 20px;margin:6px 0}
+.cert p{margin:6px 0;font-size:clamp(14px,3.5vw,18px)}
+.cert .chars svg{width:min(28vw,110px)}
+.medal{font-size:56px}
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:11px;color:#fff;background:rgba(43,27,77,.7);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+@media print{body{background:#fff}.top,.bar,footer,.noprint{display:none!important}.card{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="skin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe3c8"/><stop offset=".7" stop-color="#f3b98f"/><stop offset="1" stop-color="#d9946a"/></radialGradient>
+<radialGradient id="hairM" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#ffcf5a"/><stop offset="1" stop-color="#b97a12"/></radialGradient>
+<radialGradient id="hairF" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#6b4430"/><stop offset="1" stop-color="#2a150b"/></radialGradient>
+<linearGradient id="dressP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc1"/><stop offset="1" stop-color="#c2257a"/></linearGradient>
+<linearGradient id="coatB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#1b3f9e"/></linearGradient>
+<radialGradient id="gold" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#e0a100"/></radialGradient>
+<g id="face"><circle cx="0" cy="0" r="40" fill="url(#skin)"/><circle cx="-14" cy="-2" r="6" fill="#fff"/><circle cx="14" cy="-2" r="6" fill="#fff"/><circle cx="-13" cy="-1" r="3.6" fill="#2a1a10"/><circle cx="15" cy="-1" r="3.6" fill="#2a1a10"/><circle cx="-12" cy="-2.5" r="1.2" fill="#fff"/><circle cx="16" cy="-2.5" r="1.2" fill="#fff"/><ellipse cx="-24" cy="12" rx="7" ry="4.5" fill="#ff8a8a" opacity=".6"/><ellipse cx="24" cy="12" rx="7" ry="4.5" fill="#ff8a8a" opacity=".6"/><path d="M-10 16q10 10 20 0" stroke="#a63a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="-24" rx="14" ry="6" fill="#fff" opacity=".25"/></g>
+</defs></svg>
+
+<div class="wrap">
+<!-- START -->
+<section id="start" class="card">
+<h1>The Tempest Quiz</h1>
+<div class="school">GGHSS PADAPPAI</div>
+<div class="chars">
+<svg viewBox="0 0 200 300" aria-label="Miranda, the princess"><ellipse cx="100" cy="290" rx="60" ry="8" fill="#0003"/><path d="M45 285Q55 175 100 160Q145 175 155 285Z" fill="url(#dressP)"/><path d="M70 285Q100 215 130 285" fill="#ffffff22"/><ellipse cx="100" cy="190" rx="26" ry="8" fill="url(#gold)"/><ellipse cx="100" cy="95" rx="58" ry="68" fill="url(#hairM)"/><path d="M42 100Q35 190 60 215Q50 150 60 120Z M158 100Q165 190 140 215Q150 150 140 120Z" fill="url(#hairM)"/><use href="#face" x="100" y="100"/><path d="M62 78Q100 28 138 78Q100 58 62 78Z" fill="url(#hairM)"/><path d="M72 52l8-22 10 14 10-20 10 20 10-14 8 22z" fill="url(#gold)" stroke="#b07800" stroke-width="1.5"/><circle cx="100" cy="40" r="4" fill="#ff3d7f"/></svg>
+<svg viewBox="0 0 200 300" aria-label="Ferdinand, the prince" style="animation-delay:-2s"><ellipse cx="100" cy="290" rx="60" ry="8" fill="#0003"/><path d="M60 285L65 175Q100 160 135 175L140 285Z" fill="url(#coatB)"/><path d="M100 165v120" stroke="#ffd84a" stroke-width="4"/><circle cx="100" cy="200" r="4" fill="url(#gold)"/><circle cx="100" cy="230" r="4" fill="url(#gold)"/><path d="M60 175Q40 200 48 240L66 235Z M140 175Q160 200 152 240L134 235Z" fill="url(#coatB)"/><path d="M62 175Q100 205 138 175L130 165Q100 185 70 165Z" fill="#fff"/><use href="#face" x="100" y="100"/><path d="M58 92Q55 40 100 38Q145 40 142 92Q130 60 100 62Q70 60 58 92Z" fill="url(#hairF)"/><path d="M68 48l8-24 12 14 12-22 12 22 12-14 8 24z" fill="url(#gold)" stroke="#b07800" stroke-width="1.5"/><circle cx="100" cy="36" r="4" fill="#3d8bff"/></svg>
+</div>
+<p style="text-align:center;font-weight:700;margin:6px 0">Help <b>Miranda</b> and <b>Ferdinand</b>! Touch the right fruit and send it to Miranda. 🍎</p>
+<label for="nm">Student name</label><input id="nm" placeholder="Type your name" maxlength="40" autocomplete="off">
+<div class="row"><div><label for="cl">Class</label><input id="cl" value="10" maxlength="3"></div><div><label for="sc">Section</label><input id="sc" placeholder="A / B / C" maxlength="3"></div></div>
+<label for="sh">School</label><input id="sh" value="GGHSS PADAPPAI">
+<button class="go" id="begin">Start the Game ▶</button>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hide">
+<div class="top"><span class="pill" id="who"></span><span class="pill" id="prog"></span><span class="pill" id="score">⭐ 0</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="stage">
+<svg id="fer" viewBox="0 0 200 300"><use href="#fer0"/></svg>
+<div class="q" id="q"></div>
+<svg id="mir" viewBox="0 0 200 300"><use href="#mir0"/></svg>
+</div>
+<div class="opts" id="opts"></div>
+<div id="msg"></div>
+</section>
+
+<!-- CERT -->
+<section id="end" class="hide">
+<div class="card"><div class="cert" id="cert">
+<div class="medal">🏆</div>
+<p><b id="c-sch"></b></p>
+<h2>Certificate of Achievement</h2>
+<p>This is proudly presented to</p>
+<div class="name" id="c-name"></div>
+<p>Class <b id="c-cl"></b> &nbsp; Section <b id="c-sec"></b></p>
+<p>for completing the quiz on <i>The Tempest</i> (Supplementary, Std X)<br>with a score of <b id="c-score"></b> — <b id="c-grade"></b></p>
+<div class="chars" id="c-chars"></div>
+<p style="font-size:12px">Date: <span id="c-date"></span></p>
+</div>
+<button class="go noprint" onclick="window.print()">🖨️ Print / Save Certificate</button>
+<button class="go noprint" style="background:linear-gradient(#35d0c9,var(--teal));box-shadow:0 6px 0 #0b6b67" onclick="location.reload()">↺ Play Again</button>
+</div>
+</section>
+</div>
+<canvas id="conf"></canvas>
+<footer>RAJITHA D BT Asst English GGHSS PADAPPAI</footer>
+
+<script>
+(function(){
+// reuse character art for stage & certificate
+var chars=document.querySelectorAll('#start .chars svg');
+var defs=document.querySelector('svg defs');
+function mk(id,src){var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id=id;g.innerHTML=src.innerHTML;defs.appendChild(g)}
+mk('mir0',chars[0]);mk('fer0',chars[1]);
+var Q=[
+["Where did Prospero and Miranda live after they came to the island?",["A cave","A palace","A ship","A tower"],0],
+["Who was ordered to torment the inmates of the ship?",["Ariel","Caliban","Gonzalo","Ferdinand"],0],
+["Why did Prospero raise a violent storm in the sea?",["To wreck the ship of his enemies","To welcome guests","To test Miranda","To free the spirits"],0],
+["Who was instructed to bring Ferdinand, the prince of Naples, to Prospero’s cave?",["Ariel","Antonio","Sycorax","Alonso"],0],
+["Ferdinand was the ___ human whom Miranda had seen after her father.",["second","first","third","last"],0],
+["Who was attracted by Ferdinand and showed concern for him?",["Miranda","Sycorax","Ariel","Antonio"],0],
+["Why did Prospero give Ferdinand a severe task?",["To test him","To punish Miranda","To fight Ariel","To get food"],0],
+["Using his powers, Prospero released the good spirits from where?",["Large bodies of trees","A deep well","The sea","A cave"],0],
+["Who provided Prospero with books and provisions formerly?",["Gonzalo","Antonio","Ferdinand","Alonso"],0],
+["Who restored the dukedom of Milan after being forgiven?",["Prospero","Antonio","Ferdinand","Gonzalo"],0],
+["“She imprisoned the spirits in the bodies of large trees.” Who is she?",["Sycorax","Miranda","Ariel","Circe"],0],
+["Who was the chief of all spirits?",["Ariel","Caliban","Prospero","Gonzalo"],0],
+["“I was Duke of Milan, and you were a princess.” Who said this?",["Prospero","Ferdinand","Antonio","Ariel"],0],
+["“What a trouble must I have been to you then!” Who said this?",["Miranda","Prospero","Ariel","Sycorax"],0],
+["“Now pray tell me, sir, your reason for raising this sea-storm?” Who said this?",["Miranda","Ferdinand","Ariel","Gonzalo"],0],
+["“I will soon move you.” Who said this?",["Prospero","Ariel","Ferdinand","Miranda"],0],
+["“I will tie you neck and feet together.” Who said this?",["Prospero","Antonio","Ariel","Miranda"],0],
+["“I must finish my task before I take my rest.” Who said this?",["Ferdinand","Prospero","Ariel","Antonio"],0],
+["Who repented and implored his brother’s forgiveness?",["Antonio","Ferdinand","Gonzalo","Ariel"],0]
+];
+var FR=["🍎","🍌","🍇","🍊","🍓","🍍","🥭","🍉","🍒","🍐","🥝","🍑"];
+var i=0,sc=0,lock=false;
+var $=function(x){return document.getElementById(x)};
+function sh(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+sh(Q);
+var info={};
+$('begin').onclick=function(){
+ var n=$('nm').value.trim();
+ if(!n){$('nm').focus();$('nm').style.borderColor='#e84a8a';return}
+ info={n:n,c:$('cl').value.trim()||'10',s:$('sc').value.trim()||'-',h:$('sh').value.trim()||'GGHSS PADAPPAI'};
+ $('start').classList.add('hide');$('game').classList.remove('hide');
+ $('who').textContent='👤 '+info.n+' • X '+info.s;show();
+};
+function show(){
+ lock=false;$('msg').textContent='';
+ var q=Q[i];$('q').textContent=q[0];
+ $('prog').textContent='Question '+(i+1)+' / '+Q.length;
+ $('pb').style.width=(i/Q.length*100)+'%';
+ var f=sh(FR.slice()).slice(0,4);
+ var o=q[1].map(function(t,k){return {t:t,ok:k===q[2]}});sh(o);
+ var box=$('opts');box.innerHTML='';
+ o.forEach(function(x,k){
+  var b=document.createElement('button');b.className='opt';
+  b.innerHTML='<span class="f">'+f[k]+'</span><span>'+x.t+'</span>';
+  b.onclick=function(){pick(b,x.ok,f[k])};box.appendChild(b);
+ });
+}
+function pick(b,ok,fr){
+ if(lock)return;
+ if(!ok){b.classList.add('bad');b.disabled=true;$('msg').textContent='Oops! Try another fruit 🍃';
+  var fe=$('fer');fe.classList.remove('no');void fe.getBoundingClientRect();fe.classList.add('no');return}
+ lock=true;
+ var s=b.querySelector('.f').getBoundingClientRect(),m=$('mir').getBoundingClientRect();
+ var d=document.createElement('div');d.className='fly';d.textContent=fr;
+ d.style.left=s.left+'px';d.style.top=s.top+'px';document.body.appendChild(d);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  d.style.left=(m.left+m.width/2-22)+'px';d.style.top=(m.top+m.height*0.5)+'px';d.style.transform='scale(1.4) rotate(360deg)';
+ })});
+ setTimeout(function(){d.remove();confetti();sc++;$('score').textContent='⭐ '+sc;
+  $('msg').textContent='Yummy! Miranda got the '+fr+' — Correct! 🎉';
+  var mi=$('mir');mi.classList.remove('joy');void mi.getBoundingClientRect();mi.classList.add('joy');
+ },800);
+ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(e){e.disabled=true});
+ setTimeout(function(){i++;if(i<Q.length)show();else finish()},2300);
+}
+function finish(){
+ $('game').classList.add('hide');$('end').classList.remove('hide');
+ $('c-sch').textContent=info.h;$('c-name').textContent=info.n;$('c-cl').textContent=info.c;$('c-sec').textContent=info.s;
+ $('c-score').textContent=sc+' / '+Q.length;
+ $('c-grade').textContent=sc===Q.length?'Perfect! Excellent!':'Well done!';
+ $('c-date').textContent=new Date().toLocaleDateString('en-IN');
+ $('c-chars').innerHTML='<svg viewBox="0 0 200 300"><use href="#mir0"/></svg><svg viewBox="0 0 200 300"><use href="#fer0"/></svg>';
+ confetti(true);
+}
+// confetti
+var cv=$('conf'),cx=cv.getContext('2d'),P=[],run=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function confetti(big){
+ var n=big?260:120,C=['#ff4d8d','#ffd23f','#35d0c9','#6c5ce7','#ff8a3d','#7bdc4a'];
+ for(var k=0;k<n;k++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,w:6+Math.random()*8,h:8+Math.random()*10,vx:Math.random()*4-2,vy:2+Math.random()*4,r:Math.random()*6,vr:Math.random()*.3-.15,c:C[k%C.length]});
+ if(!run){run=true;loop()}
+}
+function loop(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ P=P.filter(function(p){return p.y<cv.height+30});
+ P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+ if(P.length)requestAnimationFrame(loop);else run=false;
+}
+})();
+</script>
+</body></html>

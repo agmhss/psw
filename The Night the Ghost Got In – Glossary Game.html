@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Night the Ghost Got In – Glossary Game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Metal+Mania&display=swap">
+<style>
+:root{--bg1:#120a2e;--bg2:#2b1458;--ink:#fff7e0;--gold:#ffd23f;--pink:#ff5fa2;--mint:#4de8c2;--lilac:#a98bff;--card:#ffffff1a;--bad:#ff4d4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg1:#0c0620}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 80% 8%,#ffe9a8 0 28px,#ffe9a800 90px),linear-gradient(180deg,var(--bg1),var(--bg2));padding-bottom:46px}
+h1,h2{font-family:'Metal Mania','Baloo 2',cursive;font-weight:400;letter-spacing:.04em;margin:.2em 0;color:var(--gold);text-shadow:0 3px 0 #7a2bbf}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--card);border:2px solid #ffffff33;border-radius:22px;padding:20px;backdrop-filter:blur(4px)}
+label{display:block;margin:10px 0 4px;font-weight:700}
+input{width:100%;padding:12px 14px;border-radius:14px;border:3px solid var(--lilac);font:inherit;font-size:1.1rem;background:#fff;color:#241044}
+input[readonly]{background:#e9e0ff;border-color:#8d7ac4}
+button.go{margin-top:18px;font:inherit;font-weight:700;font-size:1.2rem;padding:12px 28px;border:0;border-radius:40px;background:linear-gradient(90deg,var(--pink),#ff9a3d);color:#fff;cursor:pointer;box-shadow:0 5px 0 #a02a63}
+button.go:active{transform:translateY(3px);box-shadow:0 2px 0 #a02a63}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.hero{text-align:center}.hero .big{font-size:4.5rem;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.bar{height:12px;background:#ffffff26;border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .5s}
+.q{font-size:1.25rem;line-height:1.35;background:#ffffff14;border-left:6px solid var(--pink);padding:12px 16px;border-radius:12px}
+.q small{color:var(--mint)}
+.scene{perspective:620px;height:230px;position:relative;margin:6px auto 0;max-width:460px}
+.top{position:absolute;left:50%;top:70px;width:340px;height:150px;margin-left:-170px;transform:rotateX(62deg);border-radius:18px;background:repeating-linear-gradient(90deg,#9b5b2c 0 22px,#8a4e24 22px 24px);border:5px solid #5e3315;box-shadow:0 30px 30px #0008;display:flex;align-items:center;justify-content:space-around}
+.top::before{content:"";position:absolute;inset:14px;border:3px dashed #ffd23f88;border-radius:10px}
+.plate{width:56px;height:56px;border-radius:50%;background:radial-gradient(#fff 55%,#d6d6ff 56% 70%,#fff 71%);box-shadow:0 4px 0 #0004}
+.leg{position:absolute;top:150px;width:16px;height:70px;background:linear-gradient(90deg,#4c2610,#7a4118);border-radius:0 0 6px 6px}
+.cndl{position:absolute;top:44px;width:12px;height:34px;background:#fff3c4;border-radius:3px}
+.cndl::before{content:"";position:absolute;left:1px;top:-16px;width:10px;height:16px;background:#ffb703;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;animation:fl .3s infinite alternate;box-shadow:0 0 18px 6px #ffb70388}
+@keyframes fl{to{transform:scale(1.15,.9)}}
+#seat{position:absolute;left:50%;top:0;width:96px;margin-left:-48px;opacity:0;transform:translateY(40px) scale(.6);transition:.5s}
+#seat.in{opacity:1;transform:none;animation:bob 2s ease-in-out infinite}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+@media(max-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{background:var(--card);border:3px solid #ffffff44;border-radius:20px;padding:8px 4px 10px;color:var(--ink);font:inherit;cursor:pointer;text-align:center;transition:transform .2s}
+.opt:hover{transform:translateY(-6px) rotate(-2deg)}
+.opt svg{width:84px;height:94px;animation:bob 2.6s ease-in-out infinite}
+.opt:nth-child(2) svg{animation-delay:-.7s}.opt:nth-child(3) svg{animation-delay:-1.4s}.opt:nth-child(4) svg{animation-delay:-2s}
+.opt b{display:block;font-size:1.15rem}
+.opt.bad{border-color:var(--bad);animation:sh .4s;opacity:.45;pointer-events:none}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.opt.dis{pointer-events:none}.opt.gone{visibility:hidden}
+#msg{min-height:30px;text-align:center;font-weight:700;font-size:1.1rem;margin-top:8px}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:50}
+.cert{background:#fffaf0;color:#3b1f6b;border:12px double #b8860b;border-radius:10px;padding:26px 18px;text-align:center;box-shadow:0 0 0 6px #fffaf0,0 0 0 10px #7a2bbf}
+.cert h2{color:#7a2bbf;text-shadow:none;font-size:2.2rem}
+.cert .nm{font-family:'Metal Mania',cursive;font-size:2.2rem;color:#c2185b;border-bottom:3px dotted #b8860b;display:inline-block;padding:0 18px;margin:8px 0}
+.cert p{margin:6px 0;font-size:1.1rem}
+.stars{font-size:2rem}
+footer{position:fixed;left:0;right:0;bottom:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.72rem;background:#0008;color:#ffe9a8;z-index:5}
+@media print{body{background:#fff}.noprint,footer{display:none}.cert{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="wrap">
+
+<section id="s1" class="screen on">
+ <div class="hero"><div class="big">👻</div><h1>The Night the Ghost Got In</h1>
+ <p>Glossary Ghost Game · English · Class 10 · TN SCERT</p></div>
+ <div class="card">
+  <label for="nm">Your name</label><input id="nm" maxlength="40" placeholder="Type your name" autocomplete="off">
+  <label for="sec">Your section</label><input id="sec" maxlength="3" placeholder="A, B, C…" autocomplete="off">
+  <label for="cls">Class</label><input id="cls" value="X Standard" readonly>
+  <label for="sch">School</label><input id="sch" value="GGHSS PADAPPAI" readonly>
+  <div style="text-align:center"><button class="go" id="start">Enter the haunted house</button></div>
+  <div id="err" style="color:#ffb3b3;text-align:center;margin-top:8px"></div>
+ </div>
+</section>
+
+<section id="s2" class="screen">
+ <div class="hud"><span id="who"></span><span id="sc">⭐ 0</span><span id="qn"></span></div>
+ <div class="bar"><i id="pg"></i></div>
+ <div class="q" id="q"></div>
+ <div class="scene" aria-hidden="true">
+  <div class="cndl" style="left:60px"></div><div class="cndl" style="right:60px"></div>
+  <div class="top"><div class="plate"></div><div class="plate"></div><div class="plate"></div></div>
+  <div class="leg" style="left:92px"></div><div class="leg" style="right:92px"></div>
+  <div id="seat"></div>
+ </div>
+ <div id="msg" aria-live="polite">Tap the ghost with the correct word. Send it to the dining table!</div>
+ <div class="opts" id="opts"></div>
+</section>
+
+<section id="s3" class="screen">
+ <div class="cert" id="cert">
+  <div class="stars">🌟🏆🌟</div>
+  <p style="font-weight:700">GGHSS PADAPPAI</p>
+  <h2>Certificate of Achievement</h2>
+  <p>This certificate is proudly presented to</p>
+  <div class="nm" id="cn"></div>
+  <p>of <b id="cc"></b> – Section <b id="cs"></b></p>
+  <p>for completing the glossary challenge of the lesson<br><b>“The Night the Ghost Got In”</b></p>
+  <p>Score: <b id="cp"></b> · <span id="ct"></span></p>
+  <p style="font-size:.9rem" id="cd"></p>
+  <p style="font-size:.85rem;margin-top:14px">English Teacher: Rajitha D, BT</p>
+ </div>
+ <div style="text-align:center" class="noprint">
+  <button class="go" onclick="window.print()">Print / Save certificate</button>
+  <button class="go" id="again" style="background:linear-gradient(90deg,var(--mint),var(--lilac));box-shadow:0 5px 0 #3b7d9a">Play again</button>
+ </div>
+</section>
+</div>
+<footer>RAJITHA D English BT</footer>
+
+<script>
+const W=[
+["hullabaloo","v","a lot of loud noise made by people who are excited"],
+["patrolman","n","a police officer who patrols an area"],
+["attic","n","a space or room inside, or partly inside, the roof of a building"],
+["slammed","v","shut a door or window forcefully and loudly"],
+["gruffly","adv","in a rough, harsh manner of speaking"],
+["intuitively","adv","without conscious reasoning; instinctively"],
+["whammed","v","forcefully struck something"],
+["bevelled","v","cut or reduced to a sloping edge"],
+["rending","v","tearing to pieces"],
+["yanked","v","pulled with a sudden jerk"],
+["hysterical","adj","affected by wildly uncontrolled emotion"],
+["creaking","v","making a squeaking sound when being moved"],
+["indignant","adj","feeling or showing anger at what is seen as unfair treatment"]];
+const COL=["#4de8c2","#ff8fc0","#ffd23f","#a98bff"];
+const $=id=>document.getElementById(id);
+let order,i,score,locked,name,sec,tries,AC;
+function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');scrollTo(0,0)}
+function ghost(c,mood){return `<svg viewBox="0 0 100 110"><path d="M12 100V48C12 18 30 6 50 6s38 12 38 42v52l-12-10-13 10-13-10-13 10-13-10z" fill="${c}" stroke="#fff" stroke-width="3"/><ellipse cx="38" cy="44" rx="7" ry="10" fill="#241044"/><ellipse cx="62" cy="44" rx="7" ry="10" fill="#241044"/><circle cx="40" cy="40" r="2.5" fill="#fff"/><circle cx="64" cy="40" r="2.5" fill="#fff"/>${mood?'<path d="M36 68q14 16 28 0" fill="#241044"/>':'<ellipse cx="50" cy="72" rx="8" ry="10" fill="#241044"/>'}<circle cx="26" cy="62" r="6" fill="#ff5fa255"/><circle cx="74" cy="62" r="6" fill="#ff5fa255"/></svg>`}
+/* sounds */
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(type,f1,f2,dur,vol,vib,t0=0){const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);if(vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=vib;lg.gain.value=f1*.08;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur)}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur)}
+function spooky(){tone('sine',620,180,1.6,.25,7);tone('triangle',310,90,1.8,.12,5,.1);[0,.25,.5].forEach((d,k)=>tone('sine',880-k*120,700-k*120,.35,.08,0,1.2+d))}
+function buzz(){tone('sawtooth',160,70,.45,.12,0)}
+function fanfare(){[523,659,784,1047].forEach((f,k)=>tone('triangle',f,f,.35,.15,0,k*.15))}
+/* confetti */
+const cv=$('cv'),cx=cv.getContext('2d');let P=[],run=false;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',fit);fit();
+function confetti(n=140){const cs=["#ff5fa2","#ffd23f","#4de8c2","#a98bff","#ff9a3d","#fff"];for(let k=0;k<n;k++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:Math.random()*4-2,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:Math.random()*.3-.15,c:cs[k%6]});if(!run){run=true;loop()}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});P=P.filter(p=>p.y<cv.height+20);if(P.length)requestAnimationFrame(loop);else run=false}
+/* game */
+function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+$('start').onclick=()=>{name=$('nm').value.trim();sec=$('sec').value.trim().toUpperCase();if(!name||!sec){$('err').textContent='Please write your name and section first.';return}ac();$('who').textContent='👤 '+name+' · X-'+sec;order=shuf(W.map((_,k)=>k));i=0;score=0;show(2);next()};
+function next(){locked=false;tries=0;const w=W[order[i]];$('qn').textContent='Question '+(i+1)+' / '+W.length;$('pg').style.width=(i/W.length*100)+'%';$('sc').textContent='⭐ '+score;
+ $('q').innerHTML=`Which ghost carries the word that means: <b>“${w[2]}”</b>? <small>(${w[1]}.)</small>`;
+ $('seat').className='';$('seat').innerHTML='';$('msg').textContent='Tap the ghost with the correct word. Send it to the dining table!';
+ const ds=shuf(W.filter((_,k)=>k!==order[i]&&W[k][1]===w[1]).concat(shuf(W.filter((_,k)=>k!==order[i]))).filter((x,k,a)=>a.indexOf(x)===k)).slice(0,3);
+ const opts=shuf([w,...ds]);$('opts').innerHTML='';
+ opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=ghost(COL[k],k%2)+`<b>${o[0]}</b>`;b.onclick=()=>pick(b,o===w,COL[k],k%2);$('opts').appendChild(b)})}
+function pick(b,ok,c,m){if(locked)return;ac();
+ if(!ok){tries++;b.classList.add('bad');buzz();$('msg').textContent='👻 Oooh, not that one! Try another ghost.';return}
+ locked=true;if(tries===0)score++;$('sc').textContent='⭐ '+score;
+ document.querySelectorAll('.opt').forEach(x=>x.classList.add('dis'));
+ const r=b.querySelector('svg').getBoundingClientRect(),t=$('seat').getBoundingClientRect(),th=document.querySelector('.top').getBoundingClientRect();
+ const f=document.createElement('div');f.innerHTML=ghost(c,m);f.style.cssText=`position:fixed;z-index:40;left:${r.left}px;top:${r.top}px;width:${r.width}px;pointer-events:none`;document.body.appendChild(f);
+ b.classList.add('gone');spooky();
+ const dx=th.left+th.width/2-r.width/2*0.85-r.left,dy=th.top+th.height/2-r.height-r.top;
+ const an=f.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx/2}px,${dy-80}px) rotate(15deg) scale(1.2)`},{transform:`translate(${dx}px,${dy}px) rotate(0) scale(.85)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'});
+ an.onfinish=()=>{f.remove();$('seat').innerHTML=ghost(c,1);$('seat').className='in';confetti();fanfare();const w=W[order[i]][0];$('msg').innerHTML=`🎉 Correct! <b>${w}</b> takes a seat at the dining table!`;
+  setTimeout(()=>{i++;if(i<W.length)next();else finish()},2300)}}
+function finish(){$('pg').style.width='100%';const p=Math.round(score/W.length*100);
+ $('cn').textContent=name;$('cc').textContent='X Standard';$('cs').textContent=sec;$('cp').textContent=score+' / '+W.length+' ('+p+'%)';
+ $('ct').textContent=p>=90?'Ghost Master 👑':p>=70?'Ghost Buster 🏅':p>=50?'Brave Ghost Hunter 🔦':'Keep Practising! 💪';
+ $('cd').textContent='Date: '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+ show(3);spooky();confetti(300);setTimeout(()=>confetti(200),900)}
+$('again').onclick=()=>{show(1)};
+</script></body></html>
