@@ -284,9 +284,7 @@
         </div>
       </div>
     </div>
-
-
-<!-- AGMHSS LIVE 10-DAY EVENTS & POSTER WIDGET -->
+<!-- AGMHSS LIVE 10-DAY EVENTS & WHATSAPP WIDGET -->
 <div id="schoolEventsWidgetCard">
 
   <style>
@@ -489,6 +487,45 @@
       margin-top: 10px;
     }
 
+    #schoolEventsWidgetCard .sc-wa-card {
+      background: white;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 3px 9px #0f172a08;
+    }
+
+    #schoolEventsWidgetCard .sc-wa-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    #schoolEventsWidgetCard .sc-wa-copy {
+      background: #16a34a;
+      color: white;
+      border: 0;
+      border-radius: 25px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #schoolEventsWidgetCard .sc-wa-body {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #0f172a;
+      overflow-wrap: anywhere;
+    }
+
     #schoolEventsWidgetCard .sc-message {
       text-align: center;
       padding: 35px 15px;
@@ -543,8 +580,9 @@
 
   <div class="sc-tabs">
     <button class="sc-tab active" data-filter="ALL">அனைத்தும் (All)</button>
+    <button class="sc-tab" data-filter="WHATSAPP">💬 WhatsApp செய்தி</button>
     <button class="sc-tab" data-filter="STUDENTS">🎓 Students</button>
-    <button class="sc-tab" data-filter="TEACHERS">👩‍🏫 Teachers</button>
+    <button class="sc-tab" data-filter="TEACHERS">👩🏫 Teachers</button>
   </div>
 
   <div class="sc-list" id="scWidgetList">
@@ -554,7 +592,6 @@
   <div class="sc-footer">
     <span>🏫 AGMHSS பட்டீஸ்வரம்</span>
     <span id="scLastUpdated">Waiting for data...</span>
-    
   </div>
 </div>
 
@@ -563,7 +600,7 @@
   "use strict";
 
   const API_URL =
-    "https://script.google.com/macros/s/AKfycbzPu_As_teGVKl8ryxlSYfd3X1si92lV8pv-aMEDNFhne8kpCffsOXlglefVseqK4d0rA/exec";
+    "https://script.google.com/macros/s/AKfycbz8QPDFv89TSocQRA-wgDfl64sBM9IEpHKX43E3XCaX0ZT8qeMJn-gH6DmRgqiIQz9awg/exec";
 
   const ROOT = document.getElementById("schoolEventsWidgetCard");
   if (!ROOT || ROOT.dataset.initialized) return;
@@ -575,6 +612,7 @@
   const dateRange = ROOT.querySelector("#scDateRange");
 
   let allEvents = [];
+  let whatsappData = { date: "", updatedAt: "", message: "" };
   let activeFilter = "ALL";
   let loading = false;
 
@@ -598,6 +636,10 @@
       '"':"&quot;",
       "'":"&#39;"
     })[c]);
+  }
+
+  function formatWhatsAppHTML(text) {
+    return escapeHTML(text).replace(/\*([^\*\n]+)\*/g, "<strong>$1</strong>");
   }
 
   function safeImageURL(value) {
@@ -635,16 +677,9 @@
 
   function categoryColor(tag) {
     const t = String(tag || "").toLowerCase();
-
-    if (t.includes("தேர்வு") || t.includes("exam"))
-      return "#e11d48";
-
-    if (t.includes("கடைசி") || t.includes("last"))
-      return "#d97706";
-
-    if (t.includes("விளையாட்டு") || t.includes("sport"))
-      return "#059669";
-
+    if (t.includes("தேர்வு") || t.includes("exam")) return "#e11d48";
+    if (t.includes("கடைசி") || t.includes("last")) return "#d97706";
+    if (t.includes("விளையாட்டு") || t.includes("sport")) return "#059669";
     return "#6d28d9";
   }
 
@@ -660,7 +695,6 @@
 
   function flattenData(data) {
     const result = [];
-
     (data.days || []).forEach(day => {
       (day.events || []).forEach(ev => {
         result.push({
@@ -673,11 +707,55 @@
         });
       });
     });
-
     return result;
   }
 
+  function renderWhatsApp() {
+    if (!whatsappData.message) {
+      list.innerHTML =
+        `<div class="sc-message">📭 இன்றைய WhatsApp செய்தி இன்னும் புதுப்பிக்கப்படவில்லை.</div>`;
+      return;
+    }
+
+    const updatedText = whatsappData.updatedAt
+      ? new Date(whatsappData.updatedAt).toLocaleString("en-IN")
+      : "";
+
+    list.innerHTML = `
+      <div class="sc-wa-card">
+        <div class="sc-wa-top">
+          <div>
+            <strong style="font-size:13px;color:#166534;">💬 இன்றைய WhatsApp செய்தி</strong><br>
+            <small style="color:#64748b;">${escapeHTML(updatedText ? "Updated: " + updatedText : "")}</small>
+          </div>
+          <button class="sc-wa-copy" id="scWaCopyBtn" type="button">
+            📋 Copy for WhatsApp
+          </button>
+        </div>
+        <div class="sc-wa-body">${formatWhatsAppHTML(whatsappData.message)}</div>
+      </div>
+    `;
+
+    const copyBtn = ROOT.querySelector("#scWaCopyBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(whatsappData.message);
+          copyBtn.textContent = "✅ Copied!";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy for WhatsApp"; }, 2000);
+        } catch (e) {
+          copyBtn.textContent = "Copy failed";
+        }
+      });
+    }
+  }
+
   function render() {
+    if (activeFilter === "WHATSAPP") {
+      renderWhatsApp();
+      return;
+    }
+
     const today = new Date();
     const end = new Date(today);
     end.setDate(end.getDate() + 10);
@@ -758,42 +836,58 @@
     refreshBtn.disabled = true;
     refreshBtn.textContent = "⏳ Loading...";
 
-    status.textContent = "● Fetching live scheduler data...";
+    status.textContent = "● Fetching live scheduler & WhatsApp feed...";
 
     try {
-      const response = await fetch(API_URL + "?_=" + Date.now(), {
-        method: "GET",
-        cache: "no-store",
-        redirect: "follow"
-      });
+      const [eventsRes, waRes] = await Promise.allSettled([
+        fetch(API_URL + "?_=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        }),
+        fetch(API_URL + "?type=whatsapp&_=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        })
+      ]);
 
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status);
+      let eventsLoaded = false;
+
+      if (eventsRes.status === "fulfilled" && eventsRes.value.ok) {
+        const data = await eventsRes.value.json();
+        if (data.status === "ok" && Array.isArray(data.days)) {
+          allEvents = flattenData(data);
+          eventsLoaded = true;
+          updated.textContent = data.updatedAt
+            ? "Updated: " + new Date(data.updatedAt).toLocaleString("en-IN")
+            : "Live data loaded";
+        }
       }
 
-      const data = await response.json();
-
-      if (data.status !== "ok" || !Array.isArray(data.days)) {
-        throw new Error("Invalid scheduler JSON");
+      if (waRes.status === "fulfilled" && waRes.value.ok) {
+        const waJson = await waRes.value.json();
+        if (waJson && typeof waJson.message === "string") {
+          whatsappData = waJson;
+        }
       }
 
-      allEvents = flattenData(data);
+      if (!eventsLoaded && !whatsappData.message) {
+        throw new Error("Could not load scheduler or WhatsApp feed");
+      }
+
       render();
       updateDateRange();
 
       status.textContent =
-        "● LIVE CONNECTED • " + allEvents.length + " events";
-
-      updated.textContent = data.updatedAt
-        ? "Updated: " + new Date(data.updatedAt).toLocaleString("en-IN")
-        : "Live data loaded";
+        "● LIVE CONNECTED • " + allEvents.length + " events" +
+        (whatsappData.message ? " + WhatsApp feed" : "");
 
     } catch (error) {
       console.error("AGMHSS Scheduler:", error);
-
       status.textContent = "● Connection problem — Retry available";
 
-      if (!allEvents.length) {
+      if (!allEvents.length && !whatsappData.message) {
         list.innerHTML = `
           <div class="sc-message">
             ⚠️ Live data could not be loaded.<br><br>
@@ -815,28 +909,23 @@
   ROOT.querySelectorAll(".sc-tab").forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
-
       ROOT.querySelectorAll(".sc-tab").forEach(b =>
         b.classList.toggle("active", b === button)
       );
-
       render();
     });
   });
 
-  ROOT.querySelector("#scRefresh").addEventListener(
-    "click", loadEvents
-  );
+  ROOT.querySelector("#scRefresh").addEventListener("click", loadEvents);
 
   updateDateRange();
   loadEvents();
 
-  // Automatically refresh every 5 minutes.
   setInterval(loadEvents, 5 * 60 * 1000);
-
 })();
 </script>
-<!-- END AGMHSS LIVE EVENTS WIDGET -->
+<!-- END AGMHSS LIVE EVENTS & WHATSAPP WIDGET -->
+
 
     <!-- 6 Quick Access Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
