@@ -284,17 +284,18 @@
         </div>
       </div>
     </div>
-<!-- AGMHSS LIVE 10-DAY EVENTS & WHATSAPP WIDGET -->
+<!-- AGMHSS LIVE WHATSAPP DAILY FEED WIDGET -->
 <div id="schoolEventsWidgetCard">
 
   <style>
     #schoolEventsWidgetCard {
-      max-width: 650px;
-      margin: 15px auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 10px 0;
       background: #fff;
-      border-radius: 20px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 12px 35px rgba(30,20,70,.13);
+      box-shadow: 0 8px 24px rgba(30,20,70,.12);
       font-family: Inter, Arial, sans-serif;
       color: #1e293b;
     }
@@ -303,238 +304,94 @@
 
     #schoolEventsWidgetCard .sc-header {
       background: linear-gradient(135deg,#2e1065,#4c1d95,#1e1b4b);
-      padding: 23px 20px;
+      padding: 10px 16px;
       color: white;
-      border-bottom: 4px solid #f59e0b;
+      border-bottom: 3px solid #f59e0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    #schoolEventsWidgetCard .sc-kicker {
-      display: inline-block;
-      background: #ffffff20;
-      color: #fde68a;
-      border: 1px solid #fbbf2460;
-      border-radius: 30px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    #schoolEventsWidgetCard h2 {
+    #schoolEventsWidgetCard .sc-title-wrap h2 {
       margin: 0;
-      font-size: 19px;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.3;
       color: #fde68a;
-    }
-
-    #schoolEventsWidgetCard .sc-subtitle {
-      font-size: 12px;
-      margin-top: 7px;
-      opacity: .9;
     }
 
     #schoolEventsWidgetCard .sc-status {
       font-size: 11px;
-      margin-top: 10px;
       color: #bbf7d0;
+      font-weight: 600;
     }
 
     #schoolEventsWidgetCard .sc-toolbar {
-      padding: 12px 15px;
+      padding: 8px 14px;
       background: #f8fafc;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       border-bottom: 1px solid #e2e8f0;
     }
 
-    #schoolEventsWidgetCard .sc-refresh {
+    #schoolEventsWidgetCard .sc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    #schoolEventsWidgetCard .sc-btn {
       background: #2e1065;
       color: white;
       border: 0;
-      border-radius: 30px;
-      padding: 9px 15px;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    #schoolEventsWidgetCard .sc-tabs {
-      display: flex;
-      gap: 7px;
-      padding: 12px 15px;
-      overflow-x: auto;
-      background: #fff;
-    }
-
-    #schoolEventsWidgetCard .sc-tab {
-      white-space: nowrap;
-      border: 1px solid #ddd6fe;
-      border-radius: 25px;
-      padding: 7px 13px;
-      background: white;
-      color: #4c1d95;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    #schoolEventsWidgetCard .sc-tab.active {
-      background: #2e1065;
-      color: #fde68a;
-    }
-
-    #schoolEventsWidgetCard .sc-list {
-      padding: 14px;
-      max-height: 570px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      background: #f8fafc;
-    }
-
-    #schoolEventsWidgetCard .sc-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-left: 5px solid #6d28d9;
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      box-shadow: 0 3px 9px #0f172a08;
-    }
-
-    #schoolEventsWidgetCard .sc-date {
-      flex: 0 0 57px;
-      min-height: 65px;
-      border-radius: 11px;
-      background: linear-gradient(160deg,#4c1d95,#1e1b4b);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 2px;
-    }
-
-    #schoolEventsWidgetCard .sc-date strong {
-      font-size: 21px;
-      line-height: 1.2;
-    }
-
-    #schoolEventsWidgetCard .sc-date small {
-      color: #fde68a;
-      font-weight: 800;
-      font-size: 10px;
-    }
-
-    #schoolEventsWidgetCard .sc-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    #schoolEventsWidgetCard .sc-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 7px;
-    }
-
-    #schoolEventsWidgetCard .sc-tag {
-      background: #fef3c7;
-      color: #92400e;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    #schoolEventsWidgetCard .sc-date-label {
+    #schoolEventsWidgetCard .sc-btn.secondary {
       background: #ede9fe;
-      color: #5b21b6;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 10px;
-      font-weight: 700;
+      color: #4c1d95;
     }
 
-    #schoolEventsWidgetCard .sc-title {
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 800;
-      margin: 0 0 8px;
-      color: #0f172a;
-      overflow-wrap: anywhere;
-    }
-
-    #schoolEventsWidgetCard .sc-meta {
-      font-size: 12px;
-      line-height: 1.8;
-      color: #64748b;
-      overflow-wrap: anywhere;
-    }
-
-    #schoolEventsWidgetCard .sc-poster {
-      display: block;
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      background: #f1f5f9;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    #schoolEventsWidgetCard .sc-wa-card {
-      background: white;
-      border: 1px solid #bbf7d0;
-      border-left: 5px solid #16a34a;
-      border-radius: 14px;
-      padding: 15px;
-      box-shadow: 0 3px 9px #0f172a08;
-    }
-
-    #schoolEventsWidgetCard .sc-wa-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    #schoolEventsWidgetCard .sc-wa-copy {
+    #schoolEventsWidgetCard .sc-btn.copy {
       background: #16a34a;
       color: white;
-      border: 0;
-      border-radius: 25px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    }
+
+    #schoolEventsWidgetCard .sc-scroll-box {
+      padding: 16px 18px;
+      height: 380px;
+      overflow-y: auto;
+      background: #ffffff;
+      scroll-behavior: auto;
     }
 
     #schoolEventsWidgetCard .sc-wa-body {
       white-space: pre-wrap;
-      font-size: 13px;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.75;
       color: #0f172a;
       overflow-wrap: anywhere;
+      padding-bottom: 40px;
     }
 
     #schoolEventsWidgetCard .sc-message {
       text-align: center;
-      padding: 35px 15px;
+      padding: 40px 15px;
       color: #64748b;
       font-size: 13px;
     }
 
     #schoolEventsWidgetCard .sc-footer {
-      padding: 13px 16px;
+      padding: 8px 14px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
       display: flex;
@@ -545,52 +402,38 @@
       color: #64748b;
     }
 
-    #schoolEventsWidgetCard .sc-footer a {
-      color: #4c1d95;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    @media(max-width:420px) {
-      #schoolEventsWidgetCard .sc-header { padding: 18px 15px; }
-      #schoolEventsWidgetCard h2 { font-size: 16px; }
-      #schoolEventsWidgetCard .sc-card { padding: 10px; gap: 9px; }
-      #schoolEventsWidgetCard .sc-date { flex-basis: 49px; }
-      #schoolEventsWidgetCard .sc-title { font-size: 13px; }
+    @media(max-width:480px) {
+      #schoolEventsWidgetCard .sc-title-wrap h2 { font-size: 13.5px; }
+      #schoolEventsWidgetCard .sc-scroll-box { height: 340px; padding: 12px 14px; }
+      #schoolEventsWidgetCard .sc-wa-body { font-size: 13px; }
     }
   </style>
 
   <div class="sc-header">
-    <div class="sc-kicker">🔔 LIVE 10-DAY EVENT HORIZON</div>
-    <h2>ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM</h2>
-    <div class="sc-subtitle" id="scDateRange">
-      அடுத்த 10 நாட்களுக்கான நிகழ்வுகள்
+    <div class="sc-title-wrap">
+      <h2>🏫 AGMHSS பட்டீஸ்வரம் — இன்றைய செய்திகள் &amp; நிகழ்வுகள்</h2>
     </div>
-    <div class="sc-status" id="scStatus">● Connecting to Live Scheduler...</div>
+    <div class="sc-status" id="scStatus">● Connecting...</div>
   </div>
 
   <div class="sc-toolbar">
-    <strong style="font-size:12px;color:#4c1d95">
-      📅 LIVE SCHOOL EVENTS
-    </strong>
-    <button class="sc-refresh" id="scRefresh" type="button">
-      ↻ Refresh Now
-    </button>
+    <div class="sc-controls">
+      <button class="sc-btn secondary" id="scScrollUp" type="button" title="Scroll Up">▲ Up</button>
+      <button class="sc-btn secondary" id="scScrollDown" type="button" title="Scroll Down">▼ Down</button>
+      <button class="sc-btn secondary" id="scToggleScroll" type="button">⏸ Pause Scroll</button>
+    </div>
+    <div class="sc-controls">
+      <button class="sc-btn copy" id="scWaCopyBtn" type="button">📋 Copy</button>
+      <button class="sc-btn" id="scRefresh" type="button">↻ Refresh</button>
+    </div>
   </div>
 
-  <div class="sc-tabs">
-    <button class="sc-tab active" data-filter="ALL">அனைத்தும் (All)</button>
-    <button class="sc-tab" data-filter="WHATSAPP">💬 WhatsApp செய்தி</button>
-    <button class="sc-tab" data-filter="STUDENTS">🎓 Students</button>
-    <button class="sc-tab" data-filter="TEACHERS">👩🏫 Teachers</button>
-  </div>
-
-  <div class="sc-list" id="scWidgetList">
-    <div class="sc-message">⏳ Loading live events...</div>
+  <div class="sc-scroll-box" id="scScrollBox">
+    <div class="sc-message">⏳ Loading today's updates...</div>
   </div>
 
   <div class="sc-footer">
-    <span>🏫 AGMHSS பட்டீஸ்வரம்</span>
+    <span>💬 Daily Auto-Updated Feed</span>
     <span id="scLastUpdated">Waiting for data...</span>
   </div>
 </div>
@@ -606,27 +449,23 @@
   if (!ROOT || ROOT.dataset.initialized) return;
   ROOT.dataset.initialized = "true";
 
-  const list = ROOT.querySelector("#scWidgetList");
+  const scrollBox = ROOT.querySelector("#scScrollBox");
   const status = ROOT.querySelector("#scStatus");
   const updated = ROOT.querySelector("#scLastUpdated");
-  const dateRange = ROOT.querySelector("#scDateRange");
+  const toggleBtn = ROOT.querySelector("#scToggleScroll");
+  const copyBtn = ROOT.querySelector("#scWaCopyBtn");
+  const refreshBtn = ROOT.querySelector("#scRefresh");
 
-  let allEvents = [];
-  let whatsappData = { date: "", updatedAt: "", message: "" };
-  let activeFilter = "ALL";
+  let rawMessage = "";
   let loading = false;
+  let autoScrollEnabled = true;
+  let userHovering = false;
+  let scrollPos = 0;
+  let lastTime = null;
+  let pauseAtBottomUntil = 0;
 
-  const months = [
-    "ஜன","பிப்","மார்","ஏப்","மே","ஜூன்",
-    "ஜூலை","ஆக","செப்","அக்","நவ","டிச"
-  ];
-
-  function localISO(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2,"0");
-    const d = String(date.getDate()).padStart(2,"0");
-    return `${y}-${m}-${d}`;
-  }
+  // Very slow readable speed: ~14 pixels per second
+  const SCROLL_PX_PER_SEC = 14;
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -642,291 +481,127 @@
     return escapeHTML(text).replace(/\*([^\*\n]+)\*/g, "<strong>$1</strong>");
   }
 
-  function safeImageURL(value) {
-    if (!value) return "";
-    try {
-      const url = new URL(value, location.href);
-      return ["https:","http:"].includes(url.protocol)
-        ? url.href : "";
-    } catch (e) {
-      return "";
-    }
-  }
+  function stepScroll(ts) {
+    if (lastTime === null) lastTime = ts;
+    const dt = Math.min((ts - lastTime) / 1000, 0.1);
+    lastTime = ts;
 
-  function getImage(ev) {
-    return safeImageURL(
-      ev.posterUrl || ev.imageUrl ||
-      ev.posterURL || ev.image ||
-      ev.poster || ev.photoUrl || ""
-    );
-  }
-
-  function getAudience(ev) {
-    const raw = String(
-      ev.audience || ev.targetAudience || ev.for || ""
-    ).toLowerCase();
-
-    if (ev.isStudent === true || raw.includes("student") ||
-        raw.includes("மாணவ")) return "STUDENTS";
-
-    if (ev.isTeacher === true || raw.includes("teacher") ||
-        raw.includes("ஆசிரிய")) return "TEACHERS";
-
-    return "ALL";
-  }
-
-  function categoryColor(tag) {
-    const t = String(tag || "").toLowerCase();
-    if (t.includes("தேர்வு") || t.includes("exam")) return "#e11d48";
-    if (t.includes("கடைசி") || t.includes("last")) return "#d97706";
-    if (t.includes("விளையாட்டு") || t.includes("sport")) return "#059669";
-    return "#6d28d9";
-  }
-
-  function updateDateRange() {
-    const today = new Date();
-    const end = new Date(today);
-    end.setDate(end.getDate() + 10);
-
-    dateRange.textContent =
-      `${today.toLocaleDateString("en-IN")} – ` +
-      `${end.toLocaleDateString("en-IN")} | அடுத்த 10 நாட்கள்`;
-  }
-
-  function flattenData(data) {
-    const result = [];
-    (data.days || []).forEach(day => {
-      (day.events || []).forEach(ev => {
-        result.push({
-          ...ev,
-          isoDate: day.isoDate,
-          dateDisplay: day.dateDisplay,
-          dayName: day.dayName,
-          tag: ev.tag || day.tag || "நிகழ்வு",
-          venue: ev.venue || data.school || "AGMHSS பட்டீஸ்வரம்"
-        });
-      });
-    });
-    return result;
-  }
-
-  function renderWhatsApp() {
-    if (!whatsappData.message) {
-      list.innerHTML =
-        `<div class="sc-message">📭 இன்றைய WhatsApp செய்தி இன்னும் புதுப்பிக்கப்படவில்லை.</div>`;
-      return;
-    }
-
-    const updatedText = whatsappData.updatedAt
-      ? new Date(whatsappData.updatedAt).toLocaleString("en-IN")
-      : "";
-
-    list.innerHTML = `
-      <div class="sc-wa-card">
-        <div class="sc-wa-top">
-          <div>
-            <strong style="font-size:13px;color:#166534;">💬 இன்றைய WhatsApp செய்தி</strong><br>
-            <small style="color:#64748b;">${escapeHTML(updatedText ? "Updated: " + updatedText : "")}</small>
-          </div>
-          <button class="sc-wa-copy" id="scWaCopyBtn" type="button">
-            📋 Copy for WhatsApp
-          </button>
-        </div>
-        <div class="sc-wa-body">${formatWhatsAppHTML(whatsappData.message)}</div>
-      </div>
-    `;
-
-    const copyBtn = ROOT.querySelector("#scWaCopyBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(whatsappData.message);
-          copyBtn.textContent = "✅ Copied!";
-          setTimeout(() => { copyBtn.textContent = "📋 Copy for WhatsApp"; }, 2000);
-        } catch (e) {
-          copyBtn.textContent = "Copy failed";
+    if (autoScrollEnabled && !userHovering && rawMessage) {
+      const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
+      if (maxScroll > 5) {
+        if (ts >= pauseAtBottomUntil) {
+          scrollPos += SCROLL_PX_PER_SEC * dt;
+          if (scrollPos >= maxScroll) {
+            scrollPos = maxScroll;
+            scrollBox.scrollTop = scrollPos;
+            pauseAtBottomUntil = ts + 2500;
+            setTimeout(() => {
+              if (autoScrollEnabled && !userHovering) {
+                scrollPos = 0;
+                scrollBox.scrollTop = 0;
+              }
+            }, 2450);
+          } else {
+            scrollBox.scrollTop = scrollPos;
+          }
         }
-      });
+      }
+    } else {
+      scrollPos = scrollBox.scrollTop;
     }
+
+    requestAnimationFrame(stepScroll);
   }
 
-  function render() {
-    if (activeFilter === "WHATSAPP") {
-      renderWhatsApp();
-      return;
-    }
-
-    const today = new Date();
-    const end = new Date(today);
-    end.setDate(end.getDate() + 10);
-
-    const startStr = localISO(today);
-    const endStr = localISO(end);
-
-    const events = allEvents
-      .filter(ev => ev.isoDate >= startStr && ev.isoDate <= endStr)
-      .filter(ev => {
-        if (activeFilter === "ALL") return true;
-        return getAudience(ev) === activeFilter;
-      })
-      .sort((a,b) => a.isoDate.localeCompare(b.isoDate));
-
-    if (!events.length) {
-      const message = activeFilter === "ALL"
-        ? "📭 அடுத்த 10 நாட்களுக்குள் நிகழ்வுகள் எதுவும் இல்லை."
-        : "இந்தப் பிரிவிற்கான audience தகவல் API-ல் இல்லை அல்லது நிகழ்வுகள் இல்லை.";
-
-      list.innerHTML =
-        `<div class="sc-message">${escapeHTML(message)}</div>`;
-      return;
-    }
-
-    list.innerHTML = events.map(ev => {
-      const dateParts = (ev.isoDate || "").split("-");
-      const month = months[Number(dateParts[1]) - 1] || "";
-      const day = dateParts[2] || "";
-      const stripe = categoryColor(ev.tag);
-      const image = getImage(ev);
-
-      return `
-        <article class="sc-card" style="border-left-color:${stripe}">
-          <div class="sc-date">
-            <small>${escapeHTML(month)}</small>
-            <strong>${escapeHTML(day)}</strong>
-            <small>${escapeHTML(ev.dayName || "")}</small>
-          </div>
-
-          <div class="sc-content">
-            <div class="sc-tags">
-              <span class="sc-tag">${escapeHTML(ev.tag)}</span>
-              <span class="sc-date-label">
-                ${escapeHTML(ev.dateDisplay || ev.isoDate)}
-              </span>
-            </div>
-
-            <h3 class="sc-title">
-              ${escapeHTML(ev.icon || "📌")}
-              ${escapeHTML(ev.title || "Untitled Event")}
-            </h3>
-
-            <div class="sc-meta">
-              🕒 ${escapeHTML(ev.time || "நேரம் குறிப்பிடப்படவில்லை")}<br>
-              📍 ${escapeHTML(ev.venue || "பட்டீஸ்வரம்")}
-            </div>
-
-            ${image ? `
-              <a href="${escapeHTML(image)}"
-                 target="_blank" rel="noopener">
-                <img class="sc-poster"
-                     src="${escapeHTML(image)}"
-                     alt="Event poster"
-                     loading="lazy">
-              </a>` : ""}
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  async function loadEvents() {
+  async function loadWhatsAppFeed() {
     if (loading) return;
     loading = true;
-
-    const refreshBtn = ROOT.querySelector("#scRefresh");
     refreshBtn.disabled = true;
-    refreshBtn.textContent = "⏳ Loading...";
-
-    status.textContent = "● Fetching live scheduler & WhatsApp feed...";
+    refreshBtn.textContent = "⏳...";
+    status.textContent = "● Updating...";
 
     try {
-      const [eventsRes, waRes] = await Promise.allSettled([
-        fetch(API_URL + "?_=" + Date.now(), {
-          method: "GET",
-          cache: "no-store",
-          redirect: "follow"
-        }),
-        fetch(API_URL + "?type=whatsapp&_=" + Date.now(), {
-          method: "GET",
-          cache: "no-store",
-          redirect: "follow"
-        })
-      ]);
+      const res = await fetch(API_URL + "?type=whatsapp&_=" + Date.now(), {
+        method: "GET",
+        cache: "no-store",
+        redirect: "follow"
+      });
 
-      let eventsLoaded = false;
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
 
-      if (eventsRes.status === "fulfilled" && eventsRes.value.ok) {
-        const data = await eventsRes.value.json();
-        if (data.status === "ok" && Array.isArray(data.days)) {
-          allEvents = flattenData(data);
-          eventsLoaded = true;
-          updated.textContent = data.updatedAt
-            ? "Updated: " + new Date(data.updatedAt).toLocaleString("en-IN")
-            : "Live data loaded";
-        }
+      if (data && data.message) {
+        rawMessage = data.message;
+        scrollBox.innerHTML = `<div class="sc-wa-body">${formatWhatsAppHTML(rawMessage)}</div>`;
+        scrollPos = 0;
+        scrollBox.scrollTop = 0;
+        status.textContent = "● LIVE";
+        updated.textContent = data.updatedAt
+          ? "Updated: " + new Date(data.updatedAt).toLocaleString("en-IN")
+          : "Live data loaded";
+      } else {
+        scrollBox.innerHTML = `<div class="sc-message">📭 இன்றைய செய்தி இன்னும் புதுப்பிக்கப்படவில்லை.</div>`;
+        status.textContent = "● Waiting";
       }
-
-      if (waRes.status === "fulfilled" && waRes.value.ok) {
-        const waJson = await waRes.value.json();
-        if (waJson && typeof waJson.message === "string") {
-          whatsappData = waJson;
-        }
-      }
-
-      if (!eventsLoaded && !whatsappData.message) {
-        throw new Error("Could not load scheduler or WhatsApp feed");
-      }
-
-      render();
-      updateDateRange();
-
-      status.textContent =
-        "● LIVE CONNECTED • " + allEvents.length + " events" +
-        (whatsappData.message ? " + WhatsApp feed" : "");
-
-    } catch (error) {
-      console.error("AGMHSS Scheduler:", error);
-      status.textContent = "● Connection problem — Retry available";
-
-      if (!allEvents.length && !whatsappData.message) {
-        list.innerHTML = `
-          <div class="sc-message">
-            ⚠️ Live data could not be loaded.<br><br>
-            Please check the Apps Script deployment and access permissions.
-            <br><br>
-            <button class="sc-refresh" type="button"
-                    onclick="document.getElementById('scRefresh').click()">
-              Try Again
-            </button>
-          </div>`;
+    } catch (err) {
+      console.error("AGMHSS Feed:", err);
+      status.textContent = "● Retry";
+      if (!rawMessage) {
+        scrollBox.innerHTML = `<div class="sc-message">⚠️ Could not load updates. Please tap Refresh.</div>`;
       }
     } finally {
       loading = false;
       refreshBtn.disabled = false;
-      refreshBtn.textContent = "↻ Refresh Now";
+      refreshBtn.textContent = "↻ Refresh";
     }
   }
 
-  ROOT.querySelectorAll(".sc-tab").forEach(button => {
-    button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      ROOT.querySelectorAll(".sc-tab").forEach(b =>
-        b.classList.toggle("active", b === button)
-      );
-      render();
-    });
+  ROOT.querySelector("#scScrollUp").addEventListener("click", () => {
+    scrollBox.scrollBy({ top: -110, behavior: "smooth" });
+    setTimeout(() => { scrollPos = scrollBox.scrollTop; }, 300);
   });
 
-  ROOT.querySelector("#scRefresh").addEventListener("click", loadEvents);
+  ROOT.querySelector("#scScrollDown").addEventListener("click", () => {
+    scrollBox.scrollBy({ top: 110, behavior: "smooth" });
+    setTimeout(() => { scrollPos = scrollBox.scrollTop; }, 300);
+  });
 
-  updateDateRange();
-  loadEvents();
+  toggleBtn.addEventListener("click", () => {
+    autoScrollEnabled = !autoScrollEnabled;
+    toggleBtn.textContent = autoScrollEnabled ? "⏸ Pause Scroll" : "▶ Auto Scroll";
+    scrollPos = scrollBox.scrollTop;
+  });
 
-  setInterval(loadEvents, 5 * 60 * 1000);
+  scrollBox.addEventListener("mouseenter", () => { userHovering = true; });
+  scrollBox.addEventListener("mouseleave", () => {
+    scrollPos = scrollBox.scrollTop;
+    userHovering = false;
+  });
+  scrollBox.addEventListener("touchstart", () => { userHovering = true; }, { passive: true });
+  scrollBox.addEventListener("touchend", () => {
+    scrollPos = scrollBox.scrollTop;
+    setTimeout(() => { userHovering = false; }, 1500);
+  }, { passive: true });
+
+  copyBtn.addEventListener("click", async () => {
+    if (!rawMessage) return;
+    try {
+      await navigator.clipboard.writeText(rawMessage);
+      copyBtn.textContent = "✅ Copied!";
+      setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 2000);
+    } catch (e) {
+      copyBtn.textContent = "Copy failed";
+    }
+  });
+
+  refreshBtn.addEventListener("click", loadWhatsAppFeed);
+
+  loadWhatsAppFeed();
+  requestAnimationFrame(stepScroll);
+  setInterval(loadWhatsAppFeed, 5 * 60 * 1000);
 })();
 </script>
-<!-- END AGMHSS LIVE EVENTS & WHATSAPP WIDGET -->
-
-
+<!-- END AGMHSS LIVE WHATSAPP DAILY FEED WIDGET -->
     <!-- 6 Quick Access Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       
