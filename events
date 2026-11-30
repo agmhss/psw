@@ -1,0 +1,322 @@
+<!-- AGMHSS LIVE WHATSAPP DAILY FEED WIDGET -->
+<div id="schoolEventsWidgetCard">
+
+  <style>
+    #schoolEventsWidgetCard {
+      width: 100%;
+      max-width: 100%;
+      margin: 10px 0;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(30,20,70,.12);
+      font-family: Inter, Arial, sans-serif;
+      color: #1e293b;
+    }
+
+    #schoolEventsWidgetCard * { box-sizing: border-box; }
+
+    #schoolEventsWidgetCard .sc-header {
+      background: linear-gradient(135deg,#2e1065,#4c1d95,#1e1b4b);
+      padding: 10px 16px;
+      color: white;
+      border-bottom: 3px solid #f59e0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #schoolEventsWidgetCard .sc-title-wrap h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.3;
+      color: #fde68a;
+    }
+
+    #schoolEventsWidgetCard .sc-status {
+      font-size: 11px;
+      color: #bbf7d0;
+      font-weight: 600;
+    }
+
+    #schoolEventsWidgetCard .sc-toolbar {
+      padding: 8px 14px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    #schoolEventsWidgetCard .sc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    #schoolEventsWidgetCard .sc-btn {
+      background: #2e1065;
+      color: white;
+      border: 0;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #schoolEventsWidgetCard .sc-btn.secondary {
+      background: #ede9fe;
+      color: #4c1d95;
+    }
+
+    #schoolEventsWidgetCard .sc-btn.copy {
+      background: #16a34a;
+      color: white;
+    }
+
+    #schoolEventsWidgetCard .sc-scroll-box {
+      padding: 16px 18px;
+      height: 380px;
+      overflow-y: auto;
+      background: #ffffff;
+      scroll-behavior: auto;
+    }
+
+    #schoolEventsWidgetCard .sc-wa-body {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #0f172a;
+      overflow-wrap: anywhere;
+      padding-bottom: 40px;
+    }
+
+    #schoolEventsWidgetCard .sc-message {
+      text-align: center;
+      padding: 40px 15px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    #schoolEventsWidgetCard .sc-footer {
+      padding: 8px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    @media(max-width:480px) {
+      #schoolEventsWidgetCard .sc-title-wrap h2 { font-size: 13.5px; }
+      #schoolEventsWidgetCard .sc-scroll-box { height: 340px; padding: 12px 14px; }
+      #schoolEventsWidgetCard .sc-wa-body { font-size: 13px; }
+    }
+  </style>
+
+  <div class="sc-header">
+    <div class="sc-title-wrap">
+      <h2>🏫 AGMHSS பட்டீஸ்வரம் — இன்றைய செய்திகள் &amp; நிகழ்வுகள்</h2>
+    </div>
+    <div class="sc-status" id="scStatus">● Connecting...</div>
+  </div>
+
+  <div class="sc-toolbar">
+    <div class="sc-controls">
+      <button class="sc-btn secondary" id="scScrollUp" type="button" title="Scroll Up">▲ Up</button>
+      <button class="sc-btn secondary" id="scScrollDown" type="button" title="Scroll Down">▼ Down</button>
+      <button class="sc-btn secondary" id="scToggleScroll" type="button">⏸ Pause Scroll</button>
+    </div>
+    <div class="sc-controls">
+      <button class="sc-btn copy" id="scWaCopyBtn" type="button">📋 Copy</button>
+      <button class="sc-btn" id="scRefresh" type="button">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div class="sc-scroll-box" id="scScrollBox">
+    <div class="sc-message">⏳ Loading today's updates...</div>
+  </div>
+
+  <div class="sc-footer">
+    <span>💬 Daily Auto-Updated Feed</span>
+    <span id="scLastUpdated">Waiting for data...</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbz8QPDFv89TSocQRA-wgDfl64sBM9IEpHKX43E3XCaX0ZT8qeMJn-gH6DmRgqiIQz9awg/exec";
+
+  const ROOT = document.getElementById("schoolEventsWidgetCard");
+  if (!ROOT || ROOT.dataset.initialized) return;
+  ROOT.dataset.initialized = "true";
+
+  const scrollBox = ROOT.querySelector("#scScrollBox");
+  const status = ROOT.querySelector("#scStatus");
+  const updated = ROOT.querySelector("#scLastUpdated");
+  const toggleBtn = ROOT.querySelector("#scToggleScroll");
+  const copyBtn = ROOT.querySelector("#scWaCopyBtn");
+  const refreshBtn = ROOT.querySelector("#scRefresh");
+
+  let rawMessage = "";
+  let loading = false;
+  let autoScrollEnabled = true;
+  let userHovering = false;
+  let scrollPos = 0;
+  let lastTime = null;
+  let pauseAtBottomUntil = 0;
+
+  // Very slow readable speed: ~14 pixels per second
+  const SCROLL_PX_PER_SEC = 14;
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[c]);
+  }
+
+  function formatWhatsAppHTML(text) {
+    return escapeHTML(text).replace(/\*([^\*\n]+)\*/g, "<strong>$1</strong>");
+  }
+
+  function stepScroll(ts) {
+    if (lastTime === null) lastTime = ts;
+    const dt = Math.min((ts - lastTime) / 1000, 0.1);
+    lastTime = ts;
+
+    if (autoScrollEnabled && !userHovering && rawMessage) {
+      const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
+      if (maxScroll > 5) {
+        if (ts >= pauseAtBottomUntil) {
+          scrollPos += SCROLL_PX_PER_SEC * dt;
+          if (scrollPos >= maxScroll) {
+            scrollPos = maxScroll;
+            scrollBox.scrollTop = scrollPos;
+            pauseAtBottomUntil = ts + 2500; // Pause 2.5s at bottom before looping
+            setTimeout(() => {
+              if (autoScrollEnabled && !userHovering) {
+                scrollPos = 0;
+                scrollBox.scrollTop = 0;
+              }
+            }, 2450);
+          } else {
+            scrollBox.scrollTop = scrollPos;
+          }
+        }
+      }
+    } else {
+      scrollPos = scrollBox.scrollTop;
+    }
+
+    requestAnimationFrame(stepScroll);
+  }
+
+  async function loadWhatsAppFeed() {
+    if (loading) return;
+    loading = true;
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "⏳...";
+    status.textContent = "● Updating...";
+
+    try {
+      const res = await fetch(API_URL + "?type=whatsapp&_=" + Date.now(), {
+        method: "GET",
+        cache: "no-store",
+        redirect: "follow"
+      });
+
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+
+      if (data && data.message) {
+        rawMessage = data.message;
+        scrollBox.innerHTML = `<div class="sc-wa-body">${formatWhatsAppHTML(rawMessage)}</div>`;
+        scrollPos = 0;
+        scrollBox.scrollTop = 0;
+        status.textContent = "● LIVE";
+        updated.textContent = data.updatedAt
+          ? "Updated: " + new Date(data.updatedAt).toLocaleString("en-IN")
+          : "Live data loaded";
+      } else {
+        scrollBox.innerHTML = `<div class="sc-message">📭 இன்றைய செய்தி இன்னும் புதுப்பிக்கப்படவில்லை.</div>`;
+        status.textContent = "● Waiting";
+      }
+    } catch (err) {
+      console.error("AGMHSS Feed:", err);
+      status.textContent = "● Retry";
+      if (!rawMessage) {
+        scrollBox.innerHTML = `<div class="sc-message">⚠️ Could not load updates. Please tap Refresh.</div>`;
+      }
+    } finally {
+      loading = false;
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "↻ Refresh";
+    }
+  }
+
+  // Manual scroll buttons
+  ROOT.querySelector("#scScrollUp").addEventListener("click", () => {
+    scrollBox.scrollBy({ top: -110, behavior: "smooth" });
+    setTimeout(() => { scrollPos = scrollBox.scrollTop; }, 300);
+  });
+
+  ROOT.querySelector("#scScrollDown").addEventListener("click", () => {
+    scrollBox.scrollBy({ top: 110, behavior: "smooth" });
+    setTimeout(() => { scrollPos = scrollBox.scrollTop; }, 300);
+  });
+
+  // Pause / Resume auto-scroll
+  toggleBtn.addEventListener("click", () => {
+    autoScrollEnabled = !autoScrollEnabled;
+    toggleBtn.textContent = autoScrollEnabled ? "⏸ Pause Scroll" : "▶ Auto Scroll";
+    scrollPos = scrollBox.scrollTop;
+  });
+
+  // Pause gently while hovering or touching
+  scrollBox.addEventListener("mouseenter", () => { userHovering = true; });
+  scrollBox.addEventListener("mouseleave", () => {
+    scrollPos = scrollBox.scrollTop;
+    userHovering = false;
+  });
+  scrollBox.addEventListener("touchstart", () => { userHovering = true; }, { passive: true });
+  scrollBox.addEventListener("touchend", () => {
+    scrollPos = scrollBox.scrollTop;
+    setTimeout(() => { userHovering = false; }, 1500);
+  }, { passive: true });
+
+  // Copy button
+  copyBtn.addEventListener("click", async () => {
+    if (!rawMessage) return;
+    try {
+      await navigator.clipboard.writeText(rawMessage);
+      copyBtn.textContent = "✅ Copied!";
+      setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 2000);
+    } catch (e) {
+      copyBtn.textContent = "Copy failed";
+    }
+  });
+
+  refreshBtn.addEventListener("click", loadWhatsAppFeed);
+
+  loadWhatsAppFeed();
+  requestAnimationFrame(stepScroll);
+  setInterval(loadWhatsAppFeed, 5 * 60 * 1000);
+})();
+</script>
+<!-- END AGMHSS LIVE WHATSAPP DAILY FEED WIDGET -->
