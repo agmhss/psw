@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMMS Full Test - 3 (180 Questions) | AGMHSS Patteeswaram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Tamil', 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; }
+    .heading-font { font-family: 'Baloo Thambi 2', 'Noto Sans Tamil', sans-serif; }
+    .opt-card { transition: all 0.18s ease; }
+    .opt-card:hover { transform: translateY(-1px); }
+    .q-pill { transition: all 0.15s ease; }
+    .svg-box svg { max-width: 100%; height: auto; display: inline-block; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-gradient-to-r from-indigo-900 via-blue-800 to-indigo-900 text-white shadow-lg sticky top-0 z-30 border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="heading-font text-lg sm:text-xl font-extrabold leading-tight text-amber-300">
+            NMMS முழு மாதிரித் தேர்வு - 3 (180 வினாக்கள்)
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-100">Thanjavur District FT-3 • MAT (1-90) &amp; SAT (91-180)</p>
+        </div>
+      </div>
+
+      <div id="headerControls" class="hidden flex items-center gap-2 sm:gap-3">
+        <!-- Live Language Switcher -->
+        <div class="bg-white/15 p-1 rounded-xl flex items-center text-xs font-bold border border-white/20">
+          <button onclick="setMedium('ta')" id="btnLangTa" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">தமிழ்</button>
+          <button onclick="setMedium('en')" id="btnLangEn" class="px-2.5 py-1 rounded-lg text-white hover:bg-white/10 transition">English</button>
+        </div>
+        <!-- Timer -->
+        <div class="bg-slate-950/60 border border-amber-400/50 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+          <i class="fa-regular fa-clock"></i>
+          <span id="timerDisplay">180:00</span>
+        </div>
+        <!-- Submit Button -->
+        <button onclick="confirmSubmit()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl shadow transition">
+          <i class="fa-solid fa-check-double mr-1"></i> <span id="lblSubmitTop">சமர்ப்பி</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. START / MEDIUM SELECTION SCREEN -->
+  <main id="startScreen" class="flex-1 flex items-center justify-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-3xl shadow-xl border-2 border-indigo-100 overflow-hidden">
+      <div class="bg-gradient-to-br from-blue-700 to-indigo-900 p-6 text-center text-white">
+        <span class="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+          THANJAVUR DT • FULL TEST - 3
+        </span>
+        <h2 class="heading-font text-2xl sm:text-3xl font-extrabold">NMMS இணையவழித் தேர்வு</h2>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1">180 வினாக்கள் • 180 மதிப்பெண்கள் • விடைகள் தானாக வரிசை மாற்றப்படும் (Shuffled)</p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">மாணவர் பெயர் / Student Name</label>
+          <input type="text" id="studentNameInput" placeholder="உங்கள் பெயரை உள்ளிடவும் / Enter your name"
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-semibold">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-2">பயிற்று மொழியைத் தேர்ந்தெடுக்கவும் / Select Medium</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectStartMedium('ta')" id="startCardTa"
+              class="p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-lg font-extrabold text-blue-900">தமிழ் வழி</span>
+                <i class="fa-solid fa-circle-check text-blue-600 text-lg" id="iconTa"></i>
+              </div>
+              <p class="text-xs text-slate-600">MAT (1–90) &amp; SAT (91–180) தமிழ் வினாக்கள்</p>
+            </button>
+
+            <button type="button" onclick="selectStartMedium('en')" id="startCardEn"
+              class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-lg font-extrabold text-slate-800">English Medium</span>
+                <i class="fa-regular fa-circle text-slate-400 text-lg" id="iconEn"></i>
+              </div>
+              <p class="text-xs text-slate-600">MAT (1–90) &amp; SAT (91–180) English Questions</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-1">
+          <p class="font-bold"><i class="fa-solid fa-shuffle text-amber-600 mr-1"></i> தேர்வு விதிமுறைகள் / Instructions:</p>
+          <ul class="list-disc list-inside space-y-0.5 text-amber-900">
+            <li><b>Part I — MAT (Q. 1–90):</b> மனத்திறன் தேர்வு (90 Marks)</li>
+            <li><b>Part II — SAT (Q. 91–180):</b> கணிதம் (20), அறிவியல் (35), சமூக அறிவியல் (35)</li>
+            <li>ஒவ்வொரு மாணவருக்கும் விடைத் தெரிவுகள் (Options) வெவ்வேறு வரிசையில் தோன்றும்.</li>
+          </ul>
+        </div>
+
+        <button onclick="startExam()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-play"></i> <span>தேர்வைத் தொடங்கு / Start Test</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. ACTIVE EXAM WORKSPACE -->
+  <main id="examScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    
+    <!-- Question Display Column -->
+    <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-slate-200 p-4 sm:p-6 flex flex-col justify-between min-h-[440px]">
+      <div>
+        <!-- Section & Question Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <span id="sectionBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            MAT — மனத்திறன் தேர்வு
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="reviewModeBadge" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">
+              விடை ஆய்வு (Review Mode)
+            </span>
+            <span class="text-xs font-bold text-slate-500">
+              <span id="lblQProgress">வினா</span> <b id="qNumDisplay" class="text-slate-900 text-sm">1</b> / 180
+            </span>
+          </div>
+        </div>
+
+        <!-- Direction Note (if applicable) -->
+        <div id="directionBox" class="hidden mb-3 bg-slate-50 border-l-4 border-indigo-500 px-3 py-2 rounded-r-xl text-xs font-semibold text-slate-700"></div>
+
+        <!-- Question Text -->
+        <div id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4 whitespace-pre-line"></div>
+
+        <!-- Optional SVG Diagram Container -->
+        <div id="diagramContainer" class="hidden mb-5 p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center svg-box"></div>
+
+        <!-- Shuffled Options List -->
+        <div id="optionsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="pt-5 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="prevQuestion()" id="btnPrev"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition disabled:opacity-40">
+          <i class="fa-solid fa-arrow-left mr-1"></i> <span id="lblPrev">முந்தைய</span>
+        </button>
+
+        <button onclick="clearCurrentAnswer()" id="btnClear"
+          class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+          <i class="fa-solid fa-eraser mr-1"></i> <span id="lblClear">விடையை அழி</span>
+        </button>
+
+        <button onclick="nextQuestion()" id="btnNext"
+          class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow transition">
+          <span id="lblNext">அடுத்தது</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Question Palette Sidebar -->
+    <div class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-slate-200 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700" id="lblPaletteTitle">வினா எண் பட்டியல் (1-180)</h3>
+        <span id="answeredCountBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 / 180</span>
+      </div>
+
+      <!-- Subject Quick Jump Tabs -->
+      <div class="grid grid-cols-4 gap-1 text-[11px] font-bold">
+        <button onclick="jumpTo(0)" class="py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800">MAT (1-90)</button>
+        <button onclick="jumpTo(90)" class="py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800">Math (91)</button>
+        <button onclick="jumpTo(110)" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800">Sci (111)</button>
+        <button onclick="jumpTo(145)" class="py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800">Soc (146)</button>
+      </div>
+
+      <!-- Number Grid -->
+      <div id="paletteGrid" class="grid grid-cols-9 sm:grid-cols-10 lg:grid-cols-9 gap-1.5 max-h-[340px] overflow-y-auto p-1"></div>
+
+      <!-- Legend -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-600 gap-2">
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> <span id="lblLegAns">பதிலளித்தவை</span></span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> <span id="lblLegUnans">பதிலளிக்காதவை</span></span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded ring-2 ring-blue-600 inline-block"></span> <span id="lblLegCurr">தற்போதையது</span></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. RESULT & SCORE SUMMARY MODAL -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-amber-400 my-auto">
+      <div class="bg-gradient-to-r from-indigo-900 to-blue-800 p-6 text-center text-white">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-extrabold mb-2 shadow">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h2 class="heading-font text-2xl font-extrabold text-amber-300" id="resHeading">தேர்வு முடிவுகள் (Score Card)</h2>
+        <p id="resStudentName" class="text-sm text-blue-100 font-semibold mt-0.5"></p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Total Score Box -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 text-center border-2 border-amber-400">
+          <p class="text-xs uppercase tracking-wider text-amber-300 font-bold" id="resTotalLabel">மொத்த மதிப்பெண் / Total Score</p>
+          <div class="text-4xl font-extrabold mt-1">
+            <span id="resTotalScore" class="text-emerald-400">0</span> <span class="text-xl text-slate-400">/ 180</span>
+          </div>
+          <p id="resPercentText" class="text-xs text-slate-300 mt-1"></p>
+        </div>
+
+        <!-- Subject Breakdown -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl">
+            <p class="font-bold text-indigo-900">MAT (Q. 1–90)</p>
+            <p class="text-lg font-extrabold text-indigo-700 mt-0.5"><span id="resMatScore">0</span> / 90</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+            <p class="font-bold text-emerald-900">SAT (Q. 91–180)</p>
+            <p class="text-lg font-extrabold text-emerald-700 mt-0.5"><span id="resSatScore">0</span> / 90</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 p-2.5 rounded-xl">
+            <span class="text-slate-600 font-semibold">கணிதம் (Maths):</span>
+            <b class="text-blue-900 float-right"><span id="resMathScore">0</span>/20</b>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 p-2.5 rounded-xl">
+            <span class="text-slate-600 font-semibold">அறிவியல் (Science):</span>
+            <b class="text-teal-900 float-right"><span id="resSciScore">0</span>/35</b>
+          </div>
+          <div class="col-span-2 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
+            <span class="text-slate-700 font-semibold">சமூக அறிவியல் (Social Science):</span>
+            <b class="text-amber-900 float-right"><span id="resSocScore">0</span>/35</b>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button onclick="enterReviewMode()"
+            class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> விடைகளைச் சரிபார்
+          </button>
+          <button onclick="location.reload()"
+            class="py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> மீண்டும் எழுது
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// INLINE SVG DIAGRAMS FOR VISUAL MAT QUESTIONS (Q.23-27, 41-55, 70-90)
+// ============================================================================
+const SVGS = {
+  q23: `<svg width="160" height="100" viewBox="0 0 160 100"><rect x="10" y="10" width="140" height="80" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="56" y1="10" x2="56" y2="90" stroke="#1e293b" stroke-width="2"/><line x1="103" y1="10" x2="103" y2="90" stroke="#1e293b" stroke-width="2"/><line x1="10" y1="36" x2="150" y2="36" stroke="#1e293b" stroke-width="2"/><line x1="10" y1="63" x2="150" y2="63" stroke="#1e293b" stroke-width="2"/></svg>`,
+  q24: `<svg width="150" height="120" viewBox="0 0 150 120"><rect x="25" y="15" width="100" height="90" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="25" y1="15" x2="125" y2="105" stroke="#1e293b" stroke-width="2"/><line x1="125" y1="15" x2="25" y2="105" stroke="#1e293b" stroke-width="2"/><line x1="75" y1="15" x2="75" y2="105" stroke="#1e293b" stroke-width="2"/><line x1="25" y1="60" x2="125" y2="60" stroke="#1e293b" stroke-width="2"/><polygon points="75,15 125,60 75,105 25,60" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`,
+  q25: `<svg width="260" height="100" viewBox="0 0 260 100"><g transform="translate(10,10)"><circle cx="40" cy="40" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-weight="bold" font-size="14">46</text><text x="10" y="15" font-weight="bold" font-size="13">2</text><text x="65" y="15" font-weight="bold" font-size="13">5</text><text x="10" y="75" font-weight="bold" font-size="13">7</text><text x="65" y="75" font-weight="bold" font-size="13">8</text></g><g transform="translate(95,10)"><circle cx="40" cy="40" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-weight="bold" font-size="14">-16</text><text x="10" y="15" font-weight="bold" font-size="13">6</text><text x="65" y="15" font-weight="bold" font-size="13">6</text><text x="10" y="75" font-weight="bold" font-size="13">5</text><text x="65" y="75" font-weight="bold" font-size="13">4</text></g><g transform="translate(180,10)"><circle cx="40" cy="40" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-weight="bold" font-size="15">?</text><text x="10" y="15" font-weight="bold" font-size="13">3</text><text x="65" y="15" font-weight="bold" font-size="13">8</text><text x="10" y="75" font-weight="bold" font-size="13">4</text><text x="65" y="75" font-weight="bold" font-size="13">6</text></g></svg>`,
+  q26: `<svg width="135" height="120" viewBox="0 0 135 120"><rect x="15" y="10" width="105" height="100" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="50" y1="10" x2="50" y2="110" stroke="#1e293b" stroke-width="2"/><line x1="85" y1="10" x2="85" y2="110" stroke="#1e293b" stroke-width="2"/><line x1="15" y1="43" x2="120" y2="43" stroke="#1e293b" stroke-width="2"/><line x1="15" y1="76" x2="120" y2="76" stroke="#1e293b" stroke-width="2"/><text x="32" y="32" text-anchor="middle" font-weight="bold">C</text><text x="67" y="32" text-anchor="middle" font-weight="bold">P</text><text x="102" y="32" text-anchor="middle" font-weight="bold">E</text><text x="32" y="65" text-anchor="middle" font-weight="bold">D</text><text x="67" y="65" text-anchor="middle" font-weight="bold">R</text><text x="102" y="65" text-anchor="middle" font-weight="bold">H</text><text x="32" y="98" text-anchor="middle" font-weight="bold">F</text><text x="67" y="98" text-anchor="middle" font-weight="bold">U</text><text x="102" y="98" text-anchor="middle" font-weight="bold" fill="#2563eb">?</text></svg>`,
+  q27: `<svg width="240" height="90" viewBox="0 0 240 90"><g transform="translate(10,10)"><polygon points="35,5 65,65 5,65" fill="none" stroke="#1e293b" stroke-width="2"/><text x="35" y="52" text-anchor="middle" font-weight="bold" font-size="13">50</text><text x="12" y="35" font-weight="bold" font-size="12">5</text><text x="53" y="35" font-weight="bold" font-size="12">4</text><text x="35" y="80" text-anchor="middle" font-weight="bold" font-size="12">3</text></g><g transform="translate(85,10)"><polygon points="35,5 65,65 5,65" fill="none" stroke="#1e293b" stroke-width="2"/><text x="35" y="52" text-anchor="middle" font-weight="bold" font-size="13">30</text><text x="12" y="35" font-weight="bold" font-size="12">2</text><text x="53" y="35" font-weight="bold" font-size="12">5</text><text x="35" y="80" text-anchor="middle" font-weight="bold" font-size="12">1</text></g><g transform="translate(160,10)"><polygon points="35,5 65,65 5,65" fill="none" stroke="#2563eb" stroke-width="2"/><text x="35" y="52" text-anchor="middle" font-weight="bold" font-size="14" fill="#2563eb">?</text><text x="12" y="35" font-weight="bold" font-size="12">3</text><text x="53" y="35" font-weight="bold" font-size="12">2</text><text x="35" y="80" text-anchor="middle" font-weight="bold" font-size="12">6</text></g></svg>`,
+  vennLegend: `<svg width="310" height="75" viewBox="0 0 310 75"><g transform="translate(5,5)"><text x="32" y="12" text-anchor="middle" font-size="11" font-weight="bold">(1)</text><circle cx="32" cy="42" r="24" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="23" cy="42" r="8" fill="none" stroke="#1e293b" stroke-width="1.5"/><circle cx="41" cy="42" r="8" fill="none" stroke="#1e293b" stroke-width="1.5"/></g><g transform="translate(80,5)"><text x="32" y="12" text-anchor="middle" font-size="11" font-weight="bold">(2)</text><circle cx="32" cy="42" r="24" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="32" cy="42" r="15" fill="none" stroke="#1e293b" stroke-width="1.5"/><circle cx="32" cy="42" r="7" fill="none" stroke="#1e293b" stroke-width="1.5"/></g><g transform="translate(155,5)"><text x="32" y="12" text-anchor="middle" font-size="11" font-weight="bold">(3)</text><circle cx="24" cy="42" r="16" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="40" cy="42" r="16" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="32" cy="42" r="7" fill="none" stroke="#1e293b" stroke-width="1.5"/></g><g transform="translate(230,5)"><text x="35" y="12" text-anchor="middle" font-size="11" font-weight="bold">(4)</text><circle cx="26" cy="42" r="18" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="26" cy="42" r="8" fill="none" stroke="#1e293b" stroke-width="1.5"/><circle cx="54" cy="42" r="11" fill="none" stroke="#1e293b" stroke-width="1.8"/></g></svg>`,
+  q46_50: `<svg width="210" height="145" viewBox="0 0 210 145"><rect x="15" y="45" width="125" height="80" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="115" cy="85" r="48" fill="none" stroke="#2563eb" stroke-width="2"/><polygon points="50,12 180,12 115,92" fill="none" stroke="#d97706" stroke-width="2"/><text x="35" y="85" font-weight="bold" font-size="13">A</text><text x="85" y="112" font-weight="bold" font-size="13">B</text><text x="115" y="72" font-weight="bold" font-size="13">C</text><text x="115" y="42" font-weight="bold" font-size="13">D</text><text x="152" y="26" font-weight="bold" font-size="13">E</text><text x="150" y="112" font-weight="bold" font-size="13">F</text></svg>`,
+  q55: `<svg width="190" height="85" viewBox="0 0 190 85"><g transform="translate(15,10)"><polygon points="20,0 60,0 75,15 35,15" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><rect x="20" y="15" width="40" height="45" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><polygon points="60,15 75,0 75,45 60,60" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/><text x="47" y="11" font-weight="bold" font-size="12">4</text><text x="36" y="42" font-weight="bold" font-size="13">6</text><text x="64" y="36" font-weight="bold" font-size="12">5</text></g><g transform="translate(105,10)"><polygon points="20,0 60,0 75,15 35,15" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><rect x="20" y="15" width="40" height="45" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><polygon points="60,15 75,0 75,45 60,60" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/><text x="47" y="11" font-weight="bold" font-size="12">2</text><text x="36" y="42" font-weight="bold" font-size="13">4</text><text x="64" y="36" font-weight="bold" font-size="12">3</text></g></svg>`,
+  q70: `<svg width="130" height="130" viewBox="0 0 130 130"><rect x="20" y="10" width="30" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="35" y="30" text-anchor="middle" font-weight="bold">A</text><rect x="50" y="10" width="30" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="65" y="30" text-anchor="middle" font-weight="bold">C</text><rect x="80" y="10" width="30" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="95" y="30" text-anchor="middle" font-weight="bold">D</text><rect x="50" y="40" width="30" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="65" y="60" text-anchor="middle" font-weight="bold">B</text><rect x="50" y="70" width="30" height="30" fill="#fef3c7" stroke="#1e293b" stroke-width="1.8"/><text x="65" y="90" text-anchor="middle" font-weight="bold">E</text><rect x="50" y="100" width="30" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="65" y="117" text-anchor="middle" font-weight="bold">F</text></svg>`,
+  q71: `<svg width="140" height="105" viewBox="0 0 140 105"><rect x="45" y="10" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="57" y="27" text-anchor="middle" font-weight="bold" font-size="12">1</text><rect x="20" y="35" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="32" y="52" text-anchor="middle" font-weight="bold" font-size="12">4</text><rect x="45" y="35" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="57" y="52" text-anchor="middle" font-weight="bold" font-size="12">2</text><rect x="45" y="60" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="57" y="77" text-anchor="middle" font-weight="bold" font-size="12">3</text><rect x="70" y="60" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="82" y="77" text-anchor="middle" font-weight="bold" font-size="12">5</text><rect x="95" y="60" width="25" height="25" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="107" y="77" text-anchor="middle" font-weight="bold" font-size="12">6</text></svg>`,
+  q72: `<svg width="240" height="60" viewBox="0 0 240 60"><text x="30" y="15" text-anchor="middle" font-size="11" font-weight="bold">(1)</text><polygon points="30,22 45,50 15,50" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="90" y="15" text-anchor="middle" font-size="11" font-weight="bold">(2)</text><rect x="75" y="24" width="30" height="26" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="150" y="15" text-anchor="middle" font-size="11" font-weight="bold">(3)</text><circle cx="150" cy="37" r="14" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="210" y="15" text-anchor="middle" font-size="11" font-weight="bold">(4)</text><polygon points="210,22 225,37 210,52 195,37" fill="none" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+  q73: `<svg width="240" height="60" viewBox="0 0 240 60"><text x="30" y="15" text-anchor="middle" font-size="11" font-weight="bold">(1)</text><text x="30" y="42" text-anchor="middle" font-size="16" font-weight="bold">+=×</text><text x="90" y="15" text-anchor="middle" font-size="11" font-weight="bold">(2)</text><text x="90" y="42" text-anchor="middle" font-size="16" font-weight="bold">×=+</text><text x="150" y="15" text-anchor="middle" font-size="11" font-weight="bold">(3)</text><text x="150" y="42" text-anchor="middle" font-size="16" font-weight="bold">+×÷</text><text x="210" y="15" text-anchor="middle" font-size="11" font-weight="bold">(4)</text><text x="210" y="42" text-anchor="middle" font-size="16" font-weight="bold">=+×</text></svg>`,
+  q74: `<svg width="240" height="65" viewBox="0 0 240 65"><text x="30" y="15" text-anchor="middle" font-size="11" font-weight="bold">(1)</text><circle cx="30" cy="40" r="15" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="15" y1="40" x2="45" y2="40" stroke="#1e293b" stroke-width="1.8"/><text x="90" y="15" text-anchor="middle" font-size="11" font-weight="bold">(2)</text><rect x="75" y="25" width="30" height="30" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="90" y1="25" x2="90" y2="55" stroke="#1e293b" stroke-width="1.8"/><text x="150" y="15" text-anchor="middle" font-size="11" font-weight="bold">(3)</text><polygon points="150,24 166,54 134,54" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="150" y1="24" x2="150" y2="54" stroke="#1e293b" stroke-width="1.8"/><text x="210" y="15" text-anchor="middle" font-size="11" font-weight="bold">(4)</text><polygon points="210,24 226,54 194,54" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="196" y1="42" x2="224" y2="42" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+  q75: `<svg width="240" height="60" viewBox="0 0 240 60"><g transform="translate(10,15)"><rect x="2" y="5" width="46" height="32" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="25" y="26" text-anchor="middle" font-weight="bold" font-size="14">64</text></g><g transform="translate(68,15)"><rect x="2" y="5" width="46" height="32" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="25" y="26" text-anchor="middle" font-weight="bold" font-size="14">27</text></g><g transform="translate(126,15)"><rect x="2" y="5" width="46" height="32" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="25" y="26" text-anchor="middle" font-weight="bold" font-size="14">125</text></g><g transform="translate(184,15)"><rect x="2" y="5" width="46" height="32" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><text x="25" y="26" text-anchor="middle" font-weight="bold" font-size="14">225</text></g></svg>`,
+  q76: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="32" cy="32" r="14" fill="none" stroke="#1e293b" stroke-width="1.5"/><circle cx="32" cy="32" r="6" fill="none" stroke="#1e293b" stroke-width="1.5"/><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="87" cy="32" r="14" fill="none" stroke="#1e293b" stroke-width="1.5"/><polygon points="87,24 95,38 79,38" fill="none" stroke="#1e293b" stroke-width="1.5"/><rect x="120" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><polygon points="142,18 158,46 126,46" fill="none" stroke="#1e293b" stroke-width="1.5"/><rect x="137" y="32" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1.5"/><rect x="175" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="197" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q77: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="10" y1="10" x2="55" y2="55" stroke="#1e293b"/><line x1="55" y1="10" x2="10" y2="55" stroke="#1e293b"/><text x="32" y="23" text-anchor="middle" font-size="11">+</text><text x="46" y="36" text-anchor="middle" font-size="11">÷</text><text x="32" y="50" text-anchor="middle" font-size="11">×</text><text x="19" y="36" text-anchor="middle" font-size="11">-</text><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="87" y1="10" x2="87" y2="55" stroke="#1e293b"/><line x1="65" y1="32" x2="110" y2="32" stroke="#1e293b"/><text x="76" y="26" text-anchor="middle" font-size="11">+</text><text x="98" y="26" text-anchor="middle" font-size="11">÷</text><text x="98" y="48" text-anchor="middle" font-size="11">×</text><text x="76" y="48" text-anchor="middle" font-size="11">-</text><rect x="120" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="120" y1="10" x2="165" y2="55" stroke="#1e293b"/><line x1="165" y1="10" x2="120" y2="55" stroke="#1e293b"/><text x="142" y="23" text-anchor="middle" font-size="11">÷</text><text x="156" y="36" text-anchor="middle" font-size="11">×</text><text x="142" y="50" text-anchor="middle" font-size="11">-</text><text x="129" y="36" text-anchor="middle" font-size="11">+</text><rect x="175" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="197" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q78: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="32" y="37" text-anchor="middle" font-weight="bold" font-size="14">A</text><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="87" y="37" text-anchor="middle" font-weight="bold" font-size="14">Π</text><rect x="120" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="142" y="37" text-anchor="middle" font-weight="bold" font-size="14">V</text><rect x="175" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="197" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q79: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="32" y="37" text-anchor="middle" font-weight="bold" font-size="13">52F</text><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="87" y="37" text-anchor="middle" font-weight="bold" font-size="13">40D</text><rect x="120" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="142" y="37" text-anchor="middle" font-weight="bold" font-size="13">28B</text><rect x="175" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="197" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q80: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="24" cy="24" r="4" fill="#1e293b"/><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="96" cy="24" r="4" fill="#1e293b"/><rect x="120" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="151" cy="41" r="4" fill="#1e293b"/><rect x="175" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="197" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q81: `<svg width="260" height="75" viewBox="0 0 260 75"><g transform="translate(5,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(A)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="12">↓ [→]</text></g><g transform="translate(55,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(B)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="12">[↑] →</text></g><g transform="translate(105,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(C)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="12">[←] ↑</text></g><g transform="translate(155,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(D)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="12">← [↓]</text></g><g transform="translate(205,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">(E)</text><rect x="2" y="16" width="40" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="22" y="39" text-anchor="middle" font-weight="bold" font-size="15" fill="#2563eb">?</text></g></svg>`,
+  q82: `<svg width="260" height="75" viewBox="0 0 260 75"><g transform="translate(5,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(A)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="11">↑ 1</text></g><g transform="translate(55,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(B)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="11">→ 2</text></g><g transform="translate(105,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(C)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="11">↓ 3</text></g><g transform="translate(155,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold">(D)</text><rect x="2" y="16" width="40" height="36" fill="none" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-size="11">← 4</text></g><g transform="translate(205,5)"><text x="22" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">(E)</text><rect x="2" y="16" width="40" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="22" y="39" text-anchor="middle" font-weight="bold" font-size="15" fill="#2563eb">?</text></g></svg>`,
+  q83: `<svg width="240" height="65" viewBox="0 0 240 65"><rect x="10" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="32" y="37" text-anchor="middle" font-weight="bold" font-size="15">日</text><rect x="65" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="87" y="37" text-anchor="middle" font-weight="bold" font-size="15">目</text><text x="115" y="38" text-anchor="middle" font-weight="bold">::</text><rect x="125" y="10" width="45" height="45" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="147" y="37" text-anchor="middle" font-weight="bold" font-size="15">口</text><rect x="180" y="10" width="45" height="45" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="202" y="38" text-anchor="middle" font-weight="bold" font-size="18" fill="#2563eb">?</text></svg>`,
+  q84: `<svg width="250" height="68" viewBox="0 0 250 68"><rect x="8" y="8" width="52" height="50" fill="none" stroke="#1e293b" stroke-width="1.6"/><text x="34" y="28" text-anchor="middle" font-size="11" font-weight="bold">↓ + U</text><text x="34" y="48" text-anchor="middle" font-size="11" font-weight="bold">× S Z</text><rect x="66" y="8" width="52" height="50" fill="none" stroke="#1e293b" stroke-width="1.6"/><text x="92" y="28" text-anchor="middle" font-size="11" font-weight="bold">U × S</text><text x="92" y="48" text-anchor="middle" font-size="11" font-weight="bold">Z ↓ +</text><text x="125" y="38" text-anchor="middle" font-weight="bold">::</text><rect x="132" y="8" width="52" height="50" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="158" y="38" text-anchor="middle" font-weight="bold" font-size="16" fill="#2563eb">?</text><rect x="190" y="8" width="52" height="50" fill="none" stroke="#1e293b" stroke-width="1.6"/><text x="216" y="28" text-anchor="middle" font-size="11" font-weight="bold">△ □ ▲</text><text x="216" y="48" text-anchor="middle" font-size="11" font-weight="bold">⊙ ○ ●</text></svg>`,
+  q86: `<svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="45" cy="45" r="3" fill="#1e293b"/><line x1="45" y1="9" x2="45" y2="14" stroke="#1e293b" stroke-width="2"/><line x1="81" y1="45" x2="76" y2="45" stroke="#1e293b" stroke-width="2"/><line x1="45" y1="81" x2="45" y2="76" stroke="#1e293b" stroke-width="2"/><line x1="9" y1="45" x2="14" y2="45" stroke="#1e293b" stroke-width="2"/><line x1="45" y1="45" x2="65" y2="25" stroke="#1e293b" stroke-width="2.2"/><line x1="45" y1="45" x2="35" y2="70" stroke="#1e293b" stroke-width="2.2"/></svg>`,
+  q87: `<svg width="80" height="80" viewBox="0 0 80 80"><line x1="40" y1="12" x2="40" y2="68" stroke="#1e293b" stroke-width="2.5"/><line x1="40" y1="12" x2="64" y2="36" stroke="#1e293b" stroke-width="2.5"/><line x1="64" y1="36" x2="40" y2="68" stroke="#1e293b" stroke-width="2.5"/><line x1="16" y1="36" x2="40" y2="68" stroke="#1e293b" stroke-width="2.5"/></svg>`
+};
+
+// ============================================================================
+// COMPLETE 180-QUESTION BILINGUAL BANK (TNJ FT-3 01-12-2026)
+// ans: 0-based index of the correct option in the original order
+// ============================================================================
+const QUESTION_BANK = [
+  // --- MAT (1 to 90) ---
+  { id: 1, sec: 'MAT', dir_en: 'Choose the word/numeral which is least like the others.', dir_ta: 'கொடுக்கப்பட்டுள்ள வார்த்தைகளில்/எண்களில் தொடர்பற்றதைத் தேர்ந்தெடுக்கவும்.', q_en: 'Choose the odd one out:', q_ta: 'தொடர்பற்ற வார்த்தையைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Pushing', 'Driving', 'Cycling', 'Walking'], opts_ta: ['தள்ளுதல் (Pushing)', 'வாகனம் ஓட்டுதல் (Driving)', 'சைக்கிள் ஓட்டுதல் (Cycling)', 'நடத்தல் (Walking)'], ans: 0 },
+  { id: 2, sec: 'MAT', dir_en: 'Choose the word/numeral which is least like the others.', dir_ta: 'கொடுக்கப்பட்டுள்ள வார்த்தைகளில்/எண்களில் தொடர்பற்றதைத் தேர்ந்தெடுக்கவும்.', q_en: 'Choose the odd numeral out:', q_ta: 'தொடர்பற்ற எண்ணைத் தேர்ந்தெடுக்கவும்:', opts_en: ['4205', '5306', '4236', '2168'], opts_ta: ['4205', '5306', '4236', '2168'], ans: 2 },
+  { id: 3, sec: 'MAT', dir_en: 'Select the missing pair/term having the same relationship.', dir_ta: ':: க்கு முன் உள்ள இரு வார்த்தைகளுக்கு இடையேயான தொடர்பைப் போலவே அமையும் இணையைத் தேர்ந்தெடுக்கவும்.', q_en: 'Bird : Wings :: ? : ?', q_ta: 'பறவை : இறக்கைகள் :: ? : ?', opts_en: ['Car : Wheels', 'Lion : Forest', 'Pen : Paper', 'Whale : Water'], opts_ta: ['கார் : சக்கரங்கள்', 'சிங்கம் : காடு', 'பேனா : காகிதம்', 'திமிங்கலம் : நீர்'], ans: 0 },
+  { id: 4, sec: 'MAT', q_en: 'Driver : Bus :: ? : ?', q_ta: 'ஓட்டுநர் : பேருந்து :: ? : ?', opts_en: ['Class : Student', 'Soldier : War', 'Operator : Machine', 'Machine : Operator'], opts_ta: ['வகுப்பு : மாணவர்', 'ராணுவ வீரர் : போர்', 'இயக்குபவர் : இயந்திரம்', 'இயந்திரம் : இயக்குபவர்'], ans: 2 },
+  { id: 5, sec: 'MAT', q_en: '14 : 197 :: ? : 626', q_ta: '14 : 197 :: ? : 626', opts_en: ['26', '25', '18', '24'], opts_ta: ['26', '25', '18', '24'], ans: 1 },
+  { id: 6, sec: 'MAT', q_en: '12M : U20 :: ? : P15', q_ta: '12M : U20 :: ? : P15', opts_en: ['H7', '7H', '9H', 'H9'], opts_ta: ['H7', '7H', '9H', 'H9'], ans: 1 },
+  { id: 7, sec: 'MAT', dir_en: 'Choose the next number/term of the series.', dir_ta: 'பின்வரும் தொடர்களில் அடுத்த எண் / எழுத்தைத் தேர்ந்தெடுக்கவும்.', q_en: '1, 1, 5, 8, 6, 9, 11, 17, 17, ?', q_ta: '1, 1, 5, 8, 6, 9, 11, 17, 17, ?', opts_en: ['26', '25', '28', '20'], opts_ta: ['26', '25', '28', '20'], ans: 0 },
+  { id: 8, sec: 'MAT', q_en: '1, 16, 9, 5, 14, 8, 9, 12, 7, 13, 10, 6, ?, 8, 5', q_ta: '1, 16, 9, 5, 14, 8, 9, 12, 7, 13, 10, 6, ?, 8, 5', opts_en: ['4', '5', '17', '11'], opts_ta: ['4', '5', '17', '11'], ans: 2 },
+  { id: 9, sec: 'MAT', q_en: '12, 9, 5, 0, ?', q_ta: '12, 9, 5, 0, ?', opts_en: ['-5', '-4', '-6', '-8'], opts_ta: ['-5', '-4', '-6', '-8'], ans: 2 },
+  { id: 10, sec: 'MAT', q_en: 'A, B, C, E, H, M, ?', q_ta: 'A, B, C, E, H, M, ?', opts_en: ['S', 'R', 'U', 'V'], opts_ta: ['S', 'R', 'U', 'V'], ans: 2 },
+  { id: 11, sec: 'MAT', q_en: 'BAT, DCV, FEX, ?', q_ta: 'BAT, DCV, FEX, ?', opts_en: ['HGI', 'HGZ', 'HIJ', 'HGY'], opts_ta: ['HGI', 'HGZ', 'HIJ', 'HGY'], ans: 1 },
+  { id: 12, sec: 'MAT', q_en: 'C4X, F9U, I16R, ?', q_ta: 'C4X, F9U, I16R, ?', opts_en: ['K25P', 'L25P', 'L25O', 'L27P'], opts_ta: ['K25P', 'L25P', 'L25O', 'L27P'], ans: 2 },
+  { id: 13, sec: 'MAT', q_en: 'AB 2, EF 30, IJ 90, OP 240, ?', q_ta: 'AB 2, EF 30, IJ 90, OP 240, ?', opts_en: ['TU 720', 'UV 480', 'VW 368', 'UV 462'], opts_ta: ['TU 720', 'UV 480', 'VW 368', 'UV 462'], ans: 3 },
+  { id: 14, sec: 'MAT', dir_en: 'Choose the incorrect term in the series.', dir_ta: 'கீழ்க்காணும் தொடரில் உள்ள தவறான உறுப்பைத் தேர்ந்தெடுக்கவும்.', q_en: '1, 3, 7, 15, 31, 62, 127', q_ta: '1, 3, 7, 15, 31, 62, 127', opts_en: ['15', '31', '127', '62'], opts_ta: ['15', '31', '127', '62'], ans: 3 },
+  { id: 15, sec: 'MAT', q_en: 'YE, WF, UH, SK, PO, OT', q_ta: 'YE, WF, UH, SK, PO, OT', opts_en: ['WF', 'SK', 'PO', 'OT'], opts_ta: ['WF', 'SK', 'PO', 'OT'], ans: 2 },
+  { id: 16, sec: 'MAT', q_en: 'If ABCD = 98, ZYXW = 10 and TRY = 18 then ABC is:', q_ta: 'ABCD = 98, ZYXW = 10 மற்றும் TRY = 18 எனில் ABC என்பது:', opts_en: ['75', '74', '73', '72'], opts_ta: ['75', '74', '73', '72'], ans: 0 },
+  { id: 17, sec: 'MAT', q_en: "If 'tea sea pea' means 'Drink fruit juice', 'sea kea lea' means 'Juice is sweet' and 'pea rea mea' means 'He is intelligent', then 'sweet' means:", q_ta: "'tea sea pea' என்பது 'Drink fruit juice', 'sea kea lea' என்பது 'Juice is sweet' மற்றும் 'pea rea mea' என்பது 'He is intelligent' எனில் 'sweet' என்பது:", opts_en: ['rea', 'kea', 'pea', 'sea'], opts_ta: ['rea', 'kea', 'pea', 'sea'], ans: 1 },
+  { id: 18, sec: 'MAT', q_en: 'In a certain code if HOUSE is written as HPWVI, then ROOMS is written as:', q_ta: 'குறிப்பிட்ட குறியீட்டு மொழியில் HOUSE என்பதை HPWVI என எழுதினால், ROOMS என்பது எவ்வாறு எழுதப்படும்?', opts_en: ['RPQPW', 'RPPQW', 'RQPPW', 'RQPWP'], opts_ta: ['RPQPW', 'RPPQW', 'RQPPW', 'RQPWP'], ans: 0 },
+  { id: 19, sec: 'MAT', q_en: 'If P = 6, J = 4, L = 8, M = 24 then M × L ÷ P + J = ?', q_ta: 'P = 6, J = 4, L = 8, M = 24 எனில் M × L ÷ P + J = ?', opts_en: ['8', '36', '16', '18'], opts_ta: ['8', '36', '16', '18'], ans: 1 },
+  { id: 20, sec: 'MAT', q_en: 'If 2AB + AB1 = B18, then A = ___, B = ___', q_ta: '2AB + AB1 = B18 எனில் A = ___, B = ___', opts_en: ['4, 7', '7, 4', '6, 7', '7, 6'], opts_ta: ['4, 7', '7, 4', '6, 7', '7, 6'], ans: 0 },
+  { id: 21, sec: 'MAT', q_en: 'If South-East becomes North-East, North-East becomes North-West then North-West becomes:', q_ta: 'தென்கிழக்கு என்பது வடகிழக்காகவும், வடகிழக்கு என்பது வடமேற்காகவும் மாறினால், வடமேற்கு என்பது:', opts_en: ['NE', 'SW', 'SE', 'NW'], opts_ta: ['வடகிழக்கு (NE)', 'தென்மேற்கு (SW)', 'தென்கிழக்கு (SE)', 'வடமேற்கு (NW)'], ans: 1 },
+  { id: 22, sec: 'MAT', q_en: 'One morning after Sunrise, Vani was standing facing a pole. If the shadow of the pole fell exactly to her right, which direction was she facing?', q_ta: 'சூரிய உதயத்திற்குப் பின் ஒரு காலை வேளையில் வாணி ஒரு கம்பத்தினை நோக்கி நின்று கொண்டிருக்கிறாள். கம்பத்தின் நிழல் சரியாக அவளுடைய வலது பக்கத்தில் விழுகிறது எனில் அவள் நோக்கும் திசை:', opts_en: ['North', 'South', 'East', 'West'], opts_ta: ['வடக்கு', 'தெற்கு', 'கிழக்கு', 'மேற்கு'], ans: 1 },
+  { id: 23, sec: 'MAT', svg: 'q23', q_en: 'The number of parallelograms in the given figure is:', q_ta: 'கீழே கொடுக்கப்பட்டுள்ள படத்தில் உள்ள இணைகரங்களின் எண்ணிக்கை:', opts_en: ['12', '20', '29', '30'], opts_ta: ['12', '20', '29', '30'], ans: 3 },
+  { id: 24, sec: 'MAT', svg: 'q24', q_en: 'The minimum number of straight lines required to make the given figure is:', q_ta: 'கீழே கொடுக்கப்பட்ட படத்தை அமைக்க தேவைப்படும் குறைந்தபட்ச நேர்கோடுகளின் எண்ணிக்கை:', opts_en: ['15', '13', '12', '14'], opts_ta: ['15', '13', '12', '14'], ans: 2 },
+  { id: 25, sec: 'MAT', svg: 'q25', q_en: "Choose the number suitable for the place indicated by '?':", q_ta: "'?' குறியிடப்பட்டுள்ள இடத்தில் வரும் எண்ணைக் கண்டுபிடிக்கவும்:", opts_en: ['-46', '0', '-32', '26'], opts_ta: ['-46', '0', '-32', '26'], ans: 0 },
+  { id: 26, sec: 'MAT', svg: 'q26', q_en: "Choose the letter suitable for the place indicated by '?':", q_ta: "'?' குறியிடப்பட்டுள்ள இடத்தில் வரும் எழுத்தைக் கண்டுபிடிக்கவும்:", opts_en: ['L', 'K', 'M', 'N'], opts_ta: ['L', 'K', 'M', 'N'], ans: 0 },
+  { id: 27, sec: 'MAT', svg: 'q27', q_en: "Choose the number suitable for the place indicated by '?':", q_ta: "'?' குறியிடப்பட்டுள்ள இடத்தில் வரும் எண்ணைக் கண்டுபிடிக்கவும்:", opts_en: ['36', '11', '49', '39'], opts_ta: ['36', '11', '49', '39'], ans: 3 },
+  { id: 28, sec: 'MAT', q_en: 'Arrange the following words in a meaningful sequence:\n(A) Consulting  (B) Illness  (C) Doctor  (D) Treatment  (E) Recovery', q_ta: 'பின்வரும் வார்த்தைகளை அர்த்தமுள்ள தொடராக மாற்றுக:\n(A) ஆலோசனை (Consulting)  (B) நோய் (Illness)  (C) மருத்துவர் (Doctor)  (D) சிகிச்சை (Treatment)  (E) குணமடைதல் (Recovery)', opts_en: ['(B), (C), (A), (D), (E)', '(C), (B), (A), (D), (E)', '(B), (C), (E), (D), (A)', '(A), (C), (D), (B), (E)'], opts_ta: ['(B), (C), (A), (D), (E)', '(C), (B), (A), (D), (E)', '(B), (C), (E), (D), (A)', '(A), (C), (D), (B), (E)'], ans: 0 },
+  { id: 29, sec: 'MAT', q_en: 'Choose the correct alphabetical order of the given words:\n(A) General   (B) Gentle   (C) Gesture   (D) Genuine', q_ta: 'கொடுக்கப்பட்டுள்ள ஆங்கில வார்த்தைகளின் சரியான அகர வரிசையைத் தேர்ந்தெடுக்கவும்:\n(A) General   (B) Gentle   (C) Gesture   (D) Genuine', opts_en: ['(A), (B), (C), (D)', '(A), (B), (D), (C)', '(B), (A), (C), (D)', '(D), (A), (C), (B)'], opts_ta: ['(A), (B), (C), (D)', '(A), (B), (D), (C)', '(B), (A), (C), (D)', '(D), (A), (C), (B)'], ans: 1 },
+  { id: 30, sec: 'MAT', q_en: 'If the letters of the word ARTICULATES can be used as many times as one wants, which word CANNOT be formed?', q_ta: 'ARTICULATES எனும் வார்த்தையில் உள்ள எழுத்துக்களை எத்தனை முறை வேண்டுமானாலும் பயன்படுத்தி உருவாக்க இயலாத வார்த்தை எது?', opts_en: ['ARTICLE', 'LATER', 'ELECTRIC', 'COURTS'], opts_ta: ['ARTICLE', 'LATER', 'ELECTRIC', 'COURTS'], ans: 3 },
+  { id: 31, sec: 'MAT', dir_en: 'A is three times as old as B. C is twice as old as A was four years ago. In four years time, A will be 31.', dir_ta: 'A என்பவரின் வயது B-யைப் போன்று மூன்று மடங்கு. நான்கு வருடங்களுக்கு முன்பு C என்பவரின் வயது A-ன் வயதைப் போன்று இருமடங்கு. நான்கு வருடங்களில் A-ன் வயது 31 ஆகும்.', q_en: 'The present age of B is:', q_ta: 'B-ன் தற்போதைய வயது:', opts_en: ['9', '18', '6', '12'], opts_ta: ['9', '18', '6', '12'], ans: 0 },
+  { id: 32, sec: 'MAT', q_en: 'The present age of C is:', q_ta: 'C-ன் தற்போதைய வயது:', opts_en: ['9', '18', '50', '5'], opts_ta: ['9', '18', '50', '5'], ans: 2 },
+  { id: 33, sec: 'MAT', q_en: 'A student got twice as many sums wrong as he got right. If he attempted 54 sums in all, the number of sums he did correctly is:', q_ta: 'ஒரு மாணவர் தேர்வில் சரியாகச் செய்த கணக்குகளைப் போன்று இரண்டு மடங்கு கணக்குகளைத் தவறாகச் செய்கிறார். மொத்தத்தில் 54 கணக்குகளை முயற்சி செய்தார் எனில் சரியாகச் செய்த கணக்குகளின் எண்ணிக்கை:', opts_en: ['16', '32', '36', '18'], opts_ta: ['16', '32', '36', '18'], ans: 3 },
+  { id: 34, sec: 'MAT', q_en: 'A man says, "If you reverse my age, the figures represent my wife\'s age. She is junior to me and the difference between our ages is one-eleventh of the sum of our ages." The age of the man is:', q_ta: 'ஒரு நபர் "என்னுடைய வயதைத் திருப்பிப் போட்டால் வரும் வயது என் மனைவியின் வயது ஆகும். அவர் என்னை விட இளையவர். எங்கள் வயதுகளின் வித்தியாசம் வயதுகளின் கூடுதலில் 1/11 பங்காகும்" என்கிறார் எனில் அந்த நபரின் வயது:', opts_en: ['45', '54', '46', '56'], opts_ta: ['45', '54', '46', '56'], ans: 1 },
+  { id: 35, sec: 'MAT', q_en: 'If + means −, − means ×, × means ÷ and ÷ means + then 18 × 3 − 6 + 6 ÷ 5 = ?', q_ta: '+ என்பது − ஐயும், − என்பது × ஐயும், × என்பது ÷ ஐயும், ÷ என்பது + ஐயும் குறிக்கும் எனில் 18 × 3 − 6 + 6 ÷ 5 = ?', opts_en: ['35', '31', '28', '29'], opts_ta: ['35', '31', '28', '29'], ans: 0 },
+  { id: 36, sec: 'MAT', q_en: 'If interchanges are made in signs (− and ×) and numbers (3 and 6), which equation is correct?', q_ta: 'குறிகள் (− மற்றும் ×) மற்றும் எண்கள் (3 மற்றும் 6) ஆகியவற்றை மாற்றியமைக்கும் பட்சத்தில் கீழ்க்கண்டவற்றில் எது சரியானது?', opts_en: ['6 − 3 × 2 = 9', '6 × 3 − 4 = 15', '3 − 6 × 8 = 10', '3 × 6 − 4 = 33'], opts_ta: ['6 − 3 × 2 = 9', '6 × 3 − 4 = 15', '3 − 6 × 8 = 10', '3 × 6 − 4 = 33'], ans: 2 },
+  { id: 37, sec: 'MAT', q_en: 'The unit digit of 56⁷⁵ is:', q_ta: '56⁷⁵ -ன் ஒன்றாம் இலக்க எண்:', opts_en: ['6', '4', '5', '0'], opts_ta: ['6', '4', '5', '0'], ans: 0 },
+  { id: 38, sec: 'MAT', q_en: 'The number of 7s in the series 7 8 9 7 6 5 7 9 7 6 5 4 9 7 5 which are preceded by 9 and also followed by 6 is:', q_ta: '7 8 9 7 6 5 7 9 7 6 5 4 9 7 5 என்ற தொடரில் 9-ஐ முன்னதாகவும், 6-ஐ பின்னதாகவும் கொண்டுள்ள 7-களின் எண்ணிக்கை:', opts_en: ['2', '3', '5', '4'], opts_ta: ['2', '3', '5', '4'], ans: 0 },
+  { id: 39, sec: 'MAT', q_en: 'Four bells toll in a tower at intervals of 5, 7, 3 and 12 seconds respectively. If all of them toll at 5 a.m., the next time they will toll together is:', q_ta: 'ஒரு கோபுரத்தில் உள்ள நான்கு மணிகள் முறையே 5, 7, 3 மற்றும் 12 வினாடிகள் இடைவெளியில் அடிக்கின்றன. அனைத்தும் காலை 5.00 மணிக்கு ஒன்றாக அடித்தன எனில் மீண்டும் எப்போது ஒன்றாக அடிக்கும்?', opts_en: ['5.10 a.m.', '5.15 a.m.', '5.07 a.m.', '5.08 a.m.'], opts_ta: ['5.10 a.m.', '5.15 a.m.', '5.07 a.m.', '5.08 a.m.'], ans: 2 },
+  { id: 40, sec: 'MAT', q_en: 'In a row of 8 houses, how many common walls are there?', q_ta: 'ஒரே வரிசையில் உள்ள 8 வீடுகளில் எத்தனை பொதுச் சுவர்கள் இருக்கும்?', opts_en: ['8', '9', '6', '7'], opts_ta: ['8', '9', '6', '7'], ans: 3 },
+  { id: 41, sec: 'MAT', svg: 'vennLegend', dir_en: 'Select the Venn diagram (1), (2), (3) or (4) representing the relationship.', dir_ta: 'மூன்று பொருள்களுக்கு இடையேயான தொடர்பை விளக்கும் சரியான வெண்படத்தைத் தேர்ந்தெடுக்கவும்.', q_en: 'Table, Cot, Furniture', q_ta: 'மேசை (Table), கட்டில் (Cot), மரச்சாமான்கள் (Furniture)', opts_en: ['Diagram (1)', 'Diagram (2)', 'Diagram (3)', 'Diagram (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 42, sec: 'MAT', svg: 'vennLegend', q_en: 'Gold, Silver, Jewellery', q_ta: 'தங்கம் (Gold), வெள்ளி (Silver), நகைகள் (Jewellery)', opts_en: ['Diagram (1)', 'Diagram (2)', 'Diagram (3)', 'Diagram (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 2 },
+  { id: 43, sec: 'MAT', svg: 'vennLegend', q_en: 'Tree, Branch, Leaf', q_ta: 'மரம் (Tree), கிளை (Branch), இலை (Leaf)', opts_en: ['Diagram (1)', 'Diagram (2)', 'Diagram (3)', 'Diagram (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 1 },
+  { id: 44, sec: 'MAT', svg: 'vennLegend', q_en: 'Building, Brick, Bridge', q_ta: 'கட்டிடம் (Building), செங்கல் (Brick), பாலம் (Bridge)', opts_en: ['Diagram (1)', 'Diagram (2)', 'Diagram (3)', 'Diagram (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 2 },
+  { id: 45, sec: 'MAT', svg: 'vennLegend', q_en: 'Goat, Mammal, Peacock', q_ta: 'ஆடு (Goat), பாலூட்டி (Mammal), மயில் (Peacock)', opts_en: ['Diagram (1)', 'Diagram (2)', 'Diagram (3)', 'Diagram (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 3 },
+  { id: 46, sec: 'MAT', svg: 'q46_50', dir_en: 'Rectangle = Business, Triangle = Sports, Circle = Educated.', dir_ta: 'செவ்வகம் = வணிகம், முக்கோணம் = விளையாட்டு, வட்டம் = படித்தவர்கள்.', q_en: 'The code B indicates:', q_ta: 'B என்ற குறியீடு குறிப்பது:', opts_en: ['People in business and sports', 'Educated and sports persons', 'Educated and business people', 'Non-business and sports persons'], opts_ta: ['வணிகம் செய்பவர்கள் மற்றும் விளையாட்டு வீரர்கள்', 'படித்த விளையாட்டு வீரர்கள்', 'படித்த வணிகம் செய்பவர்கள்', 'வணிகம் செய்யாத விளையாட்டு வீரர்கள்'], ans: 2 },
+  { id: 47, sec: 'MAT', svg: 'q46_50', q_en: 'The codes for the people in sports but not in business are:', q_ta: 'விளையாட்டில் ஈடுபடும் மற்றும் வணிகத்தில் ஈடுபடாதவர்களைக் குறிக்கும் குறியீடு:', opts_en: ['C and D', 'C and E', 'D and E', 'C, D and E'], opts_ta: ['C மற்றும் D', 'C மற்றும் E', 'D மற்றும் E', 'C, D மற்றும் E'], ans: 2 },
+  { id: 48, sec: 'MAT', svg: 'q46_50', q_en: 'The code for the people in sports but neither in business nor educated is:', q_ta: 'விளையாட்டில் ஈடுபட்டு வணிகத்தில் ஈடுபடாத படிக்காதவர்களைக் குறிப்பிடுவது:', opts_en: ['B', 'C', 'D', 'E'], opts_ta: ['B', 'C', 'D', 'E'], ans: 3 },
+  { id: 49, sec: 'MAT', svg: 'q46_50', q_en: 'The code for the educated people who are in business as well as in sports is:', q_ta: 'வணிகம் மற்றும் விளையாட்டில் ஈடுபடும் படித்தவர்களைக் குறிப்பிடுவது:', opts_en: ['D', 'C', 'B', 'E'], opts_ta: ['D', 'C', 'B', 'E'], ans: 1 },
+  { id: 50, sec: 'MAT', svg: 'q46_50', q_en: 'The code for the business people who are neither in sports nor educated is:', q_ta: 'படிக்காமலும் விளையாட்டில் ஈடுபடாமலும் உள்ள வணிகர்கள்:', opts_en: ['A', 'B', 'C', 'D'], opts_ta: ['A', 'B', 'C', 'D'], ans: 0 },
+  { id: 51, sec: 'MAT', dir_en: 'Six persons A, B, C, D, E and F sit in a circle facing the centre. B is between F and C. A is between E and D. F is to the left of D.', dir_ta: 'A, B, C, D, E, F ஆகிய ஆறு பேர் வட்டமாக மையத்தை நோக்கி அமர்ந்துள்ளனர். B என்பவர் F-க்கும் C-க்கும் நடுவில் உள்ளார். A என்பவர் E-க்கும் D-க்கும் இடையில் உள்ளார். F என்பவர் D-க்கு இடப்புறம் உள்ளார்.', q_en: 'Who is between A and F?', q_ta: 'A-க்கும் F-க்கும் இடையில் உள்ளவர் யார்?', opts_en: ['A', 'D', 'B', 'C'], opts_ta: ['A', 'D', 'B', 'C'], ans: 1 },
+  { id: 52, sec: 'MAT', q_en: 'Who is to the right of E?', q_ta: 'E-க்கு வலப்புறம் உள்ளவர் யார்?', opts_en: ['A', 'D', 'B', 'C'], opts_ta: ['A', 'D', 'B', 'C'], ans: 3 },
+  { id: 53, sec: 'MAT', q_en: 'Who is to the left of F?', q_ta: 'F-க்கு இடப்புறம் உள்ளவர் யார்?', opts_en: ['A', 'D', 'B', 'E'], opts_ta: ['A', 'D', 'B', 'E'], ans: 2 },
+  { id: 54, sec: 'MAT', q_en: 'Who is directly opposite to E?', q_ta: 'E-க்கு நேர் எதிராக இருப்பவர் யார்?', opts_en: ['D', 'F', 'B', 'C'], opts_ta: ['D', 'F', 'B', 'C'], ans: 1 },
+  { id: 55, sec: 'MAT', svg: 'q55', q_en: 'Two positions of a die are given below. The number opposite to 4 is:', q_ta: 'ஒரு பகடையின் இரண்டு நிலைகள் தரப்பட்டுள்ளன. 4-க்கு நேர் எதிராக உள்ள எண்:', opts_en: ['5', '3', '2', '1'], opts_ta: ['5', '3', '2', '1'], ans: 3 },
+  { id: 56, sec: 'MAT', dir_en: 'Kumar, Mani, Raja, Sathis and Sakthi each start with 9 cards. Kumar gives 2 to Sathis. Sathis gives 4 to Raja. Raja gives 2 to Mani. Sakthi gives 3 to Kumar.', dir_ta: 'குமார், மணி, ராஜா, சதீஷ், சக்தி ஆகிய ஐவரும் தலா 9 சீட்டுகள் வைத்துள்ளனர். குமார் 2 சீட்டுகளை சதீஷுக்கும், சதீஷ் 4 சீட்டுகளை ராஜாவுக்கும், ராஜா 2 சீட்டுகளை மணிக்கும், சக்தி 3 சீட்டுகளை குமாருக்கும் கொடுக்கின்றனர்.', q_en: 'How many cards does Kumar have?', q_ta: 'குமார் வைத்திருக்கும் சீட்டுகளின் எண்ணிக்கை எத்தனை?', opts_en: ['10', '9', '11', '12'], opts_ta: ['10', '9', '11', '12'], ans: 0 },
+  { id: 57, sec: 'MAT', q_en: 'How many cards does Mani have?', q_ta: 'மணி வைத்திருக்கும் சீட்டுகளின் எண்ணிக்கை எத்தனை?', opts_en: ['10', '11', '15', '7'], opts_ta: ['10', '11', '15', '7'], ans: 1 },
+  { id: 58, sec: 'MAT', q_en: 'How many cards does Raja have?', q_ta: 'ராஜா வைத்திருக்கும் சீட்டுகளின் எண்ணிக்கை எத்தனை?', opts_en: ['19', '20', '9', '11'], opts_ta: ['19', '20', '9', '11'], ans: 3 },
+  { id: 59, sec: 'MAT', q_en: 'If TAMIL is 55, then ENGLISH = ?', q_ta: 'TAMIL = 55 எனில் ENGLISH = ?', opts_en: ['75', '74', '70', '80'], opts_ta: ['75', '74', '70', '80'], ans: 1 },
+  { id: 60, sec: 'MAT', q_en: 'If "WISH YOU A HAPPY JOURNEY" is coded as "YKUJ AQW C JCRRA LQWTPGA", then the code of the third letter of the second word of "SHOOT HIM" is:', q_ta: '"WISH YOU A HAPPY JOURNEY" என்பதை "YKUJ AQW C JCRRA LQWTPGA" எனக் குறிப்பிட்டால் "SHOOT HIM" என்பதில் இரண்டாம் வார்த்தையின் மூன்றாம் எழுத்தின் குறியீடு:', opts_en: ['J', 'N', 'O', 'P'], opts_ta: ['J', 'N', 'O', 'P'], ans: 2 },
+  { id: 61, sec: 'MAT', q_en: 'Choose the word that is within the word: WORLD', q_ta: 'WORLD என்ற வார்த்தைக்குள் அமைந்த வார்த்தையைத் தேர்ந்தெடுக்கவும்:', opts_en: ['DOG', 'LED', 'OWL', 'ROLE'], opts_ta: ['DOG', 'LED', 'OWL', 'ROLE'], ans: 2 },
+  { id: 62, sec: 'MAT', q_en: 'Find the missing number in the matrix:\n25   11   6\n35   29   8\n46   35   ?', q_ta: 'கொடுக்கப்பட்ட எண் அணியில் விடுபட்ட எண்ணைத் தேர்ந்தெடுக்கவும்:\n25   11   6\n35   29   8\n46   35   ?', opts_en: ['9', '10', '13', '19'], opts_ta: ['9', '10', '13', '19'], ans: 3 },
+  { id: 63, sec: 'MAT', q_en: 'Find the wrong number in the series: 2, 2, 3, 4, 4, 6, 5, 7', q_ta: 'கொடுக்கப்பட்டுள்ள எண் தொடரில் தவறாக இடம் பெற்றுள்ள எண்ணைத் தேர்ந்தெடுக்கவும்: 2, 2, 3, 4, 4, 6, 5, 7', opts_en: ['4', '3', '7', '6'], opts_ta: ['4', '3', '7', '6'], ans: 2 },
+  { id: 64, sec: 'MAT', q_en: 'Pointing to a boy Mahesh said, "He is the son of my mother\'s maternal uncle". How is the boy related to Mahesh?', q_ta: 'ஒரு நபரைப் பார்த்து மகேஷ் "அவன் என்னுடைய தாயின் தாய்மாமனின் மகன்" எனக் கூறினான் எனில் மகேஷுக்கு அவர் என்ன உறவு?', opts_en: ['Brother', 'Uncle', 'Cousin', 'Maternal Uncle'], opts_ta: ['சகோதரன்', 'சித்தப்பா / பெரியப்பா', 'உடன்பிறவா சகோதரன் (Cousin)', 'தாய்மாமன்'], ans: 2 },
+  { id: 65, sec: 'MAT', q_en: 'M is the brother of N. B is the brother of N. M is the brother of D. Which statement is definitely true?', q_ta: 'M என்பவர் N-ன் சகோதரர். B என்பவர் N-ன் சகோதரர். M என்பவர் D-ன் சகோதரர் எனில் கீழ்க்கண்டவற்றில் உறுதியாக அமையும் உறவு எது?', opts_en: ['N is the brother of B', 'N is the brother of D', 'M is the brother of B', 'D is the brother of M'], opts_ta: ['N என்பவர் B-ன் சகோதரர்', 'N என்பவர் D-ன் சகோதரர்', 'M என்பவர் B-ன் சகோதரர்', 'D என்பவர் M-ன் சகோதரர்'], ans: 2 },
+  { id: 66, sec: 'MAT', q_en: "At 4 o'clock, what angle is formed between the hour hand and minute hand of a watch?", q_ta: '4.00 மணி அளவில் மணி முள் மற்றும் நிமிட முட்களுக்கு இடையே அமையும் கோணம்:', opts_en: ['105°', '135°', '120°', '95°'], opts_ta: ['105°', '135°', '120°', '95°'], ans: 2 },
+  { id: 67, sec: 'MAT', dir_en: 'A & B play Football and Hockey. C & D play Badminton and Cricket. B & C play Cricket and Football. A & D play Hockey and Badminton.', dir_ta: 'A, B கால்பந்து & ஹாக்கி; C, D இறகுபந்து & கிரிக்கெட்; B, C கிரிக்கெட் & கால்பந்து; A, D ஹாக்கி & இறகுபந்து விளையாடுகின்றனர்.', q_en: 'Who plays Badminton, Football and Hockey?', q_ta: 'இறகுபந்து, கால்பந்து மற்றும் ஹாக்கி விளையாடுபவர் யார்?', opts_en: ['A', 'B', 'C', 'D'], opts_ta: ['A', 'B', 'C', 'D'], ans: 0 },
+  { id: 68, sec: 'MAT', q_en: 'Who plays Badminton, Football and Cricket?', q_ta: 'இறகுபந்து, கால்பந்து மற்றும் கிரிக்கெட் விளையாடுபவர் யார்?', opts_en: ['A', 'B', 'C', 'D'], opts_ta: ['A', 'B', 'C', 'D'], ans: 2 },
+  { id: 69, sec: 'MAT', q_en: 'Who does NOT play Cricket?', q_ta: 'கிரிக்கெட் (மட்டைப்பந்து) விளையாடாதவர் யார்?', opts_en: ['A', 'B', 'C', 'D'], opts_ta: ['A', 'B', 'C', 'D'], ans: 0 },
+  { id: 70, sec: 'MAT', svg: 'q70', q_en: 'A sheet of paper is folded to form a cube. The face opposite to letter E is:', q_ta: 'கீழ்க்காணும் படம் கனசதுரமாக மடிக்கப்பட்டால் E-க்கு எதிரான பக்கத்தில் உள்ள எழுத்து:', opts_en: ['D', 'B', 'C', 'F'], opts_ta: ['D', 'B', 'C', 'F'], ans: 2 },
+  { id: 71, sec: 'MAT', svg: 'q71', q_en: 'When the given net is folded into a cube, which boxes can be formed?', q_ta: 'கீழ்க்கண்ட படத்தை மடித்து ஒரு கனசதுரமாக மாற்றும்போது உருவாகக்கூடிய கனசதுரங்கள் எவை?', opts_en: ['B and C', 'C only', 'A, C and D', 'A and D'], opts_ta: ['B மற்றும் C', 'C மட்டும்', 'A, C மற்றும் D', 'A மற்றும் D'], ans: 2 },
+  { id: 72, sec: 'MAT', svg: 'q72', dir_en: 'Find the figure which is not matching with others.', dir_ta: 'கொடுக்கப்பட்டுள்ள படங்களில் வேறுபட்ட படத்தைத் தேர்ந்தெடுக்கவும்.', q_en: 'Odd figure out (Triangle, Square, Circle, Rhombus):', q_ta: 'வேறுபட்ட படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3) - Circle', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3) - வட்டம்', 'படம் (4)'], ans: 2 },
+  { id: 73, sec: 'MAT', svg: 'q73', q_en: 'Find the odd symbol group out:', q_ta: 'வேறுபட்ட குறியீட்டுப் படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3) (+ × ÷)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3) (+ × ÷)', 'படம் (4)'], ans: 2 },
+  { id: 74, sec: 'MAT', svg: 'q74', q_en: 'Find the odd divided shape out:', q_ta: 'வேறுபட்ட படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4) - Unequal Triangle Cut'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 3 },
+  { id: 75, sec: 'MAT', svg: 'q75', q_en: 'Find the odd number block out (64, 27, 125, 225):', q_ta: 'வேறுபட்ட எண்ணைத் தேர்ந்தெடுக்கவும் (64, 27, 125, 225):', opts_en: ['64', '27', '125', '225'], opts_ta: ['64', '27', '125', '225'], ans: 3 },
+  { id: 76, sec: 'MAT', svg: 'q76', dir_en: 'Identify the next figure in the pattern.', dir_ta: 'முதல் மூன்று படங்களின் தொடர்பின் அடிப்படையில் அடுத்து வரும் படத்தைத் தேர்ந்தெடுக்கவும்.', q_en: 'Next figure in the inner-outer shape progression:', q_ta: 'அடுத்து வரும் வடிவம் எது?', opts_en: ['Triangle with inner circle', 'Triangle with inner square', 'Square with inner rectangle', 'Circle with inner circle'], opts_ta: ['முக்கோணத்துள் வட்டம் (1)', 'முக்கோணத்துள் சதுரம் (2)', 'சதுரத்துள் செவ்வகம் (3)', 'வட்டத்துள் வட்டம் (4)'], ans: 0 },
+  { id: 77, sec: 'MAT', svg: 'q77', q_en: 'Next figure in the rotating symbol grid:', q_ta: 'சுழலும் குறியீட்டுக் கட்டத்தில் அடுத்து வரும் படம்:', opts_en: ['Grid with (-, ÷ / +, ×)', 'Diagonal cross grid (÷, × / +, -)', 'Grid with (÷, × / +, -)', 'Diagonal cross grid'], opts_en: ['கட்டம் (1)', 'கட்டம் (2)', 'கட்டம் (3) (÷, × / +, -)', 'கட்டம் (4)'], ans: 2 },
+  { id: 78, sec: 'MAT', svg: 'q78', q_en: 'Continue the sequence: A, Π, V, ?', q_ta: 'தொடரை நிரப்புக: A, Π, V, ?', opts_en: ['U', 'コ (Right-facing bracket)', 'C', 'M'], opts_ta: ['U', 'コ (படம் 2)', 'C', 'M'], ans: 1 },
+  { id: 79, sec: 'MAT', svg: 'q79', q_en: 'Continue the sequence: 52F, 40D, 28B, ?', q_ta: 'தொடரை நிரப்புக: 52F, 40D, 28B, ?', opts_en: ['16Z', '16A', '18Z', '14Z'], opts_ta: ['16Z', '16A', '18Z', '14Z'], ans: 0 },
+  { id: 80, sec: 'MAT', svg: 'q80', q_en: 'Continue the clockwise dot movement in the square:', q_ta: 'கடிகார திசையில் நகரும் புள்ளியின் அடுத்த நிலை:', opts_en: ['Top-Left', 'Top-Right', 'Bottom-Right', 'Bottom-Left'], opts_ta: ['இடது மேல்', 'வலது மேல்', 'வலது கீழ்', 'இடது கீழ்'], ans: 3 },
+  { id: 81, sec: 'MAT', svg: 'q81', q_en: 'Continue the 4-step arrow rotation series (A, B, C, D):', q_ta: '(A), (B), (C), (D) படங்களைத் தொடர்ந்து வரும் (E) படம்:', opts_en: ['Figure (1) [↑ outside, → inside]', 'Figure (2) [↓ outside, → inside]', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2) [↓ வெளியே, → உள்ளே]', 'படம் (3)', 'படம் (4)'], ans: 1 },
+  { id: 82, sec: 'MAT', svg: 'q82', q_en: 'Continue the 4-step clockwise arrow series (A, B, C, D):', q_ta: '(A), (B), (C), (D) தொடரில் அடுத்து வரும் 5-வது படம்:', opts_en: ['Figure (1) - Upward arrow', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1) - மேல்நோக்கிய அம்பு', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 83, sec: 'MAT', svg: 'q83', q_en: 'Analogy: 日 : 目 :: 口 : ?', q_ta: 'ஒப்புமை: 日 : 目 :: 口 : ?', opts_en: ['日 (Box with 1 horizontal line)', '目', '田', '口'], opts_ta: ['日 (படம் 1)', '目 (படம் 2)', '田 (படம் 3)', '口 (படம் 4)'], ans: 0 },
+  { id: 84, sec: 'MAT', svg: 'q84', q_en: 'Analogy: Find the missing symbol box before (△ □ ▲ / ⊙ ○ ●):', q_ta: 'ஒப்புமை: (△ □ ▲ / ⊙ ○ ●) என்பதற்கு முன் வரும் படம்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4) (○ ● △ / ⊙ □ ▲)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 3 },
+  { id: 85, sec: 'MAT', q_en: 'Find the water image of: 5DOB6V2', q_ta: '5DOB6V2 என்பதன் நீர் பிம்பம்:', opts_en: ['5DOB6V2 (inverted)', '2DOBEAS', '5DOB6V2 (mirror)', '200B9A5'], opts_ta: ['படம் (1) - சரியான நீர் பிம்பம்', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 86, sec: 'MAT', svg: 'q86', q_en: 'Find the mirror image of the given clock (showing ~1:35):', q_ta: 'கொடுக்கப்பட்டுள்ள கடிகாரத்தின் கண்ணாடி பிம்பம்:', opts_en: ['Clock (1)', 'Clock (2) (~10:25)', 'Clock (3)', 'Clock (4)'], opts_ta: ['கடிகாரம் (1)', 'கடிகாரம் (2)', 'கடிகாரம் (3)', 'கடிகாரம் (4)'], ans: 1 },
+  { id: 87, sec: 'MAT', svg: 'q87', q_en: 'Among the four complex figures, figure (X) is embedded in:', q_ta: 'கொடுக்கப்பட்டுள்ள படம் (X) எந்த சிக்கலான படத்தில் மறைந்துள்ளது?', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 3 },
+  { id: 88, sec: 'MAT', q_en: 'The mirror image of WINNER is:', q_ta: 'WINNER என்பதன் கண்ணாடி பிம்பம்:', opts_en: ['ЯƎИИIW (Reversed WINNER)', 'ENNIW', 'RENNIM', 'RENNIW'], opts_ta: ['ЯƎИИIW (சரியான கண்ணாடி பிம்பம்)', 'ENNIW', 'RENNIM', 'RENNIW'], ans: 0 },
+  { id: 89, sec: 'MAT', q_en: 'The water image of 6789 is:', q_ta: '6789 என்ற எண்ணின் நீர் பிம்பம்:', opts_en: ['9786', '6789 vertically flipped', '9876', '6879'], opts_ta: ['9786', '6789 செங்குத்தாக தலைகீழ் (2)', '9876', '6879'], ans: 1 },
+  { id: 90, sec: 'MAT', q_en: 'Identify the mirror image of the vertical shape stack (Triangle-Square-Circle-Square-Circle):', q_ta: 'கொடுக்கப்பட்ட படத்தின் கண்ணாடி பிம்பத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 2 },
+
+  // --- SAT PART I: MATHEMATICS (91 to 110) ---
+  { id: 91, sec: 'MATH', q_en: '(-7) + [(-4) + (-3)] = [(-7) + (-4)] + (-3) illustrates:', q_ta: '(-7) + [(-4) + (-3)] = [(-7) + (-4)] + (-3) என்பது:', opts_en: ['Closure property', 'Commutative property', 'Associative property', 'Additive identity property'], opts_ta: ['அடைவுப் பண்பு', 'பரிமாற்றுப் பண்பு', 'சேர்ப்புப் பண்பு', 'கூட்டல் சமனிப் பண்பு'], ans: 2 },
+  { id: 92, sec: 'MATH', q_en: 'Find the expression whose answer is a negative integer:', q_ta: 'குறை முழுவை விடையாகக் கொண்ட கணக்கைக் கண்டறிக:', opts_en: ['18 + (-12) - 6', '-4 + 2 - 10', '10 + (-4) + 8', '-9 + (+5) + 6'], opts_ta: ['18 + (-12) - 6', '-4 + 2 - 10', '10 + (-4) + 8', '-9 + (+5) + 6'], ans: 1 },
+  { id: 93, sec: 'MATH', q_en: 'Which of the following has the value 30?', q_ta: 'பின்வருவனவற்றில் எதன் மதிப்பு 30 ஆக இருக்கும்?', opts_en: ['20 - (-5 × 2)', '(6 × 10) - (6 × 5)', '(2 × 5) + (4 × 5)', '-20 + (-5 × 2)'], opts_ta: ['20 - (-5 × 2)', '(6 × 10) - (6 × 5)', '(2 × 5) + (4 × 5)', '-20 + (-5 × 2)'], ans: 1 },
+  { id: 94, sec: 'MATH', q_en: 'The number of vertices of a polyhedron having 8 faces and 10 edges is:', q_ta: 'முகங்கள் 8 மற்றும் விளிம்புகள் 10 உடைய ஒரு பன்முக வடிவத்தின் உச்சிகள்:', opts_en: ['4', '16', '6', '20'], opts_ta: ['4', '16', '6', '20'], ans: 0 },
+  { id: 95, sec: 'MATH', q_en: 'The time taken by a beetle flying at a speed of 40 m/s to cover a circular path of radius 140 m is:', q_ta: '140 மீ ஆரமுள்ள ஒரு வட்ட வடிவ பாதையை 40 மீ/வி வேகத்தில் பறக்கும் ஒரு வண்டு கடக்க ஆகும் நேரம்:', opts_en: ['88 seconds', '40 seconds', '22 seconds', '20 seconds'], opts_ta: ['88 வினாடிகள்', '40 வினாடிகள்', '22 வினாடிகள்', '20 வினாடிகள்'], ans: 2 },
+  { id: 96, sec: 'MATH', q_en: 'The marked price of an article is ₹4,000. If a discount of 10% is given, what is its selling price?', q_ta: 'ஒரு பொருளின் குறித்த விலை ₹4,000. அதற்கு 10% தள்ளுபடி வழங்கப்பட்டால், அதன் விற்பனை விலை என்ன?', opts_en: ['₹400', '₹3,990', '₹3,600', '₹4,400'], opts_ta: ['₹400', '₹3,990', '₹3,600', '₹4,400'], ans: 2 },
+  { id: 97, sec: 'MATH', q_en: 'A shopkeeper bought a chair for ₹500 and spent ₹50 on transportation. If he sold the chair for ₹660, what is the profit percentage?', q_ta: 'ஒரு கடைக்காரர் ஒரு நாற்காலியை ₹500-க்கு வாங்கி, போக்குவரத்துக்காக ₹50 செலவிடுகிறார். அவர் அந்த நாற்காலியை ₹660-க்கு விற்றால், லாப சதவீதம் என்ன?', opts_en: ['20%', '25%', '32%', '33%'], opts_ta: ['20%', '25%', '32%', '33%'], ans: 0 },
+  { id: 98, sec: 'MATH', q_en: 'Two angles are in the ratio 11 : 25. If they form a linear pair, find the angles.', q_ta: 'இரு கோணங்கள் 11 : 25 என்ற விகிதத்தில் உள்ளன. அவை நேரிய கோண இணைகள் எனில் அக்கோணங்களைக் காண்க:', opts_en: ['55°, 125°', '50°, 125°', '55°, 120°', '54°, 126°'], opts_ta: ['55°, 125°', '50°, 125°', '55°, 120°', '54°, 126°'], ans: 0 },
+  { id: 99, sec: 'MATH', q_en: 'When a transversal intersects two parallel lines, which of the following statements is always true?', q_ta: 'இணைக் கோடுகளை ஒரு குறுக்குவெட்டி வெட்டும்போது பின்வரும் கூற்றுகளில் எது எப்பொழுதும் உண்மையாக இருக்கும்?', opts_en: ['Corresponding angles are supplementary', 'Alternate interior angles are supplementary', 'Alternate exterior angles are supplementary', 'Interior angles on the same side of the transversal are supplementary'], opts_ta: ['ஒத்த கோணங்கள் மிகை நிரப்பிகள்', 'ஒன்றுவிட்ட உட்கோணங்கள் மிகை நிரப்பிகள்', 'ஒன்றுவிட்ட வெளிக்கோணங்கள் மிகை நிரப்பிகள்', 'குறுக்குவெட்டிக்கு ஒரே பக்கம் அமைந்த உட்கோணங்கள் மிகைநிரப்பிகள்'], ans: 3 },
+  { id: 100, sec: 'MATH', q_en: 'The angles at a point are x°, 2x°, 3x°, 4x° and 5x°. Find the value of the largest angle.', q_ta: 'ஒரு புள்ளியில் x°, 2x°, 3x°, 4x° மற்றும் 5x° ஆகிய கோணங்கள் அமைந்துள்ளன. மிகப்பெரிய கோணத்தின் மதிப்பைக் காண்க:', opts_en: ['15°', '24°', '120°', '240°'], opts_ta: ['15°', '24°', '120°', '240°'], ans: 2 },
+  { id: 101, sec: 'MATH', q_en: "The algebraic expression for the verbal statement 'Twice the sum of a and y' is:", q_ta: "'a மற்றும் y இன் கூடுதலின் இரண்டு மடங்கு' என்னும் வாய்மொழிக்கூற்றுக்குப் பொருத்தமான இயற்கணிதக் கோவை:", opts_en: ['2(a + y)', '2 + a + y', '2 + ay', '2ay'], opts_ta: ['2(a + y)', '2 + a + y', '2 + ay', '2ay'], ans: 0 },
+  { id: 102, sec: 'MATH', q_en: 'If x² − y² = 20 and (x + y) = 10, then (x − y) is:', q_ta: 'x² − y² = 20 மற்றும் (x + y) = 10 எனில் (x − y) என்பது:', opts_en: ['10', '1', '2', '20'], opts_ta: ['10', '1', '2', '20'], ans: 2 },
+  { id: 103, sec: 'MATH', q_en: "Which is the correct algebraic statement for 'The sum of two consecutive odd natural numbers is greater than 72'?", q_ta: "'இரு அடுத்தடுத்த ஒற்றை இயல் எண்களின் கூடுதல் 72-ஐ விட அதிகம்' என்ற கூற்றுக்கு சரியான இயற்கணிதக்கூற்றைக் காண்க:", opts_en: ['2x + 2 ≥ 73', '2x + 2 = 72', '2x + 2 ≥ 72', 'x + 2 > 73'], opts_ta: ['2x + 2 ≥ 73', '2x + 2 = 72', '2x + 2 ≥ 72', 'x + 2 > 73'], ans: 0 },
+  { id: 104, sec: 'MATH', q_en: 'The mean (average) of the first 10 prime numbers is:', q_ta: 'முதல் 10 பகா எண்களின் சராசரி:', opts_en: ['5.5', '10', '12.9', '8.1'], opts_ta: ['5.5', '10', '12.9', '8.1'], ans: 2 },
+  { id: 105, sec: 'MATH', q_en: 'The mean mark of 30 students is 75. If the mean of the first 29 students is 76, what is the mark of the last student?', q_ta: '30 மாணவர்களின் சராசரி மதிப்பெண் 75, முதல் 29 மாணவர்களின் சராசரி 76 எனில் கடைசி மாணவனின் மதிப்பெண் எவ்வளவு?', opts_en: ['46', '75', '76', '50'], opts_ta: ['46', '75', '76', '50'], ans: 0 },
+  { id: 106, sec: 'MATH', q_en: 'Find the mode of: 6, 6, 14, 9, 8, 9, 9, 10, 18', q_ta: '6, 6, 14, 9, 8, 9, 9, 10, 18 ஆகியவற்றின் முகடு:', opts_en: ['6', '9', '12', '18'], opts_ta: ['6', '9', '12', '18'], ans: 1 },
+  { id: 107, sec: 'MATH', q_en: 'How many two-digit numbers have 7 as one of their digits?', q_ta: '7-ஐ ஓர் இலக்கமாகக் கொண்ட ஈரிலக்க எண்கள் எத்தனை உள்ளன?', opts_en: ['10', '18', '19', '20'], opts_ta: ['10', '18', '19', '20'], ans: 1 },
+  { id: 108, sec: 'MATH', q_en: 'Every third Fibonacci number is a multiple of:', q_ta: 'ஒவ்வொரு மூன்றாவது பிபனோசி எண்ணும் _____-ன் மடங்காக உள்ளது.', opts_en: ['4', '2', '3', '5'], opts_ta: ['4', '2', '3', '5'], ans: 1 },
+  { id: 109, sec: 'MATH', q_en: 'The Highest Common Factor (HCF) of 36 and 80 is:', q_ta: '36 மற்றும் 80-ன் மீப்பெரு பொதுக் காரணி (HCF):', opts_en: ['6', '8', '4', '2'], opts_ta: ['6', '8', '4', '2'], ans: 2 },
+  { id: 110, sec: 'MATH', q_en: 'The digit in the ones place of 124 × 36 × 980 is:', q_ta: '124 × 36 × 980 -ன் ஒன்றாம் இடத்தில் வரக்கூடிய எண்:', opts_en: ['4', '2', '6', '0'], opts_ta: ['4', '2', '6', '0'], ans: 3 },
+
+  // --- SAT PART II: SCIENCE (111 to 145) ---
+  { id: 111, sec: 'SCI', q_en: 'Match the following:\n1. Monoatomic molecule — i. Sulphur\n2. Diatomic molecule — ii. Inert gases\n3. Triatomic molecule — iii. Oxygen\n4. Polyatomic molecule — iv. Ozone', q_ta: 'பொருத்துக:\n1. ஓரணு மூலக்கூறு — i. சல்பர்\n2. ஈரணு மூலக்கூறு — ii. மந்தவாயுக்கள்\n3. மூவணு மூலக்கூறு — iii. ஆக்ஸிஜன்\n4. பல அணு மூலக்கூறு — iv. ஓசோன்', opts_en: ['ii, iii, iv, i', 'iii, ii, iv, i', 'i, ii, iv, iii', 'iv, ii, i, iii'], opts_ta: ['ii, iii, iv, i', 'iii, ii, iv, i', 'i, ii, iv, iii', 'iv, ii, i, iii'], ans: 0 },
+  { id: 112, sec: 'SCI', q_en: 'The nucleus that does not contain neutrons is:', q_ta: 'நியூட்ரான்கள் இல்லாத அணுக்கரு:', opts_en: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium'], opts_ta: ['ஹைட்ரஜன்', 'ஹீலியம்', 'லித்தியம்', 'பெரிலியம்'], ans: 0 },
+  { id: 113, sec: 'SCI', q_en: 'Pick the odd one out:', q_ta: 'பொருந்தாத ஒன்றைத் தேர்ந்தெடு:', opts_en: ['Ripening of fruits', 'Melting of ice', 'Rusting of iron', 'Burning of camphor'], opts_ta: ['பழங்கள் பழுத்தல்', 'பனிக்கட்டி உருகுதல்', 'இரும்பு துருப்பிடித்தல்', 'கற்பூரம் எரிதல்'], ans: 1 },
+  { id: 114, sec: 'SCI', q_en: 'An example of a thermosetting plastic is:', q_ta: 'வெப்பத்தினால் இறுகும் நெகிழிக்கு உதாரணம்:', opts_en: ['Rayon', 'Nylon', 'Bakelite', 'Acrylic'], opts_ta: ['ரேயான்', 'நைலான்', 'பேக்கலைட்', 'அக்ரிலிக்'], ans: 2 },
+  { id: 115, sec: 'SCI', q_en: 'Match the following:\n1. White flame — i. Lithium salt\n2. Orange flame — ii. Epsom salt\n3. Violet flame — iii. Common salt\n4. Indigo flame — iv. Potassium chloride', q_ta: 'பொருத்துக:\n1. வெண்மை சுடர் — i. லித்தியம் உப்பு\n2. ஆரஞ்சு சுடர் — ii. எப்சம் உப்பு\n3. ஊதா சுடர் — iii. சமையல் உப்பு\n4. இன்டிகோ சுடர் — iv. பொட்டாசியம் குளோரைடு', opts_en: ['ii, iii, i, iv', 'iii, ii, iv, i', 'i, ii, iv, iii', 'iv, ii, i, iii'], opts_ta: ['ii, iii, i, iv', 'iii, ii, iv, i', 'i, ii, iv, iii', 'iv, ii, i, iii'], ans: 1 },
+  { id: 116, sec: 'SCI', q_en: 'Choose the correct statements:\nI. Non-metals are generally non-lustrous in appearance.\nII. Diamond is a non-metal.', q_ta: 'கீழ்க்கண்ட கூற்றுகளில் சரியானவற்றைத் தேர்வு செய்க:\nI. அலோகங்கள் பொதுவாக பளபளப்பற்ற தோற்றத்தைக் கொண்டுள்ளன.\nII. வைரம் ஓர் அலோகம்.', opts_en: ['I only is correct', 'II only is correct', 'Both I and II are correct', 'Both I and II are incorrect'], opts_ta: ['I மட்டும் சரி', 'II மட்டும் சரி', 'I மற்றும் II இரண்டும் சரி', 'I மற்றும் II-ம் தவறு'], ans: 2 },
+  { id: 117, sec: 'SCI', q_en: 'Acceptance of one or more electrons by an element to attain a stable electronic configuration is called:', q_ta: 'ஓர் தனிமம் நிலையான எலக்ட்ரான் அமைப்பைப் பெற, ஒன்று அல்லது அதற்கு மேற்பட்ட எலக்ட்ரான்களை ஏற்றுக்கொள்ளுதல் எவ்வாறு அழைக்கப்படும்?', opts_en: ['Positive valency', 'Negative valency', 'Zero valency', 'All of the above'], opts_ta: ['நேர்மறை இணைதிறன்', 'எதிர்மறை இணைதிறன்', 'பூஜ்ஜிய இணைதிறன்', 'மேற்கண்ட அனைத்தும்'], ans: 1 },
+  { id: 118, sec: 'SCI', q_en: 'Slaked lime is formed when quick lime comes in contact with water. The chemical names of quick lime and slaked lime are respectively:', q_ta: 'சுட்ட சுண்ணாம்பு நீருடன் தொடர்பு கொள்ளும்பொழுது நீற்றுச் சுண்ணாம்பு உருவாகிறது. சுட்ட சுண்ணாம்பு மற்றும் நீற்றுச் சுண்ணாம்பின் வேதிப்பெயர்கள் முறையே:', opts_en: ['Calcium oxide, Calcium chloride', 'Calcium hydroxide, Calcium chloride', 'Calcium chloride, Calcium hydroxide', 'Calcium oxide, Calcium hydroxide'], opts_ta: ['கால்சியம் ஆக்சைடு, கால்சியம் குளோரைடு', 'கால்சியம் ஹைட்ராக்சைடு, கால்சியம் குளோரைடு', 'கால்சியம் குளோரைடு, கால்சியம் ஹைட்ராக்சைடு', 'கால்சியம் ஆக்சைடு, கால்சியம் ஹைட்ராக்சைடு'], ans: 3 },
+  { id: 119, sec: 'SCI', q_en: 'Choose the fuel with the highest calorific value from the following:', q_ta: 'கீழ்க்கண்ட எரிபொருள்களில் மிக உயர்ந்த கலோரி மதிப்பு கொண்ட எரிபொருளைத் தேர்வு செய்க:', opts_en: ['Coal', 'Biogas', 'LPG', 'Hydrogen'], opts_ta: ['நிலக்கரி', 'உயிரி வாயு', 'LPG', 'ஹைட்ரஜன்'], ans: 3 },
+  { id: 120, sec: 'SCI', q_en: 'Bakelite is used in making various types of electrical switches. Which property of Bakelite is responsible for this?', q_ta: 'பேக்கலைட்டைப் பயன்படுத்தி பல வகையான மின்சுவிட்சுகள் தயாரிக்கப்படுகின்றன. இதற்கு பேக்கலைட்டின் எந்தப் பண்பு காரணமாக அமைந்துள்ளது?', opts_en: ['Poor conductor of electricity', 'Opaque nature', 'Good conductor of electricity', 'Transparent nature'], opts_ta: ['மின் கடத்தாத் தன்மை', 'ஒளிபுகாத் தன்மை', 'மின் கடத்தும் தன்மை', 'ஒளிபுகும் தன்மை'], ans: 0 },
+  { id: 121, sec: 'SCI', q_en: 'Give an example of amphitrichous bacteria (bacteria with tufts of flagella at both ends):', q_ta: 'இருமுனை கற்றைக் கசையிழை கொண்ட பாக்டீரியாவிற்கு எ.கா தருக:', opts_en: ['Vibrio cholerae', 'Pseudomonas', 'Rhodospirillum rubrum', 'Corynebacterium diphtheriae'], opts_ta: ['விப்ரியோ காலரா', 'சூடோமோனாஸ்', 'ரோடோஸ்பைரில்லம் ரூபரம்', 'கோரினிபாக்டீரியம் டிப்தீரியா'], ans: 2 },
+  { id: 122, sec: 'SCI', q_en: 'Find the incorrect pair:', q_ta: 'தவறான இணையைக் கண்டுபிடி:', opts_en: ['Fusarium oxysporum - Wilt disease', 'Colletotrichum falcatum - Tikka disease', 'Pyricularia oryzae - Blast disease', 'Albugo candida - White rust disease'], opts_ta: ['ஃபியுசேரியம் ஆக்ஸிஸ்போரம் - வாடல் நோய்', 'கோலிடோட்ரைக்கம் ஃபல்கேட்டம் - டிக்கா நோய்', 'பைரிகுலேரியா ஒரைசே - பிளாஸ்ட் நோய்', 'அல்புகோ கேண்டிடா - வெண்துரு நோய்'], ans: 1 },
+  { id: 123, sec: 'SCI', q_en: 'It converts light rays into electrical impulses and sends them to the brain through the optic nerve:', q_ta: 'ஒளிக்கதிர்களை மின்தூண்டல்களாக மாற்றி அவற்றைப் பார்வை நரம்பின் வழியாக மூளைக்கு அனுப்புவது:', opts_en: ['Retina', 'Sclera', 'Iris', 'Optic nerve'], opts_ta: ['விழித்திரை', 'ஸ்கிளிரா', 'ஐரிஸ்', 'பார்வை நரம்பு'], ans: 0 },
+  { id: 124, sec: 'SCI', q_en: 'Give an example of an immovable joint:', q_ta: 'அசையா மூட்டுக்கு எ.கா தருக:', opts_en: ['Bones of the skull', 'Knee joint', 'Ribs', 'Vertebral column'], opts_ta: ['மண்டையோட்டின் எலும்பு', 'கீழ்மூட்டு (முழங்கால் மூட்டு)', 'விலா எலும்பு', 'முதுகெலும்பு'], ans: 0 },
+  { id: 125, sec: 'SCI', q_en: 'The element that should be taken in higher amounts to prevent osteoporosis is:', q_ta: 'ஆஸ்டியோபோரோசிஸைத் தடுக்க அதிக அளவில் எடுத்துக்கொள்ள வேண்டிய தனிமம்:', opts_en: ['Iodine', 'Iron', 'Phosphorus', 'Calcium'], opts_ta: ['அயோடின்', 'இரும்பு', 'பாஸ்பரஸ்', 'கால்சியம்'], ans: 3 },
+  { id: 126, sec: 'SCI', q_en: 'Which part of the flower remains persistent without falling off even after fertilization in some plants like brinjal?', q_ta: 'கருவுற்ற பிறகு கத்தரி போன்ற சில தாவரங்களில் பூவின் எந்தப் பகுதி விழாமல் நிலைத்திருக்கும்?', opts_en: ['Sepals (Calyx)', 'Petals (Corolla)', 'Androecium, Gynoecium', 'Stigma'], opts_ta: ['புல்லி இதழ்', 'அல்லி இதழ்', 'மகரந்தத்தாள் வட்டம், சூலக வட்டம்', 'சூல் முடி'], ans: 0 },
+  { id: 127, sec: 'SCI', q_en: 'Which of the following animals is generally NOT associated with the transmission of rabies?', q_ta: 'பின்வரும் விலங்குகளில் எது பொதுவாக ரேபிஸ் பரவுதலுடன் தொடர்புடையது அல்ல?', opts_en: ['Dogs', 'Cats', 'Monkeys', 'Squirrels'], opts_ta: ['நாய்கள்', 'பூனைகள்', 'குரங்குகள்', 'அணில்கள்'], ans: 3 },
+  { id: 128, sec: 'SCI', q_en: 'Match the following:\n1. Epithelial cells — i. Movement\n2. Muscle cells — ii. Transmission of impulses\n3. Nerve cells — iii. Protection\n4. Red blood cells — iv. Oxygen', q_ta: 'பொருத்துக:\n1. எபிதீலியல் செல்கள் — i. இயக்கம்\n2. தசை செல்கள் — ii. செய்தி பரிமாற்றம்\n3. நரம்பு செல்கள் — iii. பாதுகாப்பு\n4. இரத்த சிவப்பு செல்கள் — iv. ஆக்சிஜன்', opts_en: ['i, ii, iii, iv', 'iii, i, ii, iv', 'iii, ii, i, iv', 'iii, i, iv, ii'], opts_ta: ['i, ii, iii, iv', 'iii, i, ii, iv', 'iii, ii, i, iv', 'iii, i, iv, ii'], ans: 1 },
+  { id: 129, sec: 'SCI', q_en: 'Father of Modern Taxonomy is:', q_ta: 'நவீன வகைப்பாட்டியலின் தந்தை:', opts_en: ['R.H. Whittaker', 'Gaspard Bauhin', 'Carolus Linnaeus', 'Charles Darwin'], opts_ta: ['R.H. விட்டேகர்', 'காஸ்பர்ட் பாஹின்', 'கரோலஸ் லின்னேயஸ்', 'சார்லஸ் டார்வின்'], ans: 2 },
+  { id: 130, sec: 'SCI', q_en: 'Fibres used to make noise-absorbing carpets are:', q_ta: 'இரைச்சலை உறிஞ்சும் விரிப்புகள் தயாரிக்க உதவுபவை:', opts_en: ['Wool', 'Cotton', 'Nylon', 'Silk'], opts_ta: ['கம்பளி', 'பருத்தி', 'நைலான்', 'பட்டு'], ans: 0 },
+  { id: 131, sec: 'SCI', q_en: 'A litre is NOT equal to which of the following?', q_ta: 'லிட்டர் என்பது பின்வருவனவற்றுள் எதற்கு சமமில்லை?', opts_en: ['1000 cm³', '1000 ml', '1 ounce', '1 quart'], opts_ta: ['1000 கன செ.மீ', '1000 மி.லி', '1 அவுன்ஸ்', '1 குவார்ட்'], ans: 2 },
+  { id: 132, sec: 'SCI', q_en: 'Pick the odd pair out:', q_ta: 'பொருந்தாத இணையைத் தேர்ந்தெடு:', opts_en: ['1 km/h = 5/18 m/s', 'Running speed of a cheetah = 30 m/s', 'Usain Bolt = 100/9.58 m/s', '1 km/h = 18/5 m/s'], opts_ta: ['1 கி.மீ/மணி = 5/18 மீ/வி', 'சிறுத்தை ஓடும் வேகம் = 30 மீ/வி', 'உசைன் போல்ட் = 100/9.58 மீ/வி', '1 கி.மீ/மணி = 18/5 மீ/வி'], ans: 3 },
+  { id: 133, sec: 'SCI', q_en: '68°F = _____ K', q_ta: '68°F = _____ K', opts_en: ['273.15', '293.15', '-273.15', '-293.15'], opts_ta: ['273.15', '293.15', '-273.15', '-293.15'], ans: 1 },
+  { id: 134, sec: 'SCI', q_en: 'Which of the following is NOT a factor affecting the heating effect of electric current?', q_ta: 'பின்வருவனவற்றுள் எது மின்னோட்டத்தின் வெப்ப விளைவை பாதிக்கும் காரணி அல்ல?', opts_en: ['Amount of current flowing', 'Resistance', 'Temperature', 'Time for which current flows'], opts_ta: ['பாயும் மின்னோட்டத்தின் அளவு', 'மின்தடை', 'வெப்பம்', 'மின்னோட்டம் செலுத்தப்படும் நேரம்'], ans: 2 },
+  { id: 135, sec: 'SCI', q_en: 'How will the word EINSTEIN appear in a plane mirror?', q_ta: 'EINSTEIN என்ற வார்த்தை சமதள ஆடியில் எவ்வாறு தோன்றும்?', opts_en: ['EINSTEIN', 'ИIƎTƧИIƎ (Laterally inverted EINSTEIN)', 'NIETSNIE', 'EINSTEIN (Upside down)'], opts_ta: ['EINSTEIN', 'ИIƎTƧИIƎ (இடவல மாற்றம்)', 'NIETSNIE', 'தலைகீழ் EINSTEIN'], ans: 1 },
+  { id: 136, sec: 'SCI', q_en: 'Which of the following is a correct statement about a star?', q_ta: 'கீழ்க்கண்டவற்றுள் விண்மீனைப் பற்றிய சரியான கூற்று எது?', opts_en: ['Does not emit light on its own', 'It is a non-luminous object', 'Luminous object that radiates light', 'Reflects the radiation of the Sun'], opts_ta: ['தானாக ஒளியை உமிழாது', 'இது ஒரு ஒளிராப் பொருள்', 'ஒளிர்ந்து கதிர்வீசும் பொருள்', 'சூரியனின் கதிர்வீச்சை எதிரொளிக்கும் பொருள்'], ans: 2 },
+  { id: 137, sec: 'SCI', q_en: 'Which of the following is used for drawing pictures in Windows?', q_ta: 'கீழ்க்கண்டவற்றுள் Windows-இல் படம் வரைய பயன்படுவது:', opts_en: ['Notepad', 'Paint', 'Word', 'PowerPoint'], opts_ta: ['Notepad', 'Paint', 'Word', 'PowerPoint'], ans: 1 },
+  { id: 138, sec: 'SCI', q_en: 'What is found at the bottom of the Tux Paint screen?', q_ta: 'Tux Paint திரைக்கு அடியில் காணப்படுவது:', opts_en: ['Drawing area', 'Colour palette', 'Selector bar', 'Toolbar'], opts_ta: ['Drawing area', 'Colour palette', 'Selector bar', 'Toolbar'], ans: 1 },
+  { id: 139, sec: 'SCI', q_en: 'Which of the following is used to paste copied content?', q_ta: 'கீழ்க்கண்டவற்றுள் நகல் எடுத்ததை ஒட்ட பயன்படுவது எது?', opts_en: ['Ctrl + V', 'Ctrl + C', 'Ctrl + X', 'Ctrl + S'], opts_ta: ['Ctrl + V', 'Ctrl + C', 'Ctrl + X', 'Ctrl + S'], ans: 0 },
+  { id: 140, sec: 'SCI', q_en: 'Which of the following liquids has the highest density?', q_ta: 'கீழ்க்கண்டவற்றுள் அதிக அடர்த்தி உடைய திரவம் எது?', opts_en: ['Kerosene', 'Water', 'Mercury', 'Castor oil'], opts_ta: ['மண்ணெண்ணெய்', 'நீர்', 'பாதரசம்', 'விளக்கெண்ணெய்'], ans: 2 },
+  { id: 141, sec: 'SCI', q_en: 'Which of the following statements about force is incorrect?', q_ta: 'பின்வரும் கூற்றுகளில் விசை பற்றிய தவறானது எது?', opts_en: ['Force is an external agency that can change the shape of an object.', 'Forces applied on an object need not be in the same direction.', 'It is a quantity having both magnitude and direction.', 'The strength of a force is usually expressed by its direction.'], opts_ta: ['பொருளின் வடிவத்தை மாற்றக்கூடிய புறக்காரணியே விசை எனப்படும்.', 'பொருளின் மீது செலுத்தப்படும் விசை ஒரே திசையில் இருக்க வேண்டிய அவசியமில்லை.', 'எண் மதிப்பும் திசையும் கொண்ட அளவாகும்.', 'ஒரு விசையின் வலிமை பொதுவாக அதன் திசையால் வெளிப்படுத்தப்படுகிறது.'], ans: 3 },
+  { id: 142, sec: 'SCI', q_en: 'When the angle between two plane mirrors increases, the number of images formed:', q_ta: 'இரு சமதள கண்ணாடிகளுக்கு இடைப்பட்ட கோணத்தை அதிகரிக்கும் போது உருவாகும் பிம்பங்களின் எண்ணிக்கை:', opts_en: ['Increases', 'No image is formed', 'Decreases', 'Becomes inverted'], opts_ta: ['அதிகரிக்கும்', 'பிம்பம் உருவாகாது', 'குறையும்', 'தலைகீழாக மாறும்'], ans: 2 },
+  { id: 143, sec: 'SCI', q_en: 'When an object is heated to a temperature of 500°C, the colour of the radiation emitted is:', q_ta: '500°C வெப்பநிலைக்கு ஒரு பொருளை வெப்பப்படுத்தும் போது கதிர்வீச்சின் நிறம்:', opts_en: ['Orange', 'Dull red', 'Yellow', 'White'], opts_ta: ['ஆரஞ்சு', 'மங்கிய சிவப்பு', 'மஞ்சள்', 'வெண்மை'], ans: 1 },
+  { id: 144, sec: 'SCI', q_en: 'Which of the following statements about a series circuit is incorrect?', q_ta: 'தொடர் இணைப்பைப் பற்றிய கூற்றுகளில் எது தவறானது?', opts_en: ['Same amount of current flows through all components.', 'Same voltage exists across all components.', 'Components are connected one after another.', 'If the connection is broken at one point, current will not flow in the circuit.'], opts_ta: ['அனைத்து கூறுகளிலும் சம அளவு மின்னோட்டம் பாயும்.', 'அனைத்து கூறுகளிலும் சம அளவு மின்னழுத்தம் பாயும்.', 'மின்கூறுகள் ஒன்றன் பின் ஒன்றாக இணைக்கப்படும்.', 'ஒரு புள்ளியில் இணைப்பு துண்டிக்கப்பட்டால் மின்சுற்றில் மின்னோட்டம் பாயாது.'], ans: 1 },
+  { id: 145, sec: 'SCI', q_en: 'The unit of amplitude is:', q_ta: 'வீச்சின் அலகு:', opts_en: ['Decibel', 'Metre', 'Hertz', 'Second'], opts_ta: ['டெசிபல்', 'மீட்டர்', 'ஹெர்ட்ஸ்', 'விநாடி'], ans: 1 },
+
+  // --- SAT PART III: SOCIAL SCIENCE (146 to 180) ---
+  { id: 146, sec: 'SOC', q_en: 'Uttaramerur inscriptions contain details about the administration of:', q_ta: 'உத்திரமேரூர் கல்வெட்டுகள் _____ நிர்வாகம் குறித்த விவரங்களை உள்ளடக்கியது ஆகும்.', opts_en: ['Royal court', 'Districts', 'Evidences', 'Villages'], opts_ta: ['அரசவை', 'மாவட்டங்கள்', 'சான்றுகள்', 'கிராமங்கள்'], ans: 3 },
+  { id: 147, sec: 'SOC', q_en: 'Who donated 5 villages to the Buddhists?', q_ta: 'பௌத்தர்களுக்கு 5 கிராமங்களைக் கொடையாக வழங்கியவர்:', opts_en: ['Jayapala', 'Dharmapala', 'Devapala', 'Mahipala I'], opts_ta: ['ஜெயபாலர்', 'தர்மபாலர்', 'தேவபாலர்', 'முதலாம் மஹிபாலர்'], ans: 2 },
+  { id: 148, sec: 'SOC', q_en: 'An example of Chola architecture can be seen at:', q_ta: 'சோழர்களின் கட்டடக்கலைக்கான எடுத்துக்காட்டை காணும் இடம்:', opts_en: ['Kannayiram', 'Uraiyur', 'Kanchipuram', 'Thanjavur'], opts_ta: ['கண்ணாயிரம்', 'உறையூர்', 'காஞ்சிபுரம்', 'தஞ்சாவூர்'], ans: 3 },
+  { id: 149, sec: 'SOC', q_en: "The lower part of the Earth's crust is made up of _____ rocks.", q_ta: 'புவி மேலோட்டின் கீழ் பகுதி _____ பாறைகளால் ஆனது.', opts_en: ['Sial', 'Granite', 'Basalt', 'Dense'], opts_ta: ['சியால்', 'கரும்பாறை', 'பசால்ட்', 'அடர்ந்த'], ans: 2 },
+  { id: 150, sec: 'SOC', q_en: 'One of the landforms created by a river is:', q_ta: 'ஆறு உருவாக்கும் நிலத் தோற்றங்களில் ஒன்று:', opts_en: ['Meander', 'Cirques', 'Tarn lakes', 'Ocean'], opts_ta: ['ஆற்று வளைவு', 'சர்க்குகள்', 'டார்ன் ஏரிகள்', 'பேராழி'], ans: 0 },
+  { id: 151, sec: 'SOC', q_en: 'Right to contest in elections is a:', q_ta: 'தேர்தலில் போட்டியிடும் உரிமை:', opts_en: ['Right to equality', 'Legal right', 'Ordinary right', 'Political right'], opts_ta: ['சமத்துவ உரிமை', 'சட்ட உரிமை', 'சாதாரண உரிமை', 'அரசியல் உரிமை'], ans: 3 },
+  { id: 152, sec: 'SOC', q_en: '_____ is an immovable gift given by nature to man.', q_ta: '_____ இயற்கை மனிதனுக்கு கொடுத்திருக்கும் இடம் பெயராத கொடை ஆகும்.', opts_en: ['Air', 'Land', 'Water', 'Rivers'], opts_ta: ['காற்று', 'நிலம்', 'நீர்', 'ஆறுகள்'], ans: 1 },
+  { id: 153, sec: 'SOC', q_en: 'Krishnadevaraya ruled for _____ years.', q_ta: 'கிருஷ்ணதேவராயர் _____ ஆண்டுகள் ஆட்சி புரிந்தார்.', opts_en: ['20', '15', '14', '25'], opts_ta: ['20', '15', '14', '25'], ans: 0 },
+  { id: 154, sec: 'SOC', q_en: "Shivaji's coronation ceremony took place at _____ fort.", q_ta: 'சிவாஜியின் முடிசூட்டு விழா _____ கோட்டையில் நடைபெற்றது.', opts_en: ['Torna', 'Shivneri', 'Raigarh', 'Bijapur'], opts_ta: ['தோர்னா', 'சிவனேரி', 'ரெய்கார்', 'பீஜப்பூர்'], ans: 2 },
+  { id: 155, sec: 'SOC', q_en: '"Kolar Gold Fields" is located in the state of:', q_ta: '"கோலார் தங்க வயல்" அமைந்த மாநிலம்:', opts_en: ['Maharashtra', 'Karnataka', 'Andhra Pradesh', 'Odisha'], opts_ta: ['மகாராஷ்டிரா', 'கர்நாடகா', 'ஆந்திரா', 'ஒடிசா'], ans: 1 },
+  { id: 156, sec: 'SOC', q_en: 'Which hill station is called the "Paradise of Nature"?', q_ta: 'இயற்கையின் சொர்க்கம் என அழைக்கப்படும் மலைவாழிடம் எது?', opts_en: ['Ooty', 'Kotagiri', 'Anaimalai', 'Javadi Hills'], opts_ta: ['ஊட்டி', 'கோத்தகிரி', 'ஆனைமலை', 'ஜவ்வாது மலை'], ans: 3 },
+  { id: 157, sec: 'SOC', q_en: 'Who acts as the Chancellor of State Universities?', q_ta: 'மாநில அரசு பல்கலைக்கழகங்களின் வேந்தராக திகழ்பவர்:', opts_en: ['Chief Minister', 'Educationist', 'Judge', 'Governor'], opts_ta: ['முதல்வர்', 'கல்வியாளர்', 'நீதிபதி', 'ஆளுநர்'], ans: 3 },
+  { id: 158, sec: 'SOC', q_en: '_____ is considered as the "People\'s University".', q_ta: 'மக்களின் பல்கலைக்கழகமாக கருதப்படுவது _____ ஆகும்.', opts_en: ['Print media', 'Radio', 'Television', 'Letter'], opts_ta: ['அச்சு ஊடகம்', 'வானொலி', 'தொலைக்காட்சி', 'கடிதம்'], ans: 0 },
+  { id: 159, sec: 'SOC', q_en: 'The only female Alvar among the Alvars is:', q_ta: 'ஆழ்வார்களில் உள்ள ஒரே பெண்பால் ஆழ்வார்:', opts_en: ['Thirumangai Alvar', 'Andal', 'Madhurakavi', 'Peyalvar'], opts_ta: ['திருமங்கை ஆழ்வார்', 'ஆண்டாள்', 'மதுரகவி', 'பேயாழ்வார்'], ans: 1 },
+  { id: 160, sec: 'SOC', q_en: "Those who are called 'Dwarapalakas' are:", q_ta: 'துவார பாலகர்கள் என அழைக்கப்படுபவர்:', opts_en: ['Gods', 'Court poets', 'Door-keepers', 'Goddesses'], opts_ta: ['கடவுள்', 'அரசவை புலவர்', 'வாயிற்காப்போன்', 'பெண் கடவுள்'], ans: 2 },
+  { id: 161, sec: 'SOC', q_en: 'Which is called the "Melting Pot"?', q_ta: '"உருகும் பானை" என அழைக்கப்படுவது:', opts_en: ['United States of America', 'North America', 'Canada', 'Greenland'], opts_ta: ['ஐக்கிய அமெரிக்க நாடுகள்', 'வட அமெரிக்கா', 'கனடா', 'கிரீன்லாந்து'], ans: 0 },
+  { id: 162, sec: 'SOC', q_en: 'Which of the following is NOT a cause for Tsunami?', q_ta: 'சுனாமிக்கு காரணமான செயல் இல்லாதது எது?', opts_en: ['Earthquake', 'Landslide', 'Volcanic eruption', 'Cyclone'], opts_ta: ['நிலநடுக்கம்', 'நிலச்சரிவு', 'எரிமலை வெடிப்பு', 'புயல்'], ans: 3 },
+  { id: 163, sec: 'SOC', q_en: 'Who put female education into practice in India?', q_ta: 'இந்தியாவின் பெண் கல்வியை செயல் வடிவம் ஆக்கியவர்:', opts_en: ['Jyotiba Phule', 'Savitribai Phule', 'Sushma Swaraj', 'Kiran Bedi'], opts_ta: ['ஜோதிபா புலே', 'சாவித்திரிபாய் புலே', 'சுஷ்மா ஸ்வராஜ்', 'கிரண்பேடி'], ans: 1 },
+  { id: 164, sec: 'SOC', q_en: 'International market is a _____ trade system.', q_ta: 'பன்னாட்டு சந்தை _____ வணிக முறை அமைப்பு ஆகும்.', opts_en: ['Wholesale', 'Retail', 'Wholesale and retail', 'Installment'], opts_ta: ['மொத்த', 'சில்லறை', 'மொத்தம் மற்றும் சில்லறை', 'தவணை'], ans: 0 },
+  { id: 165, sec: 'SOC', q_en: 'The year in which the Road Safety Act was implemented across the country:', q_ta: 'சாலை பாதுகாப்பு சட்டம் நாடு முழுவதும் நடைமுறைப்படுத்தப்பட்ட ஆண்டு:', opts_en: ['1950', '1947', '1989', '1988'], opts_ta: ['1950', '1947', '1989', '1988'], ans: 2 },
+  { id: 166, sec: 'SOC', q_en: '_____ reached the southernmost tip of South Africa in 1487.', q_ta: '1487-இல் தென்னாப்பிரிக்காவின் தெற்கு முனையை வந்தடைந்தவர் ஆவார்.', opts_en: ['Bartholomew Diaz', 'Vasco da Gama', 'Zamorin', 'Cabral'], opts_ta: ['பார்த்தலோமியோ டயஸ்', 'வாஸ்கோடகாமா', 'சாமரின்', 'காப்ரில்'], ans: 0 },
+  { id: 167, sec: 'SOC', q_en: 'The district where the Deccan Riots took place:', q_ta: 'தக்கான கலகம் நடைபெற்ற மாவட்டம்:', opts_en: ['Nadia', 'Kanpur', 'Awadh', 'Poona'], opts_ta: ['நாதியா', 'கான்பூர்', 'அவுதி', 'பூனா'], ans: 3 },
+  { id: 168, sec: 'SOC', q_en: 'Who was called the "Jhansi Rani of South India"?', q_ta: 'தென்னிந்தியாவின் ஜான்சி ராணி என்று அழைக்கப்பட்டவர்:', opts_en: ['Kuyili', 'Mangai', 'Vellachi', 'Velunachiyar'], opts_ta: ['குயிலி', 'மங்கை', 'வெள்ளச்சி', 'வேலுநாச்சியார்'], ans: 3 },
+  { id: 169, sec: 'SOC', q_en: 'The place where the Saraswathi Mahal Library is located:', q_ta: 'சரஸ்வதி மஹால் நூலகம் அமைந்துள்ள ஊர்:', opts_en: ['Thanjavur', 'Madurai', 'Chennai', 'Kolkata'], opts_ta: ['தஞ்சை', 'மதுரை', 'சென்னை', 'கொல்கத்தா'], ans: 0 },
+  { id: 170, sec: 'SOC', q_en: '_____ city was called the Black and White Town.', q_ta: '_____ நகரம் கருப்பு மற்றும் வெள்ளை நகரம் என்று அழைக்கப்படுகிறது.', opts_en: ['Bombay', 'Madras', 'Calcutta', 'Delhi'], opts_ta: ['மும்பை', 'மதராஸ்', 'கல்கத்தா', 'டெல்லி'], ans: 1 },
+  { id: 171, sec: 'SOC', q_en: "'Igneous' means:", q_ta: 'இக்னியஸ் என்றால் _____ என்று பொருள்படும்.', opts_en: ['Water', 'Wind', 'Fire', 'Land'], opts_ta: ['நீர்', 'காற்று', 'நெருப்பு', 'நிலம்'], ans: 2 },
+  { id: 172, sec: 'SOC', q_en: '_____ instrument is used to measure wind speed.', q_ta: '_____ என்ற கருவி காற்றின் வேகத்தை அளவிட பயன்படுகிறது.', opts_en: ['Anemometer', 'Beaufort scale', 'Hygrometer', 'Barometer'], opts_ta: ['காற்று மானி', 'பியோபோர்டு அளவை', 'ஹைக்ரோ மீட்டர்', 'காற்றழுத்தமானி'], ans: 0 },
+  { id: 173, sec: 'SOC', q_en: 'A person who moves from their own country to another country is called an:', q_ta: 'சொந்த நாட்டில் இருந்து மற்றொரு நாட்டிற்கு இடம்பெயரும் ஒரு நபர் _____ என அழைக்கப்படுகிறார்.', opts_en: ['Immigrant', 'Refugee', 'Emigrant', 'Asylum seeker'], opts_ta: ['குடிபுகுபவர்', 'அகதி', 'குடியேறுபவர்', 'புகலிடம் தேடுபவர்'], ans: 2 },
+  { id: 174, sec: 'SOC', q_en: 'Where are sugar industries located?', q_ta: 'சர்க்கரை தொழிற்சாலை எதற்கு அருகில் அமையும்?', opts_en: ['Near the market', 'Near the source of raw materials', 'Place with good climate', 'Place with water resources'], opts_ta: ['சந்தை', 'மூலப்பொருள் கிடைக்கும் இடம்', 'நல்ல காலநிலை உள்ள இடம்', 'நீர்வளம் உள்ள இடம்'], ans: 1 },
+  { id: 175, sec: 'SOC', q_en: 'The largest tropical desert in the world is:', q_ta: 'உலகின் மிகப்பெரிய வெப்பமண்டல பாலைவனம்:', opts_en: ['Sahara', 'Atacama', 'Thar', 'Great Victoria'], opts_ta: ['சகாரா', 'அட்டகாமா', 'தார்', 'பெரிய விக்டோரியா'], ans: 0 },
+  { id: 176, sec: 'SOC', q_en: 'An alien who gets the right to reside and work permanently in a country without any restriction is called:', q_ta: 'ஒரு நாட்டில் எந்தவித தடையும் இன்றி நிரந்தரமாக வசிப்பதற்கும் பணிபுரிவதற்கும் உரிமை பெறும் அன்னியர் _____ எனப்படுகிறார்.', opts_en: ['Citizen', 'Alien', 'Immigrant', 'Overseas Citizen of India'], opts_ta: ['குடிமகன்', 'அந்நியர்', 'குடியேறியவர்', 'இந்தியாவில் வசிக்கும் வெளிநாட்டு குடியுரிமை பெற்றவர்'], ans: 2 },
+  { id: 177, sec: 'SOC', q_en: 'The basic aim of our Constitution is:', q_ta: 'நமது அரசியலமைப்பின் அடிப்படை நோக்கம்:', opts_en: ['Unity and integrity', 'Tolerance', 'Dignity of the individual', 'All of these'], opts_ta: ['ஒற்றுமையும் ஒருமைப்பாடும்', 'சகிப்புத்தன்மை', 'தனி மனித மாண்பு', 'இவை அனைத்தும்'], ans: 3 },
+  { id: 178, sec: 'SOC', q_en: 'The place where the Universal Declaration of Human Rights was proclaimed:', q_ta: 'உலக மனித உரிமைகள் பிரகடனம் வெளியிடப்பட்ட இடம்:', opts_en: ['Paris', 'New Delhi', 'Tokyo', 'Washington'], opts_ta: ['பாரிஸ் நகரம்', 'புதுடெல்லி', 'டோக்கியோ', 'வாஷிங்டன்'], ans: 0 },
+  { id: 179, sec: 'SOC', q_en: 'The year in which the Motor Vehicles Act came into force:', q_ta: 'மோட்டார் வாகன சட்டம் நடைமுறைக்கு வந்த ஆண்டு:', opts_en: ['1978', '1998', '1988', '1989'], opts_ta: ['1978', '1998', '1988', '1989'], ans: 2 },
+  { id: 180, sec: 'SOC', q_en: 'Plastic money refers to:', q_ta: 'நெகிழி பணம் என்பது:', opts_en: ['Internet banking', 'Electronic money', 'Debit card', 'E-banking'], opts_ta: ['இணைய வங்கி', 'மின்னணு பணம்', 'பற்று அட்டை', 'மின் வங்கி'], ans: 2 }
+];
+
+// ============================================================================
+// APP STATE & SHUFFLE ENGINE
+// ============================================================================
+let medium = 'ta';
+let currentIdx = 0;
+let shuffledOrderMap = []; // Stores shuffled option index mapping per question: e.g., [2, 0, 3, 1]
+let userAnswers = new Array(180).fill(null); // Stores selected shuffled slot (0..3)
+let isReviewMode = false;
+let timerSeconds = 180 * 60;
+let timerInterval = null;
+
+function selectStartMedium(lang) {
+  medium = lang;
+  const cTa = document.getElementById('startCardTa');
+  const cEn = document.getElementById('startCardEn');
+  const iTa = document.getElementById('iconTa');
+  const iEn = document.getElementById('iconEn');
+
+  if (lang === 'ta') {
+    cTa.className = 'p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition shadow-sm';
+    cEn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition';
+    iTa.className = 'fa-solid fa-circle-check text-blue-600 text-lg';
+    iEn.className = 'fa-regular fa-circle text-slate-400 text-lg';
+  } else {
+    cEn.className = 'p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition shadow-sm';
+    cTa.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition';
+    iEn.className = 'fa-solid fa-circle-check text-blue-600 text-lg';
+    iTa.className = 'fa-regular fa-circle text-slate-400 text-lg';
+  }
+}
+
+// Fisher-Yates shuffle for option indices [0, 1, 2, 3]
+function generateShuffledOptions() {
+  shuffledOrderMap = QUESTION_BANK.map(() => {
+    const arr = [0, 1, 2, 3];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  });
+}
+
+function startExam() {
+  generateShuffledOptions();
+  userAnswers = new Array(180).fill(null);
+  currentIdx = 0;
+  isReviewMode = false;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('headerControls').classList.remove('hidden');
+
+  setMedium(medium);
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+
+function setMedium(lang) {
+  medium = lang;
+  const bTa = document.getElementById('btnLangTa');
+  const bEn = document.getElementById('btnLangEn');
+
+  if (lang === 'ta') {
+    bTa.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold transition';
+    bEn.className = 'px-2.5 py-1 rounded-lg text-white hover:bg-white/10 transition';
+    document.getElementById('lblSubmitTop').textContent = 'சமர்ப்பி';
+    document.getElementById('lblQProgress').textContent = 'வினா';
+    document.getElementById('lblPrev').textContent = 'முந்தைய';
+    document.getElementById('lblClear').textContent = 'விடையை அழி';
+    document.getElementById('lblNext').textContent = 'அடுத்தது';
+    document.getElementById('lblPaletteTitle').textContent = 'வினா எண் பட்டியல் (1-180)';
+    document.getElementById('lblLegAns').textContent = 'பதிலளித்தவை';
+    document.getElementById('lblLegUnans').textContent = 'பதிலளிக்காதவை';
+    document.getElementById('lblLegCurr').textContent = 'தற்போதையது';
+  } else {
+    bEn.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold transition';
+    bTa.className = 'px-2.5 py-1 rounded-lg text-white hover:bg-white/10 transition';
+    document.getElementById('lblSubmitTop').textContent = 'Submit';
+    document.getElementById('lblQProgress').textContent = 'Question';
+    document.getElementById('lblPrev').textContent = 'Previous';
+    document.getElementById('lblClear').textContent = 'Clear';
+    document.getElementById('lblNext').textContent = 'Next';
+    document.getElementById('lblPaletteTitle').textContent = 'Question Palette (1-180)';
+    document.getElementById('lblLegAns').textContent = 'Answered';
+    document.getElementById('lblLegUnans').textContent = 'Unanswered';
+    document.getElementById('lblLegCurr').textContent = 'Current';
+  }
+
+  if (!document.getElementById('examScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+}
+
+function getSectionLabel(sec) {
+  const map = {
+    'MAT':  { ta: 'PART I: MAT — மனத்திறன் தேர்வு (Q. 1–90)', en: 'PART I: MAT — Mental Ability Test (Q. 1–90)' },
+    'MATH': { ta: 'PART II: SAT — கணிதம் / Mathematics (Q. 91–110)', en: 'PART II: SAT — Mathematics (Q. 91–110)' },
+    'SCI':  { ta: 'PART II: SAT — அறிவியல் / Science (Q. 111–145)', en: 'PART II: SAT — Science (Q. 111–145)' },
+    'SOC':  { ta: 'PART II: SAT — சமூக அறிவியல் / Social Science (Q. 146–180)', en: 'PART II: SAT — Social Science (Q. 146–180)' }
+  };
+  return map[sec][medium];
+}
+
+function renderQuestion() {
+  const qObj = QUESTION_BANK[currentIdx];
+  const order = shuffledOrderMap[currentIdx];
+
+  document.getElementById('sectionBadge').textContent = getSectionLabel(qObj.sec);
+  document.getElementById('qNumDisplay').textContent = qObj.id;
+
+  // Direction
+  const dirBox = document.getElementById('directionBox');
+  const dirText = medium === 'ta' ? qObj.dir_ta : qObj.dir_en;
+  if (dirText) {
+    dirBox.textContent = dirText;
+    dirBox.classList.remove('hidden');
+  } else {
+    dirBox.classList.add('hidden');
+  }
+
+  // Question Text
+  document.getElementById('questionText').textContent = `${qObj.id}. ${medium === 'ta' ? qObj.q_ta : qObj.q_en}`;
+
+  // SVG Diagram
+  const diagBox = document.getElementById('diagramContainer');
+  if (qObj.svg && SVGS[qObj.svg]) {
+    diagBox.innerHTML = SVGS[qObj.svg];
+    diagBox.classList.remove('hidden');
+  } else {
+    diagBox.innerHTML = '';
+    diagBox.classList.add('hidden');
+  }
+
+  // Shuffled Options
+  const optBox = document.getElementById('optionsContainer');
+  optBox.innerHTML = '';
+  const optsList = medium === 'ta' ? qObj.opts_ta : qObj.opts_en;
+  const labels = ['(1)', '(2)', '(3)', '(4)'];
+
+  order.forEach((origIdx, slotIdx) => {
+    const isSelected = userAnswers[currentIdx] === slotIdx;
+    const isCorrectOrig = origIdx === qObj.ans;
+
+    let cardStyle = 'border-slate-200 bg-white hover:border-blue-400 text-slate-800';
+    let badgeStyle = 'bg-slate-100 text-slate-700';
+    let statusIcon = '';
+
+    if (isReviewMode) {
+      if (isCorrectOrig) {
+        cardStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/30';
+        badgeStyle = 'bg-emerald-600 text-white';
+        statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto"></i>';
+      } else if (isSelected && !isCorrectOrig) {
+        cardStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+        badgeStyle = 'bg-rose-600 text-white';
+        statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto"></i>';
+      }
+    } else if (isSelected) {
+      cardStyle = 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/20';
+      badgeStyle = 'bg-blue-600 text-white';
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `opt-card w-full text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 font-semibold text-sm ${cardStyle}`;
+    btn.innerHTML = `
+      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">
+        ${labels[slotIdx]}
+      </span>
+      <span class="flex-1 leading-snug">${optsList[origIdx]}</span>
+      ${statusIcon}
+    `;
+
+    if (!isReviewMode) {
+      btn.onclick = () => selectOption(slotIdx);
+    }
+    optBox.appendChild(btn);
+  });
+
+  // Navigation button states
+  document.getElementById('btnPrev').disabled = currentIdx === 0;
+  document.getElementById('btnNext').disabled = currentIdx === 179;
+  document.getElementById('btnClear').classList.toggle('hidden', isReviewMode);
+  document.getElementById('reviewModeBadge').classList.toggle('hidden', !isReviewMode);
+
+  updatePaletteHighlight();
+}
+
+function selectOption(slotIdx) {
+  if (isReviewMode) return;
+  userAnswers[currentIdx] = slotIdx;
+  renderQuestion();
+  updateAnsweredCount();
+}
+
+function clearCurrentAnswer() {
+  if (isReviewMode) return;
+  userAnswers[currentIdx] = null;
+  renderQuestion();
+  updateAnsweredCount();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < 179) {
+    currentIdx++;
+    renderQuestion();
+  }
+}
+
+function jumpTo(index) {
+  currentIdx = index;
+  renderQuestion();
+}
+
+function buildPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 180; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = `pal-${i}`;
+    b.textContent = i + 1;
+    b.className = 'q-pill h-7 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+    b.onclick = () => jumpTo(i);
+    grid.appendChild(b);
+  }
+}
+
+function updatePaletteHighlight() {
+  for (let i = 0; i < 180; i++) {
+    const el = document.getElementById(`pal-${i}`);
+    if (!el) continue;
+    const ansSlot = userAnswers[i];
+    let cls = 'q-pill h-7 rounded-lg text-[11px] font-bold ';
+
+    if (isReviewMode) {
+      const qObj = QUESTION_BANK[i];
+      const origChosen = ansSlot !== null ? shuffledOrderMap[i][ansSlot] : null;
+      if (origChosen === qObj.ans) {
+        cls += 'bg-emerald-500 text-white ';
+      } else if (ansSlot !== null) {
+        cls += 'bg-rose-500 text-white ';
+      } else {
+        cls += 'bg-slate-100 text-slate-500 ';
+      }
+    } else {
+      if (ansSlot !== null) {
+        cls += 'bg-emerald-500 text-white ';
+      } else {
+        cls += 'bg-slate-100 text-slate-700 hover:bg-slate-200 ';
+      }
+    }
+
+    if (i === currentIdx) {
+      cls += 'ring-2 ring-blue-600 ring-offset-1 ';
+    }
+    el.className = cls;
+  }
+}
+
+function updateAnsweredCount() {
+  const count = userAnswers.filter(a => a !== null).length;
+  document.getElementById('answeredCountBadge').textContent = `${count} / 180`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (isReviewMode) return;
+    timerSeconds--;
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      calculateAndShowScore();
+      return;
+    }
+    const mins = Math.floor(timerSeconds / 60);
+    const secs = timerSeconds % 60;
+    document.getElementById('timerDisplay').textContent =
+      `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }, 1000);
+}
+
+function confirmSubmit() {
+  if (isReviewMode) {
+    document.getElementById('resultModal').classList.remove('hidden');
+    return;
+  }
+  const answered = userAnswers.filter(a => a !== null).length;
+  const msg = medium === 'ta'
+    ? `நீங்கள் 180 வினாக்களில் ${answered} வினாக்களுக்குப் பதிலளித்துள்ளீர்கள். தேர்வைச் சமர்ப்பிக்கலாமா?`
+    : `You have answered ${answered} out of 180 questions. Do you want to submit the test?`;
+  if (confirm(msg)) {
+    calculateAndShowScore();
+  }
+}
+
+function calculateAndShowScore() {
+  clearInterval(timerInterval);
+
+  let matScore = 0;
+  let mathScore = 0;
+  let sciScore = 0;
+  let socScore = 0;
+
+  QUESTION_BANK.forEach((qObj, idx) => {
+    const selectedSlot = userAnswers[idx];
+    if (selectedSlot !== null) {
+      const originalOptionIndex = shuffledOrderMap[idx][selectedSlot];
+      if (originalOptionIndex === qObj.ans) {
+        if (qObj.sec === 'MAT') matScore++;
+        else if (qObj.sec === 'MATH') mathScore++;
+        else if (qObj.sec === 'SCI') sciScore++;
+        else if (qObj.sec === 'SOC') socScore++;
+      }
+    }
+  });
+
+  const satScore = mathScore + sciScore + socScore;
+  const totalScore = matScore + satScore;
+  const pct = ((totalScore / 180) * 100).toFixed(1);
+
+  const studentName = document.getElementById('studentNameInput').value.trim() || (medium === 'ta' ? 'மாணவர்' : 'Student');
+  document.getElementById('resStudentName').textContent = studentName;
+  document.getElementById('resTotalScore').textContent = totalScore;
+  document.getElementById('resPercentText').textContent = `Percentage: ${pct}%`;
+  document.getElementById('resMatScore').textContent = matScore;
+  document.getElementById('resSatScore').textContent = satScore;
+  document.getElementById('resMathScore').textContent = mathScore;
+  document.getElementById('resSciScore').textContent = sciScore;
+  document.getElementById('resSocScore').textContent = socScore;
+
+  document.getElementById('resultModal').classList.remove('hidden');
+}
+
+function enterReviewMode() {
+  isReviewMode = true;
+  document.getElementById('resultModal').classList.add('hidden');
+  currentIdx = 0;
+  renderQuestion();
+}
+</script>
+</body>
+</html>
