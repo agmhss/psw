@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMMS Model Test - 4 (180 Questions) | AGMHSS Patteeswaram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Tamil', 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; }
+    .heading-font { font-family: 'Baloo Thambi 2', 'Noto Sans Tamil', sans-serif; }
+    .opt-card { transition: all 0.16s ease; }
+    .opt-card:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-gradient-to-r from-indigo-950 via-blue-900 to-indigo-950 text-white shadow-lg sticky top-0 z-30 border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="heading-font text-lg sm:text-xl font-extrabold leading-tight text-amber-300">
+            NMMS மாதிரித் தேர்வு - 4 (Model Test 4 • 180 வினாக்கள்)
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-100">Thanjavur Dt • MAT (1–90) &amp; SAT (91–180) • Tamil / English Medium</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="openSchoolResultsModal()"
+          class="bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-csv"></i>
+          <span id="lblDownloadBtn">பள்ளி முடிவுகள் (CSV)</span>
+        </button>
+
+        <div id="examHeaderControls" class="hidden flex items-center gap-2 sm:gap-3">
+          <div class="bg-white/15 p-1 rounded-xl flex items-center text-xs font-bold border border-white/20">
+            <button type="button" onclick="switchMedium('ta')" id="btnLangTa" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">தமிழ்</button>
+            <button type="button" onclick="switchMedium('en')" id="btnLangEn" class="px-2.5 py-1 rounded-lg text-white hover:bg-white/10">English</button>
+          </div>
+          <div class="bg-slate-950/70 border border-amber-400/50 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+            <i class="fa-regular fa-clock"></i>
+            <span id="timerDisplay">180:00</span>
+          </div>
+          <button type="button" onclick="confirmSubmitExam()"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl shadow transition">
+            <i class="fa-solid fa-check-double mr-1"></i> <span id="lblSubmitTop">சமர்ப்பி</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. REGISTRATION & RESUME SCREEN -->
+  <main id="startScreen" class="flex-1 flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl border-2 border-indigo-100 overflow-hidden">
+      <div class="bg-gradient-to-br from-blue-800 via-indigo-900 to-slate-900 p-6 text-center text-white">
+        <span class="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+          THANJAVUR DT • NMMS MODEL TEST - 4
+        </span>
+        <h2 class="heading-font text-2xl sm:text-3xl font-extrabold">மாணவர் பதிவு &amp; தேர்வுத் தொடக்கம்</h2>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1">180 வினாக்கள் • 180 நிமிடங்கள் • இடைவேளைக்குப் பிறகும் தொடரும் வசதி (Auto-Resume)</p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Resume Previous Attempt Banner (Shown automatically if saved attempt exists) -->
+        <div id="resumeBanner" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="text-xs text-emerald-950">
+            <p class="font-extrabold text-sm text-emerald-800"><i class="fa-solid fa-rotate-left mr-1"></i> முந்தைய தேர்வுப் பதிவு கண்டறியப்பட்டது!</p>
+            <p id="resumeDetailsText" class="mt-0.5 text-emerald-900"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="resumeSavedExam()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow transition">
+              தொடர்க / Resume
+            </button>
+            <button type="button" onclick="discardSavedExam()"
+              class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs transition">
+              புதியது
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">EMIS ID *</label>
+            <input type="text" id="inpEmisId" placeholder="10-digit EMIS ID"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Exam No. (எ.கா: 8301) *</label>
+            <input type="text" id="inpExamNo" placeholder="e.g., 8301"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">மாணவர் பெயர் / Student Name *</label>
+            <input type="text" id="inpName" placeholder="மாணவரின் முழுப் பெயர் / Full Name"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">வகுப்பு / Class *</label>
+            <select id="inpClass" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold bg-white">
+              <option value="8" selected>8 (8-ஆம் வகுப்பு)</option>
+              <option value="7">7 (7-ஆம் வகுப்பு)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">பிரிவு / Section *</label>
+            <input type="text" id="inpSection" value="C" placeholder="A, B, C, D..."
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold uppercase">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">பள்ளிப் பெயர் / School Name *</label>
+            <input type="text" id="inpSchool" value="AGMHSS, Patteeswaram"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-semibold">
+          </div>
+        </div>
+
+        <!-- Medium Selection -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">பயிற்று மொழி / Medium</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectStartMedium('ta')" id="startCardTa"
+              class="p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-blue-950">தமிழ் வழி (Tamil)</span>
+                <i class="fa-solid fa-circle-check text-blue-600" id="iconTa"></i>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">MAT &amp; SAT தமிழ் வினாக்கள்</p>
+            </button>
+            <button type="button" onclick="selectStartMedium('en')" id="startCardEn"
+              class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-800">English Medium</span>
+                <i class="fa-regular fa-circle text-slate-400" id="iconEn"></i>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">MAT &amp; SAT English Questions</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-950 space-y-1">
+          <p class="font-bold"><i class="fa-solid fa-shuffle text-amber-600 mr-1"></i> பாதுகாப்பு &amp; இடைவேளை வசதி:</p>
+          <p>ஒவ்வொரு மாணவருக்கும் MAT வினாக்கள், SAT பாடப் பிரிவுகள், வினாக்கள் மற்றும் விடைகள் மாறுபட்ட வரிசையில் அமையும். 10–15 நிமிட இடைவேளையின் போதும் உங்கள் பதில்கள் தானாகச் சேமிக்கப்படும்.</p>
+        </div>
+
+        <button type="button" onclick="startFreshExam()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-play"></i> <span>தேர்வைத் தொடங்கு / Start Exam</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. ACTIVE EXAM SCREEN -->
+  <main id="examScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-slate-200 p-4 sm:p-6 flex flex-col justify-between min-h-[450px]">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <span id="sectionBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800"></span>
+          <div class="flex items-center gap-2">
+            <span id="reviewBadge" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">Review Mode</span>
+            <span class="text-xs font-bold text-slate-500">
+              <span id="lblQWord">வினா</span> <b id="qPosDisplay" class="text-slate-900 text-sm">1</b> / 180
+            </span>
+          </div>
+        </div>
+
+        <div id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4 whitespace-pre-line"></div>
+        <div id="optionsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <div class="pt-5 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="prevQuestion()" id="btnPrev"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition disabled:opacity-40">
+          <i class="fa-solid fa-arrow-left mr-1"></i> <span id="lblPrev">முந்தைய</span>
+        </button>
+
+        <button type="button" onclick="clearAnswer()" id="btnClear"
+          class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+          <i class="fa-solid fa-eraser mr-1"></i> <span id="lblClear">விடையை அழி</span>
+        </button>
+
+        <button type="button" onclick="nextQuestion()" id="btnNext"
+          class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow transition">
+          <span id="lblNext">அடுத்தது</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Palette -->
+    <div class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-slate-200 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700" id="lblPaletteHdr">வினா எண் பட்டியல் (1–180)</h3>
+        <span id="answeredCounter" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 / 180</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+        <button type="button" onclick="jumpToIndex(0)" class="py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800">MAT (1–90)</button>
+        <button type="button" onclick="jumpToIndex(90)" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800">SAT (91–180)</button>
+      </div>
+
+      <div id="paletteGrid" class="grid grid-cols-9 sm:grid-cols-10 lg:grid-cols-9 gap-1.5 max-h-[340px] overflow-y-auto p-1"></div>
+    </div>
+  </main>
+
+  <!-- 3. RESULT MODAL -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-amber-400 my-auto">
+      <div class="bg-gradient-to-r from-indigo-950 to-blue-800 p-6 text-center text-white">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-extrabold mb-2 shadow">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h2 class="heading-font text-2xl font-extrabold text-amber-300">தேர்வு முடிவுகள் (Score Card)</h2>
+        <p id="resMetaLine" class="text-xs sm:text-sm text-blue-100 font-semibold mt-1"></p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 text-center border-2 border-amber-400">
+          <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Total Score / மொத்த மதிப்பெண்</p>
+          <div class="text-4xl font-extrabold mt-1">
+            <span id="resTotal" class="text-emerald-400">0</span> <span class="text-xl text-slate-400">/ 180</span>
+          </div>
+          <p id="resSchoolRankLine" class="text-xs text-amber-200 font-bold mt-1.5"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl">
+            <p class="font-bold text-indigo-900">MAT Score (90)</p>
+            <p class="text-xl font-extrabold text-indigo-700 mt-0.5"><span id="resMat">0</span> / 90</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+            <p class="font-bold text-emerald-900">SAT Score (90)</p>
+            <p class="text-xl font-extrabold text-emerald-700 mt-0.5"><span id="resSat">0</span> / 90</p>
+          </div>
+        </div>
+
+        <p id="sheetSyncStatus" class="text-xs text-center font-semibold text-slate-600"></p>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="enterReview()"
+            class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-magnifying-glass mr-1"></i> விடை ஆய்வு
+          </button>
+          <button type="button" onclick="openSchoolResultsModal()"
+            class="py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-file-csv mr-1"></i> பள்ளி முடிவுகள்
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ANONYMIZED SCHOOL RESULTS DOWNLOAD MODAL -->
+  <div id="schoolResultsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-blue-600 p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="heading-font text-xl font-extrabold text-blue-950">
+          <i class="fa-solid fa-school text-blue-600 mr-1"></i> பள்ளி முடிவுகள் பதிவிறக்கம்
+        </h3>
+        <button type="button" onclick="closeSchoolResultsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        உங்கள் பள்ளியின் பெயரை உள்ளிடவும் (எந்த வடிவில் தட்டச்சிட்டிருந்தாலும் பொதுவான பள்ளியுடன் பொருத்தப்படும்). மாணவர் பெயர் மற்றும் EMIS ID இன்றி <b>Exam No.</b> முதன்மை எண்ணாகக் கொண்டு CSV பதிவிறக்கப்படும்.
+      </p>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">பள்ளிப் பெயர் / School Name</label>
+        <input type="text" id="inpQuerySchool" value="AGMHSS Patteeswaram"
+          class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-semibold">
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeSchoolResultsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">மூடு</button>
+        <button type="button" onclick="downloadAnonymizedSchoolResults()"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i> Download School CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Replace with your deployed Google Apps Script Web App URL
+const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const STORAGE_KEY_PREFIX = 'agmhss_nmms_ft4_session_';
+const ACTIVE_SESSION_KEY = 'agmhss_nmms_ft4_active_exam_no';
+
+// ============================================================================
+// MODEL TEST 4 QUESTION BANK (180 QUESTIONS: 90 MAT + 90 SAT)
+// ============================================================================
+const TEST4_QUESTIONS = [
+  // --- MAT (Q. 1 - 90) ---
+  { id: 1, sec: 'MAT', sub: 'MAT', q_en: 'BBCBCDBCDEBCDEFBCDEFGBCDEF?', q_ta: 'BBCBCDBCDEBCDEFBCDEFGBCDEF?', opts_en: ['B', 'D', 'G', 'H'], opts_ta: ['B', 'D', 'G', 'H'], ans: 2 },
+  { id: 2, sec: 'MAT', sub: 'MAT', q_en: 'A 1, B 4, C 9, ?', q_ta: 'A 1, B 4, C 9, ?', opts_en: ['D 25', 'D 36', 'D 16', 'D 49'], opts_ta: ['D 25', 'D 36', 'D 16', 'D 49'], ans: 2 },
+  { id: 3, sec: 'MAT', sub: 'MAT', q_en: '11 1/9, 12 1/2, 14 2/7, 16 2/3, ?', q_ta: '11 1/9, 12 1/2, 14 2/7, 16 2/3, ?', opts_en: ['83', '192', '20', '22/3'], opts_ta: ['83', '192', '20', '22/3'], ans: 2 },
+  { id: 4, sec: 'MAT', sub: 'MAT', q_en: 'Circular letter ring (A, D, E, H, L, N, Q, ?) — find missing letter:', q_ta: 'வட்ட எழுத்து அமைப்பில் (A, D, E, H, L, N, Q, ?) விடுபட்ட எழுத்து:', opts_en: ['Q', 'T', 'R', 'S'], opts_ta: ['Q', 'T', 'R', 'S'], ans: 1 },
+  { id: 5, sec: 'MAT', sub: 'MAT', q_en: '72 (16, 9) | 49 (14, 7) | 132 (?, 11) — find missing number:', q_ta: '72 (16, 9) | 49 (14, 7) | 132 (?, 11) — விடுபட்ட எண்ணைக் காண்க:', opts_en: ['20', '24', '12', '22'], opts_ta: ['20', '24', '12', '22'], ans: 3 },
+  { id: 6, sec: 'MAT', sub: 'MAT', q_en: 'Radial spokes around center: 10, ?, 7, 12, 4, 8, 19, 34 — find "?":', q_ta: 'ஆரக் கோடுகளில் உள்ள எண்கள்: 10, ?, 7, 12, 4, 8, 19, 34 — "?" இடத்தில் வரும் எண்:', opts_en: ['16', '22', '24', '23'], opts_ta: ['16', '22', '24', '23'], ans: 3 },
+  { id: 7, sec: 'MAT', sub: 'MAT', q_en: 'Outer corners (3, 5, 4, 1 -> 28; 7, 2, 8, 7 -> 39; 7, 6, 9, 12 -> 84; ?):', q_ta: 'எண் அமைப்பில் "?" இடத்தில் வரும் விடை:', opts_en: ['22', '23', '32', '28'], opts_ta: ['22', '23', '32', '28'], ans: 2 },
+  { id: 8, sec: 'MAT', sub: 'MAT', q_en: '7, 13, 17, 13, 13, 27, 13, 13, 13, 37, ?', q_ta: '7, 13, 17, 13, 13, 27, 13, 13, 13, 37, ?', opts_en: ['23', '17', '13', '11'], opts_ta: ['23', '17', '13', '11'], ans: 2 },
+  { id: 9, sec: 'MAT', sub: 'MAT', q_en: 'Z, W, T, Q, N, ___, ___', q_ta: 'Z, W, T, Q, N, ___, ___', opts_en: ['K, L', 'K, H', 'K, J', 'J, K'], opts_ta: ['K, L', 'K, H', 'K, J', 'J, K'], ans: 1 },
+  { id: 10, sec: 'MAT', sub: 'MAT', q_en: '4A, 7B, 13D, 25G, ?', q_ta: '4A, 7B, 13D, 25G, ?', opts_en: ['37J', '29K', '49K', '27K'], opts_ta: ['37J', '29K', '49K', '27K'], ans: 2 },
+  { id: 11, sec: 'MAT', sub: 'MAT', q_en: 'Star triangle letters (R, D, O, C, T, ?) — center letter:', q_ta: 'நட்சத்திர முக்கோண அமைப்பில் (R, D, O, C, T, ?) விடுபட்ட எழுத்து:', opts_en: ['B', 'D', 'G', 'H'], opts_ta: ['B', 'D', 'G', 'H'], ans: 2 },
+  { id: 12, sec: 'MAT', sub: 'MAT', q_en: 'Quadrant puzzle (5, 13, 21, 29 with outer letters A, D, E, H, L, I, M, ?) — find "?":', q_ta: 'கட்டப் புதிரில் (5, 13, 21, 29 மற்றும் வெளி எழுத்துக்கள்) "?" இடத்தில் வரும் எழுத்து:', opts_en: ['M', 'P', 'Q', 'S'], opts_ta: ['M', 'P', 'Q', 'S'], ans: 1 },
+  { id: 13, sec: 'MAT', sub: 'MAT', q_en: 'Grid with 6, 2, 9, 3 and 80 — find missing number:', q_ta: 'எண் கட்டத்தில் விடுபட்ட எண்ணைக் காண்க:', opts_en: ['65', '64', '75', '74'], opts_ta: ['65', '64', '75', '74'], ans: 1 },
+  { id: 14, sec: 'MAT', sub: 'MAT', q_en: 'Island : Water :: Oasis : ?', q_ta: 'தீவு : நீர் :: பாலைவனச் சோலை : ?', opts_en: ['Gravel', 'Sand', 'Clay', 'Brick'], opts_ta: ['சரளைக்கல்', 'மணல்', 'களிமண்', 'செங்கல்'], ans: 1 },
+  { id: 15, sec: 'MAT', sub: 'MAT', q_en: 'Mathematics : Numbers :: History : ?', q_ta: 'கணிதம் : எண்கள் :: வரலாறு : ?', opts_en: ['Events', 'People', 'Geography', 'Mountain'], opts_ta: ['நிகழ்வுகள்', 'மக்கள்', 'புவியியல்', 'மலை'], ans: 0 },
+  { id: 16, sec: 'MAT', sub: 'MAT', q_en: 'F/C : 2 :: X/H : ?', q_ta: 'F/C : 2 :: X/H : ?', opts_en: ['2', '3', '23/7', '4'], opts_ta: ['2', '3', '23/7', '4'], ans: 1 },
+  { id: 17, sec: 'MAT', sub: 'MAT', q_en: 'Find the odd one out:', q_ta: 'பொருந்தாதவற்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['WB48', 'CD12', 'KE55', 'RD72'], opts_ta: ['WB48', 'CD12', 'KE55', 'RD72'], ans: 2 },
+  { id: 18, sec: 'MAT', sub: 'MAT', q_en: 'Find the odd one out:', q_ta: 'பொருந்தாதவற்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['62', '121', '36', '256'], opts_ta: ['62', '121', '36', '256'], ans: 0 },
+  { id: 19, sec: 'MAT', sub: 'MAT', q_en: 'Find the odd one out:', q_ta: 'பொருந்தாதவற்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['63', '42', '50', '100'], opts_ta: ['63', '42', '50', '100'], ans: 2 },
+  { id: 20, sec: 'MAT', sub: 'MAT', q_en: 'Find the odd one out:', q_ta: 'பொருந்தாதவற்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Lions: roar', 'Cat: mew', 'Dogs: Bark', 'Snake: twitter'], opts_ta: ['சிங்கம்: கர்ஜனை', 'பூனை: மியாவ்', 'நாய்: குரைத்தல்', 'பாம்பு: கீச்சொலி'], ans: 3 },
+  { id: 21, sec: 'MAT', sub: 'MAT', q_en: 'If 9548 + 7314 = 8362 + x then x is:', q_ta: '9548 + 7314 = 8362 + x எனில் x-ன் மதிப்பு:', opts_en: ['8230', '8410', '8500', '8600'], opts_ta: ['8230', '8410', '8500', '8600'], ans: 2 },
+  { id: 22, sec: 'MAT', sub: 'MAT', q_en: 'If 6x43 - 46y9 = 1904 then the value of x is:', q_ta: '6x43 - 46y9 = 1904 எனில் x-ன் மதிப்பு:', opts_en: ['5', '6', '9', 'Cannot be determined'], opts_ta: ['5', '6', '9', 'நிர்ணயிக்க இயலாது'], ans: 0 },
+  { id: 23, sec: 'MAT', sub: 'MAT', q_en: 'If 7^x = 2401 then x is:', q_ta: '7^x = 2401 எனில் x-ன் மதிப்பு:', opts_en: ['4', '28', '3', '35'], opts_ta: ['4', '28', '3', '35'], ans: 0 },
+  { id: 24, sec: 'MAT', sub: 'MAT', q_en: 'If 5 × 8 = 10, 6 × 6 = 9, then 3 × 8 = ?', q_ta: '5 × 8 = 10, 6 × 6 = 9 எனில் 3 × 8 = ?', opts_en: ['3', '8', '6', '2'], opts_ta: ['3', '8', '6', '2'], ans: 2 },
+  { id: 25, sec: 'MAT', sub: 'MAT', q_en: 'If 24 × 31 = 64, 51 × 62 = 68, then 81 × 62 = ?', q_ta: '24 × 31 = 64, 51 × 62 = 68 எனில் 81 × 62 = ?', opts_en: ['98', '49', '48', '92'], opts_ta: ['98', '49', '48', '92'], ans: 0 },
+  { id: 26, sec: 'MAT', sub: 'MAT', q_en: 'If 18 - 11 = 24, 22 - 15 = 42, then 30 - 21 = ?', q_ta: '18 - 11 = 24, 22 - 15 = 42 எனில் 30 - 21 = ?', opts_en: ['45', '48', '54', '58'], opts_ta: ['45', '48', '54', '58'], ans: 2 },
+  { id: 27, sec: 'MAT', sub: 'MAT', q_en: 'Arrange K, X, F, P, E, A, Z, U, D, Q, S in descending order. The letter in the middle is:', q_ta: 'K, X, F, P, E, A, Z, U, D, Q, S ஆகியவற்றை இறங்கு வரிசையில் வரிசைப்படுத்தினால் நடுவில் உள்ள எழுத்து:', opts_en: ['P', 'K', 'M', 'Q'], opts_ta: ['P', 'K', 'M', 'Q'], ans: 0 },
+  { id: 28, sec: 'MAT', sub: 'MAT', q_en: 'In that descending order (K, X, F, P, E, A, Z, U, D, Q, S), how many letters are between E and U?', q_ta: 'அந்த இறங்கு வரிசையில் E மற்றும் U எழுத்துக்களுக்கு இடையே உள்ள எழுத்துக்களின் எண்ணிக்கை:', opts_en: ['3', '4', '5', '15'], opts_ta: ['3', '4', '5', '15'], ans: 1 },
+  { id: 29, sec: 'MAT', sub: 'MAT', q_en: 'Position of the 4th letter from the last in the 26 English letters (A–Z):', q_ta: 'ஆங்கில எழுத்துக்களை ஏறு வரிசையில் எழுதும்போது கடைசியில் இருந்து 4-ஆவதாக உள்ள எழுத்தின் நிலை:', opts_en: ['20', '23', '22', '21'], opts_ta: ['20', '23', '22', '21'], ans: 2 },
+  { id: 30, sec: 'MAT', sub: 'MAT', q_en: 'If DEEP = 10996 and SEEK = 4997, then SAKE is equal to:', q_ta: 'DEEP = 10996 மற்றும் SEEK = 4997 எனில் SAKE என்பது எதற்குச் சமம்?', opts_en: ['4170', '41079', '4189', '41179'], opts_ta: ['4170', '41079', '4189', '41179'], ans: 3 },
+  { id: 31, sec: 'MAT', sub: 'MAT', q_en: 'The unit digit in the product of 11 × 12 × 13 × ... × 16 × 17 is:', q_ta: '11 × 12 × 13 × ... × 16 × 17 என்ற பெருக்குத் தொகையின் ஒன்றாம் இலக்கம்:', opts_en: ['4', '5', '0', '8'], opts_ta: ['4', '5', '0', '8'], ans: 2 },
+  { id: 32, sec: 'MAT', sub: 'MAT', q_en: 'If ZEBRA is coded as 1-22-25-9-26 and WOLF as 4-12-15-21, then RABBIT is coded as:', q_ta: 'ZEBRA என்பது 1-22-25-9-26 எனவும் WOLF என்பது 4-12-15-21 எனவும் குறிக்கப்பட்டால் RABBIT என்பது:', opts_en: ['9-26-25-25-18-7', '18-1-2-2-9-21', '18-1-2-25-18-7', '9-26-2-218-7'], opts_ta: ['9-26-25-25-18-7', '18-1-2-2-9-21', '18-1-2-25-18-7', '9-26-2-218-7'], ans: 2 },
+  { id: 33, sec: 'MAT', sub: 'MAT', q_en: 'Word that CANNOT be formed using letters once from AMPLIFICATION:', q_ta: 'AMPLIFICATION என்ற வார்த்தையில் உள்ள எழுத்துக்களை ஒருமுறை பயன்படுத்தி உருவாக்க இயலாத வார்த்தை:', opts_en: ['FICTION', 'ACTION', 'FILTER', 'MAP'], opts_ta: ['FICTION', 'ACTION', 'FILTER', 'MAP'], ans: 2 },
+  { id: 34, sec: 'MAT', sub: 'MAT', q_en: 'Word that CAN be formed using letters once from DEMONSTRATION:', q_ta: 'DEMONSTRATION என்ற வார்த்தையில் உள்ள எழுத்துக்களை ஒருமுறை பயன்படுத்தி உருவாக்கக்கூடிய வார்த்தை:', opts_en: ['MONSTER', 'STATIC', 'TRAINING', 'DRINK'], opts_ta: ['MONSTER', 'STATIC', 'TRAINING', 'DRINK'], ans: 0 },
+  { id: 35, sec: 'MAT', sub: 'MAT', q_en: 'If ORANGE is coded as ANEORG, then GRAPES is coded as:', q_ta: 'ORANGE என்பதை ANEORG எனக் குறிப்பிட்டால் GRAPES என்பது:', opts_en: ['RAPESA', 'APSGRE', 'APGSER', 'RASGPE'], opts_ta: ['RAPESA', 'APSGRE', 'APGSER', 'RASGPE'], ans: 2 },
+  { id: 36, sec: 'MAT', sub: 'MAT', q_en: 'Meaningful order: (a) Sentence (b) Essay (c) Words (d) Letters (e) Paragraph', q_ta: 'பொருள் வரிசை: (a) வாக்கியம் (b) கட்டுரை (c) வார்த்தை (d) எழுத்து (e) பத்தி', opts_en: ['(d), (a), (c), (b), (e)', '(d), (c), (a), (e), (b)', '(b), (a), (c), (e), (d)', '(c), (a), (d), (e), (b)'], opts_ta: ['(d), (a), (c), (b), (e)', '(d), (c), (a), (e), (b)', '(b), (a), (c), (e), (d)', '(c), (a), (d), (e), (b)'], ans: 1 },
+  { id: 37, sec: 'MAT', sub: 'MAT', q_en: 'Meaningful order: (a) Study (b) Exam (c) Book (d) Student (e) Result', q_ta: 'பொருள் வரிசை: (a) படிப்பு (b) தேர்வு (c) புத்தகம் (d) மாணவன் (e) முடிவு', opts_en: ['(d), (c), (a), (b), (e)', '(e), (d), (b), (c), (a)', '(d), (a), (c), (b), (e)', '(e), (d), (b), (a), (c)'], opts_ta: ['(d), (c), (a), (b), (e)', '(e), (d), (b), (c), (a)', '(d), (a), (c), (b), (e)', '(e), (d), (b), (a), (c)'], ans: 0 },
+  { id: 38, sec: 'MAT', sub: 'MAT', q_en: 'The number of rectangles in the given grid figure is:', q_ta: 'கொடுக்கப்பட்டுள்ள படத்தில் உள்ள செவ்வகங்களின் எண்ணிக்கை:', opts_en: ['26', '28', '27', '25'], opts_ta: ['26', '28', '27', '25'], ans: 1 },
+  { id: 39, sec: 'MAT', sub: 'MAT', q_en: 'The number of triangles in the given figure is:', q_ta: 'கொடுக்கப்பட்டுள்ள படத்தில் உள்ள முக்கோணங்களின் எண்ணிக்கை:', opts_en: ['14', '15', '13', '12'], opts_ta: ['14', '15', '13', '12'], ans: 1 },
+  { id: 40, sec: 'MAT', sub: 'MAT', q_en: 'Angle between the hands of a clock at 9:30 is:', q_ta: 'கடிகாரத்தில் நேரம் 9 மணி 30 நிமிடங்களாக இருக்கும்போது இரு முட்களுக்கும் இடைப்பட்ட கோணம்:', opts_en: ['105°', '95°', '100°', '110°'], opts_ta: ['105°', '95°', '100°', '110°'], ans: 0 },
+  { id: 41, sec: 'MAT', sub: 'MAT', q_en: 'At 12 noon minute hand points North. In which direction will hour hand point at 4:30?', q_ta: 'மதியம் 12 மணிக்கு நிமிட முள் வடக்கு திசையைக் காட்டினால், 4.30 மணிக்கு மணி முள் எந்த திசையை நோக்கும்?', opts_en: ['East', 'South-East', 'South', 'North-West'], opts_ta: ['கிழக்கு', 'தென்கிழக்கு', 'தெற்கு', 'வடமேற்கு'], ans: 1 },
+  { id: 42, sec: 'MAT', sub: 'MAT', q_en: 'Poorani left 15 mins early, takes 10 mins to walk, reached bus stop at 8:40 a.m. Usual departure time?', q_ta: 'பூரணி வழக்கத்தை விட 15 நிமிடம் முன்னதாகக் கிளம்பி, 10 நிமிடத்தில் 8:40-க்கு பேருந்து நிறுத்தம் அடைந்தால் வழக்கமான புறப்படும் நேரம்:', opts_en: ['8:30 a.m.', '8:55 a.m.', '8:45 a.m.', '8:50 a.m.'], opts_ta: ['காலை 8:30', 'காலை 8:55', 'காலை 8:45', 'காலை 8:50'], ans: 2 },
+  { id: 43, sec: 'MAT', sub: 'MAT', q_en: '16 girls stand in a line 4 m apart. Distance between 3rd and 7th girl is:', q_ta: '16 பெண்கள் 4 மீ இடைவெளியில் வரிசையாக நிற்கின்றனர். 3-வது மற்றும் 7-வது பெண்ணுக்கு இடையேயான தூரம்:', opts_en: ['20 m', '16 m', '12 m', '24 m'], opts_ta: ['20 மீ', '16 மீ', '12 மீ', '24 மீ'], ans: 1 },
+  { id: 44, sec: 'MAT', sub: 'MAT', q_en: 'Roshan is 6th from left, Aditya is 8th from right, nobody between them. Total students in queue:', q_ta: 'இடமிருந்து ரோசன் 6-ஆவது, வலமிருந்து ஆதித்யா 8-ஆவது, இடையில் எவரும் இல்லை எனில் வரிசையில் உள்ள மொத்த மாணவர்கள்:', opts_en: ['12', '14', '13', '16'], opts_ta: ['12', '14', '13', '16'], ans: 1 },
+  { id: 45, sec: 'MAT', sub: 'MAT', q_en: 'Vetrivel is 8th from top and 23rd from bottom; 5 students absent. Total students in class:', q_ta: 'வெற்றிவேல் முதலில் 8-ஆவது, கடைசியில் 23-ஆவது; 5 பேர் தேர்வு எழுதவில்லை எனில் வகுப்பில் உள்ள மொத்த மாணவர்கள்:', opts_en: ['34', '32', '33', '35'], opts_ta: ['34', '32', '33', '35'], ans: 3 },
+  { id: 46, sec: 'MAT', sub: 'MAT', q_en: '4 (121) 7 | 5 (169) 8 | 6 (?) 9 — find "?":', q_ta: '4 (121) 7 | 5 (169) 8 | 6 (?) 9 — "?" இடத்தில் வரும் எண்:', opts_en: ['15', '225', '36', '81'], opts_ta: ['15', '225', '36', '81'], ans: 1 },
+  { id: 47, sec: 'MAT', sub: 'MAT', q_en: 'Row pattern: (7, 45, 32), (27, 144, 68), (13, 54, ?) — find "?":', q_ta: 'எண் வரிசையில் விடுபட்ட எண்ணைக் காண்க:', opts_en: ['8', '6', '4', '36'], opts_ta: ['8', '6', '4', '36'], ans: 0 },
+  { id: 48, sec: 'MAT', sub: 'MAT', q_en: "If Teacher's Day (Sep 5) was Thursday, on what day will Gandhi Jayanthi (Oct 2) fall in the same year?", q_ta: 'ஆசிரியர் தினம் வியாழக்கிழமை கொண்டாடப்பட்டால், அதே ஆண்டில் காந்தி ஜெயந்தி எந்த நாளில் வரும்?', opts_en: ['Tuesday', 'Thursday', 'Wednesday', 'Saturday'], opts_ta: ['செவ்வாய்க்கிழமை', 'வியாழக்கிழமை', 'புதன்கிழமை', 'சனிக்கிழமை'], ans: 2 },
+  { id: 49, sec: 'MAT', sub: 'MAT', q_en: 'What is the sum of prime numbers between 0 and 15?', q_ta: '0 முதல் 15 வரையிலான பகா எண்களின் கூடுதல் என்ன?', opts_en: ['27', '41', '29', '39'], opts_ta: ['27', '41', '29', '39'], ans: 1 },
+  { id: 50, sec: 'MAT', sub: 'MAT', q_en: 'If only the first half of the English alphabet (A–M) is reversed, how many letters are between K and R?', q_ta: 'ஆங்கில எழுத்துக்களின் முதல் பாதி (A–M) மட்டும் தலைகீழாக மாற்றப்பட்டால் K மற்றும் R இடையே உள்ள எழுத்துக்கள்:', opts_en: ['6', '10', '14', '16'], opts_ta: ['6', '10', '14', '16'], ans: 1 },
+  { id: 51, sec: 'MAT', sub: 'MAT', q_en: 'Venn Diagram (Rectangle=Males, Triangle=Educated, Circle=Urban, Square=Govt): Educated urban male residents:', q_ta: 'படத்தின்படி (செவ்வகம்=ஆண்கள், முக்கோணம்=படித்தவர், வட்டம்=நகர்ப்புறம், சதுரம்=அரசு ஊழியர்) கல்வி கற்ற நகர்ப்புற ஆண்கள்:', opts_en: ['4', '6', '9', '15'], opts_ta: ['4', '6', '9', '15'], ans: 1 },
+  { id: 52, sec: 'MAT', sub: 'MAT', q_en: 'Neither Govt employee nor educated, but urban and not male:', q_ta: 'அரசு ஊழியர் அல்லாத, கல்வி அறிவு இல்லாத, நகர்ப்புறத்தைச் சேர்ந்த ஆண்கள் அல்லாதவர்:', opts_en: ['4', '8', '15', '12'], opts_ta: ['4', '8', '15', '12'], ans: 0 },
+  { id: 53, sec: 'MAT', sub: 'MAT', q_en: 'Male urban residents and also Government employees:', q_ta: 'நகர்ப்புறத்தில் வசிக்கும் ஆண்களாகவும் அரசு ஊழியர்களாகவும் உள்ளவர்கள்:', opts_en: ['16', '13', '8', '12'], opts_ta: ['16', '13', '8', '12'], ans: 2 },
+  { id: 54, sec: 'MAT', sub: 'MAT', q_en: 'Uneducated male, neither urban nor Government employee:', q_ta: 'கல்வி அறிவு இல்லாத, நகர்ப்புறம் அல்லாத, அரசு ஊழியர் அல்லாத ஆண்கள்:', opts_en: ['7', '12', '15', '18'], opts_ta: ['7', '12', '15', '18'], ans: 2 },
+  { id: 55, sec: 'MAT', sub: 'MAT', q_en: 'Uneducated and unemployed urban males:', q_ta: 'படிப்பறிவற்ற மற்றும் வேலையில்லாத நகர்ப்புற ஆண்கள்:', opts_en: ['6', '15', '8', '4'], opts_ta: ['6', '15', '8', '4'], ans: 0 },
+  { id: 56, sec: 'MAT', sub: 'MAT', q_en: 'Arun & Aruna (Eng, Hist); Anusuya & Aruna (Eng, Sci); Anju & Akilan (Math, Hindi); Anusuya & Akilan (Math, Sci). Intelligent in English, Maths & Science:', q_ta: 'அருண், அருணா (ஆங்கிலம், வரலாறு); அனுசுயா, அருணா (ஆங்கிலம், அறிவியல்); அஞ்சு, அகிலன் (கணிதம், இந்தி); அனுசுயா, அகிலன் (கணிதம், அறிவியல்). ஆங்கிலம், கணிதம், அறிவியலில் சிறப்பானவர்:', opts_en: ['Arun', 'Anusuya', 'Aruna', 'Akilan'], opts_ta: ['அருண்', 'அனுசுயா', 'அருணா', 'அகிலன்'], ans: 1 },
+  { id: 57, sec: 'MAT', sub: 'MAT', q_en: 'Intelligent in English and History but NOT in Science:', q_ta: 'ஆங்கிலம் மற்றும் வரலாற்றில் சிறப்பாக இருந்து அறிவியலில் இல்லாதவர்:', opts_en: ['Arun', 'Anusuya', 'Aruna', 'Akilan'], opts_ta: ['அருண்', 'அனுசுயா', 'அருணா', 'அகிலன்'], ans: 0 },
+  { id: 58, sec: 'MAT', sub: 'MAT', q_en: 'Intelligent in English, Science and History:', q_ta: 'ஆங்கிலம், அறிவியல் மற்றும் வரலாற்றில் சிறப்பானவர்:', opts_en: ['Arun', 'Anusuya', 'Aruna', 'Akilan'], opts_ta: ['அருண்', 'அனுசுயா', 'அருணா', 'அகிலன்'], ans: 2 },
+  { id: 59, sec: 'MAT', sub: 'MAT', q_en: 'Intelligent in Maths, Science and Hindi:', q_ta: 'கணிதம், அறிவியல் மற்றும் இந்தியில் சிறப்பானவர்:', opts_en: ['Arun', 'Aruna', 'Anju', 'Akilan'], opts_ta: ['அருண்', 'அருணா', 'அஞ்சு', 'அகிலன்'], ans: 3 },
+  { id: 60, sec: 'MAT', sub: 'MAT', q_en: 'Intelligent in Maths and Hindi but NOT in Science:', q_ta: 'கணிதம் மற்றும் இந்தியில் சிறப்பாக இருந்து அறிவியலில் இல்லாதவர்:', opts_en: ['Anusuya', 'Aruna', 'Anju', 'Arun'], opts_ta: ['அனுசுயா', 'அருணா', 'அஞ்சு', 'அருண்'], ans: 2 },
+  { id: 61, sec: 'MAT', sub: 'MAT', q_en: 'Venn diagram relation: Minutes, Days, Months', q_ta: 'வெண்படத் தொடர்பு: நிமிடங்கள், நாட்கள், மாதங்கள்', opts_en: ['Figure A', 'Figure B', 'Figure C', 'Figure D'], opts_ta: ['படம் A', 'படம் B', 'படம் C', 'படம் D'], ans: 0 },
+  { id: 62, sec: 'MAT', sub: 'MAT', q_en: 'Venn diagram relation: Women, Teachers, Doctors', q_ta: 'வெண்படத் தொடர்பு: பெண்கள், ஆசிரியர்கள், மருத்துவர்கள்', opts_en: ['Figure A', 'Figure B', 'Figure C', 'Figure D'], opts_ta: ['படம் A', 'படம் B', 'படம் C', 'படம் D'], ans: 2 },
+  { id: 63, sec: 'MAT', sub: 'MAT', q_en: 'Venn diagram relation: Vegetables, Chilli, Salt', q_ta: 'வெண்படத் தொடர்பு: காய்கறிகள், மிளகாய், உப்பு', opts_en: ['Figure A', 'Figure B', 'Figure C', 'Figure D'], opts_ta: ['படம் A', 'படம் B', 'படம் C', 'படம் D'], ans: 3 },
+  { id: 64, sec: 'MAT', sub: 'MAT', q_en: 'Venn diagram relation: Reading material, Newspaper, Magazines', q_ta: 'வெண்படத் தொடர்பு: படிப்பதற்கான பொருட்கள், செய்தித்தாள், பத்திரிகைகள்', opts_en: ['Figure A', 'Figure B', 'Figure C', 'Figure D'], opts_ta: ['படம் A', 'படம் B', 'படம் C', 'படம் D'], ans: 0 },
+  { id: 65, sec: 'MAT', sub: 'MAT', q_en: 'Venn diagram relation: Bus, Scooter, Conveyance', q_ta: 'வெண்படத் தொடர்பு: பேருந்து, ஸ்கூட்டர், போக்குவரத்து சாதனம்', opts_en: ['Figure A', 'Figure B', 'Figure C', 'Figure D'], opts_ta: ['படம் A', 'படம் B', 'படம் C', 'படம் D'], ans: 0 },
+  { id: 66, sec: 'MAT', sub: 'MAT', q_en: 'Three dice positions (5,1,2 | 5,4,6 | 4,6,5): Number opposite to face 2:', q_ta: 'பகடையின் மூன்று நிலைகளின் அடிப்படையில் 2-க்கு எதிரான எண்:', opts_en: ['1', '5', '6', '3'], opts_ta: ['1', '5', '6', '3'], ans: 0 },
+  { id: 67, sec: 'MAT', sub: 'MAT', q_en: 'In the third position of the die, which number lies on the bottom face?', q_ta: 'மூன்றாவது நிலையில் உள்ள பகடையின் அடிப்பாகத்தில் வரும் எண்:', opts_en: ['4', '3', '2', 'None of the above'], opts_ta: ['4', '3', '2', 'இவற்றில் எதுவுமில்லை'], ans: 1 },
+  { id: 68, sec: 'MAT', sub: 'MAT', q_en: 'When 5 is on the top face, which number lies on the bottom?', q_ta: 'மேல்புற முகத்தில் 5 இருக்கும்போது கீழ்ப்புற முகத்தில் இருக்கும் எண்:', opts_en: ['4', '3', '2', '1'], opts_ta: ['4', '3', '2', '1'], ans: 2 },
+  { id: 69, sec: 'MAT', sub: 'MAT', q_en: 'Pointing to a photograph, a man said, "I have no brother or sister, but that man\'s father is my father\'s son." Whose photograph was it?', q_ta: 'புகைப்படத்தைக் காட்டி ஒரு நபர், "எனக்கு சகோதரனோ சகோதரியோ இல்லை; ஆனால் அந்த மனிதரின் தந்தை என் தந்தையின் மகன்" என்றார். அது யாருடைய படம்?', opts_en: ['His own', 'His son', 'His Father', 'His nephew'], opts_ta: ['அவரே', 'அவரது மகன்', 'அவரது தந்தை', 'அவரது மருமகன்'], ans: 1 },
+  { id: 70, sec: 'MAT', sub: 'MAT', q_en: 'Choose the cube formed when the given net is folded:', q_ta: 'கீழ்க்காணும் படத்தை மடித்து கனசதுரமாக மாற்றும்போது தோன்றும் படம்:', opts_en: ['Box 1', 'Box 2', 'Box 3', 'Box 4'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3', 'படம் 4'], ans: 2 },
+  { id: 71, sec: 'MAT', sub: 'MAT', q_en: 'Embedded figure (triangle with stem): choose the figure containing it:', q_ta: 'கொடுக்கப்பட்டுள்ள படம் எந்த சிக்கலான படத்தில் பதிக்கப்பட்டுள்ளது?', opts_en: ['Figure 1', 'Figure 2', 'Figure 3', 'Figure 4'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3', 'படம் 4'], ans: 0 },
+  { id: 72, sec: 'MAT', sub: 'MAT', q_en: 'Embedded figure (stepped Z-line): choose the figure containing it:', q_ta: 'கொடுக்கப்பட்டுள்ள படிநிலை கோடு எந்தப் படத்தில் பதிக்கப்பட்டுள்ளது?', opts_en: ['Figure 1', 'Figure 2', 'Figure 3', 'Figure 4'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3', 'படம் 4'], ans: 1 },
+  { id: 73, sec: 'MAT', sub: 'MAT', q_en: 'Water image of the given wire-frame cube:', q_ta: 'கொடுக்கப்பட்டுள்ள கனசதுரத்தின் நீர் பிம்பம்:', opts_en: ['Image 1', 'Image 2', 'Image 3', 'Image 4'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3', 'படம் 4'], ans: 0 },
+  { id: 74, sec: 'MAT', sub: 'MAT', q_en: 'Water image of the given letter/symbol figure:', q_ta: 'கொடுக்கப்பட்டுள்ள படத்தின் நீர் பிம்பம்:', opts_en: ['Image 1', 'Image 2', 'Image 3', 'Image 4'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3', 'படம் 4'], ans: 2 },
+  { id: 75, sec: 'MAT', sub: 'MAT', q_en: 'Paper folding & cutting (X -> Y -> Z): appearance when unfolded:', q_ta: 'காகிதத்தை X, Y, Z என மடித்து வெட்டித் திறக்கும்போது தோன்றும் வடிவம்:', opts_en: ['Pattern (1)', 'Pattern (2)', 'Pattern (3)', 'Pattern (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 76, sec: 'MAT', sub: 'MAT', q_en: 'Figure analogy (double-lined polygon to double-lined square :: double-lined diamond : ?):', q_ta: 'பட ஒப்புமை: முதல் இரண்டு படங்களின் தொடர்பு போல "?" இடத்தில் வரும் படம்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 77, sec: 'MAT', sub: 'MAT', q_en: 'Figure analogy (circle with +, −, ×, ÷): find "?":', q_ta: 'வட்டக் குறியீட்டு ஒப்புமையில் "?" இடத்தில் வரும் படம்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 1 },
+  { id: 78, sec: 'MAT', sub: 'MAT', q_en: 'Figure analogy (3×3 slash & dots/stars matrix): find "?":', q_ta: '3×3 படக் கட்டத்தில் "?" இடத்தில் வரும் படம்:', opts_en: ['Figure (1)', 'Figure (2)', 'Figure (3)', 'Figure (4)'], opts_ta: ['படம் (1)', 'படம் (2)', 'படம் (3)', 'படம் (4)'], ans: 0 },
+  { id: 79, sec: 'MAT', sub: 'MAT', q_en: 'Odd figure out among (a), (b), (c), (d) [symbol grid]:', q_ta: 'கொடுக்கப்பட்டுள்ள (a), (b), (c), (d) படங்களில் தொடர்பற்ற படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['(a)', '(b)', '(c)', '(d)'], opts_ta: ['(a)', '(b)', '(c)', '(d)'], ans: 2 },
+  { id: 80, sec: 'MAT', sub: 'MAT', q_en: 'Odd figure out among (a), (b), (c), (d) [AUY / symbol group]:', q_ta: 'கொடுக்கப்பட்டுள்ள படங்களில் தொடர்பற்ற ஒன்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['(a)', '(b)', '(c)', '(d)'], opts_ta: ['(a)', '(b)', '(c)', '(d)'], ans: 3 },
+  { id: 81, sec: 'MAT', sub: 'MAT', q_en: 'Odd figure out among (a), (b), (c), (d) [X & O arrangement]:', q_ta: 'கொடுக்கப்பட்டுள்ள படங்களில் தொடர்பற்ற படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['(a)', '(b)', '(c)', '(d)'], opts_ta: ['(a)', '(b)', '(c)', '(d)'], ans: 1 },
+  { id: 82, sec: 'MAT', sub: 'MAT', q_en: 'Mirror image of the given figure:', q_ta: 'கொடுக்கப்பட்டுள்ள படத்தின் கண்ணாடி பிம்பம்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 1 },
+  { id: 83, sec: 'MAT', sub: 'MAT', q_en: 'Mirror image of DL3N469F:', q_ta: 'DL3N469F என்பதன் கண்ணாடி பிம்பம்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 2 },
+  { id: 84, sec: 'MAT', sub: 'MAT', q_en: 'Next figure in the symbol sequence:', q_ta: 'முந்தைய படங்களின் தொடரைக் கண்டறிந்து அடுத்து வரும் படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 2 },
+  { id: 85, sec: 'MAT', sub: 'MAT', q_en: 'Next figure in the symbol sequence:', q_ta: 'முந்தைய படங்களின் தொடரில் அடுத்து வரும் படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'படம் (4)'], ans: 3 },
+  { id: 86, sec: 'MAT', sub: 'MAT', q_en: '3×3 matrix (slashes with circles and stars): find "?":', q_ta: '9 கட்டங்களில் உள்ள தொடர்பை அறிந்து "?" இடத்தில் வரும் படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 0 },
+  { id: 87, sec: 'MAT', sub: 'MAT', q_en: '3×3 matrix (shaded/striped circles with corner triangles): find "?":', q_ta: 'வட்டம் மற்றும் முக்கோண அமைப்புக் கட்டத்தில் "?" இடத்தில் வரும் படம்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 1 },
+  { id: 88, sec: 'MAT', sub: 'MAT', q_en: '3×3 matrix (umbrella/tent structures with dots): find "?":', q_ta: 'குடை/கூடார அமைப்புக் கட்டத்தில் "?" இடத்தில் வரும் படம்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 0 },
+  { id: 89, sec: 'MAT', sub: 'MAT', q_en: 'Missing letter block in pattern (C, F, J, K, X):', q_ta: 'கட்டங்களில் உள்ள எழுத்து அமைப்பிற்கேற்ப விடுபட்ட கட்டங்களைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Block (1)', 'Block (2)', 'Block (3)', 'Block (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 0 },
+  { id: 90, sec: 'MAT', sub: 'MAT', q_en: 'Choose the alternative for "?" in the symbol series:', q_ta: 'வினா குறியிடப்பட்டுள்ள இடத்தில் வரும் படத்தைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Option (1)', 'Option (2)', 'Option (3)', 'Option (4)'], opts_ta: ['விடை (1)', 'விடை (2)', 'விடை (3)', 'விடை (4)'], ans: 1 },
+
+  // --- SAT: MATHEMATICS (Q. 91 - 110) ---
+  { id: 91, sec: 'SAT', sub: 'MATH', q_en: 'The value of (3.3 × 10²) + (3.3 × 10⁻²) is:', q_ta: '(3.3 × 10²) + (3.3 × 10⁻²) = _', opts_en: ['3300.33', '330.033', '330.33', '33.33'], opts_ta: ['3300.33', '330.033', '330.33', '33.33'], ans: 2 },
+  { id: 92, sec: 'SAT', sub: 'MATH', q_en: 'Choose the incorrect one from the following:', q_ta: 'பின்வருவனவற்றில் தவறான ஒன்றைத் தேர்ந்தெடு:', opts_en: ['Zero is neither a positive integer nor a negative integer.', 'The additive inverse of 1 and the multiplicative inverse of -1 are both -1.', '2/3 is an integer.', '2 is an even prime number.'], opts_ta: ['0 என்பது மிகை முழுவும் அல்ல, குறை முழுவும் அல்ல.', '1-ன் கூட்டல் தலைகீழியும், -1-ன் பெருக்கல் தலைகீழியும் 1 ஆகும்.', '2/3 என்பது ஒரு முழு ஆகும்.', '2 என்பது இரட்டைப் பகா எண் ஆகும்.'], ans: 2 },
+  { id: 93, sec: 'SAT', sub: 'MATH', q_en: 'Which of the following is not a possible unit digit of a perfect cube?', q_ta: 'கீழ்க்கண்டவற்றில் எது கன எண்களின் ஒன்றாம் இலக்கமாக அமைவதில்லை?', opts_en: ['2', '4', '7', 'None of these'], opts_ta: ['2', '4', '7', 'இவற்றில் எதுவுமில்லை'], ans: 3 },
+  { id: 94, sec: 'SAT', sub: 'MATH', q_en: '√64 + ∛64 = _', q_ta: '√64 + ∛64 = _', opts_en: ['12', '16', '32', '64'], opts_ta: ['12', '16', '32', '64'], ans: 0 },
+  { id: 95, sec: 'SAT', sub: 'MATH', q_en: 'When the side of a square is doubled, by how many times does its area increase?', q_ta: 'ஒரு சதுரத்தின் பக்கம் இருமடங்காகும் போது அதன் பரப்பளவு எத்தனை மடங்கு உயரும்?', opts_en: ['No change', '2 times', '4 times', '3 times'], opts_ta: ['மாற்றமில்லை', 'இரு மடங்கு', '4 மடங்கு', '3 மடங்கு'], ans: 2 },
+  { id: 96, sec: 'SAT', sub: 'MATH', q_en: 'In a quarter circle, an inscribed right triangle has area 98 cm². Find the arc length of the quarter circle (π = 22/7):', q_ta: 'கால்வட்டத்தினுள் வரையப்பட்ட முக்கோணத்தின் பரப்பளவு 98 ச.செ.மீ எனில் கால்வட்டத்தின் வில்லின் நீளம்:', opts_en: ['22 cm', '49 cm', '7 cm', '14 cm'], opts_ta: ['22 செ.மீ', '49 செ.மீ', '7 செ.மீ', '14 செ.மீ'], ans: 0 },
+  { id: 97, sec: 'SAT', sub: 'MATH', q_en: 'The coefficient of y in the expression y² - y/2 is:', q_ta: 'y² - y/2 என்ற கோவையில் y-ன் கெழு:', opts_en: ['2', '1/2', '-1/2', 'None'], opts_ta: ['2', '1/2', '-1/2', 'ஏதுமில்லை'], ans: 2 },
+  { id: 98, sec: 'SAT', sub: 'MATH', q_en: 'Which of the following pairs is incorrect?', q_ta: 'பின்வருவனவற்றில் தவறான இணை எது?', opts_en: ['aᵐ × bᵐ = (a × b)ᵐ', 'aᵐ × aⁿ = aᵐ⁺ⁿ', 'a⁰ = 0', '(aᵐ)ⁿ = aᵐⁿ'], opts_ta: ['aᵐ × bᵐ = (a × b)ᵐ', 'aᵐ × aⁿ = aᵐ⁺ⁿ', 'a⁰ = 0', '(aᵐ)ⁿ = aᵐⁿ'], ans: 2 },
+  { id: 99, sec: 'SAT', sub: 'MATH', q_en: 'Match unit digits: a) 12¹² (i) 4, b) 13¹³ (ii) 6, c) 17¹⁷ (iii) 3, d) 18¹⁸ (iv) 7:', q_ta: 'ஒன்றாம் இலக்கத்துடன் பொருத்துக: a) 12¹² (i) 4, b) 13¹³ (ii) 6, c) 17¹⁷ (iii) 3, d) 18¹⁸ (iv) 7:', opts_en: ['a-ii, b-iii, c-iv, d-i', 'a-iii, b-iv, c-i, d-ii', 'a-ii, b-i, c-iv, d-iii', 'a-iv, b-iii, c-ii, d-i'], opts_ta: ['a-ii, b-iii, c-iv, d-i', 'a-iii, b-iv, c-i, d-ii', 'a-ii, b-i, c-iv, d-iii', 'a-iv, b-iii, c-ii, d-i'], ans: 0 },
+  { id: 100, sec: 'SAT', sub: 'MATH', q_en: '(a - b)(a² + ab + b²) = _', q_ta: '(a - b)(a² + ab + b²) = _', opts_en: ['(a + b)³', '(a³ + b³)', '(a - b)³', '(a³ - b³)'], opts_ta: ['(a + b)³', '(a³ + b³)', '(a - b)³', '(a³ - b³)'], ans: 3 },
+  { id: 101, sec: 'SAT', sub: 'MATH', q_en: 'If x - 1/x = 4, then what is the value of x² + 1/x²?', q_ta: 'x - 1/x = 4 எனில், x² + 1/x²-ன் மதிப்பு என்ன?', opts_en: ['16', '14', '20', '18'], opts_ta: ['16', '14', '20', '18'], ans: 3 },
+  { id: 102, sec: 'SAT', sub: 'MATH', q_en: 'Mice decrease by 10% per month. If there are 100 at the end of June, how many at the end of August?', q_ta: 'எலிகளின் எண்ணிக்கை மாதம் 10% குறைகிறது. ஜூன் முடிவில் 100 எனில் ஆகஸ்ட் முடிவில் எத்தனை இருக்கும்?', opts_en: ['21', '121', '19', '81'], opts_ta: ['21', '121', '19', '81'], ans: 3 },
+  { id: 103, sec: 'SAT', sub: 'MATH', q_en: 'Difference between Compound Interest and Simple Interest for 2 years is:', q_ta: 'இரண்டு ஆண்டுகளுக்குக் கூட்டுவட்டிக்கும் தனிவட்டிக்கும் இடையே உள்ள வேறுபாடு:', opts_en: ['P(1 + r/100)²', 'P(r/100)²(3 + r/100)', 'P(r/100)³(3 + r/100)', 'P(r/100)²'], opts_ta: ['P(1 + r/100)²', 'P(r/100)²(3 + r/100)', 'P(r/100)³(3 + r/100)', 'P(r/100)²'], ans: 3 },
+  { id: 104, sec: 'SAT', sub: 'MATH', q_en: 'A completes a job in 12 days; A and B together in 3 days. B alone takes:', q_ta: 'A வேலையை 12 நாட்களில் முடிப்பார்; A மற்றும் B இணைந்து 3 நாட்களில் முடிப்பர் எனில் B தனியே முடிக்க ஆகும் நாட்கள்:', opts_en: ['4', '15', '9', '12'], opts_ta: ['4', '15', '9', '12'], ans: 0 },
+  { id: 105, sec: 'SAT', sub: 'MATH', q_en: 'The sum of all angles at a point is:', q_ta: 'ஒரு புள்ளியில் அமையும் அனைத்துக் கோணங்களின் கூடுதல்:', opts_en: ['180°', '90°', '360°', "Can't define"], opts_ta: ['180°', '90°', '360°', 'வரையறுக்க இயலாது'], ans: 2 },
+  { id: 106, sec: 'SAT', sub: 'MATH', q_en: 'Lines of symmetry, order of rotational symmetry, and angle of rotation of a regular hexagon are respectively:', q_ta: 'ஓர் ஒழுங்கு அறுகோணத்தின் சமச்சீர்க் கோடுகள், சுழல் சமச்சீர் வரிசை மற்றும் சுழற்சிக் கோணம் முறையே:', opts_en: ['(6, 4, 90°)', '(6, 6, 60°)', '(6, 6, 180°)', '(3, 3, 120°)'], opts_ta: ['(6, 4, 90°)', '(6, 6, 60°)', '(6, 6, 180°)', '(3, 3, 120°)'], ans: 1 },
+  { id: 107, sec: 'SAT', sub: 'MATH', q_en: 'Select the correct statements among (i) concave polygon interior angle > 180°, (ii) isosceles trapezium, (iii) equilateral triangle area √3/4 a², (iv) 5 measurements for quadrilateral:', q_ta: 'சரியான கூற்றுகளைத் தேர்ந்தெடு (i, ii, iii, iv):', opts_en: ['Only ii and iii', 'Only i, ii, iii', 'Only iii and iv', 'All of these'], opts_ta: ['ii மற்றும் iii மட்டும்', 'i, ii, iii மட்டும்', 'iii மற்றும் iv மட்டும்', 'அனைத்தும்'], ans: 3 },
+  { id: 108, sec: 'SAT', sub: 'MATH', q_en: 'In ΔABC ~ ΔEDC, perimeter of ΔCDE is 36 cm; if corresponding sides ratio gives AB:', q_ta: 'ΔABC ~ ΔEDC மற்றும் ΔCDE-ன் சுற்றளவு 36 செ.மீ எனில் AB-ன் நீளம்:', opts_en: ['12 cm', '9 cm', '8 cm', '6 cm'], opts_ta: ['12 செ.மீ', '9 செ.மீ', '8 செ.மீ', '6 செ.மீ'], ans: 0 },
+  { id: 109, sec: 'SAT', sub: 'MATH', q_en: 'The mode of 8, 6, 5, 2, 2, 2, 3, 3, 5, 4, 6 is:', q_ta: '8, 6, 5, 2, 2, 2, 3, 3, 5, 4, 6 ஆகியவற்றின் முகடு:', opts_en: ['2', '4', '6', '5'], opts_ta: ['2', '4', '6', '5'], ans: 0 },
+  { id: 110, sec: 'SAT', sub: 'MATH', q_en: 'The general form of the sequence 1, 3, 5, 7, ... is:', q_ta: '1, 3, 5, 7 ... என்ற தொடரின் பொதுவடிவம்:', opts_en: ['n + 1', '2n - 1', 'n + 3', '2n'], opts_ta: ['n + 1', '2n - 1', 'n + 3', '2n'], ans: 1 },
+
+  // --- SAT: SCIENCE (Q. 111 - 145) ---
+  { id: 111, sec: 'SAT', sub: 'SCI', q_en: 'One ounce is approximately:', q_ta: 'ஒரு அவுன்ஸ் என்பது:', opts_en: ['3785 ml', '50 ml', '30 ml', '1000 ml'], opts_ta: ['3785 மி.லி', '50 மி.லி', '30 மி.லி', '1000 மி.லி'], ans: 2 },
+  { id: 112, sec: 'SAT', sub: 'SCI', q_en: 'Which of the following represents the SI unit of luminous intensity?', q_ta: 'பின்வருவனவற்றுள் ஒளிச்செறிவின் SI அலகு எது?', opts_en: ['Cd', 'CD', 'Candela', 'All of these'], opts_ta: ['Cd', 'CD', 'கேண்டிலா', 'அனைத்தும்'], ans: 2 },
+  { id: 113, sec: 'SAT', sub: 'SCI', q_en: 'A particle moving at 40 m/s comes to rest in 25 s. What is its acceleration?', q_ta: '40 மீ/வி வேகத்தில் செல்லும் துகள் 25 வினாடிகளில் ஓய்வு நிலையை அடைகிறது எனில் முடுக்கம்:', opts_en: ['1.6 m/s', '-1.6 m/s', '1.6 m/s²', '-1.6 m/s²'], opts_ta: ['1.6 மீ/வி', '-1.6 மீ/வி', '1.6 மீ/வி²', '-1.6 மீ/வி²'], ans: 3 },
+  { id: 114, sec: 'SAT', sub: 'SCI', q_en: 'At higher altitudes, water boils:', q_ta: 'உயரமான மலைப்பிரதேசங்களில் நீரானது எவ்வெப்பநிலையில் கொதிக்கும்?', opts_en: ['At 100°C', 'Below 100°C (e.g., <100°C)', 'At 0°C', '≥ 100°C'], opts_ta: ['100°C-ல்', '100°C-க்குக் குறைவாக (<100°C)', '0°C-ல்', '≥ 100°C'], ans: 1 },
+  { id: 115, sec: 'SAT', sub: 'SCI', q_en: '_____ is used in reflecting telescopes:', q_ta: 'எதிரொளிக்கும் தொலைநோக்கிகளில் பயன்படுவது:', opts_en: ['Concave mirror', 'Convex mirror', 'Parabolic mirror', '1 and 3'], opts_ta: ['குழி ஆடி', 'குவி ஆடி', 'பரவளைய ஆடி', '1 மற்றும் 3'], ans: 0 },
+  { id: 116, sec: 'SAT', sub: 'SCI', q_en: 'The lower and upper limit of a Laboratory Thermometer is:', q_ta: 'ஆய்வக வெப்பநிலைமானியின் கீழ் மற்றும் மேல் எல்லை:', opts_en: ['-10°C to 110°C', '35°C to 42°C', '-10 K to 110 K', '35 K to 42 K'], opts_ta: ['-10°C முதல் 110°C வரை', '35°C முதல் 42°C வரை', '-10 K முதல் 110 K வரை', '35 K முதல் 42 K வரை'], ans: 0 },
+  { id: 117, sec: 'SAT', sub: 'SCI', q_en: 'Assertion: No kink in Lab Thermometer. Reason: No need to remove it from the object while reading.', q_ta: 'கூற்று: ஆய்வக வெப்பநிலைமானியில் வளைவு இல்லை. காரணம்: பொருளிலிருந்து வெளியே எடுக்க வேண்டியதில்லை.', opts_en: ['Both correct & Reason explains Assertion', 'Assertion correct, Reason wrong', 'Both correct, Reason does not explain', 'Both wrong'], opts_ta: ['கூற்று, காரணம் சரி; விளக்குகிறது', 'கூற்று சரி, காரணம் தவறு', 'கூற்று, காரணம் சரி; விளக்கவில்லை', 'கூற்று, காரணம் தவறு'], ans: 0 },
+  { id: 118, sec: 'SAT', sub: 'SCI', q_en: 'Heat required to raise gold bar from 40 K to 70 K is 30,000 J. Heat capacity is:', q_ta: '40K-லிருந்து 70K-க்கு உயர்த்த 30,000J வெப்பம் தேவை எனில் வெப்ப ஏற்புத்திறன்:', opts_en: ['90000 J/K', '9000 J/K', '1000 J/K', '10000 J/K'], opts_ta: ['90000 J/K', '9000 J/K', '1000 J/K', '10000 J/K'], ans: 2 },
+  { id: 119, sec: 'SAT', sub: 'SCI', q_en: 'Find the odd one out:', q_ta: 'பொருந்தாத ஒன்றைத் தேர்வு செய்க:', opts_en: ['20°C', '68°F', '293.15 K', '341.15 K'], opts_ta: ['20°C', '68°F', '293.15 K', '341.15 K'], ans: 3 },
+  { id: 120, sec: 'SAT', sub: 'SCI', q_en: 'Select the wrong statement:', q_ta: 'பின்வருவனவற்றுள் தவறான கூற்றைத் தேர்வு செய்க:', opts_en: ['Cooling liquids changes liquid to solid.', 'Cooling gases changes gas to liquid.', 'Some gases change directly to solid on cooling.', 'Evaporation takes place throughout a liquid.'], opts_ta: ['திரவங்களைக் குளிர்வித்தால் திண்மமாகும்.', 'வாயுக்களைக் குளிர்வித்தால் திரவமாகும்.', 'சில வாயுக்கள் குளிர்விக்கையில் திண்மமாகும்.', 'ஆவியாதல் திரவம் முழுவதும் நடைபெறும் நிகழ்வு.'], ans: 3 },
+  { id: 121, sec: 'SAT', sub: 'SCI', q_en: 'The electroscope developed by _____ was called versorium:', q_ta: '_____ என்பவர் உருவாக்கிய நிலைமின்காட்டி வெர்சோரியம் எனப்படும்:', opts_en: ['Einstein', 'William Gilbert', 'Galileo', 'James Dewar'], opts_ta: ['ஐன்ஸ்டீன்', 'வில்லியம் கில்பர்ட்', 'கலிலியோ', 'ஜேம்ஸ் தீவார்'], ans: 1 },
+  { id: 122, sec: 'SAT', sub: 'SCI', q_en: 'Four identical bulbs B1, B2, B3, B4 in parallel draw 12 A total. Current in B2 is:', q_ta: 'ஒரே மாதிரியான 4 விளக்குகள் பக்க இணைப்பில் 12A மின்னோட்டத்தில் இணைக்கப்பட்டுள்ளன எனில் B2-ல் பாயும் மின்னோட்டம்:', opts_en: ['3 ampere', '4 ampere', '9 ampere', '12 ampere'], opts_ta: ['3 ஆம்பியர்', '4 ஆம்பியர்', '9 ஆம்பியர்', '12 ஆம்பியர்'], ans: 0 },
+  { id: 123, sec: 'SAT', sub: 'SCI', q_en: 'Match: (i) Ultrasonic (a) Monitoring, (ii) Infrasonic (b) Solids & liquids, (iii) Transverse (c) Solids/liquids/gases, (iv) Longitudinal (d) Sonogram:', q_ta: 'பொருத்துக: (i) மீயொலி, (ii) குற்றொலி, (iii) குறுக்கலை, (iv) நெட்டலை:', opts_en: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], opts_ta: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], ans: 1 },
+  { id: 124, sec: 'SAT', sub: 'SCI', q_en: 'Match: (i) Diarrhea (a) Hydrogen, (ii) Universe (b) Bismuth, (iii) Computer chip (c) Copper, (iv) Cyprus (d) Silicon:', q_ta: 'பொருத்துக: (i) வயிற்றுப்போக்கு, (ii) பேரண்டம், (iii) கணினி சிப், (iv) சைப்ரஸ்:', opts_en: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], opts_ta: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], ans: 0 },
+  { id: 125, sec: 'SAT', sub: 'SCI', q_en: 'Which atomic shell diagram represents Na⁺ (11 protons, 10 electrons)?', q_ta: 'சோடியம் அயனி (Na⁺) அமைப்பைக் குறிப்பது எது?', opts_en: ['Diagram 1 (2p, 2n)', 'Diagram 2 (9p, 8n)', 'Diagram 3 (11p, 12n, 10e⁻)', 'Diagram 4 (11p, 12n, 11e⁻)'], opts_ta: ['படம் 1', 'படம் 2', 'படம் 3 (11p, 12n, 10e⁻)', 'படம் 4'], ans: 2 },
+  { id: 126, sec: 'SAT', sub: 'SCI', q_en: 'Match: (i) Nylon (a) First plastic, (ii) Polyester (b) Synthetic fibre, (iii) Parkesine (c) PETase, (iv) Ideonella sakaiensis (d) Polyamide:', q_ta: 'பொருத்துக: (i) நைலான், (ii) பாலியெஸ்டர், (iii) பார்க்கிசீன், (iv) ஐடெனல்லா சகீயன்சிஸ்:', opts_en: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], opts_ta: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], ans: 2 },
+  { id: 127, sec: 'SAT', sub: 'SCI', q_en: 'Select the wrong statement:', q_ta: 'பின்வருவனவற்றுள் தவறான கூற்றைத் தேர்வு செய்க:', opts_en: ['Matchbox sides contain white phosphorus.', 'Limestone is raw material for cement.', 'Michael Faraday coined electrolysis.', 'Tyrosinase is in fruits and vegetables.'], opts_ta: ['தீப்பெட்டியின் பக்கவாட்டில் வெண்பாஸ்பரஸ் உள்ளது.', 'சுண்ணாம்புக்கல் சிமெண்டின் மூலப்பொருள்.', 'மின்னாற் பகுத்தல் சொல்லை உருவாக்கியவர் ஃபாரடே.', 'பழங்களில் உள்ள என்சைம் டைரோசினேஸ்.'], ans: 0 },
+  { id: 128, sec: 'SAT', sub: 'SCI', q_en: 'Select the correct statement:', q_ta: 'பின்வருவனவற்றுள் சரியான கூற்றைத் தேர்வு செய்க:', opts_en: ['Oxygen removes carbon impurities from steel.', 'Nitrogen is denser than air.', 'Oxygen burns very well.', 'Nitrogen is a blue gas.'], opts_ta: ['எஃகின் கார்பன் மாசை நீக்க ஆக்ஸிஜன் பயன்படும்.', 'நைட்ரஜன் காற்றைவிட கனமானது.', 'ஆக்ஸிஜன் நன்கு தீப்பிடித்து எரியும்.', 'நைட்ரஜன் நீலநிற வாயு.'], ans: 0 },
+  { id: 129, sec: 'SAT', sub: 'SCI', q_en: '_____ metals do not react with oxygen even at high temperature:', q_ta: 'அதிக வெப்பநிலையிலும் ஆக்சிஜனுடன் வினைபுரியாத உலோகங்கள்:', opts_en: ['Au, Ag', 'Fe, Pt', 'Au, Pt', 'Au, Mg'], opts_ta: ['Au, Ag', 'Fe, Pt', 'Au, Pt', 'Au, Mg'], ans: 2 },
+  { id: 130, sec: 'SAT', sub: 'SCI', q_en: 'The first scientific concept about atom was given by:', q_ta: 'அணுவைப் பற்றிய கருத்தை முதன்முதலில் வெளியிட்டவர் யார்?', opts_en: ['Lavoisier', 'Dalton', 'Einstein', 'Thomson'], opts_ta: ['லவாய்சியர்', 'டால்டன்', 'ஐன்ஸ்டீன்', 'தாம்சன்'], ans: 1 },
+  { id: 131, sec: 'SAT', sub: 'SCI', q_en: 'Select the correct pair:', q_ta: 'சரியான இணையைத் தேர்ந்தெடுக்க:', opts_en: ['Proton -1 charge', 'Electron +1 charge', 'Iron - Fe, Fe²⁺', 'Air - Non-conductor of electricity'], opts_ta: ['புரோட்டான் - -1 மின்சுமை', 'எலக்ட்ரான் - +1 மின்சுமை', 'இரும்பு - Fe, Fe²⁺', 'காற்று - மின்கடத்தாப் பொருள்'], ans: 3 },
+  { id: 132, sec: 'SAT', sub: 'SCI', q_en: 'Malic acid is present in:', q_ta: 'மாலிக் அமிலம் காணப்படும் உணவுப்பொருள் எது?', opts_en: ['Tomato', 'Orange', 'Tamarind', 'Apple'], opts_ta: ['தக்காளி', 'ஆரஞ்சு', 'புளி', 'ஆப்பிள்'], ans: 3 },
+  { id: 133, sec: 'SAT', sub: 'SCI', q_en: 'The colour of phenolphthalein in basic solution is:', q_ta: 'காரக்கரைசலில் பினாப்தலீன் நிறங்காட்டியின் நிறம்:', opts_en: ['Yellow', 'Blue', 'Green', 'Pink'], opts_ta: ['மஞ்சள்', 'நீலம்', 'பச்சை', 'இளஞ்சிவப்பு'], ans: 3 },
+  { id: 134, sec: 'SAT', sub: 'SCI', q_en: 'Select the correct statement:', q_ta: 'பின்வருவனவற்றுள் சரியான கூற்றைத் தேர்வு செய்க:', opts_en: ['Petals & sepals are essential flower organs.', 'Large pollen needed for self-pollination.', 'No new characters in cross-pollination.', 'Adventitious roots arise from stems or leaves.'], opts_ta: ['புல்லி, அல்லி முக்கிய பாகங்கள்.', 'தன்மகரந்தச் சேர்க்கைக்கு அதிக மகரந்தம் தேவை.', 'அயல் மகரந்தச் சேர்க்கையில் புதிய பண்பு இல்லை.', 'மாற்றிட வேர்கள் தண்டு அல்லது இலையிலிருந்து தோன்றும்.'], ans: 3 },
+  { id: 135, sec: 'SAT', sub: 'SCI', q_en: 'Match: (i) Velamen (a) Spirogyra, (ii) Inflorescence (b) Vanda, (iii) Orchid (c) Sunflower, (iv) Fragmentation (d) Small seeds:', q_ta: 'பொருத்துக: (i) வெலமன், (ii) மஞ்சரி, (iii) ஆர்கிட், (iv) துண்டாதல்:', opts_en: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], opts_ta: ['i-b, ii-a, iii-d, iv-c', 'i-d, ii-a, iii-b, iv-c', 'i-d, ii-b, iii-a, iv-c', 'i-b, ii-c, iii-d, iv-a'], ans: 3 },
+  { id: 136, sec: 'SAT', sub: 'SCI', q_en: 'The pigment present in red algae is:', q_ta: 'சிவப்பு பாசிகளில் காணப்படும் நிறமி:', opts_en: ['Rhodophyceae', 'Polysiphonia', 'Phycoerythrin', 'Floridean starch'], opts_ta: ['ரோடோஃபைசி', 'பாலிஸைஃபோனியா', 'ஃபைக்கோ எரித்திரின்', 'ஃபுளோரிடியன் ஸ்டார்ச்'], ans: 2 },
+  { id: 137, sec: 'SAT', sub: 'SCI', q_en: 'Find the incorrect pair:', q_ta: 'தவறான இணையைத் தேர்ந்தெடுக்க:', opts_en: ['Fungi - Mycology', 'Antibiotic - Penicillin', "Microsporum furfur - Athlete's foot", 'Gymnosperms - Gnetales'], opts_ta: ['பூஞ்சைகள் - மைக்காலஜி', 'நுண்ணுயிர்க்கொல்லி - பென்சிலின்', 'மைக்கோஸ்போரம் ஃபர்ஃபர் - பாதநோய்', 'ஜிம்னோஸ்பெர்ம்கள் - நீட்டேல்ஸ்'], ans: 2 },
+  { id: 138, sec: 'SAT', sub: 'SCI', q_en: 'Select the correct pair:', q_ta: 'சரியான இணையைத் தேர்ந்தெடுக்க:', opts_en: ['Ciliates - Euglena', 'Pseudopods - Amoeba', 'Flagellates - Plasmodium', 'Sporozoa - Paramecium'], opts_ta: ['சிலியேட்டா - யூக்ளினா', 'சூடோஃபோடியா - அமீபா', 'பிளாஜெல்லேட்டா - பிளாஸ்மோடியம்', 'ஸ்போரோசோவா - பாரமீசியம்'], ans: 1 },
+  { id: 139, sec: 'SAT', sub: 'SCI', q_en: 'Select the incorrect pair:', q_ta: 'தவறான இணையைத் தேர்ந்தெடுக்க:', opts_en: ['Honey - Nectar', 'Silkworm - Mulberry leaves', 'Aspergillus - Viral disease', 'Jute - Plant fibre'], opts_ta: ['தேன் - நெக்டார்', 'பட்டுப்பூச்சி - மல்பெரி இலை', 'ஆஸ்பர்ஜில்லஸ் - வைரஸ் நோய்', 'சணல் - தாவர இழை'], ans: 2 },
+  { id: 140, sec: 'SAT', sub: 'SCI', q_en: '_____ is absent in a bacterial cell:', q_ta: 'பாக்டீரியா செல்லில் காணப்படாதது:', opts_en: ['Cell wall', 'Nucleoid', 'Plasmid', 'Chloroplast'], opts_ta: ['செல்சுவர்', 'நியூக்ளியாய்டு', 'பிளாஸ்மிட்', 'பசுங்கணிகம்'], ans: 3 },
+  { id: 141, sec: 'SAT', sub: 'SCI', q_en: 'The organelle called the Protein factory of the cell is:', q_ta: 'செல்லின் புரதத் தொழிற்சாலை என அழைக்கப்படும் உறுப்பு:', opts_en: ['Nucleus', 'Mitochondria', 'Ribosome', 'Golgi bodies'], opts_ta: ['உட்கரு', 'மைட்டோகாண்ட்ரியா', 'ரிபோசோம்', 'கோல்கை உறுப்புகள்'], ans: 2 },
+  { id: 142, sec: 'SAT', sub: 'SCI', q_en: 'The transparent substance filling the interior chamber of the eye is:', q_ta: 'கண்ணின் உட்பகுதி முழுவதும் நிறைந்த ஒளி ஊடுருவும் பொருள்:', opts_en: ['Vitreous humour', 'Pupil', 'Aqueous humour', 'Conjunctiva'], opts_ta: ['விட்ரியஸ் திரவம்', 'கண்பாவை', 'அக்குவஸ் திரவம்', 'கஞ்சங்க்டிவா'], ans: 0 },
+  { id: 143, sec: 'SAT', sub: 'SCI', q_en: 'Assertion 1: Thoracic cavity volume decreases on inhalation. Assertion 2: Air enters lungs during inhalation.', q_ta: 'கூற்று 1: உட்சுவாசத்தில் மார்பறை கொள்ளளவு குறையும். கூற்று 2: காற்று நுரையீரலுக்குள் இழுக்கப்படும்.', opts_en: ['Both 1 and 2 correct', 'Both 1 and 2 wrong', '1 wrong, 2 correct', '1 correct, 2 wrong'], opts_ta: ['கூற்று 1 மற்றும் 2 சரி', 'கூற்று 1 மற்றும் 2 தவறு', 'கூற்று 1 தவறு, 2 சரி', 'கூற்று 1 சரி, 2 தவறு'], ans: 2 },
+  { id: 144, sec: 'SAT', sub: 'SCI', q_en: 'The body of _____ is made up of many rings joined end to end:', q_ta: '_____ உடல் பல வளையங்களால் ஆனது:', opts_en: ['Cockroach', 'Bird', 'Fish', 'Earthworm'], opts_ta: ['கரப்பான் பூச்சி', 'பறவை', 'மீன்', 'மண்புழு'], ans: 3 },
+  { id: 145, sec: 'SAT', sub: 'SCI', q_en: 'Select the wrong statement:', q_ta: 'பின்வருவனவற்றுள் தவறான கூற்றைத் தேர்வு செய்க:', opts_en: ['Hinge joint moves in one plane.', 'Gliding joint moves in four planes.', 'Pivot joint rotates in one plane.', 'Condyloid joint moves in two planes.'], opts_ta: ['கீல் மூட்டு ஒருதிசை இயக்கம்.', 'வழுக்கு மூட்டு நான்கு கோண இயக்கம்.', 'சுழலச்சு மூட்டு ஒருதிசை இயக்கம்.', 'முண்டனையா மூட்டு இருதிசை இயக்கம்.'], ans: 1 },
+
+  // --- SAT: SOCIAL SCIENCE (Q. 146 - 180) ---
+  { id: 146, sec: 'SAT', sub: 'SOC', q_en: 'The epic poem "Amuktamalyada" was written in Telugu by:', q_ta: '"அமுக்தமால்யதா" என்ற காவியத்தைத் தெலுங்கில் எழுதியவர்:', opts_en: ['Tenali Ramakrishna', 'Bethanna', 'Srinathar', 'Krishnadevarayar'], opts_ta: ['தெனாலிராமகிருஷ்ணா', 'பெத்தண்ணா', 'ஸ்ரீநாதர்', 'கிருஷ்ணதேவராயர்'], ans: 3 },
+  { id: 147, sec: 'SAT', sub: 'SOC', q_en: 'Match: (i) Zahir-ud-din (a) Ibadat khana, (ii) Shershah (b) Chetak, (iii) Akbar (c) Defender of Faith, (iv) Rana Pratap (d) Purana Qila:', q_ta: 'பொருத்துக: (i) ஜாகிருதீன், (ii) ஷெர்ஷா, (iii) அக்பர், (iv) ராணா பிரதாப்:', opts_en: ['i-c, ii-d, iii-a, iv-b', 'i-a, ii-d, iii-c, iv-b', 'i-d, ii-c, iii-b, iv-a', 'i-a, ii-c, iii-d, iv-b'], opts_ta: ['i-c, ii-d, iii-a, iv-b', 'i-a, ii-d, iii-c, iv-b', 'i-d, ii-c, iii-b, iv-a', 'i-a, ii-c, iii-d, iv-b'], ans: 0 },
+  { id: 148, sec: 'SAT', sub: 'SOC', q_en: 'Suyurghal means:', q_ta: 'சுயயூர்கள் என்பது:', opts_en: ['Islamic religious policy', "Aurangzeb's army division", 'Five-storey building', 'Tax-free lands'], opts_ta: ['இஸ்லாமிய சமயக் கொள்கை', 'ஔரங்கசீப் படைப்பிரிவு', 'ஐந்து அடுக்குக் கட்டிடம்', 'வரிவிலக்கு அளிக்கப்பட்ட நிலங்கள்'], ans: 3 },
+  { id: 149, sec: 'SAT', sub: 'SOC', q_en: 'Find the wrong pair:', q_ta: 'தவறான இணையைக் கண்டுபிடி:', opts_en: ['Vakil - Sharia', 'Mir Bhakshi - Charge of the army', 'Mir Saman - Royal householder', 'Qazi - Chief Judge'], opts_ta: ['வக்கீல் - சாரியா', 'மீர்பாக்சி - இராணுவத் துறை', 'மீர்சமான் - அரண்மனை நிர்வாகி', 'குவாஜி - தலைமை நீதிபதி'], ans: 0 },
+  { id: 150, sec: 'SAT', sub: 'SOC', q_en: 'Choose the one that does not match:', q_ta: 'பொருந்தாத ஒன்றைத் தேர்வு செய்க:', opts_en: ['Diwan-i-Khas', 'Diwan-i-Am', 'Rang Mahal', 'Moti Masjid'], opts_ta: ['திவான்-இ-காஸ்', 'திவான்-இ-ஆம்', 'ரங் மஹால்', 'முத்து மசூதி'], ans: 3 },
+  { id: 151, sec: 'SAT', sub: 'SOC', q_en: 'Who said "The reigns of Dharmapala and Devapala constitute the most brilliant chapter in the history of Bengal"?', q_ta: '"தர்மபாலர், தேவபாலர் ஆகியோரின் ஆட்சிக்காலங்கள் வங்காள வரலாற்றின் சிறப்புமிக்க அத்தியாயங்கள்" எனக் கூறியவர்:', opts_en: ['Khafi Khan', 'S. Gnanaprakashar', 'M.S. Victor', 'R.C. Majumdar'], opts_ta: ['காஃபிகான்', 'சா. ஞானப்பிரகாசர்', 'ம.சோ. விக்டர்', 'ஆர்.சி. மஜூம்தார்'], ans: 3 },
+  { id: 152, sec: 'SAT', sub: 'SOC', q_en: 'Match: (i) Pandya King (a) Vellalar, (ii) Bumiputtirar (b) Eluttu-mandapam, (iii) Prime minister (c) Koodal-kon, (iv) Royal secretariat (d) Military commanders, (v) Maran-adittan (e) Uttara-mantri:', q_ta: 'பொருத்துக: (i) பாண்டிய மன்னர், (ii) பூமி புத்திரர், (iii) பிரதம மந்திரி, (iv) அரசுச் செயலகம், (v) மாறன்-ஆதித்தன்:', opts_en: ['i-a, ii-c, iii-b, iv-e, v-d', 'i-d, ii-c, iii-a, iv-e, v-b', 'i-c, ii-a, iii-e, iv-b, v-d', 'i-b, ii-d, iii-c, iv-e, v-a'], opts_ta: ['i-a, ii-c, iii-b, iv-e, v-d', 'i-d, ii-c, iii-a, iv-e, v-b', 'i-c, ii-a, iii-e, iv-b, v-d', 'i-b, ii-d, iii-c, iv-e, v-a'], ans: 2 },
+  { id: 153, sec: 'SAT', sub: 'SOC', q_en: 'Statement 1: Marco Polo hailed Pandyan kingdom as richest province. Statement 2: With Ceylon it produced gems and pearls.', q_ta: 'கூற்று 1: மார்க்கோபோலோ பாண்டிய நாட்டைப் புகழ்ந்தார். கூற்று 2: இலங்கையுடன் சேர்ந்து முத்து, மாணிக்கம் உற்பத்தி செய்தது.', opts_en: ['Both 1 and 2 correct', 'Both 1 and 2 wrong', '1 correct, 2 wrong', '1 wrong, 2 correct'], opts_ta: ['கூற்று 1 மற்றும் 2 சரி', 'கூற்று 1 மற்றும் 2 தவறு', 'கூற்று 1 சரி, 2 தவறு', 'கூற்று 1 தவறு, 2 சரி'], ans: 0 },
+  { id: 154, sec: 'SAT', sub: 'SOC', q_en: 'The compassionate Tughlaq king who cared about welfare of people was:', q_ta: 'மக்களின் நல்வாழ்வில் அக்கறை கொண்ட துக்ளக் அரசவம்ச மன்னர்:', opts_en: ['Jauna Khan', 'Ala-ud-din', 'Ghiyas-ud-din', 'Firoz Shah'], opts_ta: ['ஜூனாகான்', 'அலாவுதீன்', 'கியாசுதீன்', 'பிரோஷ் ஷா'], ans: 3 },
+  { id: 155, sec: 'SAT', sub: 'SOC', q_en: 'Choose the wrong pair:', q_ta: 'கீழ்க்கண்டவற்றுள் தவறான இணையைக் கண்டறிக:', opts_en: ['Moinuddin - Chisti order in Persia', 'Sharif dargah - Ajmer', 'Firdausi - Suhrawardi', 'Nizamuddin Auliya - Sufis'], opts_ta: ['மொய்னுதீன் - பாரசீகத்தில் சிஸ்டி', 'ஷரிப் தர்கா - ஆஜ்மீர்', 'பிர்தௌசி - சுரவார்டி', 'நிஜாமுதீன் அவுலியா - சூபி'], ans: 0 },
+  { id: 156, sec: 'SAT', sub: 'SOC', q_en: 'The Kanchi Kailasanatha temple was built by:', q_ta: 'காஞ்சிபுரம் கைலாசநாதர் கோவிலைக் கட்டியவர் யார்?', opts_en: ['Narasimhavarman', 'Rajasimha', 'Vijayalaya Chola', 'Sembiyan Madevi'], opts_ta: ['நரசிம்மவர்மன்', 'ராஜசிம்மன்', 'விஜயாலய சோழன்', 'செம்பியன் மாதேவி'], ans: 1 },
+  { id: 157, sec: 'SAT', sub: 'SOC', q_en: '_____ was the first Indian to pass the ICS Examination in 1863:', q_ta: '1863-ல் ICS தேர்வில் தேர்ச்சி பெற்ற முதல் இந்தியர்:', opts_en: ['Rabindranath Tagore', 'Sathyendranath Tagore', 'Devendranath Tagore', 'Vijendranath Tagore'], opts_ta: ['இரவீந்திரநாத் தாகூர்', 'சத்தியேந்திரநாத் தாகூர்', 'தேவேந்திரநாத் தாகூர்', 'விஜேந்திரநாத் தாகூர்'], ans: 1 },
+  { id: 158, sec: 'SAT', sub: 'SOC', q_en: 'Which was the first revolt considered as a peasant uprising?', q_ta: 'விவசாயிகளின் எழுச்சியாகக் கருதப்பட்ட முதல் கலகம் எது?', opts_en: ['Indigo Revolt', 'Pabna Revolt', 'Deccan Riots', 'Santhal Rebellion'], opts_ta: ['இண்டிகோ கலகம்', 'பாப்னா கலகம்', 'தக்காண கலகம்', 'சந்தால் கலகம்'], ans: 0 },
+  { id: 159, sec: 'SAT', sub: 'SOC', q_en: 'The year Queen Victoria issued the great proclamation was:', q_ta: 'விக்டோரியா மகாராணியின் பேரறிக்கை வெளியிடப்பட்ட ஆண்டு:', opts_en: ['1857', '1856', '1858', '1957'], opts_ta: ['1857', '1856', '1858', '1957'], ans: 2 },
+  { id: 160, sec: 'SAT', sub: 'SOC', q_en: 'Match: (i) Barysphere (a) Lighthouse of Mediterranean, (ii) Sial (b) Core, (iii) Sima (c) Active volcano, (iv) Barren Island (d) Silica+Alumina, (v) Stromboli (e) Silica+Magnesium:', q_ta: 'பொருத்துக: (i) பேரிஸ்பியர், (ii) சியால், (iii) சிமா, (iv) பேரென் தீவு, (v) ஸ்ட்ராம்போலி:', opts_en: ['i-d, ii-e, iii-b, iv-a, v-c', 'i-b, ii-d, iii-e, iv-c, v-a', 'i-c, ii-b, iii-d, iv-e, v-a', 'i-e, ii-a, iii-c, iv-b, v-d'], opts_ta: ['i-d, ii-e, iii-b, iv-a, v-c', 'i-b, ii-d, iii-e, iv-c, v-a', 'i-c, ii-b, iii-d, iv-e, v-a', 'i-e, ii-a, iii-c, iv-b, v-d'], ans: 1 },
+  { id: 161, sec: 'SAT', sub: 'SOC', q_en: 'Choose the incorrect statement:', q_ta: 'பின்வருவனவற்றுள் தவறான கூற்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Temp rises 1°C per 32 m depth.', 'Pressure at 15 km is ~5 tonnes/cm².', 'High viscosity lava is little silica & little water; low viscosity is rich in silica.', 'Asthenosphere is part of mantle moving plates.'], opts_ta: ['32 மீ ஆழத்திற்கு 1°C வெப்பம் உயரும்.', '15 கி.மீ ஆழத்தில் அழுத்தம் 5 டன்/ச.செ.மீ.', 'அதிக பிசுபிசுப்பு லாவா குறை சிலிகா/நீர்; குறை பிசுபிசுப்பு அதிக சிலிகா.', 'அஸ்தினோஸ்பியர் தட்டுகளை நகர்த்தும்.'], ans: 2 },
+  { id: 162, sec: 'SAT', sub: 'SOC', q_en: 'RBT means:', q_ta: 'RBT என்பது:', opts_en: ['Risk Based Testing', 'Rational Behaviour Therapy', 'Random Breath Test', 'Registered Behaviour Technician'], opts_ta: ['Risk Based Testing', 'Rational Behaviour Therapy', 'Random Breath Test', 'Registered Behaviour Technician'], ans: 0 },
+  { id: 163, sec: 'SAT', sub: 'SOC', q_en: 'Choose the correct pair:', q_ta: 'சரியான இணையைத் தேர்வு செய்க:', opts_en: ['Angel Falls - Venezuela', 'Tarn lake - Meander', 'Barchans - Glacier', 'Praia do Cassino - Sea cave'], opts_ta: ['ஏஞ்சல் நீர்வீழ்ச்சி - வெனிசுலா', 'டார்ன் ஏரி - ஆற்று வளைவு', 'பர்கான் - பனியாறு', 'பிரயா டோ கேசினோ - கடற்குகை'], ans: 0 },
+  { id: 164, sec: 'SAT', sub: 'SOC', q_en: 'Choose the incorrect pair:', q_ta: 'தவறான இணையைத் தேர்வு செய்க:', opts_en: ['Jainism - Basadi', 'Judaism - Synagogue', 'Zoroastrianism - Agiyari', 'Buddhism - Temple'], opts_ta: ['சமண மதம் - பசாதி', 'ஜூடாய்ஸ மதம் - சினகாக்', 'ஜொராஸ்டிரிய மதம் - அகியாரி', 'புத்த மதம் - கோவில்'], ans: 3 },
+  { id: 165, sec: 'SAT', sub: 'SOC', q_en: 'Choose the odd pair:', q_ta: 'பொருந்தாத ஒன்றைத் தேர்ந்தெடுக்கவும்:', opts_en: ['Air pressure - Barometer', 'Humidity - Hygrometer', 'Wind direction - Beaufort', 'Rainfall - Rain gauge'], opts_ta: ['காற்றழுத்தம் - அழுத்தமானி', 'ஈரப்பதம் - ஹைக்ரோ மீட்டர்', 'காற்று திசை - பியோபோர்டு', 'மழைப்பொழிவு - மழைமானி'], ans: 2 },
+  { id: 166, sec: 'SAT', sub: 'SOC', q_en: 'What type of precipitation occurs from cumulonimbus clouds?', q_ta: 'கார்திரள் மேகங்களில் இருந்து எவ்வகை மழைப்பொழிவு ஏற்படும்?', opts_en: ['Sleet', 'Freezing Rain', 'Rainfall', 'Hail'], opts_ta: ['கல்மழை', 'உறைபனிமழை', 'மழை', 'ஆலங்கட்டி மழை'], ans: 3 },
+  { id: 167, sec: 'SAT', sub: 'SOC', q_en: 'A low-pressure area encircled by high-pressure wind is called a:', q_ta: 'உயர் அழுத்தத்தால் சூழப்பட்ட குறைவழுத்தப் பகுதியில் உருவாகும் காற்று:', opts_en: ['South West monsoon', 'North East monsoon', 'Mediterranean Sea wind', 'Cyclone'], opts_ta: ['தென்மேற்குப் பருவக்காற்று', 'வடகிழக்குப் பருவக்காற்று', 'மத்திய தரைக்கடல் காற்று', 'புயல் காற்று'], ans: 3 },
+  { id: 168, sec: 'SAT', sub: 'SOC', q_en: "The world's most populous city is:", q_ta: 'அதிக மக்கள்தொகை கொண்ட உலகின் முதல் மாநகரம்:', opts_en: ['Tokyo', 'New Delhi', 'Shanghai', 'Mexico'], opts_ta: ['டோக்கியோ', 'புதுதில்லி', 'ஷாங்காய்', 'மெக்சிகோ'], ans: 0 },
+  { id: 169, sec: 'SAT', sub: 'SOC', q_en: 'Statement: Missouri river is "The Big Muddy". Reason: It flows from plateau/plains carrying sand and mud.', q_ta: 'கூற்று: மிஸ்சௌரி "பெரிய சேற்று ஆறு". காரணம்: பீடபூமி/சமவெளியிலிருந்து சேற்றை அடித்து வருகிறது.', opts_en: ['Both correct', 'Both wrong', 'Both correct & Reason explains Statement', 'Statement correct, Reason wrong'], opts_ta: ['கூற்று, காரணம் சரி', 'கூற்று, காரணம் தவறு', 'கூற்று, காரணம் சரி; விளக்குகிறது', 'கூற்று சரி, காரணம் தவறு'], ans: 2 },
+  { id: 170, sec: 'SAT', sub: 'SOC', q_en: 'The Three Gorges Dam Hydroelectric power project is located in:', q_ta: 'த்ரிகார்ஜஸ் அணை நீர்மின்சக்தி திட்டம் அமைந்துள்ள நாடு:', opts_en: ['India', 'Germany', 'China', 'Brazil'], opts_ta: ['இந்தியா', 'ஜெர்மனி', 'சீனா', 'பிரேசில்'], ans: 2 },
+  { id: 171, sec: 'SAT', sub: 'SOC', q_en: '_____ Strait separates North America from Asia:', q_ta: 'வட அமெரிக்காவை ஆசியாவிலிருந்து பிரிக்கும் நீர்ச்சந்தி:', opts_en: ['Panama', 'Malacca', 'Gibraltar', 'Bering'], opts_ta: ['பனாமா', 'மலாக்கா', 'ஜிப்ரால்டர்', 'பேரிங்'], ans: 3 },
+  { id: 172, sec: 'SAT', sub: 'SOC', q_en: 'The best example of an extrusive igneous rock is:', q_ta: 'வெளிப்புறத் தீப்பாறைகளுக்குச் சிறந்த உதாரணம்:', opts_en: ['Basalt', 'Crystalline rocks', 'Sandstones', 'Shale'], opts_ta: ['கருங்கல் (பசால்ட்)', 'படிகப்பாறை', 'மணற்பாறை', 'களிப்பாறை'], ans: 0 },
+  { id: 173, sec: 'SAT', sub: 'SOC', q_en: 'Why do our ears pop when we go up?', q_ta: 'உயரே செல்லும்போது காதுகள் அடைத்துக்கொள்வது ஏன்?', opts_en: ['Atmospheric pressure > inner ear pressure', 'Atmospheric pressure < inner ear pressure', 'Oxygen decreases', 'Oxygen increases'], opts_ta: ['வளிமண்டல அழுத்தம் அதிகம்', 'வளிமண்டல அழுத்தம் குறைவு', 'ஆக்சிஜன் குறைகிறது', 'ஆக்சிஜன் அதிகரிக்கிறது'], ans: 1 },
+  { id: 174, sec: 'SAT', sub: 'SOC', q_en: 'The backbone sector of the Indian economy is:', q_ta: 'இந்தியப் பொருளாதாரத்தின் முதுகெலும்பாக உள்ள துறை:', opts_en: ['Primary sector', 'Secondary sector', 'Service sector', 'Tertiary sector'], opts_ta: ['முதல்நிலைத் துறை', 'இரண்டாம் நிலைத் துறை', 'சேவைத்துறை', 'நான்காம் நிலைத் துறை'], ans: 0 },
+  { id: 175, sec: 'SAT', sub: 'SOC', q_en: 'The Consumer Protection Act was introduced by the Parliament of India in:', q_ta: 'இந்தியாவில் நுகர்வோர் பாதுகாப்புச் சட்டம் கொண்டுவரப்பட்ட ஆண்டு:', opts_en: ['1986', '1987', '1988', '1985'], opts_ta: ['1986', '1987', '1988', '1985'], ans: 0 },
+  { id: 176, sec: 'SAT', sub: 'SOC', q_en: 'India gave right to vote to women from the very first general election held in:', q_ta: 'இந்தியாவில் பெண்களுக்கு வாக்குரிமை வழங்கப்பட்ட முதல் பொதுத் தேர்தல் ஆண்டு:', opts_en: ['1951', '1950', '1952', '1955'], opts_ta: ['1951', '1950', '1952', '1955'], ans: 0 },
+  { id: 177, sec: 'SAT', sub: 'SOC', q_en: 'Countries with National Citizenship and State Citizenship are:', q_ta: 'தேசியக் குடியுரிமை மற்றும் மாநிலக் குடியுரிமை இரண்டையும் பெற்றுள்ள நாடுகள்:', opts_en: ['USA & Switzerland', 'India & Singapore', 'Japan & India', 'India only'], opts_ta: ['அமெரிக்கா & சுவிட்சர்லாந்து', 'இந்தியா & சிங்கப்பூர்', 'ஜப்பான் & இந்தியா', 'இந்தியா மட்டும்'], ans: 0 },
+  { id: 178, sec: 'SAT', sub: 'SOC', q_en: 'Choose the correct statement:', q_ta: 'பின்வருவனவற்றுள் சரியான கூற்றைக் கண்டறியவும்:', opts_en: ['Governor min age 30.', 'Legislative Council members are elected indirectly.', 'Tamil Nadu has 243 Assembly constituencies.', 'High Court judge retires at 65.'], opts_ta: ['ஆளுநர் வயது 30.', 'மேலவை உறுப்பினர்கள் மறைமுகமாகத் தேர்ந்தெடுக்கப்படுவர்.', 'தமிழ்நாட்டில் 243 தொகுதிகள்.', 'உயர்நீதிமன்ற நீதிபதி வயது 65.'], ans: 1 },
+  { id: 179, sec: 'SAT', sub: 'SOC', q_en: 'Which state was the first to introduce Value Added Tax (VAT)?', q_ta: 'இந்திய மாநிலங்களில் முதன்முதலில் மதிப்புகூட்டு வரியை (VAT) அறிமுகப்படுத்திய மாநிலம்:', opts_en: ['Delhi', 'Punjab', 'Haryana', 'Mumbai'], opts_ta: ['டெல்லி', 'பஞ்சாப்', 'ஹரியானா', 'மும்பை'], ans: 2 },
+  { id: 180, sec: 'SAT', sub: 'SOC', q_en: '"Money is defined by its functions" was said by:', q_ta: '"பணம் அதன் பணிகளால் வரையறுக்கப்படுகிறது" என்று கூறியவர்:', opts_en: ['Walker', 'Marshall', 'Sir John Hicks', 'Adam Smith'], opts_ta: ['வாக்கர்', 'மார்ஷல்', 'சர் ஜான் ஹிக்ஸ்', 'ஆடம் ஸ்மித்'], ans: 0 }
+];
+
+// ============================================================================
+// DYNAMIC SHUFFLING, PERSISTENT SESSION & SCORING ENGINE
+// ============================================================================
+let medium = 'ta';
+let session = null;
+let currentPos = 0;
+let isReview = false;
+let timerId = null;
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Builds dynamic order: MAT shuffled (90) + SAT sections shuffled & shuffled inside each section (90)
+function buildDynamicQuestionSequence() {
+  const matIndices = shuffleArray(TEST4_QUESTIONS.filter(q => q.sec === 'MAT').map(q => q.id - 1));
+
+  const satSubs = shuffleArray(['MATH', 'SCI', 'SOC']);
+  const satIndices = [];
+  satSubs.forEach(subCode => {
+    const subQs = shuffleArray(TEST4_QUESTIONS.filter(q => q.sub === subCode).map(q => q.id - 1));
+    satIndices.push(...subQs);
+  });
+
+  const sequence = [...matIndices, ...satIndices];
+  const optionMaps = {};
+  sequence.forEach(qIdx => {
+    optionMaps[qIdx] = shuffleArray([0, 1, 2, 3]);
+  });
+
+  return { sequence, optionMaps };
+}
+
+function selectStartMedium(lang) {
+  medium = lang;
+  const cTa = document.getElementById('startCardTa');
+  const cEn = document.getElementById('startCardEn');
+  const iTa = document.getElementById('iconTa');
+  const iEn = document.getElementById('iconEn');
+  if (lang === 'ta') {
+    cTa.className = 'p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition';
+    cEn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition';
+    iTa.className = 'fa-solid fa-circle-check text-blue-600';
+    iEn.className = 'fa-regular fa-circle text-slate-400';
+  } else {
+    cEn.className = 'p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition';
+    cTa.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition';
+    iEn.className = 'fa-solid fa-circle-check text-blue-600';
+    iTa.className = 'fa-regular fa-circle text-slate-400';
+  }
+}
+
+function saveSession() {
+  if (!session || !session.student.examNo) return;
+  try {
+    const key = STORAGE_KEY_PREFIX + session.student.examNo.trim();
+    localStorage.setItem(key, JSON.stringify(session));
+    localStorage.setItem(ACTIVE_SESSION_KEY, session.student.examNo.trim());
+  } catch (e) {}
+}
+
+function checkSavedSessionOnLoad() {
+  try {
+    const lastExamNo = localStorage.getItem(ACTIVE_SESSION_KEY);
+    if (!lastExamNo) return;
+    const raw = localStorage.getItem(STORAGE_KEY_PREFIX + lastExamNo);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && Array.isArray(saved.sequence) && saved.sequence.length === 180 && !saved.submitted) {
+      const ansCount = Object.values(saved.answers || {}).filter(v => v !== null && v !== undefined).length;
+      document.getElementById('resumeBanner').classList.remove('hidden');
+      document.getElementById('resumeDetailsText').textContent =
+        `Exam No: ${saved.student.examNo} • ${saved.student.name} • Answered: ${ansCount}/180`;
+      document.getElementById('inpEmisId').value = saved.student.emisId || '';
+      document.getElementById('inpExamNo').value = saved.student.examNo || '';
+      document.getElementById('inpName').value = saved.student.name || '';
+      document.getElementById('inpClass').value = saved.student.cls || '8';
+      document.getElementById('inpSection').value = saved.student.section || 'C';
+      document.getElementById('inpSchool').value = saved.student.school || 'AGMHSS, Patteeswaram';
+    }
+  } catch (e) {}
+}
+
+function resumeSavedExam() {
+  const examNo = document.getElementById('inpExamNo').value.trim() || localStorage.getItem(ACTIVE_SESSION_KEY);
+  if (!examNo) return;
+  const raw = localStorage.getItem(STORAGE_KEY_PREFIX + examNo);
+  if (!raw) return;
+  session = JSON.parse(raw);
+  medium = session.medium || medium;
+  currentPos = session.lastPos || 0;
+  isReview = false;
+  launchExamUI();
+}
+
+function discardSavedExam() {
+  const examNo = document.getElementById('inpExamNo').value.trim() || localStorage.getItem(ACTIVE_SESSION_KEY);
+  if (examNo) {
+    localStorage.removeItem(STORAGE_KEY_PREFIX + examNo);
+  }
+  localStorage.removeItem(ACTIVE_SESSION_KEY);
+  document.getElementById('resumeBanner').classList.add('hidden');
+}
+
+function startFreshExam() {
+  const emisId = document.getElementById('inpEmisId').value.trim();
+  const examNo = document.getElementById('inpExamNo').value.trim();
+  const name = document.getElementById('inpName').value.trim();
+  const cls = document.getElementById('inpClass').value.trim();
+  const section = document.getElementById('inpSection').value.trim().toUpperCase();
+  const school = document.getElementById('inpSchool').value.trim() || 'AGMHSS, Patteeswaram';
+
+  if (!examNo || !name) {
+    alert(medium === 'ta' ? 'தயவுசெய்து Exam No. மற்றும் மாணவர் பெயரை உள்ளிடவும்.' : 'Please enter Exam No. and Student Name.');
+    return;
+  }
+
+  // Check if a session already exists for this Exam No. (e.g., after a break)
+  const existingRaw = localStorage.getItem(STORAGE_KEY_PREFIX + examNo);
+  if (existingRaw) {
+    const existing = JSON.parse(existingRaw);
+    if (existing && !existing.submitted && confirm(
+      medium === 'ta'
+        ? `Exam No. ${examNo}-க்கான முந்தைய தேர்வுப் பதிவு உள்ளது. அங்கிருந்து தொடர வேண்டுமா?`
+        : `An in-progress attempt exists for Exam No. ${examNo}. Resume from where you left off?`
+    )) {
+      session = existing;
+      currentPos = session.lastPos || 0;
+      launchExamUI();
+      return;
+    }
+  }
+
+  const dyn = buildDynamicQuestionSequence();
+  session = {
+    student: { emisId, examNo, name, cls, section, school },
+    medium,
+    sequence: dyn.sequence,
+    optionMaps: dyn.optionMaps,
+    answers: {},
+    remainingSec: 180 * 60,
+    lastPos: 0,
+    submitted: false
+  };
+  currentPos = 0;
+  isReview = false;
+  saveSession();
+  launchExamUI();
+}
+
+function launchExamUI() {
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('examHeaderControls').classList.remove('hidden');
+  switchMedium(medium);
+  buildPalette();
+  renderCurrentQuestion();
+  startTimer();
+}
+
+function switchMedium(lang) {
+  medium = lang;
+  if (session) {
+    session.medium = lang;
+    saveSession();
+  }
+  const bTa = document.getElementById('btnLangTa');
+  const bEn = document.getElementById('btnLangEn');
+  if (lang === 'ta') {
+    bTa.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold';
+    bEn.className = 'px-2.5 py-1 rounded-lg text-white hover:bg-white/10';
+    document.getElementById('lblSubmitTop').textContent = 'சமர்ப்பி';
+    document.getElementById('lblQWord').textContent = 'வினா';
+    document.getElementById('lblPrev').textContent = 'முந்தைய';
+    document.getElementById('lblClear').textContent = 'விடையை அழி';
+    document.getElementById('lblNext').textContent = 'அடுத்தது';
+    document.getElementById('lblPaletteHdr').textContent = 'வினா எண் பட்டியல் (1–180)';
+  } else {
+    bEn.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold';
+    bTa.className = 'px-2.5 py-1 rounded-lg text-white hover:bg-white/10';
+    document.getElementById('lblSubmitTop').textContent = 'Submit';
+    document.getElementById('lblQWord').textContent = 'Q';
+    document.getElementById('lblPrev').textContent = 'Prev';
+    document.getElementById('lblClear').textContent = 'Clear';
+    document.getElementById('lblNext').textContent = 'Next';
+    document.getElementById('lblPaletteHdr').textContent = 'Question Palette (1–180)';
+  }
+  if (!document.getElementById('examScreen').classList.contains('hidden')) {
+    renderCurrentQuestion();
+  }
+}
+
+function renderCurrentQuestion() {
+  const qIdx = session.sequence[currentPos];
+  const qObj = TEST4_QUESTIONS[qIdx];
+  const optOrder = session.optionMaps[qIdx];
+  session.lastPos = currentPos;
+  saveSession();
+
+  const secLabel = qObj.sec === 'MAT'
+    ? (medium === 'ta' ? 'MAT — மனத்திறன் தேர்வு' : 'MAT — Mental Ability')
+    : `SAT — ${qObj.sub}`;
+  document.getElementById('sectionBadge').textContent = secLabel;
+  document.getElementById('qPosDisplay').textContent = currentPos + 1;
+  document.getElementById('reviewBadge').classList.toggle('hidden', !isReview);
+  document.getElementById('btnClear').classList.toggle('hidden', isReview);
+
+  const qText = medium === 'ta' ? qObj.q_ta : qObj.q_en;
+  document.getElementById('questionText').textContent = `${currentPos + 1}. ${qText}`;
+
+  const optContainer = document.getElementById('optionsContainer');
+  optContainer.innerHTML = '';
+  const labels = ['(1)', '(2)', '(3)', '(4)'];
+  const optsList = medium === 'ta' ? qObj.opts_ta : qObj.opts_en;
+  const chosenSlot = session.answers[qIdx];
+
+  optOrder.forEach((origOptIdx, slotIdx) => {
+    const isSelected = chosenSlot === slotIdx;
+    const isRightOption = origOptIdx === qObj.ans;
+
+    let cardCls = 'border-slate-200 bg-white hover:border-blue-400 text-slate-800';
+    let badgeCls = 'bg-slate-100 text-slate-700';
+    let iconHtml = '';
+
+    if (isReview) {
+      if (isRightOption) {
+        cardCls = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/30';
+        badgeCls = 'bg-emerald-600 text-white';
+        iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto"></i>';
+      } else if (isSelected) {
+        cardCls = 'border-rose-500 bg-rose-50 text-rose-950';
+        badgeCls = 'bg-rose-600 text-white';
+        iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto"></i>';
+      }
+    } else if (isSelected) {
+      cardCls = 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/20';
+      badgeCls = 'bg-blue-600 text-white';
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `opt-card w-full text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 font-semibold text-sm ${cardCls}`;
+    btn.innerHTML = `
+      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${labels[slotIdx]}</span>
+      <span class="flex-1 leading-snug">${optsList[origOptIdx]}</span>
+      ${iconHtml}
+    `;
+    if (!isReview) {
+      btn.onclick = () => {
+        session.answers[qIdx] = slotIdx;
+        saveSession();
+        renderCurrentQuestion();
+        refreshPalette();
+      };
+    }
+    optContainer.appendChild(btn);
+  });
+
+  document.getElementById('btnPrev').disabled = currentPos === 0;
+  document.getElementById('btnNext').disabled = currentPos === 179;
+  refreshPalette();
+}
+
+function selectOptionAndAdvance() {}
+function clearAnswer() {
+  if (isReview) return;
+  const qIdx = session.sequence[currentPos];
+  delete session.answers[qIdx];
+  saveSession();
+  renderCurrentQuestion();
+  refreshPalette();
+}
+function prevQuestion() { if (currentPos > 0) { currentPos--; renderCurrentQuestion(); } }
+function nextQuestion() { if (currentPos < 179) { currentPos++; renderCurrentQuestion(); } }
+function jumpToIndex(pos) { currentPos = pos; renderCurrentQuestion(); }
+
+function buildPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 180; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = `pbtn-${i}`;
+    b.textContent = i + 1;
+    b.className = 'h-7 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700';
+    b.onclick = () => jumpToIndex(i);
+    grid.appendChild(b);
+  }
+  refreshPalette();
+}
+
+function refreshPalette() {
+  let ansCount = 0;
+  for (let i = 0; i < 180; i++) {
+    const qIdx = session.sequence[i];
+    const qObj = TEST4_QUESTIONS[qIdx];
+    const slot = session.answers[qIdx];
+    if (slot !== undefined && slot !== null) ansCount++;
+
+    const el = document.getElementById(`pbtn-${i}`);
+    if (!el) continue;
+    let cls = 'h-7 rounded-lg text-[11px] font-bold ';
+    if (isReview) {
+      const origChosen = (slot !== undefined && slot !== null) ? session.optionMaps[qIdx][slot] : null;
+      if (origChosen === qObj.ans) cls += 'bg-emerald-500 text-white ';
+      else if (origChosen !== null) cls += 'bg-rose-500 text-white ';
+      else cls += 'bg-slate-100 text-slate-400 ';
+    } else {
+      cls += (slot !== undefined && slot !== null) ? 'bg-emerald-500 text-white ' : 'bg-slate-100 text-slate-700 ';
+    }
+    if (i === currentPos) cls += 'ring-2 ring-blue-600 ring-offset-1 ';
+    el.className = cls;
+  }
+  document.getElementById('answeredCounter').textContent = `${ansCount} / 180`;
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  updateTimerLabel();
+  timerId = setInterval(() => {
+    if (isReview || (session && session.submitted)) return;
+    session.remainingSec = Math.max(0, (session.remainingSec || 10800) - 1);
+    updateTimerLabel();
+    if (session.remainingSec % 10 === 0) saveSession();
+    if (session.remainingSec <= 0) {
+      clearInterval(timerId);
+      submitAndScoreExam();
+    }
+  }, 1000);
+}
+
+function updateTimerLabel() {
+  const sec = session ? session.remainingSec : 10800;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function confirmSubmitExam() {
+  if (isReview || (session && session.submitted)) {
+    document.getElementById('resultModal').classList.remove('hidden');
+    return;
+  }
+  const ansCount = Object.values(session.answers || {}).filter(v => v !== null && v !== undefined).length;
+  const confirmMsg = medium === 'ta'
+    ? `180 வினாக்களில் ${ansCount} வினாக்களுக்குப் பதிலளித்துள்ளீர்கள். தேர்வைச் சமர்ப்பிக்கலாமா?`
+    : `You answered ${ansCount}/180 questions. Submit test now?`;
+  if (confirm(confirmMsg)) {
+    submitAndScoreExam();
+  }
+}
+
+async function submitAndScoreExam() {
+  clearInterval(timerId);
+  let matScore = 0;
+  let satScore = 0;
+
+  TEST4_QUESTIONS.forEach((qObj, qIdx) => {
+    const slot = session.answers[qIdx];
+    if (slot !== undefined && slot !== null) {
+      const chosenOrigIdx = session.optionMaps[qIdx][slot];
+      if (chosenOrigIdx === qObj.ans) {
+        if (qObj.sec === 'MAT') matScore++;
+        else satScore++;
+      }
+    }
+  });
+
+  const totalScore = matScore + satScore;
+  session.submitted = true;
+  session.scores = { matScore, satScore, totalScore };
+  saveSession();
+
+  document.getElementById('resMetaLine').textContent =
+    `Exam No: ${session.student.examNo} • ${session.student.name} • Class ${session.student.cls}-${session.student.section} • ${session.student.school}`;
+  document.getElementById('resMat').textContent = matScore;
+  document.getElementById('resSat').textContent = satScore;
+  document.getElementById('resTotal').textContent = totalScore;
+  document.getElementById('resSchoolRankLine').textContent = '';
+  document.getElementById('resultModal').classList.remove('hidden');
+
+  const statusEl = document.getElementById('sheetSyncStatus');
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('YOUR_')) {
+    statusEl.textContent = medium === 'ta'
+      ? 'குறிப்பு: Google Sheet-ல் சேமிக்க APPS_SCRIPT_URL இணைக்கப்படவில்லை.'
+      : 'Note: Configure APPS_SCRIPT_URL to save scores directly to Google Sheets.';
+    return;
+  }
+
+  statusEl.textContent = medium === 'ta' ? 'மதிப்பெண் Sheet-ல் சேமிக்கப்படுகிறது...' : 'Saving score to Google Sheet...';
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        emisId: session.student.emisId,
+        examNo: session.student.examNo,
+        name: session.student.name,
+        cls: session.student.cls,
+        section: session.student.section,
+        school: session.student.school,
+        matScore,
+        satScore,
+        totalScore
+      })
+    });
+    const out = await res.json();
+    if (out && out.status === 'ok') {
+      statusEl.textContent = medium === 'ta' ? '✅ Google Sheet-ல் வெற்றிகரமாகச் சேமிக்கப்பட்டது!' : '✅ Saved to Google Sheet!';
+      if (out.schoolRankTop5 && out.schoolRankTop5 !== '-') {
+        document.getElementById('resSchoolRankLine').textContent =
+          `🏆 School Rank (Top 5): #${out.schoolRankTop5}`;
+      }
+    }
+  } catch (err) {
+    statusEl.textContent = medium === 'ta' ? '⚠️ Sheet இணைப்பில் தற்காலிகத் தடை.' : '⚠️ Could not reach Sheet endpoint.';
+  }
+}
+
+function enterReview() {
+  isReview = true;
+  document.getElementById('resultModal').classList.add('hidden');
+  currentPos = 0;
+  renderCurrentQuestion();
+}
+
+function openSchoolResultsModal() {
+  if (session && session.student && session.student.school) {
+    document.getElementById('inpQuerySchool').value = session.student.school;
+  }
+  document.getElementById('schoolResultsModal').classList.remove('hidden');
+}
+
+function closeSchoolResultsModal() {
+  document.getElementById('schoolResultsModal').classList.add('hidden');
+}
+
+function downloadAnonymizedSchoolResults() {
+  const schoolVal = document.getElementById('inpQuerySchool').value.trim();
+  if (!schoolVal) return;
+
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('YOUR_')) {
+    alert(medium === 'ta' ? 'முதலில் Google Apps Script URL-ஐ உள்ளிடவும்.' : 'Please set your Google Apps Script URL first.');
+    return;
+  }
+
+  const url = `${APPS_SCRIPT_URL}?action=downloadSchoolCsv&school=${encodeURIComponent(schoolVal)}`;
+  window.open(url, '_blank');
+  closeSchoolResultsModal();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  checkSavedSessionOnLoad();
+});
+</script>
+</body>
+</html>
