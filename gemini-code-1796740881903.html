@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>மாணவர் கல்வி உதவித்தொகை நிலை | அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம்</title>
+  <!-- Google Fonts: Noto Sans Tamil & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #e2e8f0;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    ::selection {
+      background-color: #e0e7ff;
+      color: #312e81;
+    }
+    h1, h2, h3, h4, p, ul, dl, dd, dt {
+      margin: 0;
+      padding: 0;
+    }
+    button, input {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    button {
+      background-color: transparent;
+      background-image: none;
+      cursor: pointer;
+    }
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+    .font-latin {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+    }
+    .wrap-anywhere {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* Mobile-First Detail Rows */
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+    .detail-row dt {
+      font-size: 0.78rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .detail-row dd {
+      width: 100%;
+      font-size: 0.95rem;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+
+    /* Pre-compiled Utility Classes (Zero CDN Dependency) */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-y-0 { top: 0; bottom: 0; }
+    .left-0 { left: 0; }
+    .pointer-events-none { pointer-events: none; }
+
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .max-w-full { max-width: 100%; }
+    .max-w-4xl { max-width: 56rem; }
+    .w-4 { width: 1rem; }
+    .h-4 { height: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .h-5 { height: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .h-6 { height: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .h-11 { height: 2.75rem; }
+
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-slate-200\/70 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(226, 232, 240, 0.7); }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-3 { margin-left: 0.75rem; margin-right: 0.75rem; }
+    .mt-auto { margin-top: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pl-3\.5 { padding-left: 0.875rem; }
+    .pl-5 { padding-left: 1.25rem; }
+    .pl-10 { padding-left: 2.5rem; }
+    .pr-3\.5 { padding-right: 0.875rem; }
+
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+    .border-slate-200\/90 { border-color: rgba(226, 232, 240, 0.9); }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-indigo-100 { border-color: #e0e7ff; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-rose-200\/90 { border-color: rgba(254, 205, 211, 0.9); }
+    .border-rose-300 { border-color: #fda4af; }
+
+    /* Backgrounds */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/50 { background-color: rgba(248, 250, 252, 0.5); }
+    .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-600 { background-color: #2563eb; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-600 { background-color: #d97706; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-600 { background-color: #e11d48; }
+
+    .bg-gradient-to-r { background-image: linear-gradient(to right, #312e81, #1e3a8a, #3730a3); }
+
+    /* Typography */
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .list-disc { list-style-type: disc; }
+    .opacity-75 { opacity: 0.75; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-indigo-800 { color: #3730a3; }
+    .text-indigo-900 { color: #312e81; }
+    .text-indigo-950 { color: #1e1b4b; }
+    .text-blue-100 { color: #dbeafe; }
+    .text-blue-900 { color: #1e3a8a; }
+    .text-blue-950 { color: #172554; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-emerald-950 { color: #022c22; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-950 { color: #451a03; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-rose-900 { color: #881337; }
+    .text-rose-950 { color: #4c0519; }
+
+    /* Shadows & Effects */
+    .shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.06); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    .transition { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+    .transition-transform { transition: transform 0.2s ease; }
+    .duration-200 { transition-duration: 200ms; }
+
+    /* Interactive Hover / Active / Focus States */
+    .hover\:bg-slate-50\/80:hover { background-color: rgba(248, 250, 252, 0.8); }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .active\:bg-slate-300:active { background-color: #cbd5e1; }
+    .hover\:bg-indigo-700:hover { background-color: #4338ca; }
+    .active\:bg-indigo-800:active { background-color: #3730a3; }
+    .focus\:bg-white:focus { background-color: #ffffff; }
+    .focus\:border-indigo-600:focus { border-color: #4f46e5; }
+    .focus\:ring-4:focus { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18); }
+
+    /* Mobile Tap Comfort */
+    #searchBtn, #clearBtn, #rulesToggleBtn {
+      min-height: 46px;
+      touch-action: manipulation;
+    }
+    #emisInput {
+      min-height: 48px;
+      font-size: 16px;
+    }
+
+    /* Small Tablet & Larger Mobile (>= 640px) */
+    @media (min-width: 640px) {
+      .sm\:mx-6 { margin-left: 1.5rem; margin-right: 1.5rem; }
+      .sm\:mt-2 { margin-top: 0.5rem; }
+      .sm\:mb-3 { margin-bottom: 0.75rem; }
+      .sm\:mb-6 { margin-bottom: 1.5rem; }
+      .sm\:h-12 { height: 3rem; }
+      .sm\:w-12 { width: 3rem; }
+      .sm\:shrink-0 { flex-shrink: 0; }
+      .sm\:flex-initial { flex: 0 1 auto; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:gap-2\.5 { gap: 0.625rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:gap-6 { gap: 1.5rem; }
+      .sm\:space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+      .sm\:space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:pl-4 { padding-left: 1rem; }
+      .sm\:pl-11 { padding-left: 2.75rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl, #emisInput { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+
+    /* Desktop (>= 768px) */
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+  <!-- Top Institutional Header -->
+  <header class="bg-gradient-to-r text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-5 sm:py-7 text-center">
+      <div class="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 mb-2.5 sm:mb-3">
+        <svg class="w-6 h-6 text-amber-300" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+        </svg>
+      </div>
+      <h1 class="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight leading-snug wrap-anywhere">
+        அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம்
+      </h1>
+      <p class="mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base text-blue-100 font-medium">
+        மாணவர் கல்வி உதவித்தொகை பட்டுவாடா நிலை அறிதல்
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-2.5 sm:px-4 py-4 sm:py-8 space-y-4 sm:space-y-6">
+
+    <!-- Search Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 sm:p-7">
+      <label for="emisInput" class="block text-base sm:text-lg font-bold text-slate-800 mb-3">
+        மாணவரின் EMIS எண்ணை உள்ளிடவும்
+      </label>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+        <div class="relative flex-1 min-w-0">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 sm:pl-4 text-slate-400">
+            <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="emisInput"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="12"
+            placeholder="10 இலக்க EMIS எண்"
+            autocomplete="off"
+            class="font-latin w-full pl-10 sm:pl-11 pr-3.5 py-3 sm:py-3.5 text-base sm:text-xl font-semibold tracking-wider text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl focus:bg-white focus:border-indigo-600 focus:ring-4 outline-none transition"
+          />
+        </div>
+
+        <div class="flex flex-wrap gap-2 sm:gap-2.5 sm:shrink-0">
+          <button
+            type="button"
+            id="searchBtn"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-5 h-5 shrink-0" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <span>தேடுக (Search)</span>
+          </button>
+
+          <button
+            type="button"
+            id="clearBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold text-sm sm:text-base transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>அழி (Clear)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error / Alert Box -->
+    <div id="errorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 sm:p-6 text-rose-950 shadow-sm space-y-3.5">
+      <div class="flex items-start gap-3">
+        <div class="shrink-0 w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mt-0.5">
+          <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 class="font-bold text-sm sm:text-base text-rose-900">விவரம் கண்டறியப்படவில்லை</h3>
+          <p id="errorText" class="text-xs sm:text-sm text-rose-800 mt-1 wrap-anywhere">
+            உள்ளிடப்பட்ட EMIS எண் பட்டியலில் இல்லை. எண்ணைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+          </p>
+        </div>
+      </div>
+
+      <!-- Inferred Eligibility Reasons for Missing EMIS ID -->
+      <div class="rounded-xl bg-white/95 border border-rose-200/90 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-800 space-y-2.5 wrap-anywhere">
+        <h4 class="font-bold text-rose-900 text-xs sm:text-sm">
+          உதவித்தொகை பட்டியலில் பெயர் இடம்பெறாமல் இருப்பதற்கான முக்கியக் காரணங்கள் (தகுதி விதிகள்):
+        </h4>
+        <ul class="list-disc pl-5 space-y-1.5 leading-relaxed text-slate-700">
+          <li>
+            <strong>வகுப்பு 3 முதல் 8 வரை:</strong> கிராமப்புறப் பெண் கல்வி ஊக்கத்தொகைத் திட்டங்களின் கீழ் <strong>SC, MBC/DNC</strong> மற்றும் <strong>இஸ்லாமிய சிறுபான்மை (BC-Muslim) மாணவியர் (Girls) மட்டுமே</strong> தகுதியானவர்கள் (மாணவர்களுக்கு இத்திட்டம் இல்லை).
+          </li>
+          <li>
+            <strong>வகுப்பு 9 மற்றும் 10:</strong> <strong>BC, MBC, DNC</strong> மற்றும் <strong>BC-Muslim</strong> பிரிவுகளில் <strong>மாணவியர் (Girls) மட்டுமே</strong> <span class="font-latin font-medium">Pre-Matric BC/MBC/DNC</span> திட்டத்திற்குத் தகுதியானவர்கள்; மாணவர்களில் (Boys) <strong>SC மற்றும் ST</strong> சமூகத்தினர் மட்டுமே <span class="font-latin font-medium">ADW Pre-Matric</span> திட்டத்திற்குத் தகுதி பெறுவர்.
+          </li>
+          <li>
+            <strong>வகுப்பு 11 மற்றும் 12:</strong> <strong>SC மற்றும் ST</strong> மாணவ, மாணவியர் இருவரும் <span class="font-latin font-medium">ADW Post-Matric</span> திட்டத்திற்குத் தகுதியானவர்கள்.
+          </li>
+          <li>
+            <strong>பிற காரணங்கள்:</strong> EMIS தளத்தில் <strong>சமூகம் (Community) / ஆண்டு வருமானம் (Parent Income)</strong> விவரங்கள் பதிவேற்றப்படாமல் இருப்பது, அல்லது உதவித்தொகை பட்டியல் இறுதி செய்யப்பட்ட பிறகு பள்ளியில் சேர்ந்தது (<span class="font-latin font-medium">Late Admission / TC</span>).
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Detailed Result Card -->
+    <section id="resultSection" class="hidden space-y-4 sm:space-y-5">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+
+        <!-- Payment Status Banner -->
+        <div id="statusBanner" class="p-3.5 sm:p-6 border-b flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+            <div id="statusIconWrap" class="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center">
+              <!-- Icon injected dynamically -->
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block text-xs font-semibold uppercase tracking-wider opacity-75">பட்டுவாடா நிலை (Payment Status)</span>
+              <h2 id="statusTitle" class="text-base sm:text-xl font-bold mt-0.5 leading-snug wrap-anywhere"></h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Structured Grid (Stacked on mobile, Side-by-side on desktop) -->
+        <div class="p-3 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+
+          <!-- Card 1: Student Details -->
+          <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-5 min-w-0">
+            <h3 class="text-sm sm:text-base font-bold text-indigo-900 pb-2.5 mb-2 border-b border-slate-200 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-600 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span class="wrap-anywhere">மாணவர் விவரங்கள் (Student Details)</span>
+            </h3>
+            <dl class="divide-y divide-slate-200/70 text-sm">
+              <div class="detail-row">
+                <dt>மாணவர் பெயர் (Student Name)</dt>
+                <dd id="resName" class="font-latin font-bold text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>EMIS எண் (EMIS ID)</dt>
+                <dd id="resEmis" class="font-latin font-bold text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>வகுப்பு & பிரிவு (Class & Section)</dt>
+                <dd id="resClass" class="font-latin font-semibold text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>பாலினம் (Gender)</dt>
+                <dd id="resGender" class="font-latin font-medium text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>வகுப்புப் பிரிவு / சமூகம் (Community)</dt>
+                <dd id="resCommunity" class="font-latin font-medium text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>மாற்றுத்திறன் நிலை (CWSN Disability)</dt>
+                <dd id="resCwsn" class="font-medium text-slate-900"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Card 2: Scholarship & Bank Details -->
+          <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-5 min-w-0">
+            <h3 class="text-sm sm:text-base font-bold text-indigo-900 pb-2.5 mb-2 border-b border-slate-200 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-600 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+              </svg>
+              <span class="wrap-anywhere">உதவித்தொகை & வங்கி விவரங்கள் (Scholarship & Bank Details)</span>
+            </h3>
+            <dl class="divide-y divide-slate-200/70 text-sm">
+              <div class="detail-row">
+                <dt>உதவித்தொகை திட்டம் (Scholarship Scheme)</dt>
+                <dd id="resScheme" class="font-latin font-bold text-indigo-950"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>வங்கிப் பெயர் (Bank Name)</dt>
+                <dd id="resBank" class="font-latin font-medium text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>வங்கிக் கணக்கு எண் (Masked Account No)</dt>
+                <dd id="resAcc" class="font-latin font-semibold text-slate-900 tracking-wide"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>IFSC குறியீடு (IFSC Code)</dt>
+                <dd id="resIfsc" class="font-latin font-medium text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>வங்கி இணைப்பு நிலை (Bank Seeding Status)</dt>
+                <dd id="resSeeding"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>NPCI சரிபார்ப்பு நேரம் (NPCI Timestamp)</dt>
+                <dd id="resNpci" class="font-latin font-medium text-slate-900"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>பட்டுவாடா நிலை (Payment Status)</dt>
+                <dd id="resPayStatus" class="font-latin font-bold"></dd>
+              </div>
+              <div class="detail-row">
+                <dt>தோல்வி காரணம் (Failure Reason)</dt>
+                <dd id="resFailureReason" class="font-latin font-bold text-slate-900"></dd>
+              </div>
+            </dl>
+          </div>
+
+        </div>
+
+        <!-- Prominent Tamil Explanation & Action Box Below the Two Cards -->
+        <div id="guidanceBox" class="mx-3 sm:mx-6 mb-4 sm:mb-6 rounded-xl border-2 p-3.5 sm:p-5">
+          <div class="flex items-start gap-2.5 sm:gap-3">
+            <div id="guidanceIconWrap" class="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5">
+              <!-- Icon injected dynamically -->
+            </div>
+            <div class="space-y-2 flex-1 min-w-0">
+              <h3 id="guidanceHeading" class="text-sm sm:text-base font-bold wrap-anywhere">
+                முக்கியக் குறிப்பு & தீர்வு
+              </h3>
+              <div id="failureReasonTag" class="hidden inline-block max-w-full px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-950 font-latin text-xs sm:text-sm font-bold wrap-anywhere"></div>
+              <div id="guidanceText" class="text-xs sm:text-sm leading-relaxed space-y-2 wrap-anywhere"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Collapsible Eligibility Rules Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <button
+        type="button"
+        id="rulesToggleBtn"
+        aria-expanded="false"
+        aria-controls="rulesPanel"
+        class="w-full flex items-center justify-between gap-3 p-3.5 sm:px-6 sm:py-4 text-left hover:bg-slate-50/80 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center">
+            <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-snug wrap-anywhere">
+              உதவித்தொகை தகுதி விதிகள் (Eligibility Rules)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              திட்டம் வாரியான வகுப்பு, பாலினம் மற்றும் சமூகத் தகுதி விவரங்களைக் காண சொடுக்கவும்
+            </p>
+          </div>
+        </div>
+        <svg id="rulesChevron" class="w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+
+      <div id="rulesPanel" class="hidden border-t border-slate-200 p-3.5 sm:p-6 space-y-4 bg-slate-50/50">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
+          <!-- Scheme 1 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold text-xs">திட்டம் 1 • வகுப்பு 11 & 12</span>
+            <h3 class="font-latin font-bold text-slate-900">ADW and Tribal welfare post matric</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவர் & மாணவியர் இருவரும்</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> SC (SC-Others, SC-Arunthathiyar), ST</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> ஆண்டு வருமானம் ₹2,50,000 வரை உள்ள SC/ST மாணவ, மாணவியர் இருவரும் தகுதி பெறுவர்.</p>
+          </div>
+
+          <!-- Scheme 2 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold text-xs">திட்டம் 2 • வகுப்பு 9 & 10</span>
+            <h3 class="font-latin font-bold text-slate-900">ADW and Tribal welfare pre matric</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவர் & மாணவியர் இருவரும்</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> SC (SC-Others), ST</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> ஆண்டு வருமானம் ₹1,00,000 வரை உள்ள SC/ST மாணவ, மாணவியர் இருவரும் தகுதி பெறுவர்.</p>
+          </div>
+
+          <!-- Scheme 3 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold text-xs">திட்டம் 3 • வகுப்பு 9 & 10</span>
+            <h3 class="font-latin font-bold text-slate-900">Pre-Matric BC/MBC/DNC</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவியர் மட்டும் (Girls Only)</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> BC-Others, MBC, DNC, BC-Muslim</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> இப்பிரிவுகளில் மாணவியர் (Girls) மட்டுமே தகுதியானவர்கள்; மாணவர்களுக்கு (Boys) இத்திட்டம் இல்லை.</p>
+          </div>
+
+          <!-- Scheme 4 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold text-xs">திட்டம் 4 • வகுப்பு 3 முதல் 8 வரை</span>
+            <h3 class="font-latin font-bold text-slate-900">ADW and TW Rural Girls incentive</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவியர் மட்டும் (Girls Only)</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> SC (SC-Others), ST</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> கிராமப்புற அரசு/அரசு உதவிபெறும் பள்ளிகளில் பயிலும் SC/ST மாணவியருக்கு ஊக்கத்தொகை.</p>
+          </div>
+
+          <!-- Scheme 5 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold text-xs">திட்டம் 5 • வகுப்பு 3 முதல் 6 வரை (3–8)</span>
+            <h3 class="font-latin font-bold text-slate-900">Rural Girls Incentive MBC/DNC</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவியர் மட்டும் (Girls Only)</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> MBC மற்றும் DNC</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> ஆண்டு வருமானம் ₹1,00,000 வரை உள்ள கிராமப்புற MBC/DNC மாணவியர் மட்டுமே தகுதியானவர்கள்.</p>
+          </div>
+
+          <!-- Scheme 6 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1.5 wrap-anywhere">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold text-xs">திட்டம் 6 • வகுப்பு 5 முதல் 7 வரை (3–8)</span>
+            <h3 class="font-latin font-bold text-slate-900">WAQF board minority girls incentive</h3>
+            <p class="text-slate-600"><strong>பாலினம்:</strong> மாணவியர் மட்டும் (Girls Only)</p>
+            <p class="text-slate-600"><strong>சமூகம்:</strong> BC-Muslim (இஸ்லாமிய சிறுபான்மையினர்)</p>
+            <p class="text-slate-600"><strong>முக்கிய விதி:</strong> ஆண்டு வருமானம் ₹1,00,000 வரை உள்ள கிராமப்புற இஸ்லாமிய சிறுபான்மை மாணவியர் மட்டுமே தகுதியானவர்கள்.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-950 leading-relaxed wrap-anywhere">
+          <strong>குறிப்பு:</strong> மாணவரின் பெயர் பட்டியலில் இடம்பெற <strong>EMIS</strong> தளத்தில் <strong>சமூகம் (Community)</strong> மற்றும் <strong>ஆண்டு வருமானம் (Parent Income)</strong> விவரங்கள் முறையாகப் பதிவேற்றப்பட்டிருக்க வேண்டும்.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-5 px-4 border-t border-slate-200 bg-white text-center">
+    <p class="font-latin text-xs sm:text-sm font-medium text-slate-500">
+      Designed by Thiraviya Kumar G
+    </p>
+  </footer>
+
+  <script>
+    // Embedded Public-Safe Dictionary-Encoded Dataset (516 Students - Masked Account No, No Parent Income, No Aadhaar)
+    const DATA = {"d":{"Gender":["Girl","Boy"],"Community":["SC-Others","ST","BC-Others","MBC","BC-Muslim","SC-Arunthathiyar"],"Bank Name":["INDIAN BANK","INDIA POST PAYMENTS BANK LTD","-","INDIAN OVERSEAS BANK","BANK OF INDIA","UNION BANK OF INDIA","CITY UNION BANK LIMITED","STATE BANK OF INDIA"],"IFSC Code":["IDIB0PLB001","IPOS0000001","IDIB000P186","-","IDIB000P128","IOBA0001368","IDIB000A096","IOBA0002795","IOBA0003234","IDIB000K169","BKID0008144","IPOS0000DOP","IOBA0001075","UBIN0534102","IOBA0000233","CIUB0000280","IOBA0000044","IDIB000p186","CIUB0000409","CIUB0000653","SBIN0018178","IOBA0000275"],"Scholarship Name(s)":["ADW and Tribal welfare post matric","ADW and Tribal welfare pre matric","Pre-Matric BC/MBC/DNC","ADW and TW Rural Girls incentive","WAQF board minority girls incentive","Rural Girls Incentive MBC/DNC"],"CWSN Disability":["None","Intellectual Disability","Locomotor Disability","Muscular dystrophy"],"Bank Seeding Status":["verify","notverify"],"Payment Status":["Complete","Incomplete","Yet to start"],"Failure Reason":["-","UID NEVER ENABLE FOR DBT","Aadhaar mapping does not exist/Aadhaar number not mapped to IIN","UID is CANCELLED BY UIDAI"]},"r":[["1013034621","HANUYA SRI A","12","G","XXXXXXX2197","30-07-2022 05:26 AM",0,0,0,0,0,0,0,0,0],["1013688059","JANARTHANAN M","12","C","XXXXXXXX9053","18-02-2025 09:53 AM",1,0,1,1,0,0,0,0,0],["2014370156","NITHISHKUMAR S","12","G","XXXXXXXX3869","27-01-2025 10:56 AM",1,0,1,1,0,0,0,0,0],["2014370275","THARUN V","12","I","XXXXXX9006","-",1,0,0,2,0,0,1,0,0],["2014372929","SUHASINI S","12","I","XXXXXX0722","08-05-2024 10:47 AM",0,0,0,0,0,0,0,0,0],["1014373918","KABIL M","12","A","-","03-08-2023 06:12 AM",1,0,2,3,0,0,0,0,0],["1014806656","LAVANYA V","12","F","XXXXXX7582","20-04-2024 04:40 PM",0,0,0,2,0,0,0,0,0],["1014806679","PAVINA P","12","C","XXXXXXXX2078","23-01-2025 12:55 PM",0,0,1,1,0,0,0,0,0],["1014806722","SWETHA S","11","F","XXXXXX2085","-",0,0,0,2,0,0,1,1,1],["1014806755","VINOTHA V","12","D","XXXXXX5603","03-08-2023 06:12 AM",0,0,0,0,0,0,0,0,0],["1014806818","DARSHINI R","12","D","XXXXXXXX5216","29-01-2025 10:30 AM",0,0,1,1,0,0,0,0,0],["1014968202","VARSHINI M S","12","D","XXXXXXXX0416","-",0,0,1,1,0,0,1,0,0],["1014975322","KUMARESH S","12","A","XXXXXXXX9350","15-03-2024 11:42 AM",1,0,1,1,0,0,0,0,0],["1014993338","SANJAY S","12","G","XXXXXXXX9976","16-09-2023 10:48 AM",1,0,0,4,0,0,0,0,0],["1014995410","INIYAVAN I","12","G","XXXXXXXXXXX8670","30-07-2024 07:15 PM",1,0,3,5,0,0,0,0,0],["1014995674","MANIKANDAN G","12","G","-","03-08-2023 06:12 AM",1,0,2,3,0,0,0,0,0],["1015016160","EBINESAR P","12","G","XXXXXX1147","-",1,0,0,0,0,0,1,1,1],["1015016477","ELANGUZHALI R","12","F","XXXXXXX7414","11-11-2022 05:26 AM",0,0,0,0,0,0,0,0,0],["1015016601","BARGAVI B","12","A","XXXXXXXX5272","29-01-2025 01:32 PM",0,0,1,1,0,0,0,0,0],["1015016725","SANTHIYA B","12","F","XXXXXXX2675","02-08-2023 06:24 AM",0,0,0,2,0,0,0,0,0],["1015016805","MONIKA R","12","B","XXXXXX8774","14-03-2024 05:07 PM",0,0,1,1,0,0,0,0,0],["1015016847","ELAMATHI K","12","C","XXXXXX2199","17-07-2023 05:04 AM",0,0,0,6,0,0,0,0,0],["1015016887","JAYASRI R","12","D","XXXXXXXX9931","17-08-2023 12:29 PM",0,0,1,1,0,0,0,0,0],["1015016918","SUBASRI R","12","F","XXXXXXXX2709","23-01-2025 12:36 PM",0,0,1,1,0,0,0,0,0],["1015016942","ROOBAVATHI D","12","G","XXXXXXXX5236","29-01-2025 10:30 AM",0,0,1,1,0,0,0,0,0],["1015018643","NUGASH K","12","D","XXXXXXXX8252","01-11-2023 12:34 PM",1,0,1,1,0,0,0,0,0],["2015018806","YOHITHKUMAR R","12","F","XXXXXXX1802","-",1,0,0,0,0,0,1,0,0],["1015037298","SUNDAR S","12","D","XXXXXXXX6149","29-07-2025 12:17 PM",1,0,1,1,0,0,0,0,0],["1015037501","VIJAY R","12","D","XXXXXXXX6063","27-07-2023 11:02 AM",1,0,1,1,0,0,0,0,0],["1015043445","SANJAY S","12","F","XXXXXXX4972","22-07-2023 04:39 AM",1,0,0,0,0,0,0,0,0],["1015044684","GOWDHAMAN S","12","F","XXXXXXX3341","05-08-2023 05:02 AM",1,0,0,0,0,0,0,0,0],["1015044979","HARINI C","12","B","XXXXXXXX7670","20-08-2024 03:28 PM",0,0,0,0,0,0,0,0,0],["1015045276","KAVIPRIYAN V","11","G","XXXXXXX3022","09-08-2022 03:23 PM",1,0,3,7,0,0,0,2,0],["1015045332","BAIRAVI B","12","E","XXXXXXXX2114","-",0,0,1,1,0,0,1,1,1],["1015045431","DHARSHINI T","12","E","XXXXXXXXXXX4481","29-04-2024 06:09 PM",0,0,3,8,0,0,0,0,0],["1015045488","NISHANTHINI E","12","F","XXXXXXXX2647","23-01-2025 12:54 PM",0,0,1,1,0,0,0,0,0],["1015045582","SWETHA S","12","F","XXXXXX6821","-",0,0,0,2,0,0,1,1,1],["1015045663","DHARANI B","12","D","XXXXXXXX2192","23-01-2025 12:55 PM",0,0,1,1,0,0,0,0,0],["1015045671","NESIKA S","12","E","XXXXXXXX8555","01-07-2025 11:52 AM",0,0,1,1,0,0,0,0,0],["1015045767","KAVIYA S","12","F","XXXXXXXXXX4134","04-04-2024 11:39 AM",0,0,3,8,0,0,0,0,0],["1015045847","MADHU DHARSHINI M","11","F","XXXXXX2362","15-03-2024 05:04 PM",0,0,2,2,0,0,0,0,0],["1015046614","KEERTHANA R","12","D","XXXXXX0542","09-02-2026 10:56 AM",0,0,1,1,0,0,0,0,0],["1015049644","TAMIL G","12","C","XXXXXXXX9328","12-08-2023 11:58 PM",1,0,1,1,0,0,0,0,0],["1015052508","ADHAVAN K","12","F","XXXXXXXX0291","13-01-2025 10:46 AM",1,0,1,1,0,0,0,0,0],["1015052549","AJAY S","12","G","XXXXXX4421","25-01-2024 12:25 PM",1,0,0,9,0,0,0,0,0],["1015052652","ASWATHI A","12","B","XXXXXX1457","03-11-2023 07:02 PM",0,0,0,2,0,0,0,0,0],["1015052678","SUBETHA S","12","B","XXXXXX2345","20-06-2024 12:28 PM",0,0,0,2,0,0,0,0,0],["1015052711","DHIVYA S","12","D","XXXXXXXX1133","28-07-2025 11:16 AM",0,0,1,1,0,0,0,0,0],["1015052738","SUKITHA M","12","B","XXXXXXX6999","27-06-2023 05:01 AM",0,0,0,0,0,0,0,0,0],["1015052775","MADHUMITHA S","12","E","XXXXXXX7883","12-07-2023 04:30 AM",0,0,0,0,0,0,0,0,0],["1015052836","ANUSHKA B","12","D","XXXXXXX7960","31-07-2025 10:37 AM",0,0,0,0,0,0,0,0,0],["1015052950","SIVASANKARI S","12","D","XXXXXXX9132","21-07-2025 11:05 AM",0,0,0,0,0,0,0,0,0],["1015053454","VETRIVELAN M","12","I","XXXXXX0646","08-02-2024 04:23 PM",1,0,0,0,0,0,0,0,0],["1015053651","PRIYADHARSHINI. J","12","C","XXXXXXX8333","28-07-2025 11:17 AM",0,0,1,1,0,0,0,0,0],["1015054056","SWATHI J","12","E","XXXXXXX7937","20-07-2023 04:18 AM",0,0,0,0,0,0,0,0,0],["1015072643","RAGAVAN R","12","C","XXXXXXX0362","25-01-2024 12:25 PM",1,0,0,0,0,0,0,0,0],["1015110465","VISHNU V","12","F","XXXXXXXXXXX9028","-",1,0,4,10,0,1,1,1,1],["1015112289","LAVANYA M","12","C","XXXXXXXX8602","24-01-2024 10:13 AM",0,0,1,1,0,0,0,0,0],["1015119000","NISHA M","12","D","XXXXXXXX2283","28-07-2025 11:17 AM",0,0,1,1,0,0,0,0,0],["1015129129","ARUNRAJ V","12","G","XXXXXXX2931","12-08-2023 04:37 AM",1,0,0,0,0,0,0,0,0],["1015129227","ANUSUYA B","12","C","XXXXXXXX3956","26-12-2023 09:57 AM",0,0,1,11,0,0,0,0,0],["1015145746","GIREESWARAN J","12","F","XXXXXXXX1032","24-08-2023 11:58 AM",1,0,0,0,0,0,0,0,0],["1015149368","RABINSON G","12","G","XXXXXXX5088","25-08-2023 04:23 AM",1,0,0,0,0,0,0,0,0],["1015149442","SAKTHI S","12","G","XXXXXXX6096","08-07-2023 04:29 AM",1,0,0,0,0,0,0,0,0],["1015151818","VETRIMARAN T","12","E","XXXXXXX1902","12-08-2023 04:37 AM",1,0,0,0,0,0,0,0,0],["1015153179","KESAVARTHINI A","12","E","XXXXXXX6437","12-07-2023 04:30 AM",0,0,0,0,0,0,0,0,0],["1015169406","HARINI S","12","D","XXXXXXXX2765","29-07-2025 12:17 PM",0,0,1,1,0,0,0,0,0],["1015169506","RITHISHA S","12","G","XXXXXXXXXXX4313","19-03-2024 10:42 AM",0,0,3,8,0,0,0,0,0],["1015169724","RITHIKA S","12","D","XXXXXXXXXXX4312","19-03-2024 10:42 AM",0,0,1,1,0,0,0,0,0],["1015172859","PRITHIYANGARADEVI S","12","D","XXXXXXXX5234","29-01-2025 10:31 AM",0,0,1,1,0,0,0,0,0],["1015172911","SEETHALAKSHMI R","12","F","XXXXXXX8001","20-07-2023 04:18 AM",0,0,0,0,0,0,0,0,0],["2015186187","RAGUNATH K","12","H","XXXXXXX3902","-",1,0,0,0,0,0,1,0,0],["2015186233","SARATHI R","12","F","XXXXXXX4043","-",1,0,0,0,0,0,1,0,0],["2015202265","USHAINA S","12","G","XXXXXXX5731","24-01-2024 04:58 AM",0,0,0,0,0,0,0,0,0],["2015237083","ABARNA A","12","I","XXXXXXXX5428","-",0,0,1,1,0,0,1,0,0],["2015237127","BIRUNDHA P","12","H","XXXXXXXX5425","14-06-2023 01:11 PM",0,0,1,1,0,0,0,0,0],["2015237387","HEMAVARTHINI K","12","H","XXXXXXXXXXX4686","21-03-2023 02:50 PM",0,0,0,2,0,0,0,0,0],["1015243539","YOGADHARSHINI I","12","A","XXXXXXXX7986","28-06-2023 01:39 PM",0,0,3,8,0,0,0,0,0],["2015243592","ABINESH S","12","H","XXXXXXXX7980","28-06-2023 01:40 PM",1,0,1,1,0,0,0,0,0],["1015294862","HARIKARAN S","12","D","XXXXXXXXXXX1727","23-08-2023 12:38 PM",1,0,3,12,0,0,0,0,0],["1015323194","HARIDASS K","12","A","XXXXXXXX5616","16-06-2023 12:02 PM",1,0,1,1,0,0,0,0,0],["1015324035","DHIVAN S","12","C","XXXXXXXX8023","28-06-2023 01:39 PM",1,0,1,1,0,0,0,0,0],["1015328140","VIDYASRI M","12","D","XXXXXXXX8007","26-06-2023 12:21 PM",0,0,1,1,0,0,0,0,0],["1015376372","TAMILVANAN M","12","G","XXXXXXXX1789","03-11-2023 12:24 PM",1,0,1,1,0,0,0,0,0],["1015474688","RAMELASH R","12","B","XXXXXXXX5599","22-02-2024 01:16 PM",1,0,1,1,0,2,0,0,0],["1015504818","KALAIVANI S","12","A","XXXXXXX0567","01-12-2022 08:04 AM",0,0,0,0,0,0,0,0,0],["1015620360","MADHUBHARATHI E","12","B","XXXXXXXX3035","-",0,0,0,0,0,0,1,0,0],["1015754451","RAJARAJACHOZHAN T","12","G","XXXXXXXXXXX6310","20-11-2023 10:31 AM",1,0,3,7,0,0,0,0,0],["1015755703","RATHIKA R","12","D","XXXXXXXX4944","27-08-2025 05:22 PM",0,0,1,1,0,0,0,0,0],["1015757219","BIRUNDHA S","11","C","XXXXXXXX4664","-",0,0,1,1,0,0,1,0,0],["2016701341","ABISHEK K","11","C","XXXXXXXXX7321","29-01-2025 10:30 AM",1,0,5,13,0,0,0,0,0],["1016738119","SUGUMAR T","11","C","XXXXXXX6536","27-06-2023 05:01 AM",1,0,0,0,0,0,0,0,0],["1016739960","LAVANYA S","11","D","XXXXXXXXXXX3644","05-09-2024 11:32 AM",0,0,3,8,0,0,0,0,0],["1016740137","ANUSHKA A","11","D","XXXXXXX7665","26-07-2023 04:15 AM",0,0,0,0,0,0,0,0,0],["1016740247","KEERTHANA A","11","E","XXXXXXXXXXX5486","17-10-2023 03:17 PM",0,0,3,14,0,0,0,0,0],["1016740379","MANUKARNIKA K","11","B","XXXXXX8111","04-03-2024 05:43 PM",0,0,0,2,0,0,0,0,0],["1016740762","SAKTHI S","9","B","XXXXXXX8638","17-09-2022 06:36 AM",0,0,0,0,1,0,0,0,0],["1016779070","PRIYANKA P","11","D","XXXXXX5327","23-01-2026 02:11 PM",0,0,0,2,0,0,0,0,0],["1016790827","PRABAHARAN A C","11","F","XXXXXXX0320","01-12-2022 08:04 AM",1,0,0,0,0,0,0,0,0],["1016791001","SARAVANAVEL K","11","D","XXXXXXXX1543","22-01-2025 10:32 AM",1,0,1,1,0,0,0,0,0],["1016791030","BHARANI P","11","D","XXXXXX9193","24-03-2025 10:30 AM",1,0,0,2,0,0,0,0,0],["1016791844","SIRANJIVIRAJAN V","11","G","XXXXXX7259","20-02-2024 03:41 PM",1,0,0,2,0,0,0,2,0],["1016791860","VISHNU A","11","G","XXXXXXX4860","04-08-2023 04:49 AM",1,0,0,0,0,0,0,0,0],["1016791928","BHUVANA S","11","G","XXXXXXXXXXX3727","11-03-2024 05:06 PM",0,0,3,8,0,0,0,0,0],["1016791944","DHIVYA M","11","D","XXXXXXXX1415","22-01-2025 10:31 AM",0,0,1,1,0,0,0,0,0],["1016827716","VARSHINI S","11","D","XXXXXX2552","12-03-2024 11:08 AM",0,0,0,2,0,0,0,0,0],["2016857619","NAVEENRAJU R","11","G","XXXXXXXX9314","06-11-2023 02:16 PM",1,0,2,1,0,0,0,0,0],["1016861425","MAHADEVAN M","11","G","XXXXXXXXXXXX9155","03-02-2025 06:08 PM",1,0,3,5,0,0,0,0,0],["1016861527","ARUN D","11","D","XXXXXXXX3077","24-01-2025 11:27 AM",1,0,1,1,0,0,0,0,0],["1016862581","BAVANI A","11","D","XXXXXX8204","-",0,1,0,2,0,0,1,0,0],["1016870549","VARSHINI R","11","E","XXXXXXXX1433","13-03-2024 01:23 PM",0,0,1,1,0,0,0,0,0],["2016871395","BAVANA S","11","I","XXXXXXXX3392","-",0,0,1,1,0,0,1,1,1],["2016872092","DEIVASAKTHI R","11","E","XXXXXXXX6138","26-12-2023 11:35 AM",0,0,1,1,0,0,0,0,0],["2016880011","DHARSHAN J","11","J","XXXXXXX3975","29-01-2025 10:30 AM",1,0,0,0,0,0,0,0,0],["1016910817","KUMARESAN S","11","D","XXXXXXXX4935","29-01-2025 10:30 AM",1,0,1,1,0,0,0,0,0],["1016911161","SHOBA B","11","C","XXXXXXXX8233","07-08-2025 04:25 PM",0,0,1,1,0,0,0,0,0],["1016921314","SANTHOSH B","11","B","XXXXXXX1388","28-02-2024 02:04 PM",1,0,0,0,0,0,0,0,0],["1016921370","MUTHAZHAGI M","11","D","XXXXXXX0800","29-03-2024 04:51 AM",0,0,0,0,0,0,0,0,0],["1016921514","SHOPANA K","11","J","XXXXXXX0129","29-03-2024 04:51 AM",0,0,3,8,0,0,0,0,0],["1016921555","VARSHA S","11","E","XXXXXXX6727","28-02-2024 02:04 PM",0,0,0,0,0,0,0,0,0],["1016921592","KARTHIKA S","11","E","XXXXXXX5837","28-02-2024 02:04 PM",0,0,0,0,0,0,0,0,0],["1016921694","ANISHKA A","11","B","XXXXXXXX0928","12-03-2024 11:07 AM",0,0,1,1,0,0,0,0,0],["1016921901","ABIN R","11","F","XXXXXXX1459","23-02-2024 08:56 AM",1,0,0,0,0,0,0,0,0],["1016923438","RAGAVAN E","11","E","-","07-12-2024 04:13 AM",1,0,2,3,0,0,0,0,0],["1016923457","PRADAP B","11","D","XXXXXX0229","03-03-2024 05:51 AM",1,0,0,2,0,0,0,0,0],["1016923472","HARINI P","11","F","XXXXXXXX8642","22-04-2024 10:00 AM",0,0,1,1,0,0,0,0,0],["1016923526","THILAGAM M","11","F","XXXXXXXX0206","11-03-2024 10:55 AM",0,0,1,1,0,0,0,0,0],["1016923544","DHEEPIKA M","11","F","XXXXXXXX2650","16-03-2024 11:20 AM",0,0,1,1,0,0,0,0,0],["1016923562","PREMA P","11","D","XXXXXXXX6140","26-12-2023 11:34 AM",0,0,1,1,0,0,0,0,0],["1016923656","HARIHARAN P","11","E","XXXXXXX6718","25-10-2024 05:28 AM",1,0,0,0,0,0,0,0,0],["1016923695","ARUNA A","11","F","XXXXXXXX3542","03-09-2026 01:32 PM",0,0,1,1,0,0,0,0,0],["1016923754","ASHWINI R","11","F","XXXXXXXX1866","22-01-2025 10:31 AM",0,0,1,1,0,0,0,0,0],["1016923780","PARAMESHWARI S","11","A","XXXXXXXX1254","13-03-2024 01:22 PM",0,0,0,2,0,0,0,0,0],["1016923797","RATCHAYA R","11","C","XXXXXXXX0221","05-02-2024 11:29 AM",0,0,1,1,0,0,0,0,0],["2016937673","SAKTHIVEL M","11","I","XXXXXXX9960","17-09-2022 06:36 AM",1,0,6,15,0,0,0,0,0],["2016938927","SUGASH S","11","J","XXXXXXXX5000","29-01-2025 10:30 AM",1,0,1,1,0,0,0,0,0],["1016947065","PRITHIVURAJ K","11","E","XXXXXXXXXXX4587","31-01-2025 10:31 AM",1,0,0,2,0,0,0,0,0],["1016949435","SELVARANI S","12","F","XXXXXXXXXXX4307","27-08-2024 12:44 PM",0,0,3,8,0,1,0,0,0],["1016962172","EBINESAR G","11","D","XXXXXXXXXXX4684","31-01-2025 10:32 AM",1,0,0,2,0,0,0,0,0],["1016962501","RAMKUMAR S","11","G","XXXXXXXX7779","07-09-2024 02:24 PM",1,0,1,1,0,0,0,0,0],["1016962668","SWETHA S","11","G","XXXXXXXX2165","08-01-2025 10:08 AM",0,0,0,2,0,0,0,0,0],["1016972404","SIVALINI S","11","G","XXXXXXXX6585","05-03-2024 02:29 PM",0,0,1,1,0,0,0,0,0],["1016972549","NIKARIKA B","11","G","XXXXXXXX9418","15-03-2024 11:43 AM",0,0,1,1,0,0,0,0,0],["1016972723","MADHAVI R","11","G","XXXXXXXXXXX3675","15-03-2024 12:22 PM",0,0,3,8,0,0,0,0,0],["2017000445","YOKESH S","11","J","XXXXXXX0818","17-09-2022 06:36 AM",1,0,0,0,0,0,0,0,0],["2017000697","ANANTHIKA S","11","C","XXXXXX2182","15-03-2024 03:59 PM",0,0,0,2,0,0,0,0,0],["2017001353","SANSIDEVI K","11","J","XXXXXXX7416","02-09-2022 06:40 AM",0,0,0,0,0,0,0,0,0],["2017001685","SADHANA G","11","E","XXXXXXXXXXX3654","26-03-2024 12:24 PM",0,0,3,8,0,0,0,0,0],["2017001943","SHARMATHI M","11","F","XXXXXXXX4197","20-03-2024 11:46 AM",0,0,1,1,0,0,0,0,0],["1017066275","SUBI S","11","F","-","-",1,0,2,3,0,0,1,0,0],["1017066353","ARKISH I","11","D","XXXXXXXXXX3852","-",1,0,3,16,0,0,1,0,0],["1017066580","PRIYA S","11","G","XXXXXXXX5925","31-01-2025 10:32 AM",0,0,1,1,0,0,0,0,0],["1017066631","RAGAVI R","11","D","-","22-07-2023 04:39 AM",0,0,2,3,0,0,0,0,0],["1017066876","KARTHIKA P","10","A","XXXXXXX6848","05-12-2023 04:47 AM",0,2,0,0,2,0,0,0,0],["1017067708","DHERASAN R","11","E","XXXXXXXX2900","24-01-2025 11:27 AM",1,0,1,1,0,0,0,0,0],["1017067808","MATHESHKUMAR M","11","E","XXXXXXXX5120","26-11-2025 11:52 AM",1,0,1,1,0,0,0,0,0],["1017068228","MANOJ M","11","F","XXXXXXX8222","-",1,0,0,2,0,0,1,0,0],["1017068543","SRIPRIYA S","11","F","XXXXXXX2447","20-09-2022 07:09 AM",0,0,0,0,0,0,0,0,0],["1017068896","HASINI V","11","E","XXXXXX2961","30-01-2025 12:42 PM",0,0,0,2,0,0,0,0,0],["1017069687","LAVANYA R","11","F","XXXXXXX2221","20-09-2022 07:09 AM",0,0,0,0,0,0,0,0,0],["1017069818","SENTHAMIZH SELVI S","10","B","-","-",0,0,2,3,1,0,1,1,1],["1017080353","RATHISH R","11","D","XXXXXXX0919","-",1,0,0,0,0,0,1,0,0],["1017091244","NAGARAJ T","11","F","XXXXXXXXXXX7378","07-08-2025 02:46 PM",1,0,3,7,0,0,0,0,0],["1017124870","BIRUNTHA K","11","A","XXXXXXXXXXX4682","11-03-2024 05:06 PM",0,0,3,7,0,0,0,0,0],["1017125758","SIVAVARUN S","11","C","-","04-09-2025 10:38 AM",1,0,2,3,0,0,0,0,0],["1017213682","ELAMARAN A","9","D","XXXXXXXX6309","19-08-2026 12:00 PM",1,0,1,1,1,0,0,2,0],["1017255138","NIKESH R","11","A","XXXXXXXX3015","-",1,0,1,1,0,0,1,0,0],["1017284767","UTHIRA R","11","B","XXXXXX5845","-",0,0,0,2,0,0,1,0,0],["2017323082","BHARANIDHARAN R","11","H","XXXXXXXX6728","21-06-2024 11:06 AM",1,0,1,1,0,0,0,0,0],["1017398915","SARANYA V","11","C","XXXXXX0706","30-12-2025 01:59 PM",0,0,0,2,0,0,0,0,0],["1017399584","SRIRAM S","11","G","XXXXXXXXXXX3811","03-02-2025 06:08 PM",1,0,3,8,0,0,0,0,0],["1017399783","DEEPAK A","11","C","XXXXXXX2737","29-07-2023 05:13 AM",1,0,0,0,0,0,0,0,0],["1017400186","DIVYA E","11","C","XXXXXXXXXXX3691","15-03-2024 12:21 PM",0,0,3,8,0,0,0,0,0],["1017400504","MONISHA B","11","C","XXXXXXXXXXX3651","15-03-2024 12:21 PM",0,0,3,8,0,0,0,0,0],["1017400670","SATHIYAKRISHNA S","11","E","XXXXXX5737","26-02-2025 11:26 AM",1,0,0,2,0,0,0,0,0],["1017464972","SAKTHIVEL V","11","E","XXXXXXXXXX8110","19-10-2024 10:15 AM",1,0,3,7,0,0,0,0,0],["2017751592","PAVADHARANI B","11","H","XXXXXXX9774","21-09-2022 06:39 AM",0,0,3,8,0,0,0,0,0],["2019386859","GOKUL S","12","F","XXXXXXX4860","11-10-2023 05:42 AM",1,0,0,0,0,0,0,0,0],["1019463339","MUKESH A","12","C","XXXXXXXX4653","22-03-2024 11:14 AM",1,0,1,1,0,0,0,0,0],["1019476760","SUBASRI S","12","F","XXXXXXX4430","-",0,0,0,0,0,0,1,0,0],["1019860663","SOBIYA S","11","B","XXXXXXXX6017","27-07-2023 11:15 AM",0,0,2,1,0,0,0,0,0],["1019936340","DHIVAGHARAN S","10","D","XXXXXXX6615","02-09-2022 06:40 AM",1,0,0,0,1,0,0,0,0],["1020008211","BARKAVI B","10","D","XXXXXXXX9965","03-02-2024 01:47 PM",0,0,1,1,1,0,0,0,0],["1020065809","SANTHOSH KUMAR R","10","B","XXXXXXX9833","09-09-2022 05:57 AM",1,0,0,0,1,0,0,0,0],["1020098484","ANUPRIYA S","10","A","-","28-11-2023 12:05 PM",0,2,2,3,2,0,0,0,0],["1020153609","SARVIN B","10","D","XXXXXXX2345","-",1,0,0,0,1,0,1,0,0],["1020179167","PAVITHRA T","10","A","-","02-07-2024 04:02 PM",0,2,2,3,2,0,0,0,0],["1020180824","YOGESHWARAN M","10","C","XXXXXXX8613","23-10-2025 11:26 AM",1,0,0,0,1,0,0,0,0],["1020180848","VISHWA S","10","E","XXXXXXX8767","-",1,0,0,2,1,0,1,0,0],["1020180882","VIMAL B","10","D","XXXXXXX0477","17-09-2022 06:36 AM",1,0,0,0,1,0,0,0,0],["1020180957","BARATH A","10","D","XXXXXXXXXXX3346","-",1,0,3,16,1,0,1,0,0],["1020181012","SABARIVASAN S","10","B","XXXXXXX9834","06-08-2022 06:09 AM",1,0,0,0,1,0,0,0,0],["1020181042","SABARIDARSAN T","10","E","XXXXXXX5265","-",1,0,0,0,1,0,1,0,0],["1020181102","MANIKANDAN S","10","D","XXXXXXX2797","12-08-2023 04:37 AM",1,0,0,0,1,0,0,0,0],["1020229015","DHARSHINI S","10","B","XXXXXXX6229","-",0,0,0,0,1,0,1,0,0],["1020229077","PUNITHA S","10","E","XXXXXXX8192","21-09-2022 06:39 AM",0,0,0,0,1,0,0,0,0],["1020257173","KAMALESAN K","10","B","XXXXXX4237","02-02-2026 01:24 PM",1,0,0,2,1,0,0,0,0],["1020257668","SATHRIYAN .S","10","C","XXXXXXX3248","16-10-2025 12:49 PM",1,0,0,0,1,0,0,0,0],["1020257855","NAVEEN B","10","B","XXXXXX9787","22-07-2026 01:18 PM",1,0,0,2,1,0,0,0,0],["1020258737","MANO M","10","E","XXXXXXX2287","20-09-2022 07:09 AM",1,0,0,0,1,0,0,0,0],["1020258753","DHARSHAN M","10","D","XXXXXX8919","-",1,0,0,2,1,0,1,1,1],["1020258858","VIDHYASRI V","10","D","XXXXXXXX8483","24-01-2024 10:14 AM",0,0,1,1,1,0,0,0,0],["1020258959","VARSHA S","10","D","XXXXXXXX0184","05-02-2024 11:27 AM",0,0,1,1,1,0,0,0,0],["1020259012","SWATHI E","10","B","XXXXXX3912","05-02-2026 03:31 AM",0,0,0,2,1,0,0,0,0],["1020259080","KAVIYA S","9","C","XXXXXXX6332","02-09-2022 06:40 AM",0,0,0,0,1,0,0,2,0],["1020259327","SUBIKA S","9","C","XXXXXXX3849","02-08-2023 06:24 AM",0,0,0,0,1,0,0,0,0],["1020260980","SUNDHAR P","10","C","XXXXXX2584","19-08-2025 11:05 AM",1,0,0,2,1,0,0,0,0],["1020261143","KANIMOZHI P","10","D","XXXXXXXX0476","06-02-2024 06:24 PM",0,0,1,1,1,0,0,0,0],["1020265408","SUGANRAJ S","10","D","XXXXXXX6553","03-03-2024 05:51 AM",1,0,0,0,1,0,0,0,0],["1020265413","LITHIKA I","10","D","XXXXXXX0302","-",0,0,0,0,1,0,1,0,0],["1020265422","SUDHARSAN S","10","B","XXXXXXX1560","-",1,0,0,0,1,0,1,1,1],["1020265472","RASIKA R","10","B","XXXXXXX6513","28-02-2024 02:04 PM",0,0,0,0,1,0,0,0,0],["1020265480","RAMYA S","10","E","XXXXXXX7437","28-02-2024 02:04 PM",0,3,0,0,2,0,0,2,0],["1020265485","MANISHA R","10","B","XXXXXX9840","25-08-2023 12:28 AM",0,0,0,2,1,0,0,0,0],["1020265494","SANTHIYA S","10","E","XXXXXXX4416","23-02-2024 08:56 AM",0,2,0,0,2,0,0,0,0],["1020265497","MADHANIKA M","10","D","XXXXXXX6564","03-03-2024 05:51 AM",0,0,0,0,1,0,0,0,0],["1020265502","PRAVINA. S","10","C","XXXXXXX5557","03-03-2024 05:51 AM",0,0,0,0,1,0,0,0,0],["1020265516","SHAMLY A","10","C","XXXXXXX7108","16-12-2025 11:17 AM",0,0,0,0,1,0,0,0,0],["1020265556","VASANTHPRIYAN S","10","B","XXXXXXX0670","28-11-2025 04:08 AM",1,0,0,0,1,0,0,0,0],["1020265567","RAHUL R","10","B","XXXXXXX1843","28-02-2024 02:04 PM",1,0,0,0,1,0,0,0,0],["1020319824","RAGUN R","10","E","XXXXXX5963","22-11-2023 08:33 PM",1,0,0,2,1,0,0,0,0],["1020319843","MUGUNTHAN S","10","B","XXXXXX7062","22-11-2023 05:03 PM",1,0,0,2,1,0,0,0,0],["1020319850","MAHANATH S","10","B","-","-",1,0,2,3,1,0,1,1,1],["1020319861","MUGESH M","9","D","XXXXXXX2822","12-08-2023 04:37 AM",1,0,0,0,1,0,0,2,0],["1020319879","VASANTHAPRIYAN S","10","C","XXXXXXX2877","23-09-2025 10:49 AM",1,0,0,0,1,0,0,0,0],["1020319888","SURENDRAN S","10","E","-","-",1,0,2,3,1,0,1,2,0],["1020319895","NISHANTH S","10","D","XXXXXXX2312","20-09-2022 07:09 AM",1,0,0,0,1,0,0,0,0],["1020319938","NARTHIN S","10","E","XXXXXX9762","30-03-2026 10:02 AM",1,0,0,2,1,0,0,0,0],["1020319951","DEIVANAYAGI N","10","E","XXXXXX4049","18-03-2025 01:38 PM",0,3,0,2,2,0,0,0,0],["1020319966","SHOBANA K","10","C","XXXXXXX5952","02-09-2022 06:40 AM",0,3,0,0,2,0,0,2,0],["1020319977","SANDHIYA S","10","D","XXXXXXX9278","22-03-2018 07:23 PM",0,2,0,0,2,0,0,0,0],["1020319993","DHANASRI R","10","B","XXXXXXX9823","-",0,0,0,0,1,0,1,1,1],["1020319998","DIVYA P","10","E","XXXXXXX7752","05-08-2023 05:02 AM",0,0,0,0,1,0,0,0,0],["1020320008","SRIDHARI S","10","D","XXXXXXX3752","-",0,0,0,0,1,0,1,1,1],["1020320033","PREETHI R","10","E","XXXXXXX5786","04-09-2022 12:47 PM",0,2,0,0,2,0,0,0,0],["1020320061","SRUTHI A","10","B","XXXXXXX7027","11-11-2022 05:26 AM",0,0,0,0,1,0,0,0,0],["1020320073","PRIYADHARSHINI S","10","E","XXXXXX9801","14-03-2024 05:07 PM",0,0,0,2,1,0,0,0,0],["1020320084","DHARSINI R","10","D","XXXXXXX9483","17-09-2022 06:36 AM",0,3,0,0,2,0,0,2,0],["1020335634","SRUTHIKA S","10","A","XXXXXXXXXXX4527","30-01-2026 02:10 PM",0,3,3,8,2,0,0,2,0],["1020366441","VENKATESWARAN S","10","B","XXXXXXXX4459","30-06-2024 12:28 PM",1,0,1,1,1,0,0,0,0],["1020376627","SEETHALADEVI B","10","B","XXXXX0574","-",0,0,2,17,1,0,1,1,1],["2020437842","THAMIZESHWARI Y","10","A","XXXXXX4772","14-09-2024 05:32 AM",0,0,2,2,1,0,0,0,0],["1020502518","NITHISHA S","10","B","XXXXXXXXXXX3340","-",0,2,3,16,2,0,1,0,0],["1020503134","RITHIKA A","10","D","XXXXXXXXXXX5054","28-07-2025 11:17 AM",0,0,3,7,1,0,0,0,0],["1020503207","KATHIROLI R","10","E","XXXXXXX2355","03-08-2024 05:47 AM",0,0,0,0,1,0,0,0,0],["1020503499","MAHASHINI M","10","C","XXXXXXXX7044","26-12-2023 09:59 AM",0,0,2,1,1,0,0,0,0],["1020503536","SHALINI S","10","B","XXXXXXX7472","02-09-2022 06:40 AM",0,2,0,0,2,0,0,0,0],["1020516189","VEERASINGAM K","10","E","XXXXXX4182","28-06-2024 03:25 PM",1,0,0,2,1,0,0,0,0],["1020516467","KOWSHIK G","10","E","XXXXXXXX1269","28-06-2024 01:21 PM",1,0,1,1,1,0,0,0,0],["1020516759","VAISHNAVI V","10","B","XXXXXXXX7015","28-02-2024 11:47 AM",0,0,2,1,1,0,0,0,0],["2020661558","MUGILAN G","10","D","XXXXXXXX1060","28-06-2024 01:21 PM",1,0,1,1,1,0,0,0,0],["2020662123","SUBIKSHA BANU S","10","A","XXXXXXX3465","06-09-2022 05:26 AM",0,0,0,0,1,0,0,0,0],["2020667807","NAVYA S","10","A","XXXXXXXXXXX3336","02-02-2026 02:14 PM",0,2,3,8,2,0,0,0,0],["1020669462","MONISH G","10","B","XXXXXXX6394","17-08-2022 06:27 PM",1,0,0,0,1,0,0,0,0],["2020672436","THASLEEMA M","10","A","XXXXXXXXXXX4634","23-12-2025 05:37 PM",0,4,6,18,2,0,0,0,0],["2020674287","HAMSAVARTHINI R","10","A","XXXXXXX4771","-",0,0,3,8,1,0,1,1,1],["2020680622","THEETCHANA G","10","A","XXXXXX3005","02-12-2023 08:49 PM",0,2,0,2,2,0,0,2,0],["2020681159","GOBIKA R","10","E","XXXXXXX7846","21-09-2022 06:39 AM",0,0,0,0,1,0,0,0,0],["2020681284","VARALAKSHMI V","10","A","XXXXXX4677","25-06-2024 01:25 PM",0,0,2,2,1,0,0,0,0],["2020696542","PRITHISH P","10","D","XXXXXXX2301","20-09-2022 07:09 AM",1,0,0,0,1,0,0,0,0],["2020696577","KAVIYA G","10","A","XXXXXXX7608","21-09-2022 06:39 AM",0,2,0,0,2,0,0,0,0],["2020696623","SUBAHA FARVEEN J","10","A","XXXXXXXXXXX3330","30-01-2026 02:16 PM",0,4,3,8,2,0,0,0,0],["2020696629","YOGASRI K","10","A","XXXXXXX6349","05-12-2023 04:48 AM",0,2,0,0,2,0,0,0,0],["2020696635","YUGA SRI K","10","A","XXXXXXX7671","05-12-2023 04:47 AM",0,2,0,0,2,0,0,0,0],["2020696643","YUKESHWARI K","10","A","XXXXXXXXXXX3773","24-06-2024 05:06 PM",0,2,3,8,2,3,0,0,0],["2020697996","PRITHIKA J P","10","A","XXXXXXX2498","26-01-2023 06:06 AM",0,2,0,0,2,0,0,0,0],["2020708811","RAGHAVAN M","10","E","XXXXXXX2378","20-09-2022 07:09 AM",1,0,0,0,1,0,0,0,0],["2020709568","JEEVITHA V","10","D","XXXXXXX1434","09-11-2025 02:29 PM",0,2,0,0,2,0,0,0,0],["2020709651","KERUTHIKA P","10","A","XXXXXXXXXXX3633","17-08-2023 03:03 PM",0,0,3,8,1,0,0,0,0],["2020709825","PREETHI A","10","A","XXXXXXX2412","27-08-2022 05:51 AM",0,0,0,0,1,0,0,0,0],["2020710319","VISHALI S","10","A","XXXXXXXX5700","03-07-2024 02:11 PM",0,2,1,1,2,0,0,0,0],["1020770800","RABINESH R","10","C","XXXXXXXXXXX9384","14-10-2025 10:29 AM",1,0,3,5,1,0,0,0,0],["1020771100","ROHITH E","10","B","XXXXXXXXXXX9380","09-07-2024 12:17 PM",1,0,3,5,1,0,0,0,0],["1020771332","SUDHARSAN R","10","C","XXXXXXXXXXX9381","17-10-2025 12:02 PM",1,0,3,5,1,0,0,0,0],["1020771373","PRIYADHARSHAN A","10","C","XXXXXXXXXXX9508","30-01-2026 12:10 PM",1,0,3,5,1,0,0,0,0],["1020771474","ARCHANA S","10","C","XXXXXXXXXXX2332","09-09-2025 11:16 AM",0,2,6,19,2,0,0,0,0],["1020771517","SAHANA S","10","C","XXXXXXXX9201","30-01-2024 01:05 PM",0,0,2,1,1,0,0,0,0],["1020772000","AADHI J","10","D","XXXXXXXXXXX3345","26-12-2025 10:15 AM",1,0,3,16,1,0,0,0,0],["1020772052","PUGAZH JEEVAN P","10","B","XXXXXXXXXXX4334","-",1,0,0,0,1,0,1,1,1],["1020772142","VASEEKARAN S","10","B","XXXXXXX1642","17-02-2026 03:49 AM",1,0,0,0,1,0,0,0,0],["1020772396","VIDYA A","9","D","-","17-09-2022 06:36 AM",0,0,2,3,1,0,0,2,0],["1020772506","AZHAGI T","10","D","XXXXXXXX5167","29-01-2025 10:30 AM",0,0,1,1,1,0,0,0,0],["1020772533","SIVANISRI S","10","C","XXXXXXX1417","14-03-2024 05:22 AM",0,0,0,0,1,0,0,0,0],["1020773345","ABITHA T","10","C","-","03-02-2024 02:03 PM",0,0,2,3,1,0,0,0,0],["2020785192","VIPRAJA T","10","A","XXXXXXX5472","-",0,2,0,0,2,0,1,0,0],["2020785261","VISHAKA T","10","A","XXXXXXX5619","-",0,2,0,0,2,0,1,0,0],["2020834499","VARSHA S","10","C","XXXXXXXX2523","16-03-2024 11:18 AM",0,0,1,1,1,0,0,0,0],["2020858794","PRATHAKSHANA M","10","A","XXXXXXX4227","30-11-2023 04:39 AM",0,2,0,0,2,0,0,2,0],["2020890024","AKILESH R","10","C","XXXXXX1029","02-04-2026 03:20 PM",1,0,0,2,1,0,0,0,0],["2020892678","SIVADHARSAN S","10","E","XXXXXX0041","29-12-2025 05:52 PM",1,0,0,2,1,0,0,0,0],["2020892750","SUBASH M","9","D","XXXXXXXX0741","28-07-2025 11:33 AM",1,0,1,1,1,0,0,2,0],["2020898308","HANISH G","10","A","-","18-08-2024 06:02 AM",1,0,2,3,1,0,0,0,0],["2020934396","KANISHKAR A","10","A","XXXXXXX8346","16-10-2022 04:26 AM",1,0,0,0,1,0,0,0,0],["2020950492","KANISHKA A","10","A","XXXXXXX8211","16-10-2022 04:26 AM",0,0,0,0,1,0,0,0,0],["1020951703","PAVITHRA M","10","D","XXXXXXX1827","05-08-2023 05:02 AM",0,2,0,0,2,0,0,0,0],["2020953601","MUNIYA SELVAM R","10","D","XXXXXXX3445","28-07-2025 11:17 AM",1,0,7,20,1,0,0,0,0],["2020977621","GOUTHAM HASHAN J M","10","A","-","18-08-2024 06:02 AM",1,0,2,3,1,0,0,0,0],["2021069226","VEEBINANTHAN V","9","C","XXXXXXX6590","03-11-2017 02:06 PM",1,0,0,0,1,0,0,2,0],["1021069937","GAYATHRI B","10","C","XXXXXXX6844","03-03-2024 05:51 AM",0,0,0,0,1,0,0,0,0],["2021070479","SIKALA V","10","A","XXXXXXXXXXX3332","15-06-2019 10:33 AM",0,2,3,16,2,0,0,0,0],["2021154877","SELVI M","10","A","XXXXXXX1178","27-08-2022 05:51 AM",0,2,0,0,2,0,0,0,0],["2021198183","BARAKKATH NISHA M","10","A","XXXXXXX9119","06-08-2022 06:09 AM",0,4,0,0,2,0,0,0,0],["1021504434","RITHIKA S","9","C","XXXXXXXX8123","28-01-2026 10:20 AM",0,2,1,1,2,0,0,2,0],["2021512136","VARSHA M","9","A","XXXXXXX2647","11-10-2023 05:42 AM",0,2,0,0,2,0,0,2,0],["1021606580","Manisha M","9","D","XXXXXXXX4957","14-11-2024 01:56 PM",0,2,1,1,2,0,0,2,0],["2021655513","SAIRAJ R","9","D","XXXXXX4052","-",1,0,0,2,1,0,1,1,1],["2021657675","DHANISKA M","9","D","XXXXXX0112","26-12-2023 11:33 AM",0,0,0,2,1,0,0,0,0],["2021659431","MAHASRI S","9","A","XXXXXXX4969","25-08-2023 04:23 AM",0,2,0,0,2,0,0,2,0],["1021708488","DHAMODHARAN M","9","C","XXXXXXXX1239","-",1,0,1,1,1,0,0,0,0],["1021708862","DEVI B","9","C","XXXXXXXX9983","03-02-2024 02:03 PM",0,0,2,1,1,0,0,0,0],["1021709225","DHARANI B","9","B","XXXXXXXX8235","20-01-2024 11:43 AM",0,0,2,1,1,0,0,0,0],["1021709382","ARIVUVIZHI M","9","D","XXXXXXXX9994","03-02-2024 01:47 PM",0,0,1,1,1,0,0,0,0],["2021714380","SHYAMSUNDAR K","9","C","XXXXXX8318","-",1,0,0,2,1,0,1,1,1],["2021714739","DEEPIKA R","9","D","XXXXXXX6562","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["2021715847","SANTHIYA R","9","B","XXXXXXX3366","12-08-2023 04:37 AM",0,0,0,0,1,0,0,0,0],["2021716099","SARUMATHI S","9","B","XXXXXXX4897","30-09-2023 05:33 AM",0,2,0,0,2,0,0,2,0],["2021720551","AJITHA R","9","A","XXXXXXX0033","05-11-2023 05:55 AM",0,0,0,0,1,0,0,0,0],["2021720557","DHAYAZHINI R","9","A","XXXXXXX6191","10-08-2023 09:26 AM",0,2,0,0,2,0,0,2,0],["2021721096","KANIMOZHI R","9","C","XXXXXXX5358","30-09-2023 05:33 AM",0,2,0,0,2,0,0,2,0],["2021724849","HARIHARAN M","9","A","XXXXXXX6022","-",1,0,0,0,1,0,1,0,0],["1021744697","MAHESHKUMAR M","9","B","XXXXXXXXXXX9455","-",1,0,3,5,1,0,1,1,1],["2021753654","KAVIHASRI M","9","D","XXXXXXXXXXX5068","22-09-2024 01:23 PM",0,0,3,7,1,0,0,0,0],["1021759950","SANJANA S","9","D","XXXXXXX5106","16-03-2024 11:19 AM",0,0,0,0,1,0,0,0,0],["1021760801","VINOTHA M","11","F","XXXXXXXX8222","-",0,0,1,1,0,0,1,0,0],["2021770518","RAJALAKSHMI V","9","A","XXXXXXX9052","11-10-2023 05:42 AM",0,2,0,0,2,0,0,2,0],["1021780595","KEERTHANA B","9","B","XXXXXXX2223","02-08-2023 06:24 AM",0,2,0,2,2,0,0,2,0],["1021788480","SUDHARSAN R","9","D","XXXXXXX0691","-",1,0,0,0,1,0,1,0,0],["1021788864","SUBADHARANI R","9","D","XXXXXXX8216","19-07-2025 10:20 AM",0,0,0,0,1,0,0,0,0],["1021788903","SINEKAN M","9","C","XXXXXXXXXXX5680","03-12-2026 08:19 PM",1,0,3,8,1,0,0,1,1],["1021789102","MADHUSRI M","9","B","XXXXXXXXXXX6652","-",0,2,3,8,2,0,1,2,0],["1021789318","KOGILA K","9","B","XXXXXXX1831","02-08-2023 06:24 AM",0,2,0,0,2,0,0,2,0],["1021789590","SAI SANDHIYA S","9","C","XXXXXXXXXXX4581","-",0,2,3,8,2,0,1,2,0],["1021791408","LAVANYA D","9","D","XXXXXXX4962","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["1021791925","VINOTHINI A","9","B","XXXXXX9044","23-01-2025 12:54 PM",0,0,0,2,1,0,0,0,0],["1021792212","KAVIN K","9","B","XXXXXX4623","03-12-2026 01:02 PM",1,0,0,2,1,0,0,1,1],["1021794553","DHARSHINI A","9","B","XXXXXXXX7468","01-10-2024 03:32 PM",0,0,1,1,1,0,0,0,0],["1021796202","NEHA M T","9","C","XXXXXXX2054","29-08-2023 04:40 AM",0,3,0,0,2,0,0,2,0],["1021796299","UDHAYAVEL K","9","D","XXXXXXXX6119","-",1,0,1,1,1,0,0,0,0],["1021851440","SUGANTHI .S","9","D","XXXXXXX1592","02-08-2023 06:24 AM",0,2,0,0,2,0,0,2,0],["1021856751","JAYAKUMAR N","9","D","XXXXXXXXXXX3302","-",1,0,3,16,1,0,1,1,1],["1021859859","PRIYANKA S","9","C","XXXXXX7493","06-06-2025 03:05 AM",0,2,0,2,2,0,0,2,0],["1021859918","RATHIKA R","9","C","XXXXXXX3930","02-08-2023 06:24 AM",0,0,0,0,1,0,0,0,0],["1021859944","PAPEETHA B","9","C","XXXXXXX5922","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["1021859966","SANJAI A","9","B","XXXXXX5055","29-10-2026 12:03 PM",1,0,0,2,1,0,0,2,0],["1021860054","KANISHKA K","9","C","XXXXXXX5693","04-08-2023 04:49 AM",0,0,0,2,1,0,0,0,0],["1021894516","MUKILAN A","10","C","XXXXXX3120","14-10-2025 10:45 AM",1,0,0,2,1,0,0,0,0],["1021894611","RITHIK ROSAN M","11","D","XXXXXXXXXXX9272","01-12-2022 08:04 AM",1,0,3,5,0,0,0,0,0],["1021894688","KAVIPRIYA K","12","B","XXXXXX2865","26-02-2024 06:32 PM",0,0,0,0,0,0,0,0,0],["2021910665","UTHITH S","9","C","XXXXXXX6544","-",1,0,0,0,1,0,1,0,0],["2021912280","ATHISH S","9","A","-","-",1,0,2,3,1,0,1,0,0],["2021916270","MAHATHI R","9","D","XXXXXXX3792","02-08-2023 06:24 AM",0,0,0,0,1,0,0,0,0],["2021916944","DHANYASRI T S","9","A","XXXXXX2038","05-07-2024 05:01 AM",0,2,0,2,2,0,0,2,0],["2021951093","HARSHINI A","9","C","XXXXXXX4566","27-02-2024 06:23 AM",0,2,0,0,2,0,0,2,0],["2021953370","MONISHA S","9","D","XXXXXXX2722","02-08-2023 06:24 AM",0,3,0,0,2,0,0,2,0],["2021954512","SUBHIKSHA M","9","A","XXXXXXXX8921","26-06-2024 10:13 AM",0,2,1,1,2,0,0,2,0],["2021955510","NIVA SRI M","9","A","XXXXXXX6725","10-08-2023 09:26 AM",0,0,0,0,1,0,0,0,0],["2021956392","RITHIKA B","9","A","XXXXXXXXXXX4156","-",0,2,0,0,2,0,1,2,0],["1021993063","SRIRAMAN S","9","C","XXXXXXX2277","-",1,0,0,0,1,0,1,0,0],["1021993637","ABISHEK A","9","B","-","-",1,0,2,3,1,0,1,0,0],["1021993799","YAZHINI A","9","D","XXXXXXX0182","30-03-2024 11:20 AM",0,0,0,0,1,0,0,0,0],["1021994022","LANSIYA S","9","C","XXXXXXXXXXX3643","05-09-2024 11:32 AM",0,0,3,8,1,0,0,0,0],["1021998186","NIRANJANA A","9","B","XXXXXXX3156","22-08-2023 04:44 AM",0,2,0,0,2,0,0,2,0],["1021999274","LAKSHANA R","9","B","XXXXXX9832","02-12-2025 11:11 AM",0,0,2,2,1,0,0,0,0],["1022000117","KRUBASRI B","9","A","XXXXXXX6373","14-12-2018 06:07 PM",0,3,0,0,2,0,0,2,0],["1022000423","SRISAKTHI S","9","D","XXXXXXX3275","03-03-2024 05:51 AM",0,0,1,1,1,0,0,0,0],["1022001307","KOUSIK K","9","B","XXXXXXX6519","-",1,0,0,0,1,0,1,0,0],["1022001712","KALAISELVAN K","9","C","XXXXXXX6508","-",1,0,0,0,1,0,1,0,0],["1022011182","AGALYA A","9","B","XXXXXX2647","-",0,0,0,2,1,0,1,1,1],["1022011385","KANISHKA M","9","B","XXXXXXX0692","23-02-2024 08:56 AM",0,0,0,0,1,0,0,0,0],["1022018050","ARUNKUMAR M","9","C","XXXXXXX8928","-",1,0,0,0,1,0,1,0,0],["1022029041","PAVITHRA M","9","C","XXXXXXX1855","29-08-2023 04:40 AM",0,1,0,0,1,0,0,2,0],["1022029352","DEVI S","9","B","XXXXXXX7995","12-08-2023 04:37 AM",0,1,0,0,1,0,0,2,0],["1022213610","HARISH P","9","D","XXXXXXXX5471","-",1,0,1,1,1,0,1,0,0],["1022261069","KABILAN B","9","C","XXXXXXX8940","-",1,0,0,0,1,0,1,0,0],["1022265335","MUGIL V","9","D","XXXXXX3722","02-12-2026 12:15 PM",1,0,0,2,1,0,0,1,1],["1022265732","RAJA SRI S","9","D","XXXXXXX5612","25-08-2023 04:23 AM",0,0,0,0,1,0,0,0,0],["1022266173","KARANYA K","9","D","XXXXXXX6437","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["1022266514","ABINAYA R","9","B","XXXXXXX6380","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["1022317867","JEEVITHA R","9","C","XXXXXXX4622","04-08-2023 04:49 AM",0,2,0,0,2,0,0,2,0],["1022368735","MATHAVAN B","9","D","XXXXXXX1236","-",1,0,0,0,1,0,1,0,0],["1022369403","NIYASH S","9","B","XXXXXX4062","-",1,0,0,2,1,0,0,0,0],["2022372287","SHRUTHIK S","9","A","XXXXXXXX8180","04-12-2026 09:52 AM",1,0,1,1,1,0,0,1,1],["1022387334","NITHESWARAN S","9","D","-","-",1,0,2,3,1,0,1,1,1],["1022389222","THIYASHRI P","9","B","XXXXXXXX0462","06-02-2024 01:12 PM",0,0,1,1,1,0,0,0,0],["1022394164","KANIMOZHI P","9","B","XXXXXXXX6134","26-12-2023 11:33 AM",0,0,1,1,1,0,0,0,0],["1022394509","LOGESWARI P","9","D","XXXXXX0865","26-05-2026 04:27 PM",0,3,0,2,2,0,0,2,0],["1022396013","SIVASHANGARI S","9","D","XXXXXX3150","11-06-2026 01:12 PM",0,2,0,2,2,0,0,2,0],["1022396510","HARSHINI S","9","B","XXXXXX0713","30-01-2024 01:05 PM",0,0,0,2,1,0,0,0,0],["2022401633","NITHISH R","9","D","XXXXXXXXXXX3337","02-12-2026 12:14 PM",1,0,0,2,1,0,0,1,1],["2022402773","AARUTHRA K","9","A","XXXXXXX8275","-",0,2,0,0,2,0,1,2,0],["1022423279","ASWANTH R","9","B","XXXXXX5007","03-12-2026 12:57 PM",1,0,0,2,1,0,0,1,1],["2022435755","KRISTIKA S","9","C","XXXXXXX3598","30-09-2023 05:33 AM",0,2,0,2,2,0,0,2,0],["1022446396","VIDYASRI M","9","B","XXXXXX5056","17-02-2024 11:29 AM",0,0,0,2,1,0,0,0,0],["2022466425","PUGAZHVANI","9","A","XXXXXXXX3109","29-06-2024 12:34 PM",0,2,1,1,2,0,0,2,0],["2022506245","SAMEENA AFROSE J","10","A","-","21-09-2021 01:29 PM",0,4,2,3,2,0,0,0,0],["1022508132","MOULI S","9","D","XXXXXXX1303","-",1,0,0,0,1,0,1,0,0],["1022508222","MUKILAN S","9","B","XXXXXXX4779","-",1,0,0,0,1,0,1,0,0],["1022508265","VIGNESHWARAN R","9","B","XXXXXXX1549","-",1,0,0,2,1,0,1,0,0],["1022509321","RAJIV V","9","D","XXXXXX0097","-",1,0,0,2,1,0,1,0,0],["1022509327","PUGAHL P","9","C","XXXXXXXXXXX3348","-",1,0,3,16,1,0,1,1,1],["1022509333","RANJITH M","9","B","XXXXXXX5099","-",1,0,0,0,1,0,1,0,0],["1022509340","SUGAN A","9","B","XXXXXXX1331","-",1,0,0,0,1,0,1,0,0],["1022509344","SIVAGURU S","9","B","-","-",1,0,2,3,1,0,1,1,1],["1022509352","SAKTHI S","9","B","XXXXXXX6566","-",1,0,0,0,1,0,1,0,0],["1022529465","DEEPIKA P","9","C","XXXXXXX5328","25-08-2023 04:23 AM",0,3,0,2,2,0,0,2,0],["1022529469","RITHIKA K","9","C","XXXXXXX4270","04-08-2023 04:49 AM",0,3,0,2,2,0,0,2,0],["1022529883","KANIPRIYA S","9","D","XXXXXXXX0412","02-03-2025 10:35 AM",0,3,1,1,2,0,0,2,0],["1022548031","HEMAMALINI P","9","C","XXXXXXX5977","04-08-2023 04:49 AM",0,0,0,0,1,0,0,0,0],["1022548067","THULASI A","9","D","XXXXXXX8343","12-08-2023 04:37 AM",0,0,0,0,1,0,0,0,0],["1022548109","DHARSHINI S","9","B","XXXXXX5837","14-03-2024 05:07 PM",0,0,0,0,1,0,0,0,0],["1022548131","KIRANCIYA R","9","C","XXXXXXX0494","09-09-2023 04:50 AM",0,0,0,0,1,0,0,0,0],["1022548188","RANJANI R","9","B","XXXXXX3436","13-03-2024 01:23 PM",0,0,0,2,1,0,0,0,0],["1022548204","DHARANI P","9","B","XXXXXXX3703","02-08-2023 06:24 AM",0,0,0,0,1,0,0,0,0],["1022548228","BIRUNDHA B","9","C","XXXXXXX2888","12-08-2023 04:37 AM",0,0,0,2,1,0,0,0,0],["1022568309","PRATHIVELAN D","9","D","XXXXXXX0850","-",1,0,0,0,1,0,1,0,0],["1022570242","NISHANARAYANI K","9","C","XXXXXXXXXXX3349","-",0,2,3,16,2,0,1,2,0],["1022571826","PARTHASARATHY A","11","A","XXXXXXX8774","12-07-2023 04:30 AM",1,0,0,0,0,0,0,0,0],["2022582066","DHANUSHNI T","9","A","XXXXXXX5274","25-12-2021 12:34 PM",0,3,0,0,2,0,0,2,0],["2022705653","SANJANA R","7","B","XXXXXXXXXXX0601","03-02-2026 10:15 AM",0,0,3,21,3,0,0,0,0],["2022726842","KAREEMA S","7","A","XXXXXXXX0151","27-05-2026 12:27 PM",0,4,1,1,4,0,0,2,0],["1022775431","SAMANYA M","9","D","XXXXXXXX9944","26-08-2024 10:57 AM",0,0,1,1,1,0,0,0,0],["1022857934","PRIYANKA S","9","C","XXXXXXX6520","03-03-2024 05:51 AM",0,0,0,0,1,0,0,0,0],["1022881527","NITHYASRI M","9","B","XXXXXX2912","12-02-2024 02:25 PM",0,0,0,2,1,0,0,0,0],["1022892540","HASHINI S","12","D","XXXXXXXX3881","05-03-2024 11:46 AM",0,0,1,1,0,0,0,0,0],["2023000957","KEERTHIVASAN S","9","C","XXXXXXXX1221","-",1,0,1,1,1,0,0,0,0],["2023126367","MOSHEEGA K","8","C","XXXXXXXXXXX5052","27-02-2025 03:33 PM",0,0,3,7,3,0,0,0,0],["2023147085","DHAKSHIKA.J","8","B","XXXXXX7800","16-06-2024 05:33 AM",0,0,0,2,3,0,0,0,0],["2023154153","MONIKA R","8","B","XXXXXX1412","28-10-2026 11:17 AM",0,0,0,2,3,0,0,1,2],["1023379284","AKSHIDHA R","8","A","XXXXXXXX8257","25-06-2024 03:52 PM",0,0,1,1,3,0,0,0,0],["2023385234","HARINI C","8","C","XXXXXX2063","26-06-2025 10:41 AM",0,0,1,1,3,0,0,0,0],["2023519170","HASHINI J M","8","A","XXXXXXXX2755","29-01-2026 10:53 AM",0,0,1,1,3,0,0,0,0],["2023723256","SUBHALAKSHMI S","8","A","XXXXXX3601","13-03-2024 04:17 PM",0,0,0,0,3,0,0,0,0],["2023784670","THIVAGAR P","9","B","XXXXXXXX1656","02-12-2026 02:18 PM",1,0,1,11,1,0,0,1,1],["1023823616","ELAVARASAN K","9","C","-","-",1,0,2,3,1,0,1,0,0],["2023851654","NIVETHA M","8","A","XXXXXXX7826","14-03-2024 05:11 PM",0,0,0,0,3,0,0,0,0],["1023890907","NISHANTHI S","10","B","XXXXXXXX9965","10-01-2025 09:48 AM",0,0,1,1,1,0,0,0,0],["1023919183","SINDHU A","12","C","XXXXXXXXXXX7615","04-11-2023 03:18 PM",0,5,6,15,0,0,0,0,0],["2023993957","SAMIKSHA P","6","B","XXXXXXXX8853","28-09-2024 02:02 AM",0,0,1,11,3,0,0,0,0],["2024130652","ANUSHRI S","10","A","XXXXXXXXXXX4345","30-12-2025 06:07 PM",0,2,3,8,2,0,0,0,0],["1024186943","DHANYA K","8","B","XXXXXX8654","04-03-2024 05:42 PM",0,0,0,2,3,0,0,0,0],["1024341109","BHARATHAN B","9","C","-","-",1,0,2,3,1,0,1,1,1],["1024341394","DEEPA N","11","C","XXXXXXXXXXX3344","29-08-2024 04:58 PM",0,0,3,16,0,0,0,0,0],["1024350361","RAJASRI R","8","C","XXXXXX9439","27-01-2025 10:55 AM",0,0,2,3,3,0,0,0,0],["1024350745","SUMITHRA V","8","B","XXXXXXXX0410","16-10-2026 02:28 AM",0,0,1,1,3,0,0,1,2],["1024351027","SRINA S","8","C","XXXXXX1744","28-05-2024 06:32 AM",0,0,0,0,3,0,0,0,0],["1024352949","RITHANYA S","8","B","XXXXXXXX5926","28-05-2024 06:32 AM",0,0,0,0,3,0,0,0,0],["1024425951","YAMNI A","8","C","XXXXXXXXXXX3709","26-12-2023 11:34 AM",0,0,3,8,3,0,0,0,0],["1024430355","INIYASRI P","8","B","XXXXXXXXXXX4430","07-02-2026 12:08 PM",0,0,3,8,3,0,0,0,0],["1024430740","KAVIYA R","12","F","XXXXXXX6637","01-12-2022 08:04 AM",0,0,0,0,0,0,0,0,0],["1024559686","DEVADHARSHINI M","10","C","XXXXXXX9379","28-07-2025 11:17 AM",0,3,0,0,2,0,0,0,0],["1024590106","HARIDHARAN B","9","C","-","-",1,0,2,3,1,0,1,0,0],["1024697296","KEERTHIKA VASAN S","11","E","XXXXXXXXXXX3843","-",1,0,3,16,0,0,1,0,0],["1024728345","HARIHARAN S","11","G","XXXXXX9692","19-10-2019 03:25 PM",1,0,0,2,0,0,0,1,3],["2024784244","THAKSHANYA R","6","A","XXXXXXXXXXX3841","23-02-2026 02:13 PM",0,0,3,16,3,0,0,0,0],["2024799173","VIHASRI M","6","A","XXXXXXXXXXX5409","-",0,0,3,8,3,0,1,1,2],["2024799720","BAVYA A","7","C","XXXXXX6806","27-06-2024 06:06 AM",0,0,0,2,3,0,0,0,0],["2024810431","BARANIKA M","6","A","XXXXXXX7381","26-02-2026 04:17 AM",0,0,0,0,3,0,0,0,0],["1025030970","SUBASRI V","7","A","XXXXXXX7730","14-03-2024 05:22 AM",0,0,0,0,3,0,0,0,0],["1025031403","JASMINE S","8","B","XXXXXX5906","08-06-2024 06:40 AM",0,0,2,2,3,0,0,0,0],["1025038161","RAGAVARTHINI R","7","A","XXXXXXXXXXX4462","25-02-2026 02:09 PM",0,0,3,8,3,0,0,0,0],["1025052908","MAHATHI M","6","B","XXXXXXXXXXX4140","06-03-2024 07:19 PM",0,0,3,8,3,0,0,0,0],["1025068157","SURITHIKA R","6","A","XXXXXXX5214","14-03-2024 05:21 AM",0,0,0,0,3,0,0,0,0],["1025072295","JAYASRI V","6","A","XXXXXXX0299","14-03-2024 05:22 AM",0,0,0,0,3,0,0,0,0],["1025108945","KARTHIKA B","8","C","XXXXXX5477","24-01-2025 12:16 PM",0,0,0,2,3,0,0,0,0],["1025126183","DEEPIKA.D","8","B","XXXXXXX0116","03-02-2026 03:30 AM",0,0,0,0,3,0,0,0,0],["2025341201","SADHUSHKA R","10","B","XXXXXXX2866","27-09-2024 06:11 AM",0,2,0,0,2,0,0,0,0],["1025355374","SELVASRI P","6","A","XXXXXXXXXXX3840","22-01-2025 03:11 PM",0,0,3,16,3,0,0,0,0],["2025368934","PREETHI S","9","A","XXXXXX5619","-",0,3,0,2,2,0,1,2,0],["2025428118","DHANUSRI","6","A","XXXXXXX4708","14-03-2024 05:22 AM",0,0,0,0,3,0,0,0,0],["1025489224","NISHA S","11","A","XXXXXXXX6133","-",0,0,1,1,0,0,1,0,0],["1025647546","SHIVANI S","7","C","XXXXXXXXXXX4437","11-03-2026 02:12 PM",0,0,3,8,3,0,0,0,0],["1025692240","T THASMEENA FARHATH","7","C","XXXXXXXXXXX4701","27-02-2025 03:33 PM",0,4,3,7,4,0,0,2,0],["1025749616","KANIYA L","7","C","XXXXXXXX7263","15-10-2024 02:02 AM",0,0,0,0,3,0,0,0,0],["1025938774","VASANTHAPRIYA A","7","B","XXXXXX7463","24-12-2025 01:07 PM",0,0,0,2,3,0,0,0,0],["1025939781","SHANKARI U","7","C","XXXXXX3282","02-07-2024 05:26 AM",0,0,0,0,3,0,0,0,0],["1025940001","RANJITHA R","7","B","XXXXXX8949","27-01-2026 05:15 PM",0,0,0,2,3,0,0,0,0],["1025955120","VISHNUDEVI S","7","C","XXXXXXX0188","02-07-2024 05:26 AM",0,0,0,0,3,0,0,0,0],["1025955243","MATHIVATHANI S","7","C","XXXXXXX3188","27-09-2024 06:11 AM",0,0,1,11,3,0,0,0,0],["1025955528","RUTHRA S","7","B","XXXXXXX1758","27-06-2024 06:06 AM",0,0,0,0,3,0,0,0,0],["1025964263","POOJA S","7","C","XXXXXX3390","03-08-2024 05:47 AM",0,0,0,0,3,0,0,0,0],["1026121118","BALAMURUGAN S","9","A","-","-",1,0,2,3,1,0,1,0,0],["1026215600","DEEPAS SRI D","7","B","XXXXXXXXXXX7821","16-07-2024 05:11 AM",0,0,5,13,3,0,0,0,0],["1026383697","ATCHAYA M","7","B","XXXXXXX3234","07-11-2025 04:47 AM",0,0,0,0,3,0,0,0,0],["1026495972","HEMA SRI R","6","B","XXXXXXXX5561","03-12-2025 10:45 AM",0,3,1,1,5,0,0,0,0],["1026560055","AKILANDESWARI P","6","C","XXXXXXXXXXX4163","22-03-2024 11:39 AM",0,0,3,8,3,0,0,0,0],["1026586118","YAZHINI R","8","B","XXXXXX7384","15-03-2024 04:06 PM",0,0,0,2,3,0,0,0,0],["1026586190","SIVASRI M","6","B","XXXXXXXXXXX4428","20-03-2024 05:17 PM",0,0,3,8,3,0,0,0,0],["1026586232","VISHMITHA P","6","C","XXXXXXXXXXX4248","17-08-2024 02:59 PM",0,0,3,8,3,0,0,0,0],["1026655894","NANDHINI P","6","B","-","23-08-2024 06:39 AM",0,0,2,3,3,0,0,0,0],["1026721524","SANJANA S","6","C","XXXXXXXX3743","21-08-2025 02:15 AM",0,0,1,11,3,0,0,0,0],["1026725264","YAKSHATHA D","6","C","XXXXXXXX6787","29-09-2024 03:18 AM",0,0,1,11,3,0,0,0,0],["1026727589","SHAHITHA AFROSE M","6","A","XXXXXXXX5000","17-09-2021 03:57 PM",0,4,1,11,4,0,0,2,0],["1026762368","SHIVANYA N","6","C","XXXXXXXX1351","20-09-2025 02:21 AM",0,0,1,11,3,0,0,0,0],["1026768773","RITHIKA P","6","B","XXXXXXX6160","27-07-2024 06:05 AM",0,0,0,0,3,0,0,0,0],["1026787414","K JIVANTIKA","5","A","XXXXXXX2704","25-03-2025 04:55 AM",0,3,0,0,5,0,0,0,0],["1026924772","THARASRI M","6","C","-","23-08-2024 06:39 AM",0,0,2,3,3,0,0,0,0],["1026972991","SRINILA B","4","A","XXXXXXXX8722","25-07-2024 02:03 AM",0,0,1,11,3,0,0,0,0],["1026994075","SUJITHA D","5","A","XXXXXXX6102","08-08-2024 05:48 AM",0,3,0,0,5,0,0,0,0],["1026998640","RAKSHITHA R","4","A","XXXXXXXXXXX4141","20-02-2026 03:47 PM",0,0,3,8,3,0,0,0,0],["1027178615","RAGINI R","6","C","XXXXXXX0088","29-06-2024 05:56 AM",0,0,0,0,3,0,0,0,0],["2027195983","MERCIHA MINNA A M","5","A","XXXXXXXX4326","06-07-2024 02:02 AM",0,4,1,11,4,0,0,2,0],["2027292824","KARTHIKA K","4","A","XXXXXXXXXXX5428","-",0,3,3,8,5,0,1,1,0],["1027914865","SHPORTHTHI L","5","A","XXXXXXXX2913","25-02-2025 02:16 AM",0,0,1,11,3,0,0,0,0],["1028012455","RETHIKA SRI L","4","A","-","26-07-2024 05:38 AM",0,3,2,3,5,0,0,0,0],["1028058756","ASMITHA I","3","A","XXXXXXXX2965","22-08-2026 02:19 AM",0,0,1,11,3,0,0,0,0],["1028247734","NIVITHIKA G D","3","A","XXXXXXX2493","02-09-2026 04:32 AM",0,3,0,0,5,0,0,1,0],["1028302987","HASMITHA S","4","A","XXXXXXXXXXX4673","30-01-2026 02:17 PM",0,0,3,8,3,0,0,0,0],["1028303782","MANGALAMBIKAI S","3","A","XXXXXX8702","-",0,3,0,2,5,0,1,1,0],["2028494635","SANJANA A","5","A","XXXXXXXX0487","30-10-2025 02:24 AM",0,3,1,1,5,0,0,0,0],["1028912628","DHARANIKASRI S","3","A","XXXXXXXXXXX4682","29-10-2026 08:09 PM",0,0,3,8,3,0,0,1,2],["2029006176","SHIVA YAZHINI B","3","A","XXXXXXXXXXX1801","-",0,3,6,18,5,0,1,1,0],["1029555637","AZHAHINIYA R","3","A","XXXXXXX5053","12-06-2026 05:37 AM",0,0,0,0,3,0,0,0,0],["1029571081","DHANUSRI S","3","A","XXXXXX5478","-",0,3,0,2,5,0,1,1,0],["1029579691","VEDHASRI N","3","A","XXXXXXXX1938","16-07-2026 02:25 AM",0,0,1,11,3,0,0,0,0],["1029593144","DHARSINI B","3","A","XXXXXXXX0172","16-07-2026 02:23 AM",0,0,1,1,3,0,0,2,0],["1030761996","SANABOLD S","3","A","XXXXXXXX1767","09-09-2026 02:17 AM",0,0,1,11,3,0,0,0,0]]};
+
+    // Decode compressed public-safe dictionary records into an indexed Map by EMIS ID
+    function buildStudentMap(rawData) {
+      const map = new Map();
+      const dict = rawData.d;
+      for (const row of rawData.r) {
+        const emis = String(row[0]).trim();
+        map.set(emis, {
+          emis: emis,
+          name: row[1] || '-',
+          cls: row[2] || '-',
+          sec: row[3] || '-',
+          acc: row[4] || '-',
+          npci: row[5] || '-',
+          gender: dict['Gender'][row[6]] || '-',
+          community: dict['Community'][row[7]] || '-',
+          bank: dict['Bank Name'][row[8]] || '-',
+          ifsc: dict['IFSC Code'][row[9]] || '-',
+          scheme: dict['Scholarship Name(s)'][row[10]] || '-',
+          cwsn: dict['CWSN Disability'][row[11]] || 'None',
+          seeding: dict['Bank Seeding Status'][row[12]] || '-',
+          status: dict['Payment Status'][row[13]] || '-',
+          reason: dict['Failure Reason'][row[14]] || '-'
+        });
+      }
+      return map;
+    }
+
+    const studentMap = buildStudentMap(DATA);
+
+    // DOM References
+    const emisInput = document.getElementById('emisInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const errorBox = document.getElementById('errorBox');
+    const errorText = document.getElementById('errorText');
+    const resultSection = document.getElementById('resultSection');
+
+    // Formatting Helpers
+    function formatGender(val) {
+      const v = String(val || '').trim().toLowerCase();
+      if (v === 'girl' || v === 'female') return 'பெண் (Girl)';
+      if (v === 'boy' || v === 'male') return 'ஆண் (Boy)';
+      return val || '-';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render Detailed Tamil Explanation & Action Box
+    function renderGuidanceBlock(student) {
+      const guidanceBox = document.getElementById('guidanceBox');
+      const guidanceIconWrap = document.getElementById('guidanceIconWrap');
+      const guidanceHeading = document.getElementById('guidanceHeading');
+      const failureReasonTag = document.getElementById('failureReasonTag');
+      const guidanceText = document.getElementById('guidanceText');
+
+      const st = student.status;
+      const r = String(student.reason || '').trim();
+      const seeding = String(student.seeding || '').trim().toLowerCase();
+      const npci = (student.npci && student.npci !== '-') ? student.npci : '';
+      const bankMissing = (!student.bank || student.bank === '-') && (!student.acc || student.acc === '-');
+      const bankName = (student.bank && student.bank !== '-') ? student.bank : 'வங்கி';
+
+      guidanceBox.className = 'mx-3 sm:mx-6 mb-4 sm:mb-6 rounded-xl border-2 p-3.5 sm:p-5';
+      guidanceIconWrap.className = 'shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5';
+      failureReasonTag.classList.add('hidden');
+
+      if (st === 'Incomplete') {
+        guidanceBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+        guidanceIconWrap.classList.add('bg-rose-600', 'text-white');
+        guidanceIconWrap.innerHTML = `<svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>`;
+        guidanceHeading.className = 'text-sm sm:text-base font-bold text-rose-900 wrap-anywhere';
+        guidanceHeading.textContent = 'முக்கியக் குறிப்பு & தீர்வு';
+
+        if (r && r !== '-') {
+          failureReasonTag.classList.remove('hidden');
+          failureReasonTag.textContent = `தோல்வி காரணம்: ${r}`;
+        }
+
+        if (r === 'UID NEVER ENABLE FOR DBT') {
+          let html = `<p>இந்த மாணவரின் உதவித்தொகை பரிவர்த்தனை தோல்வியடைந்ததற்கான காரணம் <strong>"UID NEVER ENABLE FOR DBT"</strong> (ஆதார் எண் நேரடிப் பணப் பரிமாற்றத்திற்கு / DBT-க்கு இன்னும் இணைக்கப்படவில்லை) என்பதாகும்.</p>`;
+          if (seeding === 'verify' && npci) {
+            html += `<p>பட்டியலில் இந்த மாணவரின் NPCI இணைப்பு <span class="font-latin font-semibold">${escapeHtml(npci)}</span> அன்று சரிபார்க்கப்பட்டதாக (<strong>verify</strong>) பதிவாகியிருந்தாலும், உதவித்தொகை பரிவர்த்தனை முயற்சி செய்யப்பட்ட நேரத்தில் வங்கிக் கணக்கில் <strong>NPCI / DBT Seeding</strong> செயல்பாட்டில் இல்லாததால் பணம் வரவு வைக்கப்படவில்லை.</p>`;
+          } else {
+            html += `<p>மாணவரின் ஆதார் எண் (UID) எந்த வங்கிக் கணக்கிலும் <strong>NPCI Mapper / DBT</strong> வசதியுடன் இணைக்கப்படாததால் பணம் வரவு வைக்கப்படவில்லை.</p>`;
+          }
+          if (bankMissing) {
+            html += `<p><strong>தீர்வு:</strong> மேலும் EMIS தளத்தில் வங்கிக் கணக்கு விவரங்கள் பதிவு செய்யப்படவில்லை. மாணவர் தனது ஆதார் அட்டை மற்றும் வங்கிப் பாஸ்புக்குடன் வங்கிக் கிளைக்குச் சென்று <strong>DBT / NPCI Aadhaar Seeding</strong> செய்து, வங்கி விவரங்களைப் பள்ளியில் சமர்ப்பிக்க வேண்டும்.</p>`;
+          } else {
+            html += `<p><strong>தீர்வு:</strong> மாணவர் தனது ஆதார் அட்டை மற்றும் <span class="font-latin font-semibold">${escapeHtml(bankName)}</span> கணக்கு விவரங்களுடன் (பாஸ்புக்) அருகிலுள்ள அஞ்சலகம் / வங்கிக் கிளையை அணுகி, <strong>DBT / NPCI Aadhaar Seeding</strong> செயலில் உள்ளதா என்பதை உறுதிசெய்து புதுப்பிக்க வேண்டும்.</p>`;
+          }
+          guidanceText.innerHTML = html;
+        } else if (r.toLowerCase().includes('not mapped to iin') || r.toLowerCase().includes('mapping does not exist')) {
+          guidanceText.innerHTML = `
+            <p>இந்த மாணவரின் ஆதார் எண் வங்கியின் <strong>IIN (NPCI Mapper)</strong> அமைப்புடன் இணைக்கப்படாததால் உதவித்தொகை பரிவர்த்தனை தோல்வியடைந்துள்ளது.</p>
+            <p><strong>தீர்வு:</strong> மாணவர் தனது ஆதார் அட்டை மற்றும் <span class="font-latin font-semibold">${escapeHtml(bankName)}</span> பாஸ்புக்குடன் வங்கிக் கிளைக்கு நேரில் சென்று <strong>NPCI Aadhaar Seeding / DBT Mapping</strong> செய்யுமாறு அறிவுறுத்தவும்.</p>
+          `;
+        } else if (r.toLowerCase().includes('cancelled by uidai')) {
+          guidanceText.innerHTML = `
+            <p>மாணவரின் ஆதார் எண் <strong>UIDAI</strong> அமைப்பால் ரத்து செய்யப்பட்டுள்ளது (<strong>UID is CANCELLED BY UIDAI</strong>). இதனால் உதவித்தொகை பரிவர்த்தனை தோல்வியடைந்துள்ளது.</p>
+            <p><strong>தீர்வு:</strong> உடனடியாக அருகிலுள்ள ஆதார் சேவை மையத்தை அணுகி ஆதார் நிலையைச் சரிசெய்து (Biometric/Document Update), பின்னர் வங்கியில் <strong>DBT / NPCI Seeding</strong> மேற்கொள்ளவும்.</p>
+          `;
+        } else {
+          guidanceText.innerHTML = `
+            <p>உதவித்தொகை பரிவர்த்தனை நிலுவையில் / தோல்வியில் (<strong>Incomplete</strong>) உள்ளது (குறிப்பிட்ட தோல்வி காரணம் பட்டியலில் பதிவாகவில்லை).</p>
+            <p><strong>தீர்வு:</strong> EMIS தளத்தில் உள்ள வங்கிக் கணக்கு விவரங்களைச் சரிபார்த்து, வங்கிக் கிளையில் ஆதார் <strong>DBT / NPCI Seeding</strong> இணைப்பு செயலில் உள்ளதா என்பதை உறுதி செய்யவும்.</p>
+          `;
+        }
+      } else if (st === 'Yet to start') {
+        if (seeding === 'notverify' || bankMissing) {
+          guidanceBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+          guidanceIconWrap.classList.add('bg-amber-600', 'text-white');
+          guidanceIconWrap.innerHTML = `<svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>`;
+          guidanceHeading.className = 'text-sm sm:text-base font-bold text-amber-950 wrap-anywhere';
+          guidanceHeading.textContent = 'முக்கியக் குறிப்பு & தீர்வு';
+          let html = `<p>இந்த மாணவருக்கான உதவித்தொகை பட்டுவாடா செயல்முறை துறையால் இன்னும் தொடங்கப்படவில்லை (<strong>Yet to start</strong>).</p>`;
+          if (seeding === 'notverify' && bankMissing) {
+            html += `<p><strong>எச்சரிக்கை & தீர்வு:</strong> மாணவரின் வங்கி ஆதார் இணைப்பு நிலை இன்னும் சரிபார்க்கப்படவில்லை (<strong>notverify</strong>) மற்றும் EMIS தளத்தில் வங்கிக் கணக்கு விவரங்கள் பதிவு செய்யப்படவில்லை. பட்டுவாடா தொடங்கும்போது பணம் தோல்வியடையாமல் இருக்க, மாணவர் உடனடியாக வங்கிக் கணக்கு தொடங்கி ஆதார் அட்டை மற்றும் பாஸ்புக் மூலம் <strong>NPCI / DBT Aadhaar Seeding</strong> செய்து, வங்கி விவரங்களைப் பள்ளியில் சமர்ப்பிக்க வேண்டும்.</p>`;
+          } else if (seeding === 'notverify') {
+            html += `<p><strong>எச்சரிக்கை & தீர்வு:</strong> மாணவரின் வங்கி ஆதார் இணைப்பு நிலை இன்னும் சரிபார்க்கப்படவில்லை (<strong>notverify</strong>). பட்டுவாடா தொடங்கும்போது பணம் தோல்வியடையாமல் இருக்க, மாணவர் உடனடியாக தனது ஆதார் அட்டை மற்றும் <span class="font-latin font-semibold">${escapeHtml(bankName)}</span> பாஸ்புக்குடன் வங்கிக் கிளைக்குச் சென்று <strong>NPCI / DBT Aadhaar Seeding</strong> இணைப்பை உறுதி செய்துகொள்ள வேண்டும்.</p>`;
+          } else {
+            html += `<p><strong>குறிப்பு:</strong> மாணவரின் NPCI இணைப்பு (<strong>verify</strong>) சரிபார்க்கப்பட்ட நிலையில் இருந்தாலும், EMIS தளத்தில் வங்கிக் கணக்கு விவரங்கள் பதிவு செய்யப்படவில்லை. பட்டுவாடா தொடங்கப்பட்டவுடன் NPCI-இணைக்கப்பட்ட வங்கிக் கணக்கில் பணம் வரவு வைக்கப்படும்; இருப்பினும் பள்ளி EMIS பதிவேட்டில் வங்கி விவரங்களைப் புதுப்பித்துக்கொள்ளவும்.</p>`;
+          }
+          guidanceText.innerHTML = html;
+        } else {
+          guidanceBox.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-950');
+          guidanceIconWrap.className = 'shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5 bg-blue-600 text-white';
+          guidanceHeading.className = 'text-sm sm:text-base font-bold text-blue-900 wrap-anywhere';
+          guidanceHeading.textContent = 'முக்கியக் குறிப்பு & தீர்வு';
+          guidanceIconWrap.innerHTML = `<svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>`;
+          guidanceText.innerHTML = `
+            <p>இந்த மாணவருக்கான உதவித்தொகை பட்டுவாடா செயல்முறை துறையால் இன்னும் தொடங்கப்படவில்லை (<strong>Yet to start</strong>).</p>
+            <p>மாணவரின் NPCI / DBT இணைப்பு (<strong>verify</strong>) சரிபார்க்கப்பட்ட நிலையில் உள்ளதால், பட்டுவாடா தொடங்கப்பட்டவுடன் உதவித்தொகை நேரடியாக வங்கிக் கணக்கில் வரவு வைக்கப்படும்.</p>
+          `;
+        }
+      } else {
+        // Complete
+        guidanceBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+        guidanceIconWrap.className = 'shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5 bg-emerald-600 text-white';
+        guidanceHeading.className = 'text-sm sm:text-base font-bold text-emerald-900 wrap-anywhere';
+        guidanceHeading.textContent = 'முக்கியக் குறிப்பு & தீர்வு';
+        guidanceIconWrap.innerHTML = `<svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        if (bankMissing) {
+          guidanceText.innerHTML = `<p>இந்த மாணவருக்கான கல்வி உதவித்தொகை ஆதார் அடிப்படையிலான நேரடிப் பணப் பரிமாற்றம் (<strong>Aadhaar-Based Payment / DBT</strong>) மூலம் வெற்றிகரமாகப் பட்டுவாடா செய்யப்பட்டுள்ளது (<strong>Complete</strong>). EMIS தளத்தில் வங்கிக் கணக்கு எண் பதிவு செய்யப்படாவிட்டாலும், மாணவரின் ஆதார் எண்ணுடன் இணைக்கப்பட்ட <strong>NPCI-mapped</strong> வங்கிக் கணக்கில் நேரடியாகப் பணம் வரவு வைக்கப்பட்டுள்ளது.</p>`;
+        } else {
+          guidanceText.innerHTML = `<p>இந்த மாணவருக்கான கல்வி உதவித்தொகை ஆதார் அடிப்படையிலான நேரடிப் பணப் பரிமாற்றம் (<strong>Aadhaar-Based Payment / DBT</strong>) மூலம் வெற்றிகரமாகப் பட்டுவாடா செய்யப்பட்டு (<strong>Complete</strong>), இணைக்கப்பட்ட வங்கிக் கணக்கில் வரவு வைக்கப்பட்டுள்ளது. மாணவர் தனது வங்கிப் பாஸ்புக் அல்லது மினி ஸ்டேட்மெண்ட் மூலம் வரவைச் சரிபார்த்துக்கொள்ளலாம்.</p>`;
+        }
+      }
+    }
+
+    function renderStudent(student) {
+      errorBox.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+
+      // 1. Payment Status Banner
+      const statusBanner = document.getElementById('statusBanner');
+      const statusIconWrap = document.getElementById('statusIconWrap');
+      const statusTitle = document.getElementById('statusTitle');
+
+      statusBanner.className = 'p-3.5 sm:p-6 border-b flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4';
+      statusIconWrap.className = 'shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center';
+
+      const st = student.status;
+      if (st === 'Complete') {
+        statusBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+        statusIconWrap.classList.add('bg-emerald-600', 'text-white');
+        statusIconWrap.innerHTML = `<svg class="w-7 h-7" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`;
+        statusTitle.textContent = '✅ உதவித்தொகை வெற்றிகரமாக வரவு வைக்கப்பட்டுள்ளது (Complete)';
+      } else if (st === 'Incomplete') {
+        statusBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+        statusIconWrap.classList.add('bg-rose-600', 'text-white');
+        statusIconWrap.innerHTML = `<svg class="w-7 h-7" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+        statusTitle.textContent = '❌ உதவித்தொகை பரிவர்த்தனை தோல்வியடைந்துள்ளது (Incomplete)';
+      } else {
+        statusBanner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-950');
+        statusIconWrap.classList.add('bg-amber-500', 'text-white');
+        statusIconWrap.innerHTML = `<svg class="w-7 h-7" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        statusTitle.textContent = '⏳ உதவித்தொகை செயல்முறை இன்னும் தொடங்கப்படவில்லை (Yet to start)';
+      }
+
+      // 2. Card 1: Student Details
+      document.getElementById('resName').textContent = student.name;
+      document.getElementById('resEmis').textContent = student.emis;
+      document.getElementById('resClass').textContent = `${student.cls} - ${student.sec}`;
+      document.getElementById('resGender').textContent = formatGender(student.gender);
+      document.getElementById('resCommunity').textContent = student.community || '-';
+      document.getElementById('resCwsn').textContent =
+        (student.cwsn && student.cwsn !== 'None' && student.cwsn !== '-') ? `ஆம் - ${student.cwsn}` : 'இல்லை (None)';
+
+      // 3. Card 2: Scholarship & Bank Details
+      document.getElementById('resScheme').textContent = student.scheme || '-';
+      document.getElementById('resBank').textContent =
+        (student.bank && student.bank !== '-') ? student.bank : 'பதிவு செய்யப்படவில்லை (-)';
+      document.getElementById('resAcc').textContent =
+        (student.acc && student.acc !== '-') ? student.acc : 'பதிவு செய்யப்படவில்லை (-)';
+      document.getElementById('resIfsc').textContent =
+        (student.ifsc && student.ifsc !== '-') ? student.ifsc : '-';
+
+      const resSeeding = document.getElementById('resSeeding');
+      if (student.seeding === 'verify') {
+        resSeeding.innerHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 font-latin wrap-anywhere">verify (இணைக்கப்பட்டுள்ளது)</span>`;
+      } else if (student.seeding === 'notverify') {
+        resSeeding.innerHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200 font-latin wrap-anywhere">notverify (இணைக்கப்படவில்லை)</span>`;
+      } else {
+        resSeeding.textContent = student.seeding || '-';
+      }
+
+      document.getElementById('resNpci').textContent =
+        (student.npci && student.npci !== '-') ? student.npci : '-';
+
+      const resPayStatus = document.getElementById('resPayStatus');
+      resPayStatus.textContent = st;
+      resPayStatus.className = 'font-latin font-bold ' + (
+        st === 'Complete' ? 'text-emerald-700' : st === 'Incomplete' ? 'text-rose-700' : 'text-amber-700'
+      );
+
+      const resFailureReason = document.getElementById('resFailureReason');
+      if (student.reason && student.reason !== '-') {
+        resFailureReason.textContent = student.reason;
+        resFailureReason.className = 'font-latin font-bold text-rose-700';
+      } else if (st === 'Incomplete') {
+        resFailureReason.textContent = 'குறிப்பிடப்படவில்லை (-)';
+        resFailureReason.className = 'font-latin font-semibold text-rose-700';
+      } else {
+        resFailureReason.textContent = '-';
+        resFailureReason.className = 'font-latin font-medium text-slate-600';
+      }
+
+      // 4. Detailed Tamil Explanation & Action Box Below the Two Cards
+      renderGuidanceBlock(student);
+
+      // Smooth scroll into view
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function performSearch() {
+      const query = emisInput.value.replace(/\s+/g, '').trim();
+      if (!query) {
+        resultSection.classList.add('hidden');
+        errorText.textContent = 'தயவுசெய்து 10 இலக்க EMIS எண்ணை உள்ளிடவும்.';
+        errorBox.classList.remove('hidden');
+        emisInput.focus();
+        return;
+      }
+
+      const student = studentMap.get(query);
+      if (student) {
+        renderStudent(student);
+      } else {
+        resultSection.classList.add('hidden');
+        errorText.textContent = 'உள்ளிடப்பட்ட EMIS எண் பட்டியலில் இல்லை. எண்ணைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function clearAll() {
+      emisInput.value = '';
+      errorBox.classList.add('hidden');
+      resultSection.classList.add('hidden');
+      emisInput.focus();
+    }
+
+    // Event Listeners
+    searchBtn.addEventListener('click', performSearch);
+    clearBtn.addEventListener('click', clearAll);
+
+    emisInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        performSearch();
+      }
+    });
+
+    // Restrict input to digits only for clean mobile numeric entry
+    emisInput.addEventListener('input', () => {
+      emisInput.value = emisInput.value.replace(/[^0-9]/g, '');
+    });
+
+    // Toggle Collapsible Eligibility Rules Card
+    const rulesToggleBtn = document.getElementById('rulesToggleBtn');
+    const rulesPanel = document.getElementById('rulesPanel');
+    const rulesChevron = document.getElementById('rulesChevron');
+
+    rulesToggleBtn.addEventListener('click', () => {
+      const isHidden = rulesPanel.classList.toggle('hidden');
+      rulesToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+      rulesChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+  </script>
+</body>
+</html>
