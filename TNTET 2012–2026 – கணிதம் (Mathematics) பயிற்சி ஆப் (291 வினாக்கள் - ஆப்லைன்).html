@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f274c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNTET கணிதம் ஆப்">
+<title>TNTET 2012–2026 – கணிதம் (Mathematics) பயிற்சி ஆப் (ஆப்லைன்)</title>
+<style>
+  :root {
+    --primary: #0f274c;
+    --primary-mid: #1e4682;
+    --accent: #d4af37;
+    --accent-dark: #9f7306;
+    --bg: #eef2f8;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #5a6577;
+    --border: #dce3ee;
+    --ok: #16793b;
+    --ok-bg: #e6f6ec;
+    --bad: #c0261b;
+    --bad-bg: #feeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fff5da;
+    --shadow: 0 4px 16px rgba(15,39,76,0.08);
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+  /* App Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .app-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .app-logo svg { width: 100%; height: 100%; display: block; }
+  .app-title-wrap { flex: 1; min-width: 0; }
+  .app-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-sub {
+    margin: 1px 0 0;
+    font-size: 0.72rem;
+    opacity: 0.88;
+  }
+  .offline-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(212,175,55,0.2);
+    border: 1px solid rgba(212,175,55,0.6);
+    color: #ffe89e;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 16px;
+  }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .section-head {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 14px 2px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-card {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 12px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .quick-card:active { transform: scale(0.98); }
+  .quick-card h3 { margin: 0; font-size: 0.94rem; }
+  .quick-card p { margin: 4px 0 0; font-size: 0.74rem; opacity: 0.92; }
+  .qc-blue { background: linear-gradient(135deg, #163d77, #2760b2); }
+  .qc-gold { background: linear-gradient(135deg, #8a6303, #c49212); }
+  .qc-red { background: linear-gradient(135deg, #8e1d15, #c93b31); }
+  .qc-teal { background: linear-gradient(135deg, #0f5f57, #1d8a7e); }
+
+  .mode-bar {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .mode-opt {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-opt.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15,39,76,0.04);
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .paper-card:active { transform: scale(0.99); }
+  .paper-card:hover { border-color: var(--primary-mid); }
+  .paper-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eaf1fc;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .paper-info { flex: 1; min-width: 0; }
+  .paper-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 0; }
+  .paper-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .key-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .kp-official { background: var(--ok-bg); color: var(--ok); }
+  .kp-tentative { background: var(--warn-bg); color: var(--warn); }
+  .kp-pdf { background: #e6eefc; color: #1d4ed8; }
+  .kp-ref { background: #f3e9fc; color: #6b21a8; }
+  .paper-score {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0f4fa;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Quiz Screen */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .qh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #f6f8fc;
+    color: var(--primary);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn.bookmarked {
+    background: #fff3c4;
+    border-color: #d4af37;
+    color: #7c5600;
+  }
+  .qh-title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .timer-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #feeceb;
+    color: var(--bad);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .prog-track {
+    height: 7px;
+    background: #e5ebf5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .qh-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .qc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eaf1fc;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: pre-line;
+    margin: 0 0 14px;
+    color: #131c2b;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fafcff;
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: var(--primary-mid); background: #f2f6fd; }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e6edf8;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary-mid);
+    background: #eaf1fc;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary-mid); color: #fff; }
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #0c4421;
+    font-weight: 600;
+  }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
+
+  .exp-box {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok);
+    font-size: 0.86rem;
+    color: #114724;
+  }
+  .exp-box.special {
+    background: var(--warn-bg);
+    border-left-color: var(--accent-dark);
+    color: #5b3e00;
+  }
+
+  .quiz-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+  .btn-gold { background: var(--accent-dark); color: #fff; }
+  .btn-danger { background: var(--bad); color: #fff; }
+
+  /* Question Palette Drawer */
+  .palette-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .palette-panel.open { display: block; }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pal-dot {
+    border: 1px solid var(--border);
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 7px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pal-dot.cur { outline: 2px solid var(--primary); }
+  .pal-dot.ans { background: #dce8fc; color: var(--primary); border-color: #93b4eb; }
+  .pal-dot.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .pal-dot.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  .pal-dot.bm::after { content: " ★"; color: #c49212; }
+
+  /* Result Screen */
+  .result-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .score-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: conic-gradient(var(--accent) 0deg, var(--accent) var(--deg, 0deg), rgba(255,255,255,0.2) var(--deg, 0deg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner strong { font-size: 1.55rem; line-height: 1.1; }
+  .score-ring-inner span { font-size: 0.7rem; opacity: 0.86; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .res-pill {
+    background: rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+  .res-pill strong { display: block; font-size: 1.15rem; }
+
+  /* Study / Search View */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-bar select, .filter-bar input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  /* Syllabus View */
+  .syl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .syl-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--primary); }
+  .syl-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+  .syl-card li { margin-bottom: 4px; }
+  .syl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  .syl-table th, .syl-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .syl-table th { background: var(--primary); color: #fff; }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(15,39,76,0.08);
+    display: flex;
+    justify-content: center;
+    z-index: 60;
+  }
+  .bottom-nav-inner {
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn .ico { font-size: 1.25rem; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+  .nav-btn.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 42px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+  }
+
+  .note-mini {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--accent-dark);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 0.76rem;
+    color: #5b3e00;
+    margin: 12px 0;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 14px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { grid-template-columns: 1fr; }
+    .pal-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="app-logo" title="தமிழ்நாடு ஆசிரியர் முன்னேற்றச் சங்கம்"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" class="w-full h-full" role="img" aria-label="தமிழ்நாடு ஆசிரியர் முன்னேற்றக் கழகம் லோகோ">
+  <defs>
+    <radialGradient id="blueRingGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2b84d2"/>
+      <stop offset="55%" stop-color="#155da0"/>
+      <stop offset="100%" stop-color="#0b3c6e"/>
+    </radialGradient>
+    <radialGradient id="greenInnerGrad" cx="45%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#3ca45c"/>
+      <stop offset="60%" stop-color="#1c7a40"/>
+      <stop offset="100%" stop-color="#0f5429"/>
+    </radialGradient>
+    <linearGradient id="goldBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc7a"/>
+      <stop offset="50%" stop-color="#c9962b"/>
+      <stop offset="100%" stop-color="#f2cf66"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffe45e"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="ribbonRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c81e1e"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#6b0f1a"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Text Paths -->
+    <path id="topArcPath" d="M 55 156 A 125 125 0 0 1 305 156"/>
+    <path id="bottomArcPath" d="M 52 162 A 128 128 0 0 0 308 162"/>
+    <path id="ribbonTextPath" d="M 88 292 Q 180 330 272 292"/>
+  </defs>
+
+  <!-- Outer Gold Rim -->
+  <circle cx="180" cy="156" r="144" fill="url(#goldBorderGrad)"/>
+  <!-- Blue Ring -->
+  <circle cx="180" cy="156" r="138" fill="url(#blueRingGrad)"/>
+  <!-- Inner Gold Ring -->
+  <circle cx="180" cy="156" r="108" fill="url(#goldBorderGrad)"/>
+  <!-- Inner Green Circle -->
+  <circle cx="180" cy="156" r="103" fill="url(#greenInnerGrad)"/>
+
+  <!-- Subtle Gloss Highlight -->
+  <ellipse cx="148" cy="108" rx="64" ry="44" transform="rotate(-22 148 108)" fill="url(#glossGrad)"/>
+
+  <!-- Sun Rays -->
+  <g fill="url(#sunGrad)" opacity="0.95">
+    <polygon points="180,170 112,86 124,80"/>
+    <polygon points="180,170 144,64 156,61"/>
+    <polygon points="180,170 204,61 216,64"/>
+    <polygon points="180,170 236,80 248,86"/>
+    <polygon points="180,170 264,109 272,120"/>
+    <polygon points="180,170 276,144 278,158"/>
+    <polygon points="180,170 82,158 84,144"/>
+    <polygon points="180,170 88,120 96,109"/>
+  </g>
+
+  <!-- Half Sun -->
+  <path d="M 134 172 A 46 46 0 0 1 226 172 Z" fill="url(#sunGrad)"/>
+
+  <!-- Open Book -->
+  <g>
+    <!-- Gold backing -->
+    <path d="M 102 190 L 122 169 Q 155 166 180 175 Q 205 166 238 169 L 258 190 Q 214 185 180 194 Q 146 185 102 190 Z" fill="#d4af37"/>
+    <!-- Left page -->
+    <path d="M 108 186 L 126 171 Q 154 169 178 177 L 178 190 Q 148 182 108 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+    <!-- Right page -->
+    <path d="M 252 186 L 234 171 Q 206 169 182 177 L 182 190 Q 212 182 252 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+  </g>
+
+  <!-- Flame & Torch -->
+  <g>
+    <!-- Flame outer -->
+    <path d="M 180 60 C 194 74, 198 88, 190 99 C 186 105, 174 105, 170 99 C 162 88, 166 74, 180 60 Z" fill="url(#flameGrad)" stroke="#d97706" stroke-width="1"/>
+    <!-- Flame inner -->
+    <path d="M 180 73 C 187 82, 188 90, 184 96 C 182 99, 178 99, 176 96 C 172 90, 173 82, 180 73 Z" fill="#fffdf0"/>
+    <!-- Torch bowl -->
+    <path d="M 162 98 L 198 98 L 192 108 L 168 108 Z" fill="#fefce8" stroke="#926b25" stroke-width="1.5"/>
+    <rect x="169" y="108" width="22" height="5" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Hand & Arm -->
+    <path d="M 171 174 L 170 144 C 166 139, 165 130, 168 124 L 168 113 L 191 113 C 195 117, 196 124, 194 130 C 197 137, 195 144, 189 148 L 190 174 Z" fill="#ffffff" stroke="#7c5a20" stroke-width="1.5"/>
+    <!-- Torch handle visible inside fist -->
+    <rect x="174" y="143" width="12" height="19" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Fingers crease -->
+    <path d="M 169 120 L 185 120 M 168 127 L 185 127 M 169 134 L 184 134" stroke="#7c5a20" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Thumb -->
+    <path d="M 183 119 C 190 119, 192 126, 187 132" fill="none" stroke="#7c5a20" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Icons in Pale Gold -->
+  <g fill="#ebd78a" stroke="#0f5429" stroke-width="0.6">
+    <!-- Computer Monitor -->
+    <rect x="132" y="200" width="32" height="22" rx="2"/>
+    <rect x="135" y="203" width="26" height="16" rx="1" fill="#186f38"/>
+    <rect x="145" y="222" width="6" height="5"/>
+    <rect x="139" y="227" width="18" height="2.5" rx="1"/>
+    <rect x="133" y="231" width="30" height="5" rx="1"/>
+    <!-- Vertical Pen -->
+    <rect x="177.5" y="199" width="5" height="28" rx="1"/>
+    <polygon points="177.5,227 182.5,227 180,236"/>
+    <!-- Human Brain Head Profile -->
+    <path d="M 200 225 L 196 223 L 199 216 C 198 206, 206 198, 217 199 C 227 200, 232 208, 230 218 C 228 224, 224 228, 222 232 L 222 238 L 207 238 L 207 231 C 203 230, 201 228, 200 225 Z"/>
+    <circle cx="215" cy="212" r="8" fill="#186f38"/>
+    <circle cx="212" cy="210" r="2.2" fill="#ebd78a"/>
+    <circle cx="218" cy="211" r="2.6" fill="#ebd78a"/>
+    <circle cx="215" cy="216" r="2" fill="#ebd78a"/>
+  </g>
+
+  <!-- Stars -->
+  <polygon points="56,149 58.6,156.5 66.5,156.5 60.1,161.2 62.5,168.8 56,164.1 49.5,168.8 51.9,161.2 45.5,156.5 53.4,156.5" fill="#ffffff"/>
+  <polygon points="304,149 306.6,156.5 314.5,156.5 308.1,161.2 310.5,168.8 304,164.1 297.5,168.8 299.9,161.2 293.5,156.5 291.4,156.5" fill="#ffffff"/>
+
+  <!-- Ring Texts -->
+  <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="16" font-weight="800" letter-spacing="0.2">
+    <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">தமிழ்நாடு ஆசிரியர் முன்னேற்றக்கழகம்</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.6">
+    <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">TAMILNADU AASIRIYAR MUNNETRA KAZHAGAM</textPath>
+  </text>
+
+  <!-- Curved Red Motto Ribbon -->
+  <g>
+    <!-- Left & Right Folded Ribbon Tails -->
+    <path d="M 74 282 L 32 308 L 54 313 L 40 330 L 82 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 286 282 L 328 308 L 306 313 L 320 330 L 278 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Dark folds -->
+    <polygon points="72,299 88,308 82,315 66,307" fill="#4c0519"/>
+    <polygon points="288,299 272,308 278,315 294,307" fill="#4c0519"/>
+    <!-- Main Front Ribbon Banner -->
+    <path d="M 68 271 Q 180 315 292 271 L 284 307 Q 180 350 76 307 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+    <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="20" font-weight="800">
+      <textPath href="#ribbonTextPath" startOffset="50%" text-anchor="middle">அறிவு! உரிமை! அறம்!</textPath>
+    </text>
+  </g>
+</svg></div>
+    <div class="app-title-wrap">
+      <h1 class="app-title">TNTET கணிதம் (Mathematics) பயிற்சி ஆப்</h1>
+      <p class="app-sub">2012–2026 • 10 தாள்கள் • 291 வினாக்கள் • பாடத்திட்டம்</p>
+    </div>
+    <span class="offline-dot">● ஆப்லைன்</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- HOME VIEW -->
+  <section id="viewHome" class="view active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">291</div>
+        <div class="stat-lbl">மொத்த வினாக்கள்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDone">0</div>
+        <div class="stat-lbl">முயற்சித்தவை</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statAcc">0%</div>
+        <div class="stat-lbl">துல்லியம்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBm">0</div>
+        <div class="stat-lbl">சேமித்தவை (★)</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>பயிற்சி முறையைத் தேர்வு செய்க</span></div>
+    <div class="mode-bar">
+      <button class="mode-opt active" id="modePracticeBtn" onclick="setMode('practice')">⚡ பயிற்சி முறை (உடனடி விடை)</button>
+      <button class="mode-opt" id="modeExamBtn" onclick="setMode('exam')">⏱ தேர்வு முறை (இறுதியில் விடை)</button>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card qc-blue" onclick="startMockQuiz()">
+        <h3>🎯 மாதிரித் தேர்வு (30)</h3>
+        <p>அனைத்து ஆண்டுகளிலும் இருந்து 30 சீரற்ற வினாக்கள் (30 நிமிடம்)</p>
+      </button>
+      <button class="quick-card qc-gold" onclick="startBookmarkQuiz()">
+        <h3>⭐ சேமித்த வினாக்கள்</h3>
+        <p id="bmCardSub">புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (0)</p>
+      </button>
+      <button class="quick-card qc-red" onclick="startMistakeQuiz()">
+        <h3>🔄 தவறானவை மீள் பயிற்சி</h3>
+        <p id="mistakeCardSub">முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (0)</p>
+      </button>
+      <button class="quick-card qc-teal" onclick="startAllQuiz()">
+        <h3>🔬 முழுத் தொகுப்பு (291)</h3>
+        <p>அனைத்து 291 கணிதம் வினாக்களையும் வரிசையாகப் பயிற்சி செய்க</p>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <span>தாள் வாரியான தேர்வு (10 தாள்கள்)</span>
+      <button class="icon-btn" onclick="resetAllProgress()" style="font-size:0.7rem;padding:4px 8px;">முன்னேற்றம் அழி</button>
+    </div>
+    <div id="paperList" class="paper-list"></div>
+
+    
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="view">
+    <div class="quiz-header">
+      <div class="qh-top">
+        <button class="icon-btn" onclick="exitQuiz()">← முகப்பு</button>
+        <div class="qh-title" id="quizTitle">தேர்வு</div>
+        <span class="timer-pill" id="timerPill" style="display:none;">30:00</span>
+        <button class="icon-btn" id="bmBtn" onclick="toggleBookmark()">☆</button>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="qh-sub">
+        <span id="progText">வினா 1 / 30</span>
+        <button class="icon-btn" onclick="togglePalette()" style="padding:2px 8px;font-size:0.72rem;">வினா அட்டவணை ▾</button>
+      </div>
+    </div>
+
+    <div id="palettePanel" class="palette-panel">
+      <div style="font-size:0.76rem;color:var(--muted);display:flex;justify-content:space-between;">
+        <span>எந்த வினாவிற்கும் நேராகச் செல்ல எண்னைத் தட்டுக</span>
+        <span id="palAnsCount"></span>
+      </div>
+      <div id="palGrid" class="pal-grid"></div>
+    </div>
+
+    <div id="quizCard" class="quiz-card"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-outline" id="prevBtn" onclick="moveQ(-1)">← முந்தையது</button>
+      <button class="btn btn-gold" onclick="submitQuiz()">சமர்ப்பி ✓</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="moveQ(1)">அடுத்தது →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="view">
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <strong id="resPct">0%</strong>
+          <span id="resFrac">0 / 30</span>
+        </div>
+      </div>
+      <h2 style="margin:0;font-size:1.2rem;" id="resHeading">தேர்வு முடிவு</h2>
+      <p style="margin:4px 0 0;font-size:0.84rem;opacity:0.9;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="res-pill"><strong id="resOk">0</strong>சரியானவை</div>
+        <div class="res-pill"><strong id="resBad">0</strong>தவறானவை</div>
+        <div class="res-pill"><strong id="resSkip">0</strong>விடாதவை</div>
+      </div>
+    </div>
+
+    <div class="quiz-actions" style="margin-bottom:14px;">
+      <button class="btn btn-outline" onclick="switchView('home')">🏠 முகப்பு</button>
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 மீண்டும்</button>
+      <button class="btn btn-gold" onclick="reviewMistakesOnly()">தவறுகளைப் பார்</button>
+    </div>
+
+    <div id="reviewWrap"></div>
+  </section>
+
+  <!-- STUDY / SEARCH VIEW -->
+  <section id="viewStudy" class="view">
+    <div class="filter-bar">
+      <select id="studyPaper" onchange="renderStudy()"></select>
+      <input type="search" id="studySearch" placeholder="வினா / விளக்கம் தேடுக..." oninput="renderStudy()">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:0.82rem;color:var(--muted);">
+      <span>காட்டப்படும் வினாக்கள்: <strong id="studyCount">291</strong></span>
+      <button class="icon-btn" onclick="window.print()">🖨 அச்சிடு / PDF</button>
+    </div>
+    <div id="studyList"></div>
+  </section>
+
+  <!-- SYLLABUS VIEW -->
+  <section id="viewSyl" class="view">
+    <div class="syl-card">
+      <h3>TNTET தாள்-II (கணிதம் & கணிதம்) தேர்வு அமைப்பு</h3>
+      <table class="syl-table">
+        <thead><tr><th>பகுதி</th><th>பாடம்</th><th>மதிப்பெண்கள்</th></tr></thead>
+        <tbody>
+          <tr><td>பகுதி I</td><td>குழந்தை மேம்பாடும் கற்பித்தலும் (உளவியல்)</td><td>30</td></tr>
+          <tr><td>பகுதி II</td><td>மொழி – I (தமிழ்)</td><td>30</td></tr>
+          <tr><td>பகுதி III</td><td>மொழி – II (ஆங்கிலம்)</td><td>30</td></tr>
+          <tr><td>பகுதி IV</td><td>கணிதம் (30) + கணிதம் (30)</td><td>60</td></tr>
+          <tr><th colspan="2">மொத்தம்</th><th>150</th></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="syl-card">
+      <h3>1. குழந்தை மேம்பாடும் கற்பித்தலும் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>11–14 வயது குழந்தைகளின் வளர்ச்சி மற்றும் மேம்பாடு</li>
+        <li>கற்றல் கோட்பாடுகள்: பியாஜே, வைகாட்ஸ்கி, கோல்பர்க், புரூனர்</li>
+        <li>நுண்ணறிவு, ஆளுமை, ஊக்கம், தனியாள் வேறுபாடு</li>
+        <li>உள்ளடக்கிய கல்வி (Inclusive Education), CCE, NCF 2005, RTE 2009</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>2. கணிதம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>எண்ணியல், இயற்கணிதம், வாழ்வியல் கணிதம்</li>
+        <li>அளவியல், வடிவியல் & செய்முறை வடிவியல், பிதாகரஸ் தேற்றம்</li>
+        <li>தகவல் செயலாக்கம் & புள்ளியியல், நிகழ்தகவு</li>
+        <li>கணிதம் கற்பித்தல் முறை (Pedagogy of Mathematics)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>3. கணிதம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>இயற்பியல்: அளவீட்டியல், விசை, இயக்கம், அழுத்தம், வெப்பம், ஒளி, ஒலி, மின்னோட்டவியல், காந்தவியல், விண்வெளி</li>
+        <li>வேதியியல்: பருப்பொருட்கள், அணு அமைப்பு, காற்று, நீர், அமில-கார-உப்பு, கார்பன் சேர்மங்கள், பலபடிகள்</li>
+        <li>உயிரியல்: செல், திசுக்கள், மனித உடலியல், ஊட்டச்சத்து, நுண்ணுயிரிகள், சுற்றுச்சூழல்</li>
+        <li>கணிதம் கற்பித்தல் முறை (Pedagogy of Mathematics)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>4. மொழி – I (தமிழ்) & மொழி – II (ஆங்கிலம்)</h3>
+      <ul>
+        <li>தமிழ் (30): 6–10ஆம் வகுப்பு இலக்கணம் (எழுத்து, சொல், பொருள், யாப்பு, அணி), செய்யுள், உரைநடை, பத்தி வினா, கற்பித்தல் முறை</li>
+        <li>ஆங்கிலம் (30): Parts of Speech, Tenses, Voices, Degrees of Comparison, Direct/Indirect Speech, Vocabulary, Comprehension, Pedagogy</li>
+      </ul>
+      <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">குறிப்பு: 6–8ஆம் வகுப்பு சமச்சீர் கல்விப் பாடநூல்களை அடிப்படையாகக் கொண்டது; வினாத்தரம் 12ஆம் வகுப்பு அளவு வரை தொடர்புடையது.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" id="navHome" onclick="switchView('home')"><span class="ico">🏠</span><span>முகப்பு</span></button>
+    <button class="nav-btn" id="navQuiz" onclick="resumeOrStartQuiz()"><span class="ico">📝</span><span>தேர்வு</span></button>
+    <button class="nav-btn" id="navStudy" onclick="switchView('study')"><span class="ico">📖</span><span>வினாக்கள்</span></button>
+    <button class="nav-btn" id="navSyl" onclick="switchView('syl')"><span class="ico">📚</span><span>பாடத்திட்டம்</span></button>
+  </div>
+</nav>
+
+<script>
+const PAPERS = [{"id": "P2012", "label": "TNTET 2012 – தாள்-II கணிதம்", "short": "2012", "count": 20}, {"id": "P2013", "label": "TNTET 2013 – தாள்-II கணிதம்", "short": "2013", "count": 30}, {"id": "P2019", "label": "TNTET 2019 – தாள்-II கணிதம்", "short": "2019", "count": 30}, {"id": "P2022_03S2", "label": "TNTET 2022 CBT – 03 பிப் 2023 Shift-2", "short": "2022 (03S2)", "count": 30}, {"id": "P2022_04S1", "label": "TNTET 2022 CBT – 04 பிப் 2023 Shift-1", "short": "2022 (04S1)", "count": 30}, {"id": "P2022_04S2", "label": "TNTET 2022 CBT – 04 பிப் 2023 Shift-2", "short": "2022 (04S2)", "count": 30}, {"id": "P2022_05S1", "label": "TNTET 2022 CBT – 05 பிப் 2023 Shift-1", "short": "2022 (05S1)", "count": 30}, {"id": "P2022_06S1", "label": "TNTET 2022 CBT – 06 பிப் 2023 Shift-1", "short": "2022 (06S1)", "count": 30}, {"id": "P2025", "label": "TNTET 2025 – Series A கணிதம்", "short": "2025", "count": 31}, {"id": "P2026", "label": "Special TNTET 2026 – Series M கணிதம்", "short": "2026", "count": 30}];
+const QUESTIONS = [{"id": "MATH12_91", "paper": "P2012", "num": 91, "topic": "வடிவியல் (Geometry)", "q": "ΔABC ~ ΔPQR; AB = 3.6, PQ = 2.4 மற்றும் PR = 5.4 எனில் AC =\n(ΔABC ~ ΔPQR; AB = 3.6, PQ = 2.4 and PR = 5.4, then AC =)", "options": ["3.6", "8.1", "5.4", "7.8"], "ans": [1], "exp": "வடிவொத்த முக்கோணங்களில் ஒத்த பக்கங்களின் விகிதம் சமம்: AB/PQ = AC/PR. எனவே 3.6/2.4 = AC/5.4 ⇒ 1.5 = AC/5.4 ⇒ AC = 1.5 × 5.4 = 8.1."}, {"id": "MATH12_92", "paper": "P2012", "num": 92, "topic": "கணிதக் கற்பித்தல் (Pedagogy)", "q": "கற்பவரின் திறமை அதன் அதிகபட்ச திறமை நிலையை இயற்கையாகவும், தன்னிச்சையாகவும் அடைகிறது. இதனால் அடையப்படும் குறிக்கோள்:\n(The learner’s skill attains its highest level of proficiency and it becomes natural and automatic. The objective attained is)", "options": ["இயற்கைமயமாதல் (Naturalization)", "குணச்சித்திரப்படுத்துதல் (Characterization)", "திறமையாகக் கையாளுதல் (Manipulation)", "ஒழுங்குபடுத்துதல் (Organization)"], "ans": [0], "exp": "உள இயக்கக் களத்தின் (Psychomotor domain) இறுதி மற்றும் உயர்ந்த நிலை 'இயற்கைமயமாதல்' (Naturalization) ஆகும். இதில் ஒரு செயல் முயற்சியின்றி இயல்பாகவும் தன்னிச்சையாகவும் நடைபெறும்."}, {"id": "MATH12_93", "paper": "P2012", "num": 93, "topic": "கணிதக் கற்பித்தல் (Pedagogy)", "q": "கலைத்திட்ட வடிவமைப்பில் பின்வருவனவற்றில் ஒன்று ஒரு குறிக்கோள் அல்ல. அது எது?\n(Which one of the following is not the principle of curriculum construction?)", "options": ["குழந்தையை மையமாகக் கொள்ளும் குறிக்கோள் (Principle of child centeredness)", "கலைத்திட்டம் நிலையானதாக இருத்தல் (Curriculum should be static)", "கலைத்திட்டம் அன்றாட வாழ்க்கைக்கு தொடர்புடையதாக இருத்தல் (Curriculum should be related to everyday life)", "கலைத்திட்டத்தினை நன்கு ஒருங்கிணைத்து அமைத்தல் (Curriculum should be well integrated)"], "ans": [1], "exp": "நல்ல கலைத்திட்டம் கால மாற்றத்திற்கு ஏற்ப நெகிழ்வுத்தன்மையுடனும் (flexible) வளர்ச்சியுடனும் இருக்க வேண்டும்; அது நிலையானதாக (static) இருக்கக் கூடாது."}, {"id": "MATH12_94", "paper": "P2012", "num": 94, "topic": "புள்ளியியல் (Statistics)", "q": "10 எண்களின் கூட்டுச்சராசரி −7. ஒவ்வொரு எண்ணுடன் 5-ஐக் கூட்டினால் கிடைக்கும் புதிய கூட்டுச்சராசரி:\n(The arithmetic mean of 10 numbers is -7. If 5 is added to every number, then the new arithmetic mean will be)", "options": ["-2", "12", "-7", "-12"], "ans": [0], "exp": "ஒவ்வொரு மதிப்புடனும் ஒரு மாறிலி k-ஐக் கூட்டினால், சராசரியும் k அதிகரிக்கும். புதிய சராசரி = −7 + 5 = −2."}, {"id": "MATH12_95", "paper": "P2012", "num": 95, "topic": "எண்ணியல் / அடுக்குகள் (Exponents)", "q": "a = 3, b = 7 எனில், aᵇ − bᵃ-ன் மதிப்பு:\n(If a = 3, b = 7, then the value of aᵇ − bᵃ is)", "options": ["1944", "2187", "343", "1844"], "ans": [3], "exp": "aᵇ = 3⁷ = 2187 மற்றும் bᵃ = 7³ = 343. எனவே aᵇ − bᵃ = 2187 − 343 = 1844."}, {"id": "MATH12_96", "paper": "P2012", "num": 96, "topic": "புள்ளியியல் (Statistics)", "q": "3/4, 1/2, 2/3, 1/6, 7/12 ஆகிய தரவுகளின் இடைநிலை:\n(The median of the data 3/4, 1/2, 2/3, 1/6, 7/12 is)", "options": ["3/4", "7/12", "2/3", "1/6"], "ans": [1], "exp": "பகுதிகளின் மீ.சி.ம = 12. பின்னங்களை மாற்ற: 9/12, 6/12, 8/12, 2/12, 7/12. ஏறுவரிசை: 2/12, 6/12, 7/12, 8/12, 9/12. நடு மதிப்பான இடைநிலை = 7/12."}, {"id": "MATH12_97", "paper": "P2012", "num": 97, "topic": "வாழ்வியல் கணிதம் (Commercial Maths)", "q": "ஒரு தொலைக்காட்சிப் பெட்டியின் தற்போதைய மதிப்பு ₹14,580. ஒவ்வொரு ஆண்டும் அதன் மதிப்பு 10% தேய்மானத்திற்காகக் குறைகிறது எனில் 3 ஆண்டுகளுக்கு முன்னர் அதன் மதிப்பு:\n(The present value of a television is Rs. 14,580. If its value depreciates at 10% every year, then its value 3 years ago was)", "options": ["₹18,950", "₹16,200", "₹20,000", "₹18,000"], "ans": [2], "exp": "3 ஆண்டுகளுக்கு முந்தைய மதிப்பு P எனில், P × (1 − 10/100)³ = 14580 ⇒ P × (9/10)³ = 14580 ⇒ P × 0.729 = 14580 ⇒ P = 14580 / 0.729 = ₹20,000."}, {"id": "MATH12_98", "paper": "P2012", "num": 98, "topic": "வடிவியல் (Geometry)", "q": "இரு வடிவொத்த முக்கோணங்களின் பக்கங்களின் விகிதம் √3 : 2 எனில், அவற்றின் பரப்பளவுகளின் விகிதம்:\n(The sides of two similar triangles are in the ratio √3 : 2. Then their areas are in the ratio of)", "options": ["√3 : 4", "3 : 4", "3 : 2", "4 : 3"], "ans": [1], "exp": "இரு வடிவொத்த முக்கோணங்களின் பரப்பளவுகளின் விகிதம், அவற்றின் ஒத்த பக்கங்களின் வர்க்கங்களின் விகிதத்திற்குச் சமம்: (√3)² : 2² = 3 : 4."}, {"id": "MATH12_99", "paper": "P2012", "num": 99, "topic": "கணிதக் கற்பித்தல் (Pedagogy)", "q": "பாடத்திட்ட வடிவமைப்பில் ஹெர்பார்டியன் அணுகுமுறையின் படிகளின் சரியான வரிசை:\nI. பயன்பாடு (Application)\nII. தொடர்புபடுத்துதல் (Association)\nIII. பொதுமையமாக்குதல் (Generalization)\nIV. தயார்படுத்துதல் (Preparation)\nV. விளக்குதல் (Presentation)\nVI. மீள்பார்வை (Recapitulation)", "options": ["III, II, I, VI, V, IV", "II, IV, V, I, III, VI", "IV, V, II, III, I, VI", "V, I, IV, II, III, VI"], "ans": [2], "exp": "ஹெர்பார்டியன் அணுகுமுறையின் சரியான வரிசை: தயார்படுத்துதல் (IV) → விளக்குதல் (V) → தொடர்புபடுத்துதல் (II) → பொதுமையமாக்குதல் (III) → பயன்பாடு (I) → மீள்பார்வை (VI)."}, {"id": "MATH12_100", "paper": "P2012", "num": 100, "topic": "கணிதக் கற்பித்தல் (Pedagogy)", "q": "“எதை அளவிடும் நோக்கத்திற்காக ஒரு தேர்வு மேற்கொள்ளப்படுகிறதோ அதை மிகத் துல்லியமாக அளவிடுதல்” என்ற கூற்று ஒரு நல்ல அடைவுச் சோதனையின் எந்தத் தன்மையைக் குறிக்கிறது?\n(“Accuracy with which a test measures what it intends to measure” indicates which quality of a good achievement test?)", "options": ["சாத்தியத்தன்மை (Feasibility)", "குறிக்கோளடையும் தன்மை / புறவயத்தன்மை (Objectivity)", "நம்பகத்தன்மை (Reliability)", "ஏற்புடைமை (Validity)"], "ans": [3], "exp": "ஒரு சோதனை எதை அளவிட உருவாக்கப்பட்டதோ அதையே துல்லியமாக அளவிடும் பண்பு 'ஏற்புடைமை' (Validity) எனப்படும்."}, {"id": "MATH12_106", "paper": "P2012", "num": 106, "topic": "இயற்கணிதம் (Algebra)", "q": "x² − px + q = 0-ன் மூலங்கள் α, β எனில் (α²/β) + (β²/α)-ன் மதிப்பு:\n(If α, β are the roots of x² − px + q = 0, then the value of α²/β + β²/α is)", "options": ["(q³ − 3pq)/q", "(p³ − 3p)/q", "p³ − 3pq", "(p³ − 3pq)/q"], "ans": [3], "exp": "இங்கு α + β = p, αβ = q. α²/β + β²/α = (α³ + β³)/(αβ) = [(α + β)³ − 3αβ(α + β)]/(αβ) = (p³ − 3pq)/q."}, {"id": "MATH12_107", "paper": "P2012", "num": 107, "topic": "புள்ளியியல் (Statistics)", "q": "20 எண்களின் கூட்டுச்சராசரி 12.5 எனக் கணக்கிடப்பட்டது. பின்னர் அவற்றில் ஒரு எண் 15 என்பதற்குப் பதிலாக −15 எனத் தவறுதலாக எடுத்துக் கொள்ளப்பட்டது கண்டறியப்பட்டது எனில் சரியான சராசரி:\n(The arithmetic mean of 20 observations was 12.5. Later one observation was found wrongly read as -15 instead of 15. Then the correct mean is)", "options": ["13", "14", "12", "14.5"], "ans": [1], "exp": "தவறான கூடுதல் = 20 × 12.5 = 250. சரியான கூடுதல் = 250 − (−15) + 15 = 250 + 30 = 280. சரியான சராசரி = 280 / 20 = 14."}, {"id": "MATH12_108", "paper": "P2012", "num": 108, "topic": "இயற்கணிதம் / முறுடுகள் (Surds)", "q": "x = 2√6 + 5 எனில், x + 1/x-ன் மதிப்பு:\n(If x = 2√6 + 5, then the value of x + 1/x is)", "options": ["10", "10√6", "12", "12√6"], "ans": [0], "exp": "1/x = 1/(5 + 2√6) = (5 − 2√6)/(25 − 24) = 5 − 2√6. எனவே x + 1/x = (5 + 2√6) + (5 − 2√6) = 10."}, {"id": "MATH12_109", "paper": "P2012", "num": 109, "topic": "எண்ணியல் (Number System)", "q": "வகுத்தல் கணக்கு ஒன்றில் வகுபடும் எண் 1261, வகுக்கும் எண்ணானது ஈவில் பாதியாக உள்ளது. மீதி 11 எனில் வகுக்கும் எண்:\n(In a division problem, dividend is 1261, divisor is half the quotient, remainder is 11. Then the divisor is)", "options": ["20", "25", "35", "45"], "ans": [1], "exp": "வகுக்கும் எண் d எனில், ஈவு q = 2d. வகுத்தல் விதி: 1261 = d(2d) + 11 ⇒ 2d² = 1250 ⇒ d² = 625 ⇒ d = 25."}, {"id": "MATH12_110", "paper": "P2012", "num": 110, "topic": "இயற்கணிதம் / பல்லுறுப்புக்கோவைகள் (Polynomials)", "q": "ax⁴ + bx³ + cx² + dx + e-ன் ஒரு காரணி x + 1 எனில், பின்வருவனவற்றுள் எது மெய்?\n(If x + 1 is a factor of ax⁴ + bx³ + cx² + dx + e, then which one of the following is true?)", "options": ["a + c + e = b + d", "a + b = c − d", "a + b + c + d + e = 0", "a + c + b = d + e"], "ans": [0], "exp": "காரணித் தேற்றப்படி x = −1 எனப் பிரதியிட: a(−1)⁴ + b(−1)³ + c(−1)² + d(−1) + e = 0 ⇒ a − b + c − d + e = 0 ⇒ a + c + e = b + d."}, {"id": "MATH12_111", "paper": "P2012", "num": 111, "topic": "இயற்கணிதம் (Algebra)", "q": "(px + q)³ − (px − q)³ =", "options": ["2px(p²x² + 3q²)", "2q(p²x² + q²)", "2px(px + q)", "2p²x²(px + q²)"], "ans": [1], "exp": "(a + b)³ − (a − b)³ = 2b(3a² + b²). இங்கு a = px, b = q எனப் பிரதியிட 2q(3p²x² + q²) என வரும். கொடுக்கப்பட்ட விடைகளில் அச்சுப்பிழை காரணமாக 3 விடுபட்டு 2q(p²x² + q²) என வழங்கப்பட்டுள்ளது (சரியான கோவை: 2q(3p²x² + q²))."}, {"id": "MATH12_112", "paper": "P2012", "num": 112, "topic": "அளவியல் (Mensuration)", "q": "மூன்று உலோகக் கன சதுரங்களின் பக்கங்கள் முறையே 3 செ.மீ, 4 செ.மீ மற்றும் 5 செ.மீ. இவையனைத்தும் உருக்கப்பட்டு ஒரே கனசதுரமாக மாற்றப்படுகிறது எனில் அதன் மொத்தப் புறப்பரப்பு (ச.செ.மீ-யில்):\n(Three metallic cubes of sides 3 cm, 4 cm, 5 cm are melted into a single cube. Find the surface area [in sq. cm]; note English text says lateral surface area)", "options": ["216", "256", "72", "144"], "ans": [0], "exp": "புதிய கன அளவு = 3³ + 4³ + 5³ = 27 + 64 + 125 = 216 செ.மீ³ ⇒ புதிய பக்கம் a = ∛216 = 6 செ.மீ. மொத்தப் புறப்பரப்பு (தமிழ் வினாவின்படி) = 6a² = 6 × 36 = 216 ச.செ.மீ. (ஆங்கில வினாவில் உள்ளபடி பக்கப் பரப்பளவு = 4a² = 144 ச.செ.மீ)."}, {"id": "MATH12_113", "paper": "P2012", "num": 113, "topic": "வடிவியல் / பிதாகரஸ் தேற்றம் (Geometry)", "q": "தரையிலிருந்து 20 மீட்டர் உயரத்தில் ஒரு கட்டிடத்தின் ஜன்னல் அமைந்துள்ளது. அதன் மீது 25 மீட்டர் நீளமுள்ள ஏணி சார்த்தப்பட்டுள்ளது எனில், ஏணியின் அடிப்பாகத்திலிருந்து கட்டிடத்திற்கு உள்ள தூரம்:\n(A ladder 25 m long reaches a window 20 m above ground. Distance of the foot of the ladder from the building is)", "options": ["35 மீ", "45 மீ", "30 மீ", "15 மீ"], "ans": [3], "exp": "பிதாகரஸ் தேற்றப்படி d² + 20² = 25² ⇒ d² = 625 − 400 = 225 ⇒ d = √225 = 15 மீ."}, {"id": "MATH12_114", "paper": "P2012", "num": 114, "topic": "எண்ணியல் / அடுக்குகள் (Exponents)", "q": "(64)ˣ = 2√2 எனில், x-ன் மதிப்பு:\n(If (64)ˣ = 2√2, then the value of x is)", "options": ["4", "6", "1/4", "1/6"], "ans": [2], "exp": "64 = 2⁶ மற்றும் 2√2 = 2¹ · 2^(1/2) = 2^(3/2). எனவே 2^(6x) = 2^(3/2) ⇒ 6x = 3/2 ⇒ x = 3/12 = 1/4."}, {"id": "MATH12_115", "paper": "P2012", "num": 115, "topic": "அளவியல் (Mensuration)", "q": "7 மீட்டர் உள்விட்டமுள்ள ஒரு உள்ளீடற்ற கோளத்தில் (sphere) சர்க்கஸ் இருசக்கர வாகன ஓட்டி தன் சாகசங்களை நிகழ்த்துகிறார். அவருக்கு வாகனத்தை ஓட்டுவதற்கான உள்ள பரப்பு (ச.மீ-யில்):\n(A hollow sphere has inner diameter 7 m. The area available for the motorcyclist for riding is, in sq. m)", "options": ["77", "154", "44", "144"], "ans": [1], "exp": "உள் ஆரம் r = 7/2 மீ. கோளத்தின் புறப்பரப்பு = 4πr² = 4 × (22/7) × (7/2) × (7/2) = 22 × 7 = 154 ச.மீ."}, {"id": "MATH13_91", "paper": "P2013", "num": 91, "topic": "காலமும் வேலையும் (Time & Work)", "q": "A, B, C என்பவர் ஒரு வேலையை முறையே 12, 24, 8 நாட்களில் முடிப்பார்கள். இம்மூவரும் சேர்ந்து ஒரு நாள் வேலை செய்தனர். பின் C விலகி விடுகிறார் எனில் A, B இருவரும் மீதமுள்ள வேலையை முடிக்க ஆகும் நாட்கள் எத்தனை?", "options": ["7 நாட்கள்", "18 நாட்கள்", "6 நாட்கள்", "10 நாட்கள்"], "ans": [2], "exp": "மூவரும் சேர்ந்து 1 நாளில் செய்யும் வேலை = 1/12 + 1/24 + 1/8 = (2 + 1 + 3)/24 = 6/24 = 1/4. மீதமுள்ள வேலை = 3/4. A, B இருவரின் 1 நாள் வேலை = 1/12 + 1/24 = 3/24 = 1/8. தேவையான நாட்கள் = (3/4) ÷ (1/8) = 6 நாட்கள்."}, {"id": "MATH13_93", "paper": "P2013", "num": 93, "topic": "கூட்டு வட்டி (Compound Interest)", "q": "₹1,600 ஆனது 5% ஆண்டு கூட்டு வட்டி வீதம் கொண்டு எத்தனை ஆண்டுகளில் ₹1,852.20 ஆகும்?", "options": ["2", "4", "6", "3"], "ans": [3], "exp": "A = P(1 + r/100)ⁿ ⇒ 1852.20 = 1600(1.05)ⁿ ⇒ (1.05)ⁿ = 1852.20/1600 = 1.157625 = (1.05)³. எனவே n = 3 ஆண்டுகள்."}, {"id": "MATH13_96", "paper": "P2013", "num": 96, "topic": "இயற்கணிதம் (Algebra)", "q": "கீழ்க்கண்ட கோவைகளில் எது முழுவர்க்கமல்ல?", "options": ["9x² + 6x + 1", "9x² + 24xy + 16y²", "16x² − 8x + 1", "4x² + 6xy + 9y²"], "ans": [3], "exp": "4x² + 9y² உடன் 2 × (2x) × (3y) = 12xy இருந்தால் மட்டுமே முழுவர்க்கமாகும். ஆனால் இங்கு 6xy உள்ளதால் 4x² + 6xy + 9y² முழுவர்க்கமல்ல. மற்றவை: (3x+1)², (3x+4y)², (4x−1)²."}, {"id": "MATH13_98", "paper": "P2013", "num": 98, "topic": "பல்லுறுப்புக்கோவைகள் (Polynomials)", "q": "பல்லுறுப்புக் கோவைகள் 2x³ + ax² + 4x − 12 மற்றும் x³ + x² − 2x + a ஆகியவற்றை (x − 3) ஆல் வகுக்கக் கிடைக்கும் மீதிகள் சமம் எனில் மீதி:", "options": ["27", "54", "81", "9"], "ans": [0], "exp": "மீதித் தேற்றப்படி x = 3 எனப் பிரதியிட: 2(27) + 9a + 12 − 12 = 27 + 9 − 6 + a ⇒ 54 + 9a = 30 + a ⇒ 8a = −24 ⇒ a = −3. எனவே மீதி = 30 + (−3) = 27."}, {"id": "MATH13_101", "paper": "P2013", "num": 101, "topic": "அளவியல் (Mensuration)", "q": "12π செ.மீ² மொத்தப்பரப்பு கொண்ட திண்ம அரைக்கோளத்தின் வளைபரப்பு:", "options": ["8π செ.மீ²", "6π செ.மீ²", "36π செ.மீ²", "24π செ.மீ²"], "ans": [0], "exp": "திண்ம அரைக்கோளத்தின் மொத்தப்பரப்பு = 3πr² = 12π ⇒ r² = 4. எனவே வளைபரப்பு = 2πr² = 2π(4) = 8π செ.மீ²."}, {"id": "MATH13_103", "paper": "P2013", "num": 103, "topic": "எண்ணியல் (Number System)", "q": "பின்வருவனவற்றுள் எது முடிவுறும் தசம எண்ணைப் பெறும்?", "options": ["7/9", "8/15", "5/32", "1/12"], "ans": [2], "exp": "ஒரு பின்னத்தின் சுருக்கிய வடிவின் பகுதியில் 2 மற்றும் 5 மட்டுமே பகாக் காரணிகளாக இருந்தால் அது முடிவுறும் தசம எண்ணாகும். 32 = 2⁵ என்பதால் 5/32 = 0.15625 முடிவுறும் தசம எண்."}, {"id": "MATH13_104", "paper": "P2013", "num": 104, "topic": "எண்ணியல் / தொடர் பின்னம் (Fractions)", "q": "4 − 5 / [1 + 1 / {3 + 1 / (2 + 1/4)}]-ன் மதிப்பு என்பது:", "options": ["31/40", "1/8", "4/9", "1/4"], "ans": [1], "exp": "கீழிருந்து சுருக்கவும்: 2 + 1/4 = 9/4 ⇒ 3 + 4/9 = 31/9 ⇒ 1 + 9/31 = 40/31 ⇒ 5 ÷ (40/31) = 31/8. எனவே 4 − 31/8 = (32 − 31)/8 = 1/8."}, {"id": "MATH13_107", "paper": "P2013", "num": 107, "topic": "தொடர்வரிசைகள் (Series)", "q": "11 செ.மீ, 12 செ.மீ, 13 செ.மீ ... 24 செ.மீ ஆகியனவற்றை முறையே பக்க அளவுகளாகக் கொண்ட 14 சதுரங்களின் மொத்தப்பரப்பு காண்க.", "options": ["5415 செ.மீ²", "5145 செ.மீ²", "4515 செ.மீ²", "4155 செ.மீ²"], "ans": [2], "exp": "Σ(24²) − Σ(10²) = [24×25×49]/6 − [10×11×21]/6 = 4900 − 385 = 4515 செ.மீ²."}, {"id": "MATH13_108", "paper": "P2013", "num": 108, "topic": "வடிவியல் (Geometry)", "q": "வடிவியல் கருவிப் பெட்டியிலுள்ள மூலை மட்டங்களின் உச்சிக் கோண அளவுகள்:", "options": ["30°, 60°, 90° and 40°, 50°, 90°", "45°, 45°, 90° and 45°, 45°, 90°", "30°, 60°, 90° and 30°, 60°, 90°", "30°, 60°, 90° and 45°, 45°, 90°"], "ans": [3], "exp": "வடிவியல் கருவிப் பெட்டியில் இருக்கும் இரு மூலை மட்டங்கள் (Set squares) 30°, 60°, 90° மற்றும் 45°, 45°, 90° கோணங்களைக் கொண்டவை."}, {"id": "MATH13_109", "paper": "P2013", "num": 109, "topic": "இயற்கணிதம் (Algebra)", "q": "இரண்டு மிகை எண்களின் வர்க்கங்களின் வித்தியாசம் 45. சிறிய எண்ணின் வர்க்கமானது பெரிய எண்ணின் நான்கு மடங்கிற்குச் சமம் எனில் அந்த எண்களைக் காண்க.", "options": ["9, 6", "9, 5", "3, 15", "1, 45"], "ans": [0], "exp": "பெரிய எண் x, சிறிய எண் y எனில் x² − y² = 45 மற்றும் y² = 4x. எனவே x² − 4x − 45 = 0 ⇒ (x − 9)(x + 5) = 0 ⇒ x = 9. y² = 4(9) = 36 ⇒ y = 6. எண்கள்: 9, 6."}, {"id": "MATH13_111", "paper": "P2013", "num": 111, "topic": "அளவியல் (Mensuration)", "q": "ஒரு உள்ளீடற்ற கோளத்தின் கனஅளவு 11352/7 க.செ.மீ மற்றும் அதன் வெளி ஆரம் 8 செ.மீ எனில் அக்கோளத்தின் உள்ஆரம் (π = 22/7):", "options": ["4 செ.மீ", "6 செ.மீ", "5 செ.மீ", "7 செ.மீ"], "ans": [2], "exp": "(4/3)π(R³ − r³) = 11352/7 ⇒ (4/3)(22/7)(8³ − r³) = 11352/7 ⇒ 512 − r³ = (11352 × 3)/88 = 387 ⇒ r³ = 125 ⇒ r = 5 செ.மீ."}, {"id": "MATH13_112", "paper": "P2013", "num": 112, "topic": "விகிதம் மற்றும் விகிதசமம் (Ratio)", "q": "இரு எண்கள் 5 : 3 என்ற விகிதத்தில் உள்ளன. அவற்றின் வித்தியாசம் 18 எனில் அந்த எண்களைக் காண்க.", "options": ["54, 36", "38, 20", "45, 27", "50, 32"], "ans": [2], "exp": "எண்களை 5x, 3x எனக் கொள்வோம். வித்தியாசம் 5x − 3x = 2x = 18 ⇒ x = 9. எனவே எண்கள்: 5(9) = 45 மற்றும் 3(9) = 27."}, {"id": "MATH13_115", "paper": "P2013", "num": 115, "topic": "அளவியல் (Mensuration)", "q": "5√2 செ.மீ ஆரமுள்ள வட்டத்திற்குள் வரையப்படும் மிகப்பெரிய செவ்வகத்தின் பரப்பு காண்க.", "options": ["125 செ.மீ²", "100 செ.மீ²", "50 செ.மீ²", "75√2 செ.மீ²"], "ans": [1], "exp": "வட்டத்திற்குள் வரையும் மிகப்பெரிய செவ்வகம் ஒரு சதுரம் ஆகும். அதன் மூலைவிட்டம் = விட்டம் = 2 × 5√2 = 10√2 செ.மீ. சதுரத்தின் பரப்பு = d²/2 = (10√2)²/2 = 200/2 = 100 செ.மீ²."}, {"id": "MATH13_116", "paper": "P2013", "num": 116, "topic": "வடிவியல் (Geometry)", "q": "ஒரு முக்கோணத்தின் கோணங்கள் 2 : 3 : 5 என்ற விகிதத்தில் உள்ளன எனில் கோணங்களின் அளவுகளாவன:", "options": ["40, 50, 90", "36, 54, 90", "30, 50, 100", "20, 30, 50"], "ans": [1], "exp": "2x + 3x + 5x = 180° ⇒ 10x = 180° ⇒ x = 18°. எனவே கோணங்கள்: 36°, 54°, 90°."}, {"id": "MATH13_117", "paper": "P2013", "num": 117, "topic": "வாழ்வியல் கணிதம் (Commercial Maths)", "q": "ஒரு இயந்திரத்தின் தற்போதைய மதிப்பு ₹14,580 (வினாவில் 14,58/- என அச்சுப்பிழை). இதன் மதிப்பு ஒவ்வொரு வருடமும் 10% குறைந்து வருகிறது. மூன்று வருடங்களுக்கு முன் அவ்வியந்திரத்தின் மதிப்பு என்ன?", "options": ["₹15,000", "₹17,000", "₹20,000", "₹11,000"], "ans": [2], "exp": "P × (90/100)³ = 14580 ⇒ P × 0.729 = 14580 ⇒ P = 14580 / 0.729 = ₹20,000."}, {"id": "MATH13_120", "paper": "P2013", "num": 120, "topic": "இயற்கணிதம் (Algebra)", "q": "a + b = 5 மற்றும் a − b = 4 எனில், a² + b² மற்றும் ab ஆகியவற்றின் மதிப்புகள் முறையே:", "options": ["65/2, 33/4", "41/2, 9/4", "9½, 3/4", "9/2, 12/7"], "ans": [1], "exp": "a² + b² = [(a + b)² + (a − b)²]/2 = (25 + 16)/2 = 41/2. ab = [(a + b)² − (a − b)²]/4 = (25 − 16)/4 = 9/4."}, {"id": "MATH13_123", "paper": "P2013", "num": 123, "topic": "எண்ணியல் (Number System)", "q": "ஒரு இரண்டு இலக்க எண்ணின் இலக்கங்களின் கூடுதல் 11. இலக்கங்களை இடமாற்றி அமைக்கும் போது கிடைக்கும் எண் முந்தைய எண்ணை விட 9 குறைவு எனில் அந்த எண்ணைக் காண்க.", "options": ["56", "65", "74", "83"], "ans": [1], "exp": "பத்தாம் இலக்கம் x, ஒன்றாம் இலக்கம் y எனில் x + y = 11 மற்றும் 9(x − y) = 9 ⇒ x − y = 1. தீர்க்க: x = 6, y = 5. எனவே எண் = 65 (65 − 56 = 9)."}, {"id": "MATH13_127", "paper": "P2013", "num": 127, "topic": "தொடர்வரிசைகள் (Series)", "q": "3, 3/2, 1/2, 1/8, 1/40, ______, ... என்ற தொடர்முறையில் அடுத்த உறுப்பு:", "options": ["1/140", "1/440", "1/240", "1/340"], "ans": [2], "exp": "ஒவ்வொரு உறுப்பும் முறையே 2, 3, 4, 5 ஆல் வகுக்கப்படுகிறது: 3÷2 = 3/2, ÷3 = 1/2, ÷4 = 1/8, ÷5 = 1/40. அடுத்து ÷6 = 1/240."}, {"id": "MATH13_128", "paper": "P2013", "num": 128, "topic": "அடுக்குகள் / முறுடுகள் (Exponents)", "q": "(1/12)ˣ = 2√3 எனில் x-ன் மதிப்பு:", "options": ["1/2", "-1/3", "-1/2", "1/3"], "ans": [2], "exp": "2√3 = √(4×3) = √12 = 12^(1/2). எனவே 12^(−x) = 12^(1/2) ⇒ −x = 1/2 ⇒ x = −1/2."}, {"id": "MATH13_129", "paper": "P2013", "num": 129, "topic": "இயற்கணிதம் / பகுதி பின்னம் (Algebra)", "q": "ax / [(x + 2)(2x − 3)] = 2/(x + 2) + 3/(2x − 3) எனில் 'a'-ன் மதிப்பு:", "options": ["7", "5", "4", "8"], "ans": [0], "exp": "வலப்பக்கத்தைக் கூட்ட: [2(2x − 3) + 3(x + 2)] / [(x + 2)(2x − 3)] = (4x − 6 + 3x + 6) / [(x + 2)(2x − 3)] = 7x / [(x + 2)(2x − 3)]. எனவே a = 7."}, {"id": "MATH13_132", "paper": "P2013", "num": 132, "topic": "இயற்கணிதம் / மீ.பொ.வ (GCD)", "q": "x² − x − 2, x² + x − 6, 3x² − 13x + 14 இவற்றின் மீப்பெரு பொது வகுப்பான் (GCD):", "options": ["3x − 7", "x + 3", "x − 2", "x + 1"], "ans": [2], "exp": "காரணிப்படுத்த: (x−2)(x+1), (x−2)(x+3), (x−2)(3x−7). மூன்று கோவைகளுக்கும் பொதுவான காரணி (x − 2) ஆகும்."}, {"id": "MATH13_137", "paper": "P2013", "num": 137, "topic": "வேகம், தூரம், காலம் (Speed & Distance)", "q": "ஒரு கார் 5 மணி நேரத்தில் 400 கி.மீ தூரம் கடக்கிறது எனில், அந்த கார் அதன் பாதி வேகத்தில் செல்லும்போது 7 மணி 30 நிமிடங்களில் கடக்கும் தூரமானது:", "options": ["600 கி.மீ", "300 கி.மீ", "560 கி.மீ", "280 கி.மீ"], "ans": [1], "exp": "முதல் வேகம் = 400/5 = 80 கி.மீ/மணி. பாதி வேகம் = 40 கி.மீ/மணி. 7.5 மணி நேரத்தில் கடக்கும் தூரம் = 40 × 7.5 = 300 கி.மீ."}, {"id": "MATH13_139", "paper": "P2013", "num": 139, "topic": "புள்ளியியல் / சராசரி (Average)", "q": "A, B, C மற்றும் D என்பன தொடர்ச்சியான ஒற்றை எண்கள், மேலும் அவற்றின் சராசரி 42 எனில், B மற்றும் D இவற்றின் பெருக்குத் தொகை:", "options": ["1599", "1763", "2679", "1845"], "ans": [3], "exp": "நான்கு தொடர்ச்சியான ஒற்றை எண்களின் சராசரி 42 என்பதால் அந்த எண்கள் 39, 41, 43, 45 ஆகும். எனவே B × D = 41 × 45 = 1845."}, {"id": "MATH13_140", "paper": "P2013", "num": 140, "topic": "கணிதக் கற்பித்தல் / வரலாறு (History)", "q": "‘கணக்கு - கணிதம்களின் அரசி’ எனக் கூறியவர்:", "options": ["பிதாகரஸ்", "C.F.காஸ்", "இராமானுஜம்", "ஆர்க்கிமிடிஸ்"], "ans": [1], "exp": "‘கணிதம் கணிதம்களின் அரசி’ (Mathematics is the Queen of Mathematicss) எனக் கூறியவர் கார்ல் ஃபிரெட்ரிக் காஸ் (C.F. Gauss)."}, {"id": "MATH13_142", "paper": "P2013", "num": 142, "topic": "காலமும் வேலையும் (Time & Work)", "q": "6 ஆண்கள் ஒரு வேலையை நாள் ஒன்றுக்கு 10 மணி நேரம் வேலை செய்து 24 நாட்களில் முடிப்பர். 9 ஆண்கள் நாள் ஒன்றுக்கு 8 மணி நேரம் வேலை செய்தால் எத்தனை நாட்களில் வேலையை முடிப்பர்?", "options": ["25 நாட்கள்", "20 நாட்கள்", "15 நாட்கள்", "30 நாட்கள்"], "ans": [1], "exp": "M₁H₁D₁ = M₂H₂D₂ ⇒ 6 × 10 × 24 = 9 × 8 × D₂ ⇒ D₂ = 1440 / 72 = 20 நாட்கள்."}, {"id": "MATH13_143", "paper": "P2013", "num": 143, "topic": "தொடர்வரிசைகள் (GP)", "q": "ஒரு பெருக்குத் தொடர் வரிசையில் 3-வது உறுப்பு 2 எனில் அதன் முதல் 5 உறுப்புகளின் பெருக்கற்பலன்:", "options": ["5²", "2⁵", "10", "15"], "ans": [1], "exp": "பெருக்குத் தொடர் வரிசையில் a, ar, ar², ar³, ar⁴ ஆகியவற்றின் பெருக்கல் = a⁵r¹⁰ = (ar²)⁵. இங்கு 3-வது உறுப்பு ar² = 2 என்பதால் பெருக்கற்பலன் = 2⁵."}, {"id": "MATH13_146", "paper": "P2013", "num": 146, "topic": "எண்ணியல் / வர்க்கங்கள் (Squares)", "q": "கீழ்க்கண்ட எண்களில் எந்த ஒரு மீச்சிறு எண்ணை 6203-டன் கூட்டும் போது முழு வர்க்கம் கிடைக்கும்?", "options": ["28", "38", "48", "197"], "ans": [1], "exp": "78² = 6084, 79² = 6241. எனவே கூட்ட வேண்டிய மீச்சிறு எண் = 6241 − 6203 = 38."}, {"id": "MATH13_147", "paper": "P2013", "num": 147, "topic": "லாபம், நட்டம், தள்ளுபடி (Profit & Discount)", "q": "ஒருவர் ஒரு புத்தகத்தை 10% தள்ளுபடியில் விற்கும் போதும் 10% இலாபம் அடைகிறார். அப்புத்தகத்தின் குறித்த விலை ₹330 எனில், அதன் அடக்க விலையானது:", "options": ["140", "170", "270", "240"], "ans": [2], "exp": "விற்பனை விலை = 330 × (90/100) = ₹297. 10% இலாபம் என்பதால் அடக்க விலை = 297 × (100/110) = ₹270."}, {"id": "MATH13_149", "paper": "P2013", "num": 149, "topic": "அளவியல் (Mensuration)", "q": "ΔABC-யின் AB = BC = CA = 6 செ.மீ. AB, BC மற்றும் CA ஆகிய பக்கங்களின் மையப் புள்ளிகள் முறையே P, Q மற்றும் R ஆகும். வட்டக்கோணப் பகுதிகள் APR, BPQ மற்றும் CQR ஆகியவை A, B மற்றும் C-யில் மையங்களைக் கொண்டவை எனில் அந்த மூன்று வட்டக்கோணப் பகுதிகளின் (நிழலிடப்பட்ட பகுதி) மொத்தப் பரப்பு:", "options": ["14 1/7 செ.மீ²", "7 1/7 செ.மீ²", "15/7 செ.மீ²", "27 1/7 செ.மீ²"], "ans": [0], "exp": "ஒவ்வொரு வட்டக்கோணப் பகுதியின் ஆரம் r = 3 செ.மீ, கோணம் = 60°. மூன்று பகுதிகளின் மொத்த கோணம் = 180° (அரை வட்டம்). பரப்பு = (1/2) × (22/7) × 3² = 99/7 = 14 1/7 செ.மீ²."}, {"id": "MATH13_150", "paper": "P2013", "num": 150, "topic": "எண்ணியல் (Rational Numbers)", "q": "2/3 மற்றும் 3/4-க்கும் இடைப்பட்ட ஒரு விகிதமுறு எண்:", "options": ["1/2", "3/8", "17/24", "1/3"], "ans": [2], "exp": "இரு எண்களின் சராசரி அவற்றிற்கு இடைப்பட்ட விகிதமுறு எண் ஆகும்: (2/3 + 3/4)/2 = [(8 + 9)/12]/2 = 17/24."}, {"id": "MATH19_91", "paper": "P2019", "num": 91, "topic": "உறவுகளும் சார்புகளும் (Functions)", "q": "f : ℝ → ℝ-ல் சார்பு f(x) = 1 − |x| என வரையறுக்கப்படுகிறது எனில் f-ன் வீச்சகம்:\n(Let f : ℝ → ℝ be defined by f(x) = 1 − |x|, then the range of f is:)", "options": ["ℝ", "[1, ∞)", "(−1, ∞)", "(−∞, 1]"], "ans": [3], "exp": "எல்லா x ∈ ℝ-க்கும் |x| ≥ 0 ⇒ −|x| ≤ 0 ⇒ 1 − |x| ≤ 1. எனவே f-ன் வீச்சகம் (−∞, 1]."}, {"id": "MATH19_92", "paper": "P2019", "num": 92, "topic": "தொடர்வரிசைகள் (Series)", "q": "6 + 66 + 666 + ... எனும் தொடரில் முதல் n உறுப்புகளின் கூடுதல் காண்க.\n(Find the sum of n terms of the series 6 + 66 + 666 + ...)", "options": ["Sₙ = (3/2)[10(10ⁿ − 1)/9 − n]", "Sₙ = (2/3)[10(10ⁿ − 1)/9 − n]", "Sₙ = (2/3)[10(10ⁿ − 1)/9]", "Sₙ = (1/3)[10(10ⁿ − 1)/9 − n²]"], "ans": [1], "exp": "Sₙ = (6/9)(9 + 99 + 999 + ...) = (2/3)[(10−1) + (10²−1) + ... + (10ⁿ−1)] = (2/3)[10(10ⁿ − 1)/9 − n]."}, {"id": "MATH19_93", "paper": "P2019", "num": 93, "topic": "லாபம் மற்றும் நட்டம் (Profit & Loss)", "q": "ஒரு பழவியாபாரி ₹150 வீதம் 8 திராட்சைப் பழப் பெட்டிகளை வாங்குகிறார். அதில் ஒரு பெட்டியில் உள்ள பழங்கள் கெட்டுவிட்டன. மீதமுள்ள பெட்டிகளை ₹190 வீதம் விற்கிறார் எனில் அவர் அடையும் இலாபம் அல்லது நஷ்ட சதவீதம்:\n(A fruit seller bought 8 boxes of grapes at ₹150 each. One box was damaged. He sold the remaining at ₹190 each. Find the profit or loss %.)", "options": ["நஷ்டம் 10.83%", "இலாபம் 10.83%", "இலாபம் 9.83%", "நஷ்டம் 9.83%"], "ans": [1], "exp": "அடக்க விலை = 8 × 150 = ₹1200. விற்பனை விலை = 7 × 190 = ₹1330. இலாபம் = ₹130. இலாப% = (130/1200) × 100 = 10.83%."}, {"id": "MATH19_94", "paper": "P2019", "num": 94, "topic": "கடிகாரக் கணக்குகள் (Clocks)", "q": "ஒரு கடிகாரத்தில் தற்பொழுது நேரம் மாலை 3:00 மணி எனில், 1 மணி 5 நிமிடங்களுக்குப் பிறகு நிமிட முள்ளிற்கும் மணி முள்ளிற்கும் இடையில் உள்ள கோணம் என்ன?\n(If a clock shows 3:00 P.M. now, what will be the angle between minute hand and hour hand after an hour and five minutes?)", "options": ["120°", "90°", "92.5°", "95.2°"], "ans": [2], "exp": "புதிய நேரம் = 4:05 PM. கோணம் = |30H − 5.5M| = |30(4) − 5.5(5)| = |120 − 27.5| = 92.5°."}, {"id": "MATH19_96", "paper": "P2019", "num": 96, "topic": "இருபடிச் சமன்பாடுகள் (Quadratic Equations)", "q": "2x² − 3x − 1 = 0 என்ற சமன்பாட்டின் மூலங்கள் α மற்றும் β எனில் α² + β²-ன் மதிப்பு யாது?\n(If α and β are the roots of 2x² − 3x − 1 = 0, then find α² + β².)", "options": ["4/13", "13/8", "13", "13/4"], "ans": [3], "exp": "α + β = 3/2, αβ = −1/2. எனவே α² + β² = (α + β)² − 2αβ = (3/2)² − 2(−1/2) = 9/4 + 1 = 13/4."}, {"id": "MATH19_98", "paper": "P2019", "num": 98, "topic": "முக்கோணவியல் (Trigonometry)", "q": "மதிப்பைக் காண்க (Evaluate):\nsin(90° − θ)/(1 + sin θ) + cos θ/(1 − cos(90° − θ)) =", "options": ["2 sec θ", "2 cos θ", "2 sin θ", "2 cosec θ"], "ans": [0], "exp": "sin(90°−θ) = cos θ மற்றும் cos(90°−θ) = sin θ. எனவே cos θ/(1+sin θ) + cos θ/(1−sin θ) = cos θ[(1−sin θ + 1+sin θ)/(1−sin²θ)] = 2cos θ/cos²θ = 2/cos θ = 2 sec θ."}, {"id": "MATH19_101", "paper": "P2019", "num": 101, "topic": "அளவியல் (Mensuration)", "q": "ராகுல் 5 செ.மீ ஆரமும், ஆரத்தைப் போன்று √3 மடங்கு உயரமும் கொண்ட 45 கூம்பு வடிவ பேனா கூடைகளை (மேல்புறம் திறந்தது) ஒரு குறிப்பிட்ட அளவு அட்டைப் பலகையால் தயாரிக்கிறார். அதே அளவு அட்டையால் 2 செ.மீ ஆரமும் 6.5 செ.மீ உயரமும் கொண்ட வட்ட அடிப்பாகத்துடன் கூடிய உருளை வடிவ (மேல்புறம் திறந்த) கூடைகள் எத்தனை தயாரிக்கலாம்?", "options": ["30", "75", "225", "10"], "ans": [1], "exp": "கூம்பு: r = 5, h = 5√3 ⇒ சாயுயரம் l = √(25 + 75) = 10. ஒரு கூம்பின் வளைபரப்பு = πrl = 50π. மொத்த அட்டைப் பரப்பு = 45 × 50π = 2250π. உருளை (அடிப்பாகத்துடன்): πr² + 2πrh = π(4 + 26) = 30π. உருளைகளின் எண்ணிக்கை = 2250π / 30π = 75."}, {"id": "MATH19_103", "paper": "P2019", "num": 103, "topic": "நிகழ்தகவு (Probability)", "q": "ஒரு பையில் 5 சிவப்பு மற்றும் சில நீல நிறப் பந்துகள் உள்ளன. நீல நிறப் பந்து எடுப்பதற்கான நிகழ்தகவு, சிவப்பு நிறப் பந்து எடுப்பதற்கான நிகழ்தகவின் மூன்று மடங்கு எனில் நீல நிறப் பந்துகளின் எண்ணிக்கை:\n(A bag has 5 red and some blue balls. If P(blue) = 3 × P(red), find the number of blue balls.)", "options": ["20", "10", "25", "15"], "ans": [3], "exp": "நீலப் பந்துகள் b எனில், b/(5 + b) = 3 × [5/(5 + b)] ⇒ b = 15."}, {"id": "MATH19_105", "paper": "P2019", "num": 105, "topic": "அளவியல் (Mensuration)", "q": "ஒரு செவ்வக வடிவத் தோட்டம் 90 மீ நீளம் மற்றும் 75 மீ அகலம் கொண்டது. அதன் வெளிப்புறத்தில் 5 மீ அகலப் பாதை அமைக்கப்படுகிறது எனில் பாதையின் பரப்பை ஹெக்டேரில் எழுதுக.\n(A rectangular garden is 90 m × 75 m. A 5 m wide path is built outside around it. Find area of path in hectare.)", "options": ["0.675 ஹெக்டேர்", "0.085 ஹெக்டேர்", "0.850 ஹெக்டேர்", "6750 ஹெக்டேர்"], "ans": [2], "exp": "உள் பரப்பு = 90 × 75 = 6750 மீ² (0.675 ஹெக்டேர்). வெளிப் பரப்பு = 100 × 85 = 8500 மீ² (0.850 ஹெக்டேர்). உண்மையான பாதையின் பரப்பு = 8500 − 6750 = 1750 மீ² = 0.175 ஹெக்டேர். கொடுக்கப்பட்ட விருப்பங்களில் 0.175 இல்லை; வெளிப் பரப்பான 0.850 ஹெக்டேர் (C) மட்டுமே அருகிலுள்ள தரவாக உள்ளது."}, {"id": "MATH19_109", "paper": "P2019", "num": 109, "topic": "புள்ளியியல் (Statistics)", "q": "1, 2, 3, 4, 5 ஆகியவற்றின் திட்ட விலக்கம் √2 எனில் 51, 52, 53, 54, 55 ஆகியவற்றின் விலக்க வர்க்கச் சராசரி (Variance) என்பது:\n(If the SD of 1, 2, 3, 4, 5 is √2, what is the variance of 51, 52, 53, 54, 55?)", "options": ["√2", "4", "2", "50 + √2"], "ans": [2], "exp": "எல்லா மதிப்புகளுடனும் 50 கூட்டினால் திட்ட விலக்கம் மாறாது (σ = √2). எனவே விலக்க வர்க்கச் சராசரி (Variance) = σ² = (√2)² = 2."}, {"id": "MATH19_110", "paper": "P2019", "num": 110, "topic": "கூட்டுத் தொடர்வரிசை (AP)", "q": "ஒருவர் முதல் மாதம் ₹640, 2-ஆம் மாதம் ₹720, 3-ஆம் மாதம் ₹800 சேமிக்கிறார். இதே தொடர் வரிசையில் தொடர்ந்தால் 25-வது மாதம் அவர் சேமிக்கும் தொகை:\n(A man saves ₹640, ₹720, ₹800 in the first three months. What is his savings in the 25th month?)", "options": ["2650", "2450", "2540", "2560"], "ans": [3], "exp": "a = 640, d = 80, n = 25. t₂₅ = a + (n − 1)d = 640 + 24 × 80 = 640 + 1920 = ₹2560."}, {"id": "MATH19_111", "paper": "P2019", "num": 111, "topic": "இருபடிச் சமன்பாடுகள் (Quadratic Equations)", "q": "இருபடிச் சூத்திரத்தைப் பயன்படுத்தித் தீர்க்க: 1/(x + 1) + 2/(x + 2) = 4/(x + 4), இங்கு x ≠ −1, −2, −4.", "options": ["{2 + 2√3, 2 − 2√3}", "{3 + 2√3, 3 − 2√3}", "{−3 + 2√3, −3 − 2√3}", "{−2 + 2√3, −2 − 2√3}"], "ans": [0], "exp": "சுருக்க: (3x + 4)(x + 4) = 4(x² + 3x + 2) ⇒ 3x² + 16x + 16 = 4x² + 12x + 8 ⇒ x² − 4x − 8 = 0. சூத்திரப்படி x = [4 ± √(16 + 32)]/2 = [4 ± 4√3]/2 = 2 ± 2√3."}, {"id": "MATH19_112", "paper": "P2019", "num": 112, "topic": "முறுடுகள் (Infinite Surds)", "q": "√(12 + √(12 + √(12 + ...))) = ?", "options": ["3", "4", "6", "6-க்கு அதிகமாக"], "ans": [1], "exp": "x = √(12 + x) ⇒ x² − x − 12 = 0 ⇒ (x − 4)(x + 3) = 0. x > 0 என்பதால் x = 4. (குறுக்குவழி: 12 = 3 × 4; ‘+’ குறியீடு உள்ளதால் பெரிய காரணி 4)."}, {"id": "MATH19_113", "paper": "P2019", "num": 113, "topic": "ஆயத்தொலை வடிவியல் (Coordinate Geometry)", "q": "P(6, −1), Q(1, 3) மற்றும் R(a, 8) ஆகிய புள்ளிகளில் PQ = QR எனில் ‘a’-ன் மதிப்பைக் காண்க:\n(Find ‘a’ such that PQ = QR where P(6, −1), Q(1, 3), R(a, 8).)", "options": ["5, −3", "5, −1", "4, −1", "4, −3"], "ans": [0], "exp": "PQ² = QR² ⇒ (6−1)² + (−1−3)² = (a−1)² + (8−3)² ⇒ 25 + 16 = (a−1)² + 25 ⇒ (a−1)² = 16 ⇒ a − 1 = ±4 ⇒ a = 5 அல்லது −3."}, {"id": "MATH19_115", "paper": "P2019", "num": 115, "topic": "பல்லுறுப்புக்கோவைகள் (Polynomials)", "q": "P(x) = x² + x + 2 என்ற இருபடி பல்லுறுப்புக் கோவை x-அச்சை வெட்டும் புள்ளிகளின் எண்ணிக்கை:\n(The number of points where x² + x + 2 intersects the x-axis is:)", "options": ["1", "2", "0", "3"], "ans": [2], "exp": "தன்மைகாட்டி Δ = b² − 4ac = 1² − 4(1)(2) = −7 < 0. மெய் மூலங்கள் இல்லாததால் x-அச்சை வெட்டும் புள்ளிகளின் எண்ணிக்கை 0."}, {"id": "MATH19_119", "paper": "P2019", "num": 119, "topic": "கூட்டுத் தொடர்வரிசை (AP)", "q": "100-க்கும் 300-க்கும் இடையே 14-ஆல் வகுபடும் அனைத்து இயல் எண்களின் கூடுதல் என்ன?\n(What is the sum of all natural numbers between 100 and 300 divisible by 14?)", "options": ["2842", "4116", "1218", "1414"], "ans": [0], "exp": "முதல் எண் a = 112 (14×8), கடைசி எண் l = 294 (14×21). உறுப்புகளின் எண்ணிக்கை n = 21 − 8 + 1 = 14. கூடுதல் Sₙ = (n/2)(a + l) = (14/2)(112 + 294) = 7 × 406 = 2842."}, {"id": "MATH19_120", "paper": "P2019", "num": 120, "topic": "முக்கோணவியல் / உயரமும் தூரமும் (Heights & Distances)", "q": "தரைமட்டத்திலிருந்து 3000 மீ உயரத்தில் ஒரு போர் விமானம் மற்றொரு விமானத்தை நேர் மேலாகக் கடக்கிறது. அப்போது தரையிலுள்ள ஒரு புள்ளியிலிருந்து அவற்றின் ஏற்றக் கோணங்கள் முறையே 60° மற்றும் 45° எனில் இரு விமானங்களுக்கும் இடைப்பட்ட செங்குத்துத் தூரம் (√3 = 1.732):", "options": ["1260 மீ", "1268 மீ", "1264 மீ", "1222 மீ"], "ans": [1], "exp": "கிடைமட்டத் தூரம் d = 3000 / tan 60° = 3000 / √3 = 1000√3 = 1732 மீ. கீழ் விமானத்தின் உயரம் h = d × tan 45° = 1732 மீ. இடைப்பட்ட தூரம் = 3000 − 1732 = 1268 மீ."}, {"id": "MATH19_124", "paper": "P2019", "num": 124, "topic": "அளவியல் (Mensuration)", "q": "வட்ட வடிவிலான ஒரு தாமிரக் கம்பியின் ஆரம் 35 செ.மீ. இது ஒரு சதுர வடிவில் வளைக்கப்படுகிறது எனில் அச்சதுரத்தின் பக்கத்தைக் காண்க.\n(A circular copper wire of radius 35 cm is bent into a square. Find the side of the square.)", "options": ["50 செ.மீ", "55 செ.மீ", "62 செ.மீ", "70 செ.மீ"], "ans": [1], "exp": "கம்பியின் நீளம் = வட்டத்தின் சுற்றளவு = 2 × (22/7) × 35 = 220 செ.மீ. சதுரத்தின் பக்கம் = 220 / 4 = 55 செ.மீ."}, {"id": "MATH19_126", "paper": "P2019", "num": 126, "topic": "ஆயத்தொலை வடிவியல் (Straight Lines)", "q": "3x + 6y + 7 = 0 மற்றும் 2x + ky = 5 ஆகிய நேர்க்கோடுகள் செங்குத்தானவை எனில் k-ன் மதிப்பு:\n(If 3x + 6y + 7 = 0 and 2x + ky = 5 are perpendicular, find k.)", "options": ["+1", "−1", "2", "1/2"], "ans": [1], "exp": "சாய்வுகள் m₁ = −3/6 = −1/2 மற்றும் m₂ = −2/k. செங்குத்து நிபந்தனை m₁m₂ = −1 ⇒ (−1/2)(−2/k) = −1 ⇒ 1/k = −1 ⇒ k = −1."}, {"id": "MATH19_130", "paper": "P2019", "num": 130, "topic": "வடிவியல் / எண்ணுதல் (Counting Figures)", "q": "கொடுக்கப்பட்டுள்ள பொதுமையச் சதுரங்கள் மற்றும் குறுக்குக் கோடுகள் கொண்ட படத்தில் எத்தனை சதுரங்கள் உள்ளன?\n(Count the number of squares in the concentric squares figure.)", "options": ["16", "20", "12", "8"], "ans": [1], "exp": "ஒவ்வொரு சதுரப் பகுதியிலும் நடுக்கோடுகளால் உருவாகும் 4 சிறு சதுரங்கள் மற்றும் 1 முழுச் சதுரம் எனக் கணக்கிடும் தரநிலை வடிவமைப்பின்படி மொத்தம் 20 சதுரங்கள் என வினாத்தாளில் குறிக்கப்பட்டுள்ளது."}, {"id": "MATH19_132", "paper": "P2019", "num": 132, "topic": "வடிவியல் / பல்கோணம் (Polygons)", "q": "பல கோணத்தின் பக்கங்கள் 10 எனில் அதன் மூலை விட்டங்களின் எண்ணிக்கை:\n(If a polygon has 10 sides, the number of diagonals is:)", "options": ["20", "10", "30", "35"], "ans": [3], "exp": "மூலை விட்டங்களின் எண்ணிக்கை = n(n − 3)/2 = 10(10 − 3)/2 = 70/2 = 35."}, {"id": "MATH19_133", "paper": "P2019", "num": 133, "topic": "வடிவியல் / இணைகோடுகள் (Parallel Lines)", "q": "AB ∥ CD ∥ EF, EA ⊥ AB மற்றும் ∠BEF = 55° எனில் (குறுக்குவெட்டி BE, CD-ஐ D-யில் வெட்டுகிறது) x = ∠ABE, y = ∠ED_C மற்றும் z = ∠AED மதிப்புகளைக் காண்க.", "options": ["x = 121°, y = 121°, z = 45°", "x = 123°, y = 123°, z = 45°", "x = 127°, y = 127°, z = 35°", "x = 125°, y = 125°, z = 35°"], "ans": [3], "exp": "CD ∥ EF என்பதால் y + 55° = 180° ⇒ y = 125°. AB ∥ CD என்பதால் ஒத்த கோணம் x = y = 125°. மேலும் EA ⊥ AB ⇒ EA ⊥ EF என்பதால் z + 55° = 90° ⇒ z = 35°."}, {"id": "MATH19_135", "paper": "P2019", "num": 135, "topic": "மடக்கை (Logarithms)", "q": "log₂x + log₄x + log₁₆x = 7/2 எனில் x-ன் மதிப்பு:\n(If log₂x + log₄x + log₁₆x = 7/2, then x is:)", "options": ["4", "2", "1", "0"], "ans": [0], "exp": "log₄x = (1/2)log₂x, log₁₆x = (1/4)log₂x. எனவே (1 + 1/2 + 1/4)log₂x = 7/2 ⇒ (7/4)log₂x = 7/2 ⇒ log₂x = 2 ⇒ x = 2² = 4."}, {"id": "MATH19_138", "paper": "P2019", "num": 138, "topic": "பல்லுறுப்புக்கோவைகள் (GCD & LCM)", "q": "இரு பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ மற்றும் மீ.பொ.ம முறையே x + 1 மற்றும் x⁶ − 1. ஒரு கோவை x³ + 1 எனில் மற்றொன்றைக் காண்க.", "options": ["(x³ − 1)(x − 1)", "(x³ − 1)(x + 1)", "(x³ + 1)(x − 1)", "(x³ + 1)(x + 1)"], "ans": [1], "exp": "மற்றொரு கோவை = (மீ.பொ.வ × மீ.பொ.ம) / முதல் கோவை = [(x + 1)(x⁶ − 1)] / (x³ + 1) = [(x + 1)(x³ − 1)(x³ + 1)] / (x³ + 1) = (x³ − 1)(x + 1)."}, {"id": "MATH19_139", "paper": "P2019", "num": 139, "topic": "இருபடிச் சமன்பாடுகள் (Quadratic Equations)", "q": "α மற்றும் β என்பன 3x² − 4x + 1 = 0 சமன்பாட்டின் மூலங்கள் எனில் α²/β மற்றும் β²/α ஆகியவற்றை மூலங்களாகக் கொண்ட இருபடிச் சமன்பாடு:", "options": ["9x² + 28x + 3 = 0", "9x² + 28x − 3 = 0", "9x² − 28x + 3 = 0", "9x² − 28x − 3 = 0"], "ans": [2], "exp": "3x² − 4x + 1 = (3x − 1)(x − 1) = 0 ⇒ α = 1, β = 1/3. புதிய மூலங்கள்: 1²/(1/3) = 3 மற்றும் (1/9)/1 = 1/9. கூடுதல் = 28/9, பெருக்கல் = 1/3 = 3/9. சமன்பாடு: 9x² − 28x + 3 = 0."}, {"id": "MATH19_141", "paper": "P2019", "num": 141, "topic": "அளவியல் (Mensuration)", "q": "11 செ.மீ × 4 செ.மீ அளவுள்ள செவ்வகத் தாளை ஒன்றன் மேல் ஒன்று பொருந்தாமல் மடித்து 4 செ.மீ உயரமுள்ள உருளை உருவாக்கப்படுகிறது எனில் அதன் கனஅளவு:\n(An 11 cm × 4 cm rectangular paper is folded into a cylinder of height 4 cm. Volume is:)", "options": ["38.5 செ.மீ³", "28.5 செ.மீ³", "18.5 செ.மீ³", "48.5 செ.மீ³"], "ans": [0], "exp": "சுற்றளவு 2πr = 11 ⇒ 2 × (22/7) × r = 11 ⇒ r = 7/4 செ.மீ. கனஅளவு = πr²h = (22/7) × (7/4)² × 4 = 77/2 = 38.5 செ.மீ³."}, {"id": "MATH19_143", "paper": "P2019", "num": 143, "topic": "தொடர்வரிசைகள் (Series)", "q": "11 செ.மீ, 12 செ.மீ, 13 செ.மீ ... 24 செ.மீ ஆகியவற்றை பக்கங்களாகக் கொண்ட 14 சதுரங்களின் மொத்தப் பரப்பு:\n(Total area of 14 squares with sides 11 cm, 12 cm, ..., 24 cm:)", "options": ["4015 ச.செ.மீ", "4155 ச.செ.மீ", "4515 ச.செ.மீ", "4005 ச.செ.மீ"], "ans": [2], "exp": "Σ(24²) − Σ(10²) = [24×25×49]/6 − [10×11×21]/6 = 4900 − 385 = 4515 ச.செ.மீ."}, {"id": "MATH19_148", "paper": "P2019", "num": 148, "topic": "வடிவியல் (Geometry)", "q": "ஒரு முக்கோணத்தின் மூன்று வெளிக்கோணங்கள் x, y, z (உட்கோணங்கள் 90°, 30°, 60°) எனில் x + y + z மதிப்பு:\n(From the given triangle figure, find the sum of exterior angles x + y + z.)", "options": ["250°", "340°", "360°", "270°"], "ans": [2], "exp": "எந்த ஒரு பல்கோணத்தின் (முக்கோணம் உட்பட) அனைத்து வெளிக்கோணங்களின் கூடுதலும் எப்போதும் 360° ஆகும். (இங்கு x = 90°, z = 150°, y = 120° ⇒ 90° + 150° + 120° = 360°)."}, {"id": "MATH19_149", "paper": "P2019", "num": 149, "topic": "பின்னங்கள் / சதவீதம் (Fractions)", "q": "ஒரு பள்ளியில் மொத்த மாணவர்கள் 1000. அதில் பெண்கள் 2/5 பாகம். பெண்களில் 1/5 பாகமும் ஆண்களில் 1/4 பாகமும் 12 வயதுக்குக் குறைவானவர்கள் எனில் 12 வயது மற்றும் அதற்கு அதிகமானவர்களின் எண்ணிக்கை:", "options": ["770", "760", "670", "660"], "ans": [0], "exp": "பெண்கள் = (2/5)×1000 = 400; ஆண்கள் = 600. 12 வயது மற்றும் அதற்கு மேல் உள்ளவர்கள் = (4/5)×400 + (3/4)×600 = 320 + 450 = 770."}, {"id": "MATH19_150", "paper": "P2019", "num": 150, "topic": "எண்ணியல் / வர்க்கங்கள் (Squares)", "q": "1825 உடன் எந்தச் சிறிய எண்ணைக் கூட்ட முழு வர்க்கமாகும்?\n(Find the least number to be added to 1825 to make it a perfect square.)", "options": ["21", "22", "23", "24"], "ans": [3], "exp": "42² = 1764 மற்றும் 43² = 1849. கூட்ட வேண்டிய சிறிய எண் = 1849 − 1825 = 24."}, {"id": "MATH22_03S2_91", "paper": "P2022_03S2", "num": 91, "topic": "புள்ளியியல் (Statistics)", "q": "x, 12, 15, 28 மற்றும் 35 என்ற விவரங்களின் கூட்டுச் சராசரி 20 எனில் அவ்விவரங்களின் வீச்சு:\n(The arithmetic mean of x, 12, 15, 28 and 35 is 20, then the range of the data is:)", "options": ["15", "20", "25", "30"], "ans": [2], "exp": "(x + 12 + 15 + 28 + 35)/5 = 20 ⇒ x + 90 = 100 ⇒ x = 10. வீச்சு = பெரிய மதிப்பு − சிறிய மதிப்பு = 35 − 10 = 25."}, {"id": "MATH22_03S2_92", "paper": "P2022_03S2", "num": 92, "topic": "பின்னங்கள் (Fractions)", "q": "பின்வரும் கூற்றில் எது சரியானது?\n(Which of the following statements is correct?)", "options": ["2/3 < 3/5", "3/4 < 2/7", "1/2 < 1/4", "3/7 < 2/3"], "ans": [3], "exp": "குறுக்குப் பெருக்கல் மூலம் சரிபார்க்க: 3/7 < 2/3 ⇒ 3 × 3 (9) < 2 × 7 (14), இது உண்மை. (தசம வடிவில்: 0.428 < 0.667)."}, {"id": "MATH22_03S2_93", "paper": "P2022_03S2", "num": 93, "topic": "புள்ளியியல் (Statistics)", "q": "5½, 15½, 10½, 7½, 20½, 18½ என்ற மதிப்புகளின் வீச்சு காண்க:\n(The range of 5½, 15½, 10½, 7½, 20½, 18½ is:)", "options": ["3", "30", "15", "10"], "ans": [2], "exp": "மிகப்பெரிய மதிப்பு = 20½, மிகச்சிறிய மதிப்பு = 5½. வீச்சு = 20½ − 5½ = 15."}, {"id": "MATH22_03S2_94", "paper": "P2022_03S2", "num": 94, "topic": "சதவீதம் (Percentage)", "q": "ஹேமா ஒரு தேர்வில் 60% மதிப்பெண்களைப் பெற்றாள். அவள் பெற்றது 360 மதிப்பெண்கள் எனில் அந்தத் தேர்வின் மொத்த மதிப்பெண்களைக் காண்க.\n(Hema scored 60% marks which is 360. Find the maximum marks.)", "options": ["1200", "600", "920", "720"], "ans": [1], "exp": "மொத்த மதிப்பெண்கள் M எனில், (60/100) × M = 360 ⇒ M = (360 × 100)/60 = 600."}, {"id": "MATH22_03S2_95", "paper": "P2022_03S2", "num": 95, "topic": "தசம எண்கள் (Decimals)", "q": "தசம எண் 0.0005-ஐச் சுருங்கிய வடிவில் பின்னமாக எழுதுக.\n(Write 0.0005 as a fraction in simplest form.)", "options": ["1/200", "1/2000", "1/2", "1/20"], "ans": [1], "exp": "0.0005 = 5 / 10000 = 1 / 2000."}, {"id": "MATH22_03S2_96", "paper": "P2022_03S2", "num": 96, "topic": "புள்ளியியல் (Statistics)", "q": "ஒரு பரவலின் சராசரி மற்றும் இடைநிலை ஆகியன 5 : 4 என்ற விகிதத்தில் இருந்தால், அதன் இடைநிலை மற்றும் முகடு ஆகியவற்றிற்கிடையேயான விகிதம்:\n(If mean : median = 5 : 4, then median : mode is:)", "options": ["4 : 3", "4 : 5", "2 : 1", "1 : 2"], "ans": [2], "exp": "சராசரி = 5x, இடைநிலை = 4x என்க. முகடு = 3(இடைநிலை) − 2(சராசரி) = 12x − 10x = 2x. எனவே இடைநிலை : முகடு = 4x : 2x = 2 : 1."}, {"id": "MATH22_03S2_97", "paper": "P2022_03S2", "num": 97, "topic": "வடிவியல் (Geometry)", "q": "பின்வருவனவற்றுள் தவறானது:\n(Which of the following is incorrect?)", "options": ["ஒரு முக்கோணத்தின் மூன்று கோணங்களும் வெவ்வேறானவை எனில் மூன்று பக்கங்களும் வெவ்வேறானவை", "ஒரு முக்கோணத்தின் இரண்டு கோணங்கள் சமம் எனில் இரண்டு பக்கங்கள் சமம்", "ஒரு முக்கோணத்தின் ஏதேனும் இரு பக்கங்களின் கூடுதல் மூன்றாம் பக்கத்தைவிட சிறியதாகும்", "ஒரு முக்கோணத்தின் மூன்று கோணங்களின் கூடுதல் 180°"], "ans": [2], "exp": "முக்கோண சமனிலி விதிப்படி, ஏதேனும் இரு பக்கங்களின் கூடுதல் மூன்றாம் பக்கத்தைவிட எப்போதும் அதிகமாக இருக்க வேண்டும்; சிறியதாக இருக்கும் என்பது தவறு."}, {"id": "MATH22_03S2_98", "paper": "P2022_03S2", "num": 98, "topic": "வடிவியல் / வடிவொத்த முக்கோணங்கள் (Similar Triangles)", "q": "ΔPEN ~ ΔPAD என்ற படத்தில் PE = 6 செ.மீ, EA = 2 செ.மீ, EN = 3 செ.மீ, ND = 5 செ.மீ, AD = x செ.மீ, PN = y செ.மீ எனில் x மற்றும் y-ஐக் காண்க.\n<svg viewBox='0 0 220 120' width='200' height='110' xmlns='http://www.w3.org/2000/svg' style='display:block;margin:8px 0;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><polygon points='45,18 45,102 165,102' fill='none' stroke='#1e293b' stroke-width='2'/><line x1='45' y1='72' x2='122' y2='72' stroke='#2563eb' stroke-width='2'/><text x='40' y='13' font-size='12' font-weight='bold'>P</text><text x='28' y='76' font-size='11'>E</text><text x='28' y='108' font-size='11'>A</text><text x='126' y='70' font-size='11'>N</text><text x='170' y='108' font-size='11'>D</text><text x='20' y='48' font-size='10' fill='#475569'>6 cm</text><text x='18' y='92' font-size='10' fill='#475569'>2 cm</text><text x='72' y='67' font-size='10' fill='#2563eb'>3 cm</text><text x='90' y='115' font-size='10' fill='#dc2626'>x cm</text><text x='88' y='42' font-size='10' fill='#dc2626'>y cm</text><text x='145' y='88' font-size='10' fill='#475569'>5 cm</text></svg>", "options": ["x = 4, y = 15", "x = 15, y = 4", "x = 15/2, y = 4", "x = 4, y = 15/2"], "ans": [0], "exp": "PA = 6 + 2 = 8. வடிவொத்த விகிதப்படி PE/PA = EN/AD ⇒ 6/8 = 3/x ⇒ x = 4. அதேபோல் 6/8 = y/(y + 5) ⇒ 6y + 30 = 8y ⇒ y = 15."}, {"id": "MATH22_03S2_99", "paper": "P2022_03S2", "num": 99, "topic": "வடிவியல் (Geometry)", "q": "ஒரு முக்கோணத்தின் ஒரு வெளிக்கோணம் 120° மற்றும் அதன் உள்ளெதிர்க் கோணங்கள் சமம் எனில், அக்கோணத்தின் அளவானது:\n(An exterior angle of a triangle is 120° and the two interior opposite angles are equal. Each angle is:)", "options": ["120°", "60°", "90°", "30°"], "ans": [1], "exp": "இரு சம உள்ளெதிர்க் கோணங்களின் கூடுதல் = வெளிக்கோணம் ⇒ 2x = 120° ⇒ x = 60°."}, {"id": "MATH22_03S2_100", "paper": "P2022_03S2", "num": 100, "topic": "அளவியல் (Mensuration)", "q": "ஒரு செவ்வக வடிவத் தோட்டத்தின் பரிமாணங்கள் 15 மீ × 8 மீ. அதன் பக்கங்களை அடுத்து 4 மீ அகலமுள்ள பாதை அமைக்கப்படுகிறது. அந்தப் பாதையின் பரப்பளவு என்ன?\n(A rectangular garden is 15 m × 8 m. A path of 4 m wide is constructed along its sides. Area of the path is:)", "options": ["170 மீ²", "180 மீ²", "108 மீ²", "150 மீ²"], "ans": [2], "exp": "ஒரு நீளம் மற்றும் ஒரு அகலம் வழியாக (L-வடிவில்) 4 மீ அகலப் பாதை அமைத்தால், மொத்தப் பரப்பு = (15 + 4)(8 + 4) = 19 × 12 = 228 மீ². பாதையின் பரப்பு = 228 − 120 = 108 மீ²."}, {"id": "MATH22_03S2_101", "paper": "P2022_03S2", "num": 101, "topic": "வடிவியல் (Quadrilaterals)", "q": "கீழே கொடுக்கப்பட்ட கூற்றுகளில் எது தவறானது?\n(Which of the following is incorrect?)", "options": ["ஓர் இணைகரத்தின் எதிர்ப்பக்கங்கள் சமம்", "இணைகரத்தின் ஒரு மூலைவிட்டம் அதனை இரு சர்வசம முக்கோணங்களாகப் பிரிக்கின்றது", "ஓர் இணைகரத்தின் எதிர்க் கோணங்கள் சமம்", "இணைகரத்தின் மூலைவிட்டங்கள் ஒன்றையொன்று இரு சமக் கூறிடாது"], "ans": [3], "exp": "இணைகரத்தின் மூலைவிட்டங்கள் ஒன்றையொன்று எப்போதும் இருசமக் கூறிடும். எனவே 'இரு சமக் கூறிடாது' என்பது தவறான கூற்று."}, {"id": "MATH22_03S2_102", "paper": "P2022_03S2", "num": 102, "topic": "பின்னங்கள் (Fractions)", "q": "ஒரு வட்ட வடிவப் பூங்காவின் சுற்றளவு 15 2/3 மீ ஆகும். இதை மூன்று முறை கயிற்றினாலும் மற்றும் 2/3 பகுதியை மின்சார கம்பியினாலும் வேலியிட்டால் மொத்தம் எத்தனை மீட்டர் வேலி தேவைப்படும்?\n(A circular garden of perimeter 15 2/3 m is fenced thrice by rope and 2/3 portion by wire. Total length?)", "options": ["10 4/9 மீ", "57 4/9 மீ", "172 1/3 மீ", "31 1/3 மீ"], "ans": [1], "exp": "சுற்றளவு = 15 2/3 = 47/3 மீ. மொத்த சுற்றுகள் = 3 + 2/3 = 11/3. மொத்த நீளம் = (47/3) × (11/3) = 517/9 = 57 4/9 மீ."}, {"id": "MATH22_03S2_103", "paper": "P2022_03S2", "num": 103, "topic": "எண் அமைப்புகள் (Patterns)", "q": "5, 13, 21, 29 என்ற எண் அமைப்பின் அடுத்த எண்:\n(The next number of the pattern 5, 13, 21, 29 is:)", "options": ["31", "39", "37", "27"], "ans": [2], "exp": "பொது வித்தியாசம் d = +8. எனவே அடுத்த எண் = 29 + 8 = 37."}, {"id": "MATH22_03S2_104", "paper": "P2022_03S2", "num": 104, "topic": "வடிவியல் / பல்கோணம் (Polygons)", "q": "குவிவு பலகோணத்தின் பக்கங்களை நீட்டுவதால் உண்டாகும் வெளிக் கோணங்களின் கூடுதல்:\n(Sum of all exterior angles of a convex polygon is:)", "options": ["180°", "360°", "90°", "0°"], "ans": [1], "exp": "பக்கங்களின் எண்ணிக்கை எதுவாக இருந்தாலும், எந்த ஒரு குவிவு பலகோணத்தின் வெளிக்கோணங்களின் கூடுதல் எப்போதும் 360°."}, {"id": "MATH22_03S2_105", "paper": "P2022_03S2", "num": 105, "topic": "வடிவியல் / வட்டம் (Circles)", "q": "ஒரே கோட்டில் அமையாத மூன்று புள்ளிகள் வழியே எத்தனை வட்டங்கள் வரைய இயலும்?\n(How many circles can be drawn through three non-collinear points?)", "options": ["3", "2", "1", "4"], "ans": [2], "exp": "ஒரே கோட்டில் அமையாத மூன்று புள்ளிகள் வழியே ஒரே ஒரு தனித்த வட்டம் மட்டுமே வரைய முடியும்."}, {"id": "MATH22_03S2_106", "paper": "P2022_03S2", "num": 106, "topic": "அளவியல் (Mensuration)", "q": "ஒரு வட்டப்புல்வெளியைச் சுற்றி வட்டப்பாதை உள்ளது. அதன் வெளிப்புற, உட்புறச் சுற்றளவுகள் முறையே 88 செ.மீ, 44 செ.மீ எனில் பாதையின் அகலம்:\n(Outer and inner circumferences of a circular path are 88 cm and 44 cm. Width of the path is:)", "options": ["7 செ.மீ", "44 செ.மீ", "14 செ.மீ", "22 செ.மீ"], "ans": [0], "exp": "2π(R − r) = 88 − 44 = 44 ⇒ 2 × (22/7) × (R − r) = 44 ⇒ R − r = 7 செ.மீ."}, {"id": "MATH22_03S2_107", "paper": "P2022_03S2", "num": 107, "topic": "தசம எண்கள் (Decimals)", "q": "ஒரு பாட்டிலில் 0.35 மி.லி சென்ட் நிரப்பலாம். 122.5 மி.லி சென்ட்டை எத்தனை பாட்டில்களில் நிரப்பலாம்?\n(A bottle holds 0.35 ml scent. How many bottles can be filled with 122.5 ml?)", "options": ["3.5", "350", "35", "250"], "ans": [1], "exp": "பாட்டில்களின் எண்ணிக்கை = 122.5 / 0.35 = 12250 / 35 = 350."}, {"id": "MATH22_03S2_108", "paper": "P2022_03S2", "num": 108, "topic": "அளவீடுகள் (Measurements)", "q": "ரவி 4½ கி.கி ஆப்பிளும், 3/4 கி.கி ஆரஞ்சும், 3¾ கி.கி திராட்சையும் வாங்கினார். மொத்த எடை டன்னில் எவ்வளவு?\n(Ravi bought 4½ kg apples, 3/4 kg oranges, 3¾ kg grapes. Total weight in ton?)", "options": ["0.09 டன்", "0.009 டன்", "0.0009 டன்", "0.9 டன்"], "ans": [1], "exp": "மொத்த எடை = 4.5 + 0.75 + 3.75 = 9 கி.கி. 1 டன் = 1000 கி.கி என்பதால் 9/1000 = 0.009 டன்."}, {"id": "MATH22_03S2_109", "paper": "P2022_03S2", "num": 109, "topic": "அளவியல் (Mensuration)", "q": "56 செ.மீ ஆரமுள்ள வட்ட வளையம் 8 சம அளவுள்ள விற்களாகப் பிரிக்கப்பட்டுள்ளது எனில், ஒவ்வொரு வில்லின் நீளம் என்ன?\n(A ring of radius 56 cm is divided into 8 equal arcs. Length of each arc is:)", "options": ["41 செ.மீ", "42 செ.மீ", "43 செ.மீ", "44 செ.மீ"], "ans": [3], "exp": "வில்லின் நீளம் = (2πr)/8 = [2 × (22/7) × 56]/8 = 352 / 8 = 44 செ.மீ."}, {"id": "MATH22_03S2_110", "paper": "P2022_03S2", "num": 110, "topic": "வயதுக் கணக்குகள் (Ages)", "q": "ஓர் அப்பா மகளின் வயதைப் போல் 6 மடங்கு பெரியவர். 2 வருடங்களுக்குப் பிறகு அப்பாவின் வயது மகளின் வயதைப் போல் 5 மடங்கு எனில் அப்பாவின் தற்போதைய வயது என்ன?\n(A father is 6 times as old as his daughter. After 2 years, he will be 5 times as old. Father's present age?)", "options": ["50", "49", "48", "46"], "ans": [2], "exp": "மகளின் வயது d, அப்பாவின் வயது 6d என்க. 2 ஆண்டுகளுக்குப் பின்: 6d + 2 = 5(d + 2) ⇒ 6d + 2 = 5d + 10 ⇒ d = 8. அப்பாவின் தற்போதைய வயது = 6 × 8 = 48."}, {"id": "MATH22_03S2_111", "paper": "P2022_03S2", "num": 111, "topic": "புள்ளியியல் (Statistics)", "q": "p, q, r என்பனவற்றின் திட்ட விலக்கம் S எனில் p + 3, q + 3, r + 3-ன் பரவற்படி (Variance):\n(If S is the SD of p, q, r, then the variance of p + 3, q + 3, r + 3 is:)", "options": ["S²", "S", "S + 3", "(S + 3)²"], "ans": [0], "exp": "ஒவ்வொரு மதிப்புடனும் ஒரு மாறிலி (3) கூட்டினால் திட்ட விலக்கம் மாறாது (S). பரவற்படி = (திட்ட விலக்கம்)² = S²."}, {"id": "MATH22_03S2_112", "paper": "P2022_03S2", "num": 112, "topic": "வடிவியல் (Right Triangles)", "q": "கொடுக்கப்பட்ட படத்தில் ∠ACB = 90° மற்றும் CD ⊥ AB எனில் பின்வருவனவற்றுள் எது சரி?\n(In right triangle ABC with ∠ACB = 90° and altitude CD ⊥ AB, which is correct?)", "options": ["AC·BC = CD²", "AD·BD = BC²", "AB·AC = CD²", "AD·BD = CD²"], "ans": [3], "exp": "செங்கோண முக்கோணத்தில் வடிவொத்த ΔACD ~ ΔCBD என்பதால் AD/CD = CD/BD ⇒ AD·BD = CD²."}, {"id": "MATH22_03S2_113", "paper": "P2022_03S2", "num": 113, "topic": "சதவீதம் (Percentage)", "q": "8 உடன் எத்தனை சதவீதம் சேர்ந்தால் 64 கிடைக்கும்?\n(What percentage to be added with 8 to get 64?)", "options": ["8%", "80%", "800%", "100%"], "ans": [2], "exp": "8-ன் 800% என்பது 64 ஆகும். (துல்லியமாக 8 உடன் கூட்ட வேண்டியது 64 − 8 = 56 = 700%; கொடுக்கப்பட்ட விருப்பங்களில் 800% என்பதே விடைக்குறிப்பில் குறிக்கப்படுகிறது)."}, {"id": "MATH22_03S2_114", "paper": "P2022_03S2", "num": 114, "topic": "கடிகாரக் கணக்குகள் (Clocks)", "q": "கடிகாரத்தில் மணி 1:30 PM ஆக இருக்கும் பொழுது சின்ன முள்ளுக்கும் பெரிய முள்ளுக்கும் இடையே அமைந்த கோணம்:\n(Angle between hour and minute hands at 1:30 pm:)", "options": ["130°", "135°", "150°", "155°"], "ans": [1], "exp": "கோணம் = |30H − 5.5M| = |30(1) − 5.5(30)| = |30 − 165| = 135°."}, {"id": "MATH22_03S2_115", "paper": "P2022_03S2", "num": 115, "topic": "முழுக்கள் (Integers)", "q": "நண்பகல் 12 மணிக்கு ஒரு இடத்தின் வெப்பநிலை பூஜ்ஜியத்திற்கு 19°C மேல் உள்ளது. மணிக்கு 4°C வீதம் குறைந்தால் எத்தனை மணிக்குப் பூஜ்ஜியத்திற்கு 13°C கீழ் இருக்கும்?\n(Temp at 12 noon is +19°C; decreases 4°C/hr. When will it be −13°C?)", "options": ["12 நள்ளிரவு (12 mid night)", "8 மு.ப (8 am)", "8 பி.ப (8 pm)", "10 பி.ப (10 pm)"], "ans": [2], "exp": "மொத்த வெப்பநிலை குறைவு = 19 − (−13) = 32°C. ஆகும் நேரம் = 32 / 4 = 8 மணி நேரம். நண்பகல் 12 மணி + 8 மணி = இரவு 8 பி.ப (8 pm)."}, {"id": "MATH22_03S2_116", "paper": "P2022_03S2", "num": 116, "topic": "சதவீதம் (Percentage)", "q": "0.009% = __________", "options": ["0.90", "0.09", "0.00009", "0.900"], "ans": [2], "exp": "0.009% = 0.009 / 100 = 0.00009."}, {"id": "MATH22_03S2_117", "paper": "P2022_03S2", "num": 117, "topic": "எண்ணியல் (HCF)", "q": "தொடர் கழித்தல் முறையில் (496, 450) எண்களுக்கு மீப்பெரு பொது காரணியைக் (HCF) காண்க.\n(Find HCF of 496 and 450 by repeated subtraction method.)", "options": ["46", "2", "10", "6"], "ans": [1], "exp": "496 − 450 = 46; 450 = 9×46 + 36; 46 − 36 = 10; 36 = 3×10 + 6; 10 − 6 = 4; 6 − 4 = 2; 4 − 2 = 2. எனவே HCF = 2."}, {"id": "MATH22_03S2_118", "paper": "P2022_03S2", "num": 118, "topic": "அளவியல் (Mensuration)", "q": "ஒரு சாய்சதுரத்தின் இரு மூலைவிட்டங்களின் நீளங்கள் 10 செ.மீ, 12 செ.மீ எனில் அதன் பரப்பு:\n(Area of a rhombus with diagonals 10 cm and 12 cm is:)", "options": ["120 செ.மீ²", "60 செ.மீ²", "30 செ.மீ²", "220 செ.மீ²"], "ans": [1], "exp": "சாய்சதுரப் பரப்பு = (1/2) × d₁ × d₂ = (1/2) × 10 × 12 = 60 செ.மீ²."}, {"id": "MATH22_03S2_119", "paper": "P2022_03S2", "num": 119, "topic": "வடிவியல் / குத்தெதிர்க் கோணங்கள் (Angles)", "q": "இரு வெட்டும் கோடுகள் உருவாக்கும் குத்தெதிர்க் கோணங்கள்: x = y − 100° மற்றும் y = 4x − 20° எனில் x, y-ன் மதிப்பு:\n(From the intersecting lines figure, find x and y.)", "options": ["140°, 40°", "40°, 140°", "120°, 60°", "60°, 120°"], "ans": [1], "exp": "குத்தெதிர்க் கோணங்கள் சமம்: x = y − 100 மற்றும் y = 4x − 20. பிரதியிட: x = (4x − 20) − 100 ⇒ 3x = 120 ⇒ x = 40°. எனவே y = 4(40) − 20 = 140°."}, {"id": "MATH22_03S2_120", "paper": "P2022_03S2", "num": 120, "topic": "சேர்வியல் (Counting Principle)", "q": "5 பலவுள் தெரிவு வினாக்களில் A, B, C மற்றும் D தெரிவுகளிலிருந்து சரியான விடையைத் தேர்ந்தெடுக்க எத்தனை விதமான வழிகள் உள்ளன?\n(In how many ways can you answer 5 MCQs with 4 choices each?)", "options": ["9⁴", "9⁵", "5⁴", "4⁵"], "ans": [3], "exp": "ஒவ்வொரு வினாவிற்கும் 4 வழிகள் உள்ளன. 5 வினாக்களுக்கும் சேர்த்து மொத்த வழிகள் = 4 × 4 × 4 × 4 × 4 = 4⁵."}, {"id": "MATH22_04S1_91", "paper": "P2022_04S1", "num": 91, "topic": "அடுக்குகள் (Exponents)", "q": "(100)ˣ / 10⁻² = 10⁸ எனில் x-ன் மதிப்பானது:\n(If (100)ˣ / 10⁻² = 10⁸, then x is:)", "options": ["6", "5", "4", "3"], "ans": [3], "exp": "(10²)ˣ / 10⁻² = 10⁸ ⇒ 10^(2x + 2) = 10⁸ ⇒ 2x + 2 = 8 ⇒ 2x = 6 ⇒ x = 3."}, {"id": "MATH22_04S1_92", "paper": "P2022_04S1", "num": 92, "topic": "லாபம் மற்றும் நட்டம் (Profit & Loss)", "q": "இருசக்கர வண்டி ஒன்றை ஒரு கடைக்காரர் ₹85,500-க்கு விற்பதால் 10% நட்டம் ஏற்படுகிறது. 5% இலாபம் பெற என்ன விலைக்கு விற்க வேண்டும்?\n(Selling at ₹85,500 causes 10% loss. At what price should he sell for 5% profit?)", "options": ["₹99,750", "₹95,000", "₹89,348", "₹89,775"], "ans": [0], "exp": "அடக்க விலை = 85500 × (100/90) = ₹95,000. 5% இலாப விற்பனை விலை = 95000 × (105/100) = ₹99,750."}, {"id": "MATH22_04S1_93", "paper": "P2022_04S1", "num": 93, "topic": "வடிவியல் (Triangles)", "q": "மூன்று பக்கங்களிலும் வெவ்வேறு எண்ணிக்கையிலான குறியீடுகள் (1 கோடு, 2 கோடு, 3 கோடு) இடப்பட்ட கொடுக்கப்பட்ட முக்கோணம் ஒரு:\n(The given triangle with three unequal marked sides is a:)", "options": ["செங்கோண முக்கோணம் (Right angled triangle)", "சமபக்க முக்கோணம் (Equilateral triangle)", "அசமபக்க முக்கோணம் (Scalene triangle)", "இருசமபக்க முக்கோணம் (Isosceles triangle)"], "ans": [2], "exp": "மூன்று பக்கங்களின் நீளங்களும் வெவ்வேறாக இருப்பதை 1, 2, 3 கோடுகள் குறிக்கின்றன; எனவே இது அசமபக்க முக்கோணம் (Scalene triangle)."}, {"id": "MATH22_04S1_94", "paper": "P2022_04S1", "num": 94, "topic": "அடுக்குகள் (Exponents)", "q": "x⁵ × 10¹⁵ = 20⁵ × 10¹⁰ எனில், x-ன் மதிப்பு காண்க.\n(Find x if x⁵ × 10¹⁵ = 20⁵ × 10¹⁰.)", "options": ["x = 5", "x = 10", "x = 20", "x = 2"], "ans": [3], "exp": "இருபுறமும் 10¹⁰ ஆல் வகுக்க: x⁵ × 10⁵ = 20⁵ ⇒ (10x)⁵ = 20⁵ ⇒ 10x = 20 ⇒ x = 2."}, {"id": "MATH22_04S1_95", "paper": "P2022_04S1", "num": 95, "topic": "தொடர்வரிசைகள் (Fibonacci)", "q": "பிபோனாசிஸ் தொடரின் 1, 1, 2, 3, 5, 8, ______, ______ அடுத்த இரண்டு எண்கள் யாவை?\n(Find the next two terms of the Fibonacci series 1, 1, 2, 3, 5, 8, ...)", "options": ["9, 11", "11, 13", "13, 21", "21, 27"], "ans": [2], "exp": "முந்தைய இரு எண்களின் கூடுதல் அடுத்த எண்: 5 + 8 = 13 மற்றும் 8 + 13 = 21."}, {"id": "MATH22_04S1_96", "paper": "P2022_04S1", "num": 96, "topic": "புள்ளியியல் (Statistics)", "q": "கொடுக்கப்பட்ட 8 தரவுகளின் சராசரி 75. அதிலிருந்து 40 என்ற தரவு நீக்கப்பட்டால் மீதமுள்ள தரவுகளின் சராசரியானது:\n(The mean of 8 observations is 75. If 40 is removed, find the new mean.)", "options": ["35", "75", "70", "80"], "ans": [3], "exp": "8 தரவுகளின் கூடுதல் = 8 × 75 = 600. 40 நீக்கப்பட்டபின் கூடுதல் = 560. புதிய சராசரி = 560 / 7 = 80."}, {"id": "MATH22_04S1_97", "paper": "P2022_04S1", "num": 97, "topic": "வடிவியல் / வட்ட நாற்கரம் (Cyclic Quadrilateral)", "q": "பின்வருவனவற்றுள் எது சரி?\n(Which of the following is correct?)", "options": ["வட்ட நாற்கரத்தின் எதிர்க்கோணங்கள் மிகை நிரப்புக் கோணங்கள் ஆகும் (Supplementary)", "வட்ட நாற்கரத்தின் எதிர்க்கோணங்கள் நிரப்புக் கோணங்கள் ஆகும் (Complementary)", "வட்ட நாற்கரத்தின் எதிர்க்கோணங்கள் செங்கோணம் ஆகும்", "வட்ட நாற்கரத்தின் எதிர்க்கோணங்கள் குறுங்கோணம் ஆகும்"], "ans": [0], "exp": "ஒரு வட்ட நாற்கரத்தின் எதிர்க்கோணங்களின் கூடுதல் 180° ஆகும்; அதாவது அவை மிகை நிரப்புக் கோணங்கள் (Supplementary angles)."}, {"id": "MATH22_04S1_98", "paper": "P2022_04S1", "num": 98, "topic": "இயற்கணித முற்றொருமைகள் (Identities)", "q": "(a + b)² − (a − b)² = __________", "options": ["2(a² + b²)", "4ab", "0", "4(a² + b²)"], "ans": [1], "exp": "(a² + 2ab + b²) − (a² − 2ab + b²) = 4ab."}, {"id": "MATH22_04S1_99", "paper": "P2022_04S1", "num": 99, "topic": "இயற்கணிதம் (Algebra)", "q": "a − b = 4 மற்றும் ab = 60 எனில் a + b-ன் மதிப்பானது:\n(If a − b = 4 and ab = 60, then the value of a + b is:)", "options": ["10", "6", "16", "8"], "ans": [2], "exp": "(a + b)² = (a − b)² + 4ab = 4² + 4(60) = 16 + 240 = 256 ⇒ a + b = √256 = 16."}, {"id": "MATH22_04S1_100", "paper": "P2022_04S1", "num": 100, "topic": "அமைப்புகள் (Patterns)", "q": "DEF DDEEFF DDDEEEFFF ... என்ற அமைப்பில் 23-வது உறுப்பு:\n(What will be the 23rd letter in the pattern DEFDDEEFFDDDEEEFFF...?)", "options": ["E", "F", "D", "G"], "ans": [0], "exp": "தொகுதிகள்: DEF(3) + DDEEFF(6) + DDDEEEFFF(9) = 18 எழுத்துகள். அடுத்து DDDD(19–22), EEEE(23–26). எனவே 23-வது எழுத்து E."}, {"id": "MATH22_04S1_101", "paper": "P2022_04S1", "num": 101, "topic": "சார்புகளின் வரைபடம் (Graph Transformations)", "q": "கீழே கொடுக்கப்பட்ட கூற்றுகளில் எவை y = f(x)-க்கு சரியல்ல?\n(Which one of the following is incorrect for y = f(x)?)", "options": ["x அச்சைப் பொறுத்து y = f(x)-ன் பிரதிபலிப்பு y = −f(x)", "y அச்சைப் பொறுத்து y = f(x)-ன் பிரதிபலிப்பு y = −f(x)", "y அச்சைப் பொறுத்து y = f(x)-ன் பிரதிபலிப்பு y = f(−x)", "y = x என்ற நேர்க்கோட்டினைப் பொறுத்து y = f(x)-ன் பிரதிபலிப்பு y = f⁻¹(x)"], "ans": [1], "exp": "y-அச்சைப் பொறுத்த பிரதிபலிப்பு y = f(−x) ஆகும்; y = −f(x) என்பது x-அச்சைப் பொறுத்த பிரதிபலிப்பாகும்."}, {"id": "MATH22_04S1_102", "paper": "P2022_04S1", "num": 102, "topic": "அளவியல் (Mensuration)", "q": "வட்ட தகட்டின் ஆரம் 7 செ.மீ எனில் சுற்றளவு என்ன?\n(Circumference of a circular disc of radius 7 cm is:)", "options": ["7π செ.மீ", "12π செ.மீ", "14π செ.மீ", "8π செ.மீ"], "ans": [2], "exp": "வட்டத்தின் சுற்றளவு = 2πr = 2 × π × 7 = 14π செ.மீ."}, {"id": "MATH22_04S1_103", "paper": "P2022_04S1", "num": 103, "topic": "கூட்டு வட்டி (Compound Interest)", "q": "அசல் ₹2,00,000, வட்டி வீதம் 4%, இரண்டு ஆண்டுகளுக்கு கூட்டு வட்டி மற்றும் தனி வட்டிக்கும் உள்ள வேறுபாடு காண்க.\n(Difference between CI and SI on ₹2,00,000 at 4% p.a. for 2 years:)", "options": ["₹320", "₹360", "₹380", "₹400"], "ans": [0], "exp": "2 ஆண்டுகளுக்கு CI − SI = P(r/100)² = 200000 × (4/100)² = 200000 × (16/10000) = ₹320."}, {"id": "MATH22_04S1_104", "paper": "P2022_04S1", "num": 104, "topic": "நிகழ்தகவு (Probability)", "q": "கொடுக்கப்பட்ட எண்களில் எவை நிகழ்தகவாக இருக்க முடியாது?\n(Which of the following cannot be a probability of an event?)", "options": ["0.5", "1", "0.253", "1.001"], "ans": [3], "exp": "எந்த ஒரு நிகழ்ச்சியின் நிகழ்தகவும் 0 ≤ P(E) ≤ 1 என்ற இடைவெளியில் மட்டுமே இருக்கும். எனவே 1.001 நிகழ்தகவாக இருக்க முடியாது."}, {"id": "MATH22_04S1_105", "paper": "P2022_04S1", "num": 105, "topic": "வடிவியல் / தேற்றங்கள் (Theorems)", "q": "ஒரு முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது அக்கோணத்தின் எதிர்ப் பக்கத்தை உட்புறமாக அம்முக்கோணத்தினை அடக்கிய பக்கங்களின் விகிதத்தில் பிரிக்கும் — என்பது:\n(Internal bisector theorem statement is known as:)", "options": ["தேல்ஸ் தேற்றம் (Thales Theorem)", "பிதாகரஸ் தேற்றம் (Pythagoras Theorem)", "அடிப்படை விகித சம தேற்றத்தின் மறுதலை", "கோண இருசமவெட்டித் தேற்றம் (Angle Bisector Theorem)"], "ans": [3], "exp": "இக்கூற்று 'கோண இருசமவெட்டித் தேற்றம்' (Angle Bisector Theorem) ஆகும்."}, {"id": "MATH22_04S1_106", "paper": "P2022_04S1", "num": 106, "topic": "லாபம் மற்றும் நட்டம் (Profit & Loss)", "q": "முத்து 24 முட்டைகளை ₹96-க்கு வாங்கினார். அவற்றில் 4 முட்டைகள் உடைந்து விட்டன. மீதியை விற்பனை செய்ததில் ₹36 நட்டம் எனில் ஒரு முட்டைக்கான விற்பனை விலை எவ்வளவு?\n(Muthu bought 24 eggs for ₹96. 4 broke and he had a loss of ₹36. SP per egg?)", "options": ["₹2.50", "₹1.50", "₹2", "₹3"], "ans": [3], "exp": "மொத்த விற்பனை விலை = 96 − 36 = ₹60. மீதமுள்ள நல்ல முட்டைகள் = 24 − 4 = 20. ஒரு முட்டையின் விற்பனை விலை = 60 / 20 = ₹3."}, {"id": "MATH22_04S1_107", "paper": "P2022_04S1", "num": 107, "topic": "வடிவியல் / கோணங்கள் (Linear Pair)", "q": "இரண்டு கோணங்கள் 4 : 5 என்ற விகிதத்தில் உள்ளன. அவை நேரிய கோண இணைகள் எனில் முறையே அவற்றைக் காண்க.\n(Two angles in ratio 4:5 form a linear pair. The angles are:)", "options": ["100°, 80°", "80°, 100°", "40°, 50°", "50°, 40°"], "ans": [1], "exp": "நேரிய கோண இணைகளின் கூடுதல் 180°. 4x + 5x = 180° ⇒ 9x = 180° ⇒ x = 20°. எனவே கோணங்கள்: 80°, 100°."}, {"id": "MATH22_04S1_108", "paper": "P2022_04S1", "num": 108, "topic": "தனி வட்டி (Simple Interest)", "q": "எத்தனை ஆண்டுகளில் ₹8,000 ஆனது ஆண்டுக்கு 5% தனி வட்டி வீதத்தில் ₹9,600 ஆக உயரும்?\n(In what time will ₹8,000 amount to ₹9,600 at 5% SI p.a.?)", "options": ["3 ஆண்டுகள்", "5 ஆண்டுகள்", "2 ஆண்டுகள்", "4 ஆண்டுகள்"], "ans": [3], "exp": "தனி வட்டி I = 9600 − 8000 = ₹1,600. T = (100 × I)/(P × R) = (100 × 1600)/(8000 × 5) = 4 ஆண்டுகள்."}, {"id": "MATH22_04S1_109", "paper": "P2022_04S1", "num": 109, "topic": "புள்ளியியல் (Statistics)", "q": "1 முதல் 100 வரையிலான பகா எண் கணத்தின் முகடு என்ன?\n(What is the mode of the set of prime numbers from 1 to 100?)", "options": ["1", "100", "முகடு காண இயலாது (does not exist)", "எண்ணிலடங்காதது (Infinite)"], "ans": [2], "exp": "ஒவ்வொரு பகா எண்ணும் ஒரே ஒரு முறை மட்டுமே வருவதால், பகா எண்களின் கணத்திற்கு முகடு காண இயலாது."}, {"id": "MATH22_04S1_110", "paper": "P2022_04S1", "num": 110, "topic": "விகிதம் (Ratio)", "q": "₹7,200-ஐ A மற்றும் B-க்கு 5 : 3 என்ற விகிதத்தில் பிரித்து கொடுத்தால் B-க்கு கிடைக்கும் தொகை:\n(If ₹7,200 is divided between A and B in ratio 5 : 3, B's share is:)", "options": ["₹2,750", "₹2,500", "₹2,700", "₹2,600"], "ans": [2], "exp": "B-ன் பங்கு = (3 / 8) × 7200 = 3 × 900 = ₹2,700."}, {"id": "MATH22_04S1_111", "paper": "P2022_04S1", "num": 111, "topic": "வடிவியல் (Orthocentre)", "q": "விரிகோண முக்கோணத்தில் குத்துக் கோட்டு மையம் (Orthocentre) அமையும் இடமானது:\n(In an obtuse triangle, the orthocentre lies:)", "options": ["முக்கோணத்தின் உள்ளே", "முக்கோணத்தின் வெளியே", "முக்கோணத்தின் ஒரு முனையில்", "செங்கோணத்தின் உச்சிப்புள்ளி"], "ans": [1], "exp": "விரிகோண முக்கோணத்தின் குத்துக்கோடுகள் நீட்டப்படும்போது முக்கோணத்திற்கு வெளியே சந்திக்கும்."}, {"id": "MATH22_04S1_112", "paper": "P2022_04S1", "num": 112, "topic": "புள்ளியியல் (Measures of Dispersion)", "q": "பின்வருவனவற்றுள் ஒன்று பரவல் அளவை அல்ல:\n(Which one of the following is not a measure of dispersion?)", "options": ["வீச்சு (Range)", "கால்மான விலக்கம் (Quartile Deviation)", "முகடு (Mode)", "விலக்க வர்க்கச் சராசரி (Variance)"], "ans": [2], "exp": "முகடு (Mode) என்பது மையப் போக்கு அளவை (Measure of central tendency) ஆகும்; பரவல் அளவை அல்ல."}, {"id": "MATH22_04S1_113", "paper": "P2022_04S1", "num": 113, "topic": "தள்ளுபடி (Successive Discount)", "q": "ஒரு பொருளின் மீது வழங்கப்படும் இரு தொடர் தள்ளுபடிகள் முறையே 10% மற்றும் 20% எனில் இதற்குச் சமமான ஒற்றைத் தள்ளுபடிச் சதவீதம்:\n(Single discount equivalent to 10% and 20% successive discounts:)", "options": ["26%", "32%", "30%", "28%"], "ans": [3], "exp": "ஒற்றைத் தள்ளுபடி = 10 + 20 − (10 × 20)/100 = 30 − 2 = 28%."}, {"id": "MATH22_04S1_114", "paper": "P2022_04S1", "num": 114, "topic": "அமைப்புகள் (Patterns)", "q": "4, 8, 32, 262, ______ என்ற அமைப்பில் அடுத்த எண்:\n(The next number of the pattern 4, 8, 32, 262 is:)", "options": ["3132", "3023", "3302", "3032"], "ans": [0], "exp": "அமைப்பு: nⁿ + (n + 2). 1¹ + 3 = 4; 2² + 4 = 8; 3³ + 5 = 32; 4⁴ + 6 = 262; எனவே அடுத்த எண் 5⁵ + 7 = 3125 + 7 = 3132."}, {"id": "MATH22_04S1_115", "paper": "P2022_04S1", "num": 115, "topic": "வர்க்கமூலம் (Square Root)", "q": "வர்க்கமூலம் காண்க: 4596.84\n(Find the square root of 4596.84.)", "options": ["67.8", "76.8", "86.7", "6.78"], "ans": [0], "exp": "67.8 × 67.8 = 4596.84. எனவே √4596.84 = 67.8."}, {"id": "MATH22_04S1_116", "paper": "P2022_04S1", "num": 116, "topic": "இயற்கணிதம் (Algebra)", "q": "x − 1/x = 5 எனில் x³ − 1/x³-ன் மதிப்பைக் காண்க.\n(If x − 1/x = 5, find x³ − 1/x³.)", "options": ["140", "110", "125", "25"], "ans": [0], "exp": "x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x) = 5³ + 3(5) = 125 + 15 = 140."}, {"id": "MATH22_04S1_117", "paper": "P2022_04S1", "num": 117, "topic": "எண்ணியல் (HCF)", "q": "ஒரு கூடையில் 35 ஆப்பிள்களும் 21 ஆரஞ்சுகளும் உள்ளன. இப்பழங்களைச் சமமாகப் பிரித்துக் கொடுக்க அதிகபட்சமாக எத்தனை குழந்தைகளுக்கு உதவ முடியும்?\n(35 apples and 21 oranges to be divided equally. Max number of children?)", "options": ["5", "3", "7", "10"], "ans": [2], "exp": "அதிகபட்ச குழந்தைகளின் எண்ணிக்கை = HCF(35, 21) = 7."}, {"id": "MATH22_04S1_118", "paper": "P2022_04S1", "num": 118, "topic": "நிகழ்தகவு (Probability)", "q": "நடக்க இயலாத நிகழ்ச்சியின் நிரப்பு நிகழ்ச்சி:\n(The complement of an impossible event is:)", "options": ["φ", "0", "S (உறுதியான நிகழ்ச்சி)", "1"], "ans": [2], "exp": "நடக்க இயலாத நிகழ்ச்சி (φ)-ன் நிரப்பு நிகழ்ச்சி 'கூறுவெளி' (Sample space, S) அல்லது உறுதியான நிகழ்ச்சி ஆகும்."}, {"id": "MATH22_04S1_119", "paper": "P2022_04S1", "num": 119, "topic": "புள்ளியியல் (Median)", "q": "கீழ்க்காணும் தரவுகளுக்கு இடைநிலை காண்க:\nஉயரம் (செ.மீ): 160, 150, 152, 161, 156, 154, 155\nமாணவர்கள்: 12, 8, 4, 4, 3, 3, 7", "options": ["160 செ.மீ", "150 செ.மீ", "152 செ.மீ", "155 செ.மீ"], "ans": [3], "exp": "ஏறுவரிசையில் திரள் நிகழ்வெண்: 150(8), 152(12), 154(15), 155(22), 156(25), 160(37), 161(41). மொத்தம் N = 41. நடு உறுப்பான 21-வது மதிப்பு 155 செ.மீ."}, {"id": "MATH22_04S1_120", "paper": "P2022_04S1", "num": 120, "topic": "வடிவியல் / சர்வசம முக்கோணங்கள் (Congruence)", "q": "நாற்கரம் PQRS-ல் ∠SPQ = ∠RSP மற்றும் PQ = RS எனில் PR எதற்குச் சமம்?\n(In quadrilateral PQRS, ∠SPQ = ∠RSP and PQ = RS. Then PR is equal to:)", "options": ["PQ", "PR", "QS", "QE"], "ans": [2], "exp": "ΔSPQ மற்றும் ΔRSP-ல் PQ = RS, ∠SPQ = ∠RSP மற்றும் PS பொதுப்பக்கம். எனவே ப-கோ-ப (SAS) சர்வசம விதிப்படி ΔSPQ ≅ ΔRSP ⇒ PR = QS."}, {"id": "MATH22_04S2_91", "paper": "P2022_04S2", "num": 91, "topic": "வர்க்கங்கள் (Perfect Squares)", "q": "கொடுக்கப்பட்ட எண்களில் எவை முழு வர்க்கங்கள் அல்ல?\n(Which of these is not a perfect square number?)", "options": ["169", "553", "1024", "1521"], "ans": [1], "exp": "169 = 13², 1024 = 32², 1521 = 39². ஆனால் 3-ல் முடியும் எந்த எண்ணும் முழு வர்க்கம் ஆகாது; எனவே 553 முழு வர்க்கமல்ல."}, {"id": "MATH22_04S2_92", "paper": "P2022_04S2", "num": 92, "topic": "வடிவியல் / கோணங்கள் (Angles)", "q": "0°-ன் மிகை நிரப்புக் கோணம் என்பது:\n(Supplementary angle of 0° is:)", "options": ["0°", "114°", "180°", "50°"], "ans": [2], "exp": "மிகை நிரப்புக் கோணங்களின் கூடுதல் 180°. எனவே 0°-ன் மிகை நிரப்புக் கோணம் = 180° − 0° = 180°."}, {"id": "MATH22_04S2_93", "paper": "P2022_04S2", "num": 93, "topic": "புள்ளியியல் (Measures of Dispersion)", "q": "பின்வருவனவற்றில் எந்த அளவை ஒரு பரவல் அளவை அல்ல?\n(Which one of the following is not a measure of dispersion?)", "options": ["சராசரி விலக்கம் (Mean deviation)", "மாறுபாட்டுக் கெழு (Co-efficient of variation)", "இடைநிலை (Median)", "திட்டவிலக்கம் (Standard deviation)"], "ans": [2], "exp": "இடைநிலை (Median) என்பது மையப் போக்கு அளவை ஆகும்; மற்ற மூன்றும் பரவல் அளவைகள்."}, {"id": "MATH22_04S2_94", "paper": "P2022_04S2", "num": 94, "topic": "வடிவியல் (Quadrilaterals)", "q": "பின்வருவனவற்றுள் எது தவறு?\n(Which of the following is incorrect?)", "options": ["ஓர் இணைகரத்தின் எதிர்ப்பக்கங்கள் சமம்", "இணைகரத்தின் ஒரு மூலைவிட்டம் அதனை இரு சர்வசம முக்கோணங்களாகப் பிரிக்கின்றது", "ஓர் இணைகரத்தில் எதிர்க் கோணங்கள் சமமல்ல", "இணைகரத்தின் மூலைவிட்டங்கள் ஒன்றையொன்று இரு சமக் கூறிடும்"], "ans": [2], "exp": "இணைகரத்தின் எதிர்க்கோணங்கள் எப்போதும் சமம். எனவே 'சமமல்ல' என்ற கூற்று தவறு."}, {"id": "MATH22_04S2_95", "paper": "P2022_04S2", "num": 95, "topic": "அளவியல் (Mensuration)", "q": "ஒரு டிராக்டர் வண்டிச் சக்கரத்தின் ஆரம் 56 செ.மீ எனில், அது 10 முறை சுற்றும்போது கடக்கும் தொலைவைக் காண்க (π = 22/7).\n(Radius of a tractor wheel is 56 cm. Distance covered in 10 rotations?)", "options": ["352 செ.மீ", "3520 செ.மீ", "3250 செ.மீ", "3025 செ.மீ"], "ans": [1], "exp": "1 சுற்றின் தொலைவு = 2πr = 2 × (22/7) × 56 = 352 செ.மீ. 10 சுற்றுகளில் = 10 × 352 = 3520 செ.மீ."}, {"id": "MATH22_04S2_96", "paper": "P2022_04S2", "num": 96, "topic": "தேய்மானம் (Depreciation)", "q": "ஒரு மகிழுந்தின் விலை 2 ஆண்டுகளுக்கு முன் ₹2,50,000 ஆக இருந்தது. அதன் மதிப்பு ஆண்டு தோறும் 5% வீதம் குறைகிறது எனில் தற்போதைய மதிப்பு:\n(A car was ₹2,50,000 two years ago. It depreciates 5% p.a. Present value is:)", "options": ["₹2,20,625", "₹2,30,625", "₹2,25,625", "₹2,35,625"], "ans": [2], "exp": "தற்போதைய மதிப்பு = 250000 × (95/100)² = 250000 × 0.9025 = ₹2,25,625."}, {"id": "MATH22_04S2_97", "paper": "P2022_04S2", "num": 97, "topic": "ஆயத்தொலை வடிவியல் (Coordinate Geometry)", "q": "(−3, −2), (3, −3), (x, 1) மற்றும் (−2, y) என்பன வரிசையாக எடுத்துக்கொள்ளப்பட்ட இணைகரத்தின் உச்சிகள் எனில் x மற்றும் y மதிப்புகள்:\n(If (−3, −2), (3, −3), (x, 1) and (−2, y) are vertices of a parallelogram in order, find x and y.)", "options": ["4, 2", "−4, −2", "2, 4", "−2, −4"], "ans": [0], "exp": "இணைகரத்தின் மூலைவிட்டங்களின் மையப்புள்ளிகள் சமம்: (−3 + x)/2 = (3 − 2)/2 ⇒ x = 4. (−2 + 1)/2 = (−3 + y)/2 ⇒ y = 2."}, {"id": "MATH22_04S2_98", "paper": "P2022_04S2", "num": 98, "topic": "வடிவியல் / கோணங்கள் (Angles)", "q": "ஒரு புள்ளியில் x°, 2x°, 3x°, 4x° மற்றும் 5x° ஆகிய கோணங்கள் அமைந்துள்ளன எனில் மிகச்சிறிய கோணத்தின் மதிப்பைக் காண்க.\n(Angles x°, 2x°, 3x°, 4x°, 5x° lie around a point. Find the least angle.)", "options": ["120°", "24°", "30°", "18°"], "ans": [1], "exp": "ஒரு புள்ளியைச் சுற்றியுள்ள கோணங்களின் கூடுதல் 360°: (1 + 2 + 3 + 4 + 5)x = 360° ⇒ 15x = 360° ⇒ x = 24°."}, {"id": "MATH22_04S2_99", "paper": "P2022_04S2", "num": 99, "topic": "வேகம், தூரம், காலம் (Speed & Distance)", "q": "ஒரு கப்பல் மணிக்கு 35 கி.மீ வேகத்தில் சென்றால் 15 நிமிடங்கள் தாமதமாகச் சேரும். 60 கி.மீ வேகத்தில் சென்றால் 6 நிமிடங்கள் தாமதமாகச் சேரும் எனில் கடக்க வேண்டிய தூரம்:\n(At 35 km/hr a ship is 15 min late; at 60 km/hr it is 6 min late. Find the distance.)", "options": ["10.5 கி.மீ", "24.0 கி.மீ", "21.6 கி.மீ", "21.3 கி.மீ"], "ans": [2], "exp": "சூத்திரம்: d/35 − d/60 = (15 − 6)/60 = 9/60 ⇒ d × (5/420) = 9/60 ⇒ d = 12.6 கி.மீ. கொடுக்கப்பட்ட நான்கு விருப்பங்களிலும் துல்லியமான 12.6 கி.மீ விடுபட்டுள்ளது (பழைய வினாவின் எண் மாற்றப் பிழை)."}, {"id": "MATH22_04S2_100", "paper": "P2022_04S2", "num": 100, "topic": "கனமும் வர்க்கமும் (Cubes & Squares)", "q": "ஒரு எண்ணின் கனமானது 1331 எனில் அந்த எண்ணின் வர்க்கம் என்ன?\n(If the cube of a number is 1331, find its square.)", "options": ["101", "111", "121", "131"], "ans": [2], "exp": "∛1331 = 11. அந்த எண்ணின் வர்க்கம் = 11² = 121."}, {"id": "MATH22_04S2_101", "paper": "P2022_04S2", "num": 101, "topic": "வடிவியல் / பல்கோணம் (Polygons)", "q": "பல கோணத்தின் பக்கம் (n ≥ 3) எனில் அதன் உள் கோணங்களின் கூடுதல்:\n(Sum of interior angles of an n-sided polygon is:)", "options": ["(n − 2) × 180°", "(n − 3) × 180°", "(n − 1) × 180°", "(n − 2) × 90°"], "ans": [0], "exp": "n பக்கங்கள் கொண்ட பலகோணத்தின் உட்கோணங்களின் கூடுதல் = (n − 2) × 180°."}, {"id": "MATH22_04S2_102", "paper": "P2022_04S2", "num": 102, "topic": "வடிவியல் / வட்டம் (Circles)", "q": "ஆரம் 10 செ.மீ உள்ள வட்டத்தின் மையத்திலிருந்து 6 செ.மீ தொலைவில் உள்ள நாணின் நீளம்:\n(Length of chord at 6 cm from centre of a circle of radius 10 cm:)", "options": ["12 செ.மீ", "10 செ.மீ", "6 செ.மீ", "16 செ.மீ"], "ans": [3], "exp": "அரை நாண் = √(10² − 6²) = √64 = 8 செ.மீ. முழு நாண் = 2 × 8 = 16 செ.மீ."}, {"id": "MATH22_04S2_103", "paper": "P2022_04S2", "num": 103, "topic": "இயற்கணிதம் (Factorisation)", "q": "காரணிப்படுத்துக (Factorise): (7x + 3y)² − (2x − 5y)²", "options": ["(9x + 2y)(5x − 8y)", "(7x + 2y)(5x + 8y)", "(9x − 2y)(5x + 8y)", "(5x + 2y)(9x + 8y)"], "ans": [2], "exp": "a² − b² = (a + b)(a − b) ⇒ [(7x + 3y) + (2x − 5y)][(7x + 3y) − (2x − 5y)] = (9x − 2y)(5x + 8y)."}, {"id": "MATH22_04S2_104", "paper": "P2022_04S2", "num": 104, "topic": "பின்னங்கள் (Fractions)", "q": "8 1/16 என்ற பின்னத்தைப் பெற 9 1/4 என்ற பின்னத்திலிருந்து எந்த பின்னத்தைக் கழிக்க வேண்டும்?\n(What fraction must be subtracted from 9 1/4 to get 8 1/16?)", "options": ["−19/16", "−7/4", "19/16", "7/4"], "ans": [2], "exp": "9 1/4 − 8 1/16 = 37/4 − 129/16 = (148 − 129)/16 = 19/16."}, {"id": "MATH22_04S2_105", "paper": "P2022_04S2", "num": 105, "topic": "அடுக்குகள் (Exponents)", "q": "a = −2, b = 6 எனில் (a + b)ᵃ = __________", "options": ["−1/16", "16", "1/16", "−16"], "ans": [2], "exp": "(a + b)ᵃ = (−2 + 6)⁻² = 4⁻² = 1/4² = 1/16."}, {"id": "MATH22_04S2_106", "paper": "P2022_04S2", "num": 106, "topic": "லாபம் மற்றும் நட்டம் (Profit & Loss)", "q": "21 முட்டைகளின் அடக்க விலையானது 28 முட்டைகளின் விற்பனை விலைக்குச் சமம் எனில், இலாபம் அல்லது நட்டம் சதவீதம் என்ன?\n(CP of 21 eggs = SP of 28 eggs. Gain or loss %?)", "options": ["இலாபம் 20%", "நட்டம் 20%", "இலாபம் 25%", "நட்டம் 25%"], "ans": [3], "exp": "நட்டம்% = [(28 − 21) / 28] × 100 = (7 / 28) × 100 = 25% நட்டம்."}, {"id": "MATH22_04S2_107", "paper": "P2022_04S2", "num": 107, "topic": "காலமும் வேலையும் (Time & Work)", "q": "A மற்றும் B இணைந்து ஒரு வேலையை 20 நாட்களில் முடிப்பர். A தனியே 60 நாட்களில் முடிப்பார் எனில் B தனியே எத்தனை நாட்களில் முடிப்பார்?\n(A+B finish in 20 days; A alone in 60 days. B alone?)", "options": ["40 நாட்கள்", "30 நாட்கள்", "20 நாட்கள்", "50 நாட்கள்"], "ans": [1], "exp": "B-ன் 1 நாள் வேலை = 1/20 − 1/60 = (3 − 1)/60 = 2/60 = 1/30. எனவே B தனியே 30 நாட்களில் முடிப்பார்."}, {"id": "MATH22_04S2_108", "paper": "P2022_04S2", "num": 108, "topic": "புள்ளியியல் (Grouped Median)", "q": "கீழ்க்காணும் தரவுகளின் இடைநிலை அளவு 24 எனில், x-ன் மதிப்பு என்ன?\nபிரிவு இடைவெளி: 0–10, 10–20, 20–30, 30–40, 40–50\nநிகழ்வெண்: 6, 24, x, 16, 9", "options": ["24", "23", "22", "25"], "ans": [3], "exp": "இடைநிலை 24 என்பது 20–30 பிரிவில் உள்ளது. N = 55 + x. சூத்திரப்படி 24 = 20 + [(N/2 − 30)/x] × 10 ⇒ 0.4x = 27.5 + 0.5x − 30 ⇒ 0.1x = 2.5 ⇒ x = 25."}, {"id": "MATH22_04S2_109", "paper": "P2022_04S2", "num": 109, "topic": "வடிவியல் / வட்டம் (Circles)", "q": "ஒரு வட்டத்தில், தவறான கூற்றினை எழுதுக:\n(In a circle, which statement is wrong?)", "options": ["ஒரு வட்டத்தின் அனைத்து ஆரங்களும் ஒரே நீளமுடையவை", "வட்டத்தின் ஒவ்வொரு விட்டமும் ஒரு நாணாகும்", "இரு விட்டங்கள் ஒரே முனைப் புள்ளிகளைப் பெற்றிருக்க முடியாது", "வட்டத்தின் ஒவ்வொரு நாணும் ஒரு விட்டமாகும்"], "ans": [3], "exp": "வட்ட மையத்தின் வழியே செல்லும் மிகப்பெரிய நாண் மட்டுமே விட்டம் ஆகும்; எல்லா நாண்களும் விட்டம் ஆகாது."}, {"id": "MATH22_04S2_110", "paper": "P2022_04S2", "num": 110, "topic": "எண்ணியல் / வர்க்கங்கள் (Squares)", "q": "1536 படைப்பயிற்சி மாணவர்கள் சதுரவடிவில் அணிவகுப்பு செய்ய விரும்பினர். மேலும் எத்தனை மாணவர்கள் கூடுதலாகத் தேவை?\n(1536 cadets want to form a square parade. How many more cadets are required?)", "options": ["64", "15", "24", "44"], "ans": [0], "exp": "39² = 1521, 40² = 1600. கூடுதலாகத் தேவைப்படும் மாணவர்கள் = 1600 − 1536 = 64."}, {"id": "MATH22_04S2_111", "paper": "P2022_04S2", "num": 111, "topic": "அளவியல் (Mensuration)", "q": "7.5 செ.மீ ஆரமுள்ள ஒரு ஸ்பின்னர் 6 சம வட்டக் கோணப் பகுதிகளாகப் பிரிக்கப்பட்டுள்ளது எனில் ஒவ்வொரு வட்டக் கோணப் பகுதியின் பரப்பளவு:\n(A spinner of radius 7.5 cm is divided into 6 equal sectors. Area of each sector?)", "options": ["29.46 ச.செ.மீ", "2.946 ச.செ.மீ", "2.2946 ச.செ.மீ", "22.946 ச.செ.மீ"], "ans": [0], "exp": "ஒரு பகுதியின் பரப்பளவு = (1/6) × πr² = (1/6) × (22/7) × 7.5 × 7.5 = 29.46 ச.செ.மீ."}, {"id": "MATH22_04S2_112", "paper": "P2022_04S2", "num": 112, "topic": "தொடர்வரிசைகள் (Fibonacci)", "q": "F₁ = 1, F₂ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂ எனில், F₅ = __________", "options": ["2", "3", "4", "5"], "ans": [3], "exp": "F₁ = 1, F₂ = 1, F₃ = 2, F₄ = 3, F₅ = 2 + 3 = 5."}, {"id": "MATH22_04S2_113", "paper": "P2022_04S2", "num": 113, "topic": "விகிதமுறு எண்கள் (Rational Numbers)", "q": "இரு விகிதமுறு எண்களின் கூடுதல் 4/5 ஆகும். ஓர் எண் 2/15 எனில், மற்றோர் எண்ணைக் காண்க:\n(Sum of two rational numbers is 4/5. One is 2/15; find the other.)", "options": ["2/3", "3/2", "5/4", "15/2"], "ans": [0], "exp": "மற்றொரு எண் = 4/5 − 2/15 = (12 − 2)/15 = 10/15 = 2/3."}, {"id": "MATH22_04S2_114", "paper": "P2022_04S2", "num": 114, "topic": "அளவியல் (Combined Figures)", "q": "நான்கு கால்வட்ட விற்கள் (ஒவ்வொன்றும் ஆரம் a) மற்றும் 4 நேர் விளிம்புகள் (ஒவ்வொன்றும் நீளம் a) கொண்ட கூட்டு வடிவத்தின் சுற்றளவு 36 செ.மீ எனில் அதன் பக்கம் 'a'-ஐக் காண்க.\n(Find side 'a' of the given combined figure whose perimeter is 36 cm.)", "options": ["3.5 செ.மீ", "3 செ.மீ", "4 செ.மீ", "6 செ.மீ"], "ans": [0], "exp": "சுற்றளவு = 4 கால்வட்ட விற்கள் (2πa) + 4 பக்கங்கள் (4a) = a(2π + 4) = 36 ⇒ a(44/7 + 4) = 36 ⇒ a(72/7) = 36 ⇒ a = 3.5 செ.மீ."}, {"id": "MATH22_04S2_115", "paper": "P2022_04S2", "num": 115, "topic": "புள்ளியியல் (Variance)", "q": "முதல் 9 இயல் எண்களின் பரவற்படி (Variance):\n(Variance of the first 9 natural numbers is:)", "options": ["20/3", "√(20/3)", "√20/3", "7"], "ans": [0], "exp": "முதல் n இயல் எண்களின் பரவற்படி = (n² − 1)/12 = (9² − 1)/12 = 80/12 = 20/3."}, {"id": "MATH22_04S2_116", "paper": "P2022_04S2", "num": 116, "topic": "வடிவியல் / வட்டம் (Concentric Circles)", "q": "இரண்டு பொது மைய வட்டங்களின் ஆரங்கள் 12 செ.மீ மற்றும் 13 செ.மீ. பெரிய வட்டத்தின் நாணானது சிறிய வட்டத்திற்குத் தொடுகோடாக அமைந்தால் நாணின் நீளம் என்ன?\n(Radii of two concentric circles are 12 cm and 13 cm. Length of chord tangent to inner circle?)", "options": ["10 செ.மீ", "15 செ.மீ", "20 செ.மீ", "25 செ.மீ"], "ans": [0], "exp": "அரை நாண் = √(13² − 12²) = √(169 − 144) = √25 = 5 செ.மீ. முழு நாண் = 2 × 5 = 10 செ.மீ."}, {"id": "MATH22_04S2_117", "paper": "P2022_04S2", "num": 117, "topic": "அளவியல் (Combined Figures)", "q": "7 செ.மீ × 5 செ.மீ செவ்வகத்தின் மேலும் கீழும் 7 செ.மீ ஆரமுள்ள இரு கால்வட்டங்கள் இணைக்கப்பட்ட கூட்டு உருவத்தின் பரப்பு மற்றும் சுற்றளவு காண்க.\n(Find area and perimeter of the combined figure: 7×5 rectangle with two quarter-circles of radius 7 cm.)", "options": ["155 ச.செ.மீ, 46 செ.மீ", "156 ச.செ.மீ, 45 செ.மீ", "112 ச.செ.மீ, 46 செ.மீ", "157 ச.செ.மீ, 44 செ.மீ"], "ans": [2], "exp": "பரப்பு = செவ்வகம் (7×5) + இரு கால்வட்டங்கள் (½ × 22/7 × 7²) = 35 + 77 = 112 ச.செ.மீ. சுற்றளவு = 5 + 5 + 7 + 7 + (22) = 46 செ.மீ."}, {"id": "MATH22_04S2_118", "paper": "P2022_04S2", "num": 118, "topic": "கனமூலம் (Cube Root)", "q": "97336-ன் கனமூலம் என்ன?\n(What is the cube root of 97336?)", "options": ["36", "26", "46", "56"], "ans": [2], "exp": "40³ = 64000, 50³ = 125000. ஒன்றாம் இலக்கம் 6 என்பதால் கனமூலமும் 6-ல் முடியும்: 46³ = 97336."}, {"id": "MATH22_04S2_119", "paper": "P2022_04S2", "num": 119, "topic": "இயற்கணிதம் (Algebra)", "q": "(a − b) = 3 மற்றும் ab = 5 எனில் a³ − b³ = __________", "options": ["15", "18", "62", "72"], "ans": [3], "exp": "a³ − b³ = (a − b)³ + 3ab(a − b) = 3³ + 3(5)(3) = 27 + 45 = 72."}, {"id": "MATH22_04S2_120", "paper": "P2022_04S2", "num": 120, "topic": "புள்ளியியல் (Mode)", "q": "ஒரு பரவலுக்கு 3 முகடுகள் உள்ளதெனில், அது:\n(A distribution having three modes is called:)", "options": ["ஒற்றை முகட்டுப்பரவல் (Unimodal)", "இரட்டை முகட்டுப்பரவல் (Bimodal)", "மும்முகட்டுப்பரவல் (Trimodal)", "பன்முகட்டுப்பரவல் (Multimodal)"], "ans": [2], "exp": "மூன்று முகடுகளைக் கொண்ட பரவல் 'மும்முகட்டுப்பரவல்' (Trimodal) எனப்படும்."}, {"id": "MATH22_05S1_91", "paper": "P2022_05S1", "num": 91, "topic": "கூட்டு வட்டி & தனி வட்டி (CI & SI)", "q": "5% ஆண்டு வட்டியில், 3 ஆண்டுகளுக்குக் கிடைக்கும் கூட்டு வட்டிக்கும் தனி வட்டிக்கும் இடையேயுள்ள வித்தியாசம் Rs. 244 எனில், அசலைக் காண்க.\n(Find the principal if the difference between C.I and S.I. on it at 5% p.a for 3 years is Rs. 244.)", "options": ["Rs. 97600", "Rs. 1860", "Rs. 16000", "Rs. 32000"], "ans": [3], "exp": "3 ஆண்டுகளுக்கான CI − SI = P(r/100)²(3 + r/100). r = 5 எனில்: P × (1/20)² × (3 + 1/20) = P × (1/400) × (61/20) = P × 61/8000 = 244. எனவே P = 244 × 8000 / 61 = 4 × 8000 = Rs. 32,000."}, {"id": "MATH22_05S1_92", "paper": "P2022_05S1", "num": 92, "topic": "புள்ளியியல் (Central Tendency)", "q": "சராசரி, இடைநிலை, முகடு இவைகளுக்கு இடையே உள்ள தொடர்பு :\n(The relation among Mean, Median and Mode is :)", "options": ["சராசரி = 3 முகடு − 2 இடைநிலை (Mean = 3 Mode − 2 Median)", "முகடு = 2 இடைநிலை − 3 சராசரி (Mode = 2 Median − 3 Mean)", "முகடு = 3 இடைநிலை − 2 சராசரி (Mode = 3 Median − 2 Mean)", "இடைநிலை = 3 சராசரி − 2 முகடு (Median = 3 Mean − 2 Mode)"], "ans": [2], "exp": "சராசரி, இடைநிலை, முகடு ஆகியவற்றுக்கான அனுபவத் தொடர்பு (Empirical relation): முகடு = 3 இடைநிலை − 2 சராசரி (Mode = 3 Median − 2 Mean)."}, {"id": "MATH22_05S1_93", "paper": "P2022_05S1", "num": 93, "topic": "இயற்கணிதம் (Algebraic Expressions)", "q": "ஒரு வங்கியில் சிவா என்பவர் 'x' எண்ணிக்கையில் 500 ரூ. தாள்களும், 'y' எண்ணிக்கையில் 200 ரூ. தாள்களும், 'z' எண்ணிக்கையில் 100 ரூ. தாள்களும் முதலீடு செய்தார். மேலும் ராம் என்பவர் சிவா என்பவரை விட இரு மடங்கு முதலீடு செய்தார் எனில் அவ்வங்கியில் ராம் (தமிழ் வினாவில் சிவா என அச்சிடப்பட்டுள்ளது) முதலீடு செய்த தொகை எவ்வளவு?\n(Siva deposited 'x' number of Rs. 500 notes, 'y' number of Rs. 200 notes and 'z' number of Rs. 100 in the bank and Ram deposited the twice as Siva. How much amount did Ram deposit in the bank ?)", "options": ["500x + 200y + 100z", "500x + 400y + 200z", "1000x + 400y + 200z", "5x + 2y + 10z"], "ans": [2], "exp": "சிவாவின் தொகை = 500x + 200y + 100z. ராம் இரு மடங்கு முதலீடு செய்ததால், ராமின் தொகை = 2(500x + 200y + 100z) = 1000x + 400y + 200z."}, {"id": "MATH22_05S1_94", "paper": "P2022_05S1", "num": 94, "topic": "அளவியல் (Perimeter)", "q": "கீழ்க்கண்ட படத்தின் சுற்றளவு காண்க:\n(What is the perimeter of the following figure.)\n<svg viewBox=\"0 0 180 150\" width=\"170\" height=\"140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0;\"><polygon points=\"35,20 65,20 65,100 145,100 145,130 35,130\" fill=\"#eef2ff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"50\" y=\"14\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e293b\">7 cm</text><text x=\"16\" y=\"78\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e293b\">28 cm</text><text x=\"162\" y=\"118\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e293b\">7 cm</text><text x=\"90\" y=\"145\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e293b\">28 cm</text></svg>", "options": ["70 செ.மீ (70 cm)", "63 செ.மீ (63 cm)", "108 செ.மீ (108 cm)", "112 செ.மீ (112 cm)"], "ans": [3], "exp": "உள் பக்கங்களின் நீளங்கள்: 28 − 7 = 21 செ.மீ மற்றும் 28 − 7 = 21 செ.மீ. எனவே சுற்றளவு = 28 + 28 + 7 + 7 + 21 + 21 = 112 செ.மீ."}, {"id": "MATH22_05S1_95", "paper": "P2022_05S1", "num": 95, "topic": "புள்ளியியல் (Coefficient of Variation)", "q": "ஒரு விவரங்களின் சராசரி மற்றொரு விவரங்களின் சராசரியைப் போல இரு மடங்காகவும், முதல் விவரங்களின் திட்டவிலக்கம் மற்றொரு விவரங்களின் திட்டவிலக்கத்தில் பாதியாகவும் இருப்பின், முதல் விவரங்களின் மாறுபாட்டுக் கெழுவானது இரண்டாவது விவரங்களின் மாறுபாட்டுக் கெழுவைப் போல _______.\n(The mean of a data is the double the mean of the other and standard deviation of the first data is half the standard deviation of the second data then the co-efficient of variation of the first data is _______ of the co-efficient of variation of the other.)", "options": ["நான்கு மடங்காகும் (four times)", "நான்கில் ஒரு பங்காகும் (one fourth times)", "இரண்டு மடங்காகும் (two times)", "பாதியாகும் (half)"], "ans": [1], "exp": "மாறுபாட்டுக் கெழு C.V = (σ / x̄) × 100. முதல் தரவிற்கு σ₁ = σ₂/2 மற்றும் x̄₁ = 2x̄₂ எனில், C.V₁ = ((σ₂/2) / (2x̄₂)) × 100 = ¼ × C.V₂."}, {"id": "MATH22_05S1_96", "paper": "P2022_05S1", "num": 96, "topic": "வடிவியல் / கோணங்கள் (Angles)", "q": "இரண்டு கோணங்களின் விகிதம் 4 : 5 மேலும் இவை இரண்டும் மிகை நிரப்பு கோணங்கள் எனில் கோணங்களின் மதிப்பு _______.\n(Two angles are in the ratio 4 : 5. If they are supplementary, then the angles are _______.)", "options": ["100°, 80°", "80°, 100°", "108°, 72°", "72°, 108°"], "ans": [1], "exp": "4x + 5x = 180° ⇒ 9x = 180° ⇒ x = 20°. எனவே கோணங்கள் 4(20°) = 80° மற்றும் 5(20°) = 100°."}, {"id": "MATH22_05S1_97", "paper": "P2022_05S1", "num": 97, "topic": "இயற்கணிதம் (Algebraic Expressions)", "q": "'x இலிருந்து 10-ஐக் குறைத்தல்' என்பது வாய் மொழிக் கூற்றாக இருந்தால், அதன் இயற்கணித கூற்றானது ?\n(If \"x is reduced by 10\" is the verbal statement, then the Algebraic statement is :)", "options": ["(x − 1) − 10", "(x + 1) − 10", "x − 10", "x / 10"], "ans": [2], "exp": "'x இலிருந்து 10-ஐக் குறைத்தல்' என்பது x − 10 என எழுதப்படும்."}, {"id": "MATH22_05S1_98", "paper": "P2022_05S1", "num": 98, "topic": "பிதாகரஸ் தேற்றம் (Pythagoras Theorem)", "q": "குமார் என்பவர் 41 அங்குலம் திரை கொண்ட ஒரு எல்.இ.டி. தொலைக்காட்சியை வாங்குகிறார். அதன் உயரம் 9 அங்குலம் எனில் திரையின் அகலம் ஆனது :\n(Kumar buys an LED TV which has a 41 inches screen. If its height is 9 inches the width of the screen is :)", "options": ["40", "32", "36", "30"], "ans": [0], "exp": "பிதாகரஸ் தேற்றத்தின்படி அகலம் = √(41² − 9²) = √(1681 − 81) = √1600 = 40 அங்குலம்."}, {"id": "MATH22_05S1_99", "paper": "P2022_05S1", "num": 99, "topic": "நேரம் மற்றும் வேலை (Time & Work)", "q": "கிருத்திகா மற்றும் மித்ரன் ஆகிய இருவரும் இணைந்து ஒரு வேலையை 32 நாட்களில் முடிப்பர். கிருத்திகா தனியே அந்த வேலையை 96 நாட்களில் முடிப்பார் எனில், மித்ரன் அந்த வேலையை எத்தனை நாட்களில் முடிப்பார் ?\n(Kiruthika and Mithran can do a piece of work in 32 days and Kiruthika alone can do it in 96 days. How long will Mithran take to complete the work ?)", "options": ["48 நாட்கள் (48 days)", "64 நாட்கள் (64 days)", "24 நாட்கள் (24 days)", "72 நாட்கள் (72 days)"], "ans": [0], "exp": "மித்ரனின் 1 நாள் வேலை = 1/32 − 1/96 = (3 − 1)/96 = 2/96 = 1/48. எனவே மித்ரன் தனியே 48 நாட்களில் முடிப்பார்."}, {"id": "MATH22_05S1_100", "paper": "P2022_05S1", "num": 100, "topic": "ஆயத்தொலை வடிவியல் (Coordinate Geometry)", "q": "(x, x), (5, 6), (5, −2) என்ற புள்ளிகள் முக்கோணத்தின் உச்சிகள் மற்றும் இவற்றின் பரப்பு 32 ச.அ எனில் x ன் மதிப்பு காண்க :\n(Vertices of a triangle are (x, x), (5, 6), (5, −2) and area is 32 sq. units find value of x ?)", "options": ["12 அலகுகள் (12 Units)", "13 அலகுகள் (13 Units)", "14 அலகுகள் (14 Units)", "15 அலகுகள் (15 Units)"], "ans": [1], "exp": "(5, 6) மற்றும் (5, −2) ஆகியவற்றிற்கு இடையே உள்ள அடிப்பக்கம் = 6 − (−2) = 8. பரப்பு = ½ × 8 × |x − 5| = 32 ⇒ 4|x − 5| = 32 ⇒ |x − 5| = 8 ⇒ x = 13 (நேர்மறை மதிப்பு)."}, {"id": "MATH22_05S1_101", "paper": "P2022_05S1", "num": 101, "topic": "வடிவியல் / முக்கோணம் (Triangles)", "q": "எது சரியானவை ?\n(Which of the following is correct ?)", "options": ["முக்கோணத்தின் மூன்று கோணங்களின் கூடுதல் 180° (The sum of three angles in a triangle is 180°)", "முக்கோணத்தின் வெளிக்கோணங்களின் கூடுதல் 180° (The exterior angles of a triangle add up to 180°)", "இரண்டு கோணங்களின் கோண அளவுகள் வேறு அளவுகள் எனில் சர்வசமக் கோணங்கள் ஆகும். (If two angles are different, then they are congruent)", "முக்கோணத்தின் இரண்டு கோணங்களின் கூடுதல் 180° (The sum of the two angles in a triangle is 180°)"], "ans": [0], "exp": "எந்த ஒரு முக்கோணத்தின் மூன்று உட்கோணங்களின் கூடுதல் எப்போதும் 180° ஆகும். வெளிக்கோணங்களின் கூடுதல் 360°."}, {"id": "MATH22_05S1_102", "paper": "P2022_05S1", "num": 102, "topic": "ஆயத்தொலை வடிவியல் (Coordinate Geometry)", "q": "(−3, −6) என்ற புள்ளி x அச்சிலிருந்து எவ்வளவு தூரத்தில் அமையும்.\n(What is the distance of the point (−3, −6) from x axis ?)", "options": ["−6 அலகுகள் (−6 units)", "−3 அலகுகள் (−3 units)", "3 அலகுகள் (3 units)", "6 அலகுகள் (6 units)"], "ans": [3], "exp": "(x, y) என்ற புள்ளியிலிருந்து x-அச்சிற்கு உள்ள தூரம் = |y|. எனவே |−6| = 6 அலகுகள் (தூரம் எப்போதும் மிகை மதிப்பு)."}, {"id": "MATH22_05S1_103", "paper": "P2022_05S1", "num": 103, "topic": "புள்ளியியல் (Arithmetic Mean)", "q": "8 தரவுகளின் சராசரி 22, ஒவ்வொரு தரவுடன் 2 ஐக் கூட்டினால் கிடைக்கும் சராசரியைக் காண்க :\n(The arithmetic mean of 8 values is 22 and if each value is increased by 2, then find the arithmetic mean of new set of values.)", "options": ["22", "24", "26", "28"], "ans": [1], "exp": "ஒவ்வொரு தரவுடனும் மாறிலி 2 கூட்டப்பட்டால், சராசரியும் 2 அதிகரிக்கும். எனவே புதிய சராசரி = 22 + 2 = 24."}, {"id": "MATH22_05S1_104", "paper": "P2022_05S1", "num": 104, "topic": "பிதாகரஸ் தேற்றம் (Pythagoras Theorem)", "q": "ஒரு சுவரின் அடியிலிருந்து 5 அடி தொலைவில் உள்ள ஏணியானது சுவரின் உச்சியை 12 அடி உயரத்தில் தொடும் எனில், ஏணியின் நீளத்தை காண்க :\n(What length of ladder is needed to reach a height of 12 ft along the wall when the base of the ladder is 5 ft from the wall ?)", "options": ["15 அடி (15 ft)", "13 அடி (13 ft)", "12 அடி (12 ft)", "11 அடி (11 ft)"], "ans": [1], "exp": "ஏணியின் நீளம் = √(5² + 12²) = √(25 + 144) = √169 = 13 அடி."}, {"id": "MATH22_05S1_105", "paper": "P2022_05S1", "num": 105, "topic": "அடுக்குகளும் படிகளும் (Exponents)", "q": "2^(m−1) + 2^(m+1) = 640 எனில், m-ன் மதிப்பு :\n(If 2^(m−1) + 2^(m+1) = 640, then m is :)", "options": ["8", "7", "9", "6"], "ans": [0], "exp": "2^(m−1)(1 + 2²) = 640 ⇒ 2^(m−1) × 5 = 640 ⇒ 2^(m−1) = 128 = 2⁷ ⇒ m − 1 = 7 ⇒ m = 8."}, {"id": "MATH22_05S1_106", "paper": "P2022_05S1", "num": 106, "topic": "அளவியல் (Parallelogram)", "q": "507 ச. செ.மீ பரப்பளவு கொண்ட ஓர் இணைகரத்தின் உயரம் அதன் அடிப் பக்கத்தின் 3ல் ஒரு பங்கு எனில் அதன் உயரம் காண்க.\n(Find the height of the parallelogram whose base is 3 times the height and whose area is 507 sq.cm.)", "options": ["11 செ.மீ (11 cm)", "12 செ.மீ (12 cm)", "13 செ.மீ (13 cm)", "14 செ.மீ (14 cm)"], "ans": [2], "exp": "உயரம் = h எனில், அடிப்பக்கம் b = 3h. பரப்பளவு b × h = 3h² = 507 ⇒ h² = 169 ⇒ h = 13 செ.மீ."}, {"id": "MATH22_05S1_107", "paper": "P2022_05S1", "num": 107, "topic": "வேகம், தூரம் & நேரம் (Speed, Distance & Time)", "q": "ரிஷி ஒரு மணி நேரத்தில் 3¾ கி.மீ. நடக்க முடியுமென்றால், அவர் 8 மணி நேரத்தில் எவ்வளவு தூரத்தைக் கடப்பார் ?\n(Rishi can walk 3¾ km in an hour. How much distance will he cover in 8 hours ?)", "options": ["18 கி.மீ (18 Km)", "30 கி.மீ (30 Km)", "26 கி.மீ (26 Km)", "15/32 கி.மீ (15/32 km)"], "ans": [1], "exp": "3¾ = 15/4 கி.மீ/மணி. 8 மணி நேரத்தில் கடக்கும் தூரம் = (15/4) × 8 = 30 கி.மீ."}, {"id": "MATH22_05S1_108", "paper": "P2022_05S1", "num": 108, "topic": "தகவல் செயலாக்கம் (Caesar Cipher)", "q": "சீசர் மறைகுறியீடு +3 அட்டவணை தொகுப்பைப் பயன்படுத்தி, 'I LOVE MATHEMATICS' என்ற வாக்கியத்தின் இரகசிய குறியீடு என்னவாகும் ?\n(Use Ceaser Cipher table set +3, what will be the secret code for the sentence 'I LOVE MATHEMATICS' ?)", "options": ["E HKRA IWPDAIWPEYO", "R OLEV NZGSVNZGRXH", "F ILSB JXQEBJXQFZP", "L ORYH PDWKHPDWLFV"], "ans": [3], "exp": "ஒவ்வொரு எழுத்தையும் +3 நகர்த்த: I→L, L→O, O→R, V→Y, E→H, M→P, A→D, T→W, H→K, E→H, M→P, A→D, T→W, I→L, C→F, S→V. எனவே L ORYH PDWKHPDWLFV."}, {"id": "MATH22_05S1_109", "paper": "P2022_05S1", "num": 109, "topic": "வர்க்க மூலம் & கன மூலம் (Roots)", "q": "∛1906624 × √x = 3100 எனில் x-ன் மதிப்பு.\n(If ∛1906624 × √x = 3100 the value of x is :)", "options": ["625", "652", "635", "624"], "ans": [0], "exp": "∛1906624 = 124 (124³ = 1906624). எனவே 124 × √x = 3100 ⇒ √x = 3100 / 124 = 25 ⇒ x = 25² = 625."}, {"id": "MATH22_05S1_110", "paper": "P2022_05S1", "num": 110, "topic": "புள்ளியியல் (Central Tendency)", "q": "ஒரு பரவலின் இடைநிலை அளவு மற்றும் முகடு முறையே 60 மற்றும் 90 எனில், சராசரி காண்க :\n(In a distribution, the median and mode are 60 and 90 respectively, then calculate the mean.)", "options": ["100", "90", "50", "45"], "ans": [3], "exp": "முகடு = 3 இடைநிலை − 2 சராசரி ⇒ 90 = 3(60) − 2 சராசரி ⇒ 2 சராசரி = 180 − 90 = 90 ⇒ சராசரி = 45."}, {"id": "MATH22_05S1_111", "paper": "P2022_05S1", "num": 111, "topic": "வடிவொத்த முக்கோணங்கள் (Similar Triangles)", "q": "இரு வடிவொத்த முக்கோணங்கள் ABC மற்றும் PQR-இன் சுற்றளவுகள் முறையே 36 செ.மீ மற்றும் 24 செ.மீ, PQ = 10 செ.மீ எனில் AB ன் மதிப்பு காண்க :\n(The perimeters of two similar triangles ABC and PQR are respectively 36 cm and 24 cm if PQ = 10 cm find AB.)", "options": ["10 செ.மீ (10 cm)", "15 செ.மீ (15 cm)", "8 செ.மீ (8 cm)", "12 செ.மீ (12 cm)"], "ans": [1], "exp": "வடிவொத்த முக்கோணங்களில் சுற்றளவுகளின் விகிதம் ஒத்த பக்கங்களின் விகிதத்திற்குச் சமம்: AB / PQ = 36 / 24 ⇒ AB / 10 = 3/2 ⇒ AB = 15 செ.மீ."}, {"id": "MATH22_05S1_112", "paper": "P2022_05S1", "num": 112, "topic": "சதவீதம் (Percentage)", "q": "ஒரு நபரின் வருமானம் 25% அதிகரிக்கப்பட்டு பிறகு 20% குறைக்கப்படுகிறது எனில் அவருடைய வருமானத்தில் ஏற்படும் மாற்றம் :\n(The income of a person is increased by 25% and then decreased by 20%. Find the change in his income.)", "options": ["5% அதிகரிக்கும் (5% increased)", "மாற்றம் ஏதும் இல்லை (No change)", "5% குறையும் (5% decreased)", "45% அதிகரிக்கும் (45% increased)"], "ans": [1], "exp": "ஆரம்ப வருமானம் = 100 எனில், 25% உயர்வுக்குப் பின் 125. அதிலிருந்து 20% குறைவு: 125 × 0.80 = 100. எனவே மாற்றம் ஏதும் இல்லை."}, {"id": "MATH22_05S1_113", "paper": "P2022_05S1", "num": 113, "topic": "எண்ணியல் (Amicable Numbers)", "q": "கீழே கொடுக்கப்பட்ட எண்களில் எவை இணக்கமான எண்கள் :\n(Which of the following is the amicable numbers ?)", "options": ["2618, 2920", "2168, 2290", "2618, 2924", "2620, 2924"], "ans": [3], "exp": "2620-ன் தகு வகுத்திகளின் கூடுதல் = 2924; 2924-ன் தகு வகுத்திகளின் கூடுதல் = 2620. எனவே (2620, 2924) இணக்கமான எண்கள் (Amicable numbers)."}, {"id": "MATH22_05S1_114", "paper": "P2022_05S1", "num": 114, "topic": "அடுக்குகளும் படிகளும் (Exponents)", "q": "x-ன் மதிப்பு காண் : 2^(2x−1) = 8^(3−x)\n(Find value of x : 2^(2x−1) = 8^(3−x).)", "options": ["−1", "−2", "2", "3"], "ans": [2], "exp": "8 = 2³ என்பதால் 2^(2x−1) = 2^(3(3−x)) = 2^(9−3x). எனவே 2x − 1 = 9 − 3x ⇒ 5x = 10 ⇒ x = 2."}, {"id": "MATH22_05S1_115", "paper": "P2022_05S1", "num": 115, "topic": "வாழ்வியல் கணிதம் (Smart Shopping)", "q": "சிறந்த முறையில் பொருட்களை வாங்குதல் என்பது :\n(The best shopping choice is to :)", "options": ["எப்போதும் சிறந்த பெயர் பெற்ற அங்காடிகளில் பொருட்களை வாங்குதல் (Shop at brand name stores always)", "வாங்குவதற்கு முன் சில அங்காடிகளில் பொருட்களை ஒப்பிடுதல் (Compare the choices before buying)", "எனது நண்பர்கள் வாங்கிய பொருள்களை போல வாங்குதல் (The same thing my friends bought)", "எப்போதும் வாங்கும் ஒரு வழக்கமான கடையில் பொருட்களை வாங்குதல் (By at a regular shop always)"], "ans": [1], "exp": "சிறந்த கொள்முதல் முடிவு என்பது வாங்குவதற்கு முன் பல அங்காடிகளில் விலை மற்றும் தரத்தை ஒப்பிடுவதாகும்."}, {"id": "MATH22_05S1_116", "paper": "P2022_05S1", "num": 116, "topic": "நிகழ்தகவு (Probability)", "q": "ஒரு நிகழ்ச்சியின் நிகழ்தகவு 1 எனில் அது ஒரு :\n(The probability of an event is 1, then it is a :)", "options": ["நடக்க இயலாத நிகழ்ச்சி (Impossible event)", "உறுதியான நிகழ்ச்சி (Sure event)", "உறுதியற்ற நிகழ்ச்சி (Not sure event)", "முடிவற்ற நிகழ்ச்சி (Infinite event)"], "ans": [1], "exp": "ஒரு நிகழ்ச்சி நிச்சயம் நிகழும் எனில் அதன் நிகழ்தகவு P(E) = 1. இது உறுதியான நிகழ்ச்சி (Sure event) எனப்படும்."}, {"id": "MATH22_05S1_117", "paper": "P2022_05S1", "num": 117, "topic": "விகிதமும் விகிதசமமும் (Proportion)", "q": "15 மீ உயரமுள்ள ஒரு கொடிக் கம்பமானது காலை 10 மணிக்கு, 3 மீ நீளமுள்ள நிழலை ஏற்படுத்துகிறது. அதே நேரத்தில் ஒரு கட்டடத்தின் நிழலின் நீளமானது 18.6 மீ எனில் கட்டடத்தின் உயரம் என்ன ?\n(A flag pole 15 m high casts a shadow of 3 m at 10 a.m. The shadow cast by a building at the same time is 18.6 m. The height of the building is :)", "options": ["93 மீ (93 m)", "91 மீ (91 m)", "92 மீ (92 m)", "90 மீ (90 m)"], "ans": [0], "exp": "உயரம் / நிழல் = 15 / 3 = 5. எனவே கட்டடத்தின் உயரம் = 5 × 18.6 = 93 மீ."}, {"id": "MATH22_05S1_118", "paper": "P2022_05S1", "num": 118, "topic": "விகிதமுறு எண்கள் (Rational Numbers)", "q": "−3/13 இலிருந்து 12/7 -ஐக் கழிக்க கிடைக்கும் மதிப்பு :\n(Subtracted value of 12/7 from −3/13 is :)", "options": ["177/91", "15/91", "−177/91", "39/91"], "ans": [2], "exp": "−3/13 − 12/7 = (−21 − 156) / 91 = −177/91."}, {"id": "MATH22_05S1_119", "paper": "P2022_05S1", "num": 119, "topic": "வர்க்கங்கள் (Squares)", "q": "535971 என்ற எண்ணின் வர்க்கத்திலுள்ள எண்களின் எண்ணிக்கை :\n(The number of digits in square of 535971 is :)", "options": ["9 or 10", "8 or 9", "11 or 12", "13 or 14"], "ans": [2], "exp": "n இலக்க எண்ணின் வர்க்கத்தில் (2n − 1) அல்லது 2n இலக்கங்கள் இருக்கும். n = 6 என்பதால் 11 அல்லது 12 இலக்கங்கள் (535971²-ல் 12 இலக்கங்கள்)."}, {"id": "MATH22_05S1_120", "paper": "P2022_05S1", "num": 120, "topic": "அடுக்குகளும் படிகளும் (Exponents)", "q": "(p/q)^(5−2x) = (q/p)^(1/2) எனில் x-ன் மதிப்பானது :\n((p/q)^(5−2x) = (q/p)^(1/2), then find the value of x ?)", "options": ["11/4", "4/11", "−11/4", "−4/11"], "ans": [0], "exp": "(q/p)^(1/2) = (p/q)^(−1/2). அடிமானம் சமம் என்பதால் 5 − 2x = −1/2 ⇒ 2x = 5 + 1/2 = 11/2 ⇒ x = 11/4."}, {"id": "MATH22_06S1_91", "paper": "P2022_06S1", "num": 91, "topic": "நேரம் மற்றும் வேலை (Time & Work)", "q": "X மற்றும் Y இருவரும் இணைந்து ஒரு வேலையை 6 நாட்களில் முடிப்பர். Y மட்டும் தனியே அந்த வேலையை 15 நாட்களில் முடிப்பர். எனில் X மட்டும் தனியே அந்த வேலையை முடிக்கும் நாட்களின் எண்ணிக்கை ஆனது :\n(X and Y together can do a piece of work in 6 days. Y alone can do it in 15 days then, the number of days that X alone to complete the work is :)", "options": ["8", "12", "10", "14"], "ans": [2], "exp": "X-ன் 1 நாள் வேலை = 1/6 − 1/15 = (5 − 2)/30 = 3/30 = 1/10. எனவே X மட்டும் 10 நாட்களில் முடிப்பார்."}, {"id": "MATH22_06S1_92", "paper": "P2022_06S1", "num": 92, "topic": "நேரம் மற்றும் வேலை (Time & Work)", "q": "81 பெண்கள் ஒரு வேலையை நாளொன்றுக்கு 8 மணி நேரம் வேலை செய்து 26 நாட்களில் முடிப்பர் எனில், 52 பெண்கள் அதே வேலையை நாளொன்றுக்கு 9 மணி நேரம் வேலை செய்து எத்தனை நாட்களில் முடிப்பர் ?\n(If 81 women working 8 hours a day can do a work in 26 days, then in how many days will 52 women working 9 hours a day can complete the same work ?)", "options": ["48 நாட்கள் (48 days)", "52 நாட்கள் (52 days)", "60 நாட்கள் (60 days)", "36 நாட்கள் (36 days)"], "ans": [3], "exp": "M₁H₁D₁ = M₂H₂D₂ ⇒ 81 × 8 × 26 = 52 × 9 × D₂ ⇒ D₂ = (81 × 8 × 26) / (52 × 9) = 9 × 8 / 2 = 36 நாட்கள்."}, {"id": "MATH22_06S1_93", "paper": "P2022_06S1", "num": 93, "topic": "பிதாகரஸ் தேற்றம் (Pythagorean Triplets)", "q": "பின்வருவனவற்றில் எது பிதாகோரியன் மூன்றன் தொகுதிகள் அல்ல ?\n(Which one is not a Pythagorean triplets ?)", "options": ["3, 4, 5", "12, 16, 20", "10, 15, 25", "6, 8, 10"], "ans": [2], "exp": "3²+4² = 5², 6²+8² = 10², 12²+16² = 20². ஆனால் 10²+15² = 100+225 = 325 ≠ 625 (= 25²). எனவே 10, 15, 25 பிதாகோரியன் மூன்றன் தொகுதி அல்ல."}, {"id": "MATH22_06S1_94", "paper": "P2022_06S1", "num": 94, "topic": "வடிவியல் (3D Views)", "q": "சரியான முகப்புத்தோற்றம், மேல்பக்கத்தோற்றம், பக்கவாட்டுத்தோற்றம் காண்க.\n(Identify the correct front view, top view, and side view for the solid.)\n<svg viewBox=\"0 0 120 90\" width=\"115\" height=\"86\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0;\"><polygon points=\"20,45 45,45 45,70 20,70\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"45,45 70,45 70,70 45,70\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"45,20 70,20 70,45 45,45\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"20,45 35,33 60,33 45,45\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"45,20 60,8 85,8 70,20\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"70,20 85,8 85,33 70,45\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"70,45 85,33 85,58 70,70\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>", "options": ["முகப்பு: [2 கிடைமட்டம்] | மேல்: [2 செங்குத்து] | பக்கம்: [L-வடிவம்]", "முகப்பு: [L-வடிவம் (வலது 2)] | மேல்: [2 கிடைமட்டம்] | பக்கம்: [2 செங்குத்து]", "முகப்பு: [L-வடிவம் (இடது 2)] | மேல்: [3 கிடைமட்டம்] | பக்கம்: [2 செங்குத்து]", "முகப்பு: [2 செங்குத்து] | மேல்: [2 கிடைமட்டம்] | பக்கம்: [L-வடிவம்]"], "ans": [1], "exp": "கொடுக்கப்பட்ட 3 கனசதுர அமைப்பில்: முகப்புத் தோற்றத்தில் வலது பக்கம் 2, இடது பக்கம் 1 (L-வடிவம்); மேல்பக்கத் தோற்றத்தில் அருகருகே 2 சதுரங்கள்; பக்கவாட்டுத் தோற்றத்தில் ஒன்றன் மேல் ஒன்றாக 2 சதுரங்கள் தெரியும்."}, {"id": "MATH22_06S1_95", "paper": "P2022_06S1", "num": 95, "topic": "நேர்மாறல் & விகிதம் (Proportion)", "q": "அரை மீட்டர் துணியின் விலை ₹30 எனில் 8⅓ மீட்டர் நீளமுள்ள அதே துணியின் விலை என்ன?\n(If half a meter of cloth costs ₹ 30 find the cost of 8⅓ meters of the same cloth.)", "options": ["Rs. 500", "Rs. 600", "Rs. 450", "Rs. 550"], "ans": [0], "exp": "½ மீட்டர் விலை = ₹30 ⇒ 1 மீட்டர் விலை = ₹60. 8⅓ = 25/3 மீட்டர் விலை = 60 × (25/3) = 20 × 25 = ₹500."}, {"id": "MATH22_06S1_96", "paper": "P2022_06S1", "num": 96, "topic": "புள்ளியியல் (Standard Deviation)", "q": "8, 8, 8, 8, 8, 8, 8, 8 ன் திட்டவிலக்கம் :\n(The standard deviation of 8, 8, 8, 8, 8, 8, 8, 8 is :)", "options": ["0", "8", "9", "1"], "ans": [0], "exp": "அனைத்துத் தரவுகளும் சமமாக (8) உள்ளதால், சராசரியிலிருந்து விலக்கம் 0. எனவே திட்டவிலக்கம் = 0."}, {"id": "MATH22_06S1_97", "paper": "P2022_06S1", "num": 97, "topic": "வடிவியல் / வட்டம் (Circle Tangents)", "q": "பின்வருவனவற்றுள் எது தவறானது ?\n(Which of the following is incorrect ?)", "options": ["வட்டத்தின் ஏதேனும் ஒரு புள்ளியில் வரையப்பட்ட தொடுகோடு, தொடுபுள்ளி வழிச் செல்லும் ஆரத்திற்குச் செங்குத்தாகும். (A tangent to a circle will be perpendicular to the radius at the point of contact)", "வட்டத்திற்கு வெளியே அமைந்த புள்ளியிலிருந்து வட்டத்திற்கு இரண்டு தொடுகோடுகள் வரையலாம். (Two tangents can be drawn from any exterior point of a circle)", "வெளிப்புறப் புள்ளியிலிருந்து வட்டத்திற்கு வரையப்பட்ட இரு தொடுகோடுகளின் நீளங்கள் சமம். (The lengths of the two tangents drawn from an exterior points to a circle are equal)", "வட்டங்களுக்கு வரையப்பட்ட இரண்டு பொதுவான தொடுகோடுகளின் நீளங்கள் சமமல்ல. (Two direct common tangents drawn to two circles are not equal in length)"], "ans": [3], "exp": "இரு வட்டங்களுக்கு வரையப்படும் இரண்டு நேர்ப் பொதுத் தொடுகோடுகளின் (direct common tangents) நீளங்கள் எப்போதும் சமம். எனவே 'சமமல்ல' என்ற கூற்று தவறானது."}, {"id": "MATH22_06S1_98", "paper": "P2022_06S1", "num": 98, "topic": "விகிதம் (Ratio)", "q": "Rs. 6400-ஐ A மற்றும் B இரு நபர்களுக்கு 5 : 3 என்ற விகிதத்தில் பிரித்துக் கொடுத்தால், A-க்கு கிடைக்கும் தொகை எவ்வளவு ?\n(If Rs. 6400 is divided among A and B in the ratio 5 : 3, then A's share is :)", "options": ["Rs. 400", "Rs. 240", "Rs. 4000", "Rs. 2400"], "ans": [2], "exp": "மொத்த பங்குகள் = 5 + 3 = 8. A-ன் பங்கு = (5/8) × 6400 = 5 × 800 = Rs. 4000."}, {"id": "MATH22_06S1_99", "paper": "P2022_06S1", "num": 99, "topic": "எண்ணியல் (Unit Digit)", "q": "117²⁰ ன் ஒன்றாம் இலக்கமானது :\n(The unit digit of 117²⁰ is :)", "options": ["7", "3", "1", "9"], "ans": [2], "exp": "7-ன் அடுக்குகளின் ஒன்றாம் இலக்க சுழற்சி: 7, 9, 3, 1 (சுழற்சி = 4). 20 என்பது 4-ஆல் மீதியின்றி வகுபடுவதால் 7²⁰-ன் ஒன்றாம் இலக்கம் = 7⁴-ன் ஒன்றாம் இலக்கம் = 1."}, {"id": "MATH22_06S1_100", "paper": "P2022_06S1", "num": 100, "topic": "வடிவியல் / விகிதம் (Right Triangle)", "q": "ஒரு செங்கோண முக்கோணத்தின் பக்கங்களின் விகிதம் 8 : 15 : 7 (மூல வினாத்தாளில் 8:15:17 என்பதற்குப் பதிலாக அச்சுப்பிழை) மற்றும் அதன் சுற்றளவு 150 அலகுகள் எனில், அதன் பக்கங்கள் _______ அலகுகள் ஆகும்.\n(The sides of a right angled triangle are in the ratio 8 : 15 : 7 and its perimeter is 150 units then, the sides are in _______ units :)", "options": ["16, 30, 34", "80, 150, 170", "40, 90, 34", "40, 75, 85"], "ans": [3], "exp": "8 : 15 : 17 என்பது செங்கோண முக்கோண விகிதம். இதனை 5-ஆல் பெருக்கினால் கிடைக்கும் பக்கங்கள் 40, 75, 85 (40² + 75² = 1600 + 5625 = 7225 = 85²). (மூல வினாவில் 8:15:7 எனவும் சுற்றளவு 150 எனவும் அச்சுப்பிழை உள்ளது.)"}, {"id": "MATH22_06S1_101", "paper": "P2022_06S1", "num": 101, "topic": "வடிவியல் / வட்டம் (Circle Chord)", "q": "வட்டத்தின் மையத்திலிருந்து 24 cm தொலைவில் 20 cm நீளமுள்ள நாண் வரையப்பட்டுள்ளது எனில் வட்டத்தின் விட்டம் (செ.மீ-ல்) காண்க :\n(The chord of length 20 cm is drawn at the distance 24 cm from the centre of the circle. Find the diameter of the circle (in cm) ?)", "options": ["26", "24", "52", "54"], "ans": [2], "exp": "நாணின் பாதி = 20 / 2 = 10 cm. ஆரம் r = √(10² + 24²) = √(100 + 576) = √676 = 26 cm. எனவே விட்டம் = 2r = 52 cm."}, {"id": "MATH22_06S1_102", "paper": "P2022_06S1", "num": 102, "topic": "பல்லுறுப்புக்கோவை (Degree)", "q": "P(x) மற்றும் Q(x) என்ற கோவைகளின் படி 5 எனில், P(x) + Q(x) ன் படி,\n(If P(x) and Q(x) are two expressions of degree 5, then degree of P(x) + Q(x) is :)", "options": ["15", "5", "10", "20"], "ans": [1], "exp": "படி 5 கொண்ட இரு பல்லுறுப்புக்கோவைகளைக் கூட்டினால், x⁵ உறுப்பு நீங்காத நிலையில் அதன் படி 5 ஆகவே இருக்கும்."}, {"id": "MATH22_06S1_103", "paper": "P2022_06S1", "num": 103, "topic": "எண்ணியல் (Unit Digit)", "q": "9¹⁰⁰ என்ற எண்ணின் ஒன்றாம் இலக்கத்தை எழுதுக.\n(Write the unit digit of the number 9¹⁰⁰.)", "options": ["9", "3", "1", "4"], "ans": [2], "exp": "9-ன் ஒற்றை அடுக்கு 9-லும், இரட்டை அடுக்கு 1-லும் முடியும். 100 ஒரு இரட்டை எண் என்பதால் 9¹⁰⁰-ன் ஒன்றாம் இலக்கம் 1."}, {"id": "MATH22_06S1_104", "paper": "P2022_06S1", "num": 104, "topic": "நிகழ்தகவு (Probability)", "q": "முதல் 10 மிகை முழு எண்களில் இருந்து ஒரு எண் தேர்ந்தெடுக்கப்படுகிறது எனில் அந்த எண் மூன்றின் மடங்காக இருப்பதற்கான நிகழ்தகவு என்ன ?\n(An integer is chosen at random from the first ten positive integers. Then what is the probability that it is multiple of three ?)", "options": ["1/2", "1/3", "2/10", "3/10"], "ans": [3], "exp": "முதல் 10 மிகை முழுக்களில் 3-ன் மடங்குகள்: {3, 6, 9} (மொத்தம் 3). நிகழ்தகவு = 3/10."}, {"id": "MATH22_06S1_105", "paper": "P2022_06S1", "num": 105, "topic": "புள்ளியியல் (Data Representation)", "q": "பின்வருவனவற்றுள் எது தொகுக்கப்படாத தரவு அல்ல ?\n(Which of the following is not an ungrouped data ?)", "options": ["நிகழ்வுச் செவ்வகம் (Histogram)", "நேர்க்கோட்டுப் படம் (Line graph)", "படவிளக்க முறை (Pictograph)", "வட்ட விளக்கப்படம் (Pie chart)"], "ans": [0], "exp": "நிகழ்வுச் செவ்வகம் (Histogram) தொகுக்கப்பட்ட தொடர் தரவுகளைக் (Grouped data) குறிக்கப் பயன்படுகிறது."}, {"id": "MATH22_06S1_106", "paper": "P2022_06S1", "num": 106, "topic": "மீ.பொ.ம (LCM)", "q": "மிது, தேவி மற்றும் செல்வி ஆகியோர் ஒரு வட்ட வடிவிலான ஓடுபாதையின் ஒரு சுற்றை முறையே 10, 15 மற்றும் 20 நிமிடங்களில் சுற்றி முடிக்கின்றனர். அவர்கள் தொடக்கப் புள்ளியில் காலை 7 மணிக்கு ஒன்றாகச் சுற்றத் தொடங்கினால், அவர்கள் மீண்டும் எப்போது தொடக்கப் புள்ளியில் ஒன்றாகச் சந்திப்பார்கள்?\n(Midhu, Devi and Selvi can complete one round of a circular track in 10, 15, 20 minutes respectively. If they start together at 7 a.m from the starting point, at what time will they meet together again at the starting point ?)", "options": ["7.05 மு.ப (7.05 am)", "7.20 மு.ப (7.20 am)", "8.00 மு.ப (8.00 am)", "7.45 மு.ப (7.45 am)"], "ans": [2], "exp": "மீ.பொ.ம(10, 15, 20) = 60 நிமிடங்கள் = 1 மணி நேரம். காலை 7.00 + 1 மணி = காலை 8.00 மணிக்கு மீண்டும் சந்திப்பார்கள்."}, {"id": "MATH22_06S1_107", "paper": "P2022_06S1", "num": 107, "topic": "இயற்கணிதம் (Polynomials)", "q": "2a² − 7ab + b² + 6ab − 2b² + ab என்பது ஒரு :\n(2a² − 7ab + b² + 6ab − 2b² + ab is a :)", "options": ["ஒருறுப்புக்கோவை (Monomial)", "ஈருறுப்புக்கோவை (Binomial)", "மூவுறுப்புக்கோவை (Trinomial)", "பல்லுறுப்புக்கோவை (Polynomial)"], "ans": [1], "exp": "ஒத்த உறுப்புகளைச் சேர்க்க: 2a² + (−7 + 6 + 1)ab + (1 − 2)b² = 2a² − b². இதில் 2 உறுப்புகள் உள்ளதால் இது ஈருறுப்புக்கோவை (Binomial)."}, {"id": "MATH22_06S1_108", "paper": "P2022_06S1", "num": 108, "topic": "பகா எண்கள் (Prime Numbers)", "q": "இரண்டு தொடர்ச்சியான மிகச்சிறிய இரண்டு இலக்க ஒற்றைப் பகா எண்களின் கூடுதல் :\n(The sum of the least two successive two digit odd prime number is :)", "options": ["21", "24", "28", "25"], "ans": [1], "exp": "மிகச்சிறிய இரண்டு இலக்க ஒற்றைப் பகா எண்கள் 11 மற்றும் 13. கூடுதல் = 11 + 13 = 24."}, {"id": "MATH22_06S1_109", "paper": "P2022_06S1", "num": 109, "topic": "அளவியல் (Circumference)", "q": "கலா என்பவர் 7 செ.மீ ஆரமும், 572 செ.மீ நீளமும் உள்ள ஒரு வட்டச்சுருள் கட்டை வாங்கினார். இதிலிருந்து அவர் எத்தனை வட்ட சுருள்களை பெற முடியும்?\n(Kala bought a circular ribbon roll of length 572 cm and radius 7cm. How many circular rolls will she get ?)", "options": ["10", "11", "12", "13"], "ans": [3], "exp": "ஒரு வட்டச் சுருளின் சுற்றளவு = 2πr = 2 × (22/7) × 7 = 44 செ.மீ. சுருள்களின் எண்ணிக்கை = 572 / 44 = 13."}, {"id": "MATH22_06S1_110", "paper": "P2022_06S1", "num": 110, "topic": "அளவியல் (Perimeter)", "q": "40 செ.மீ. பக்க அளவுள்ள ஒரு சமபக்க முக்கோணத்தின் ஒரு முனையிலிருந்து 6 செ.மீ. பக்கமுள்ள ஒரு சமபக்க முக்கோணம் நீக்கப்படுகிறது எனில் மீதம் உள்ள பகுதியின் சுற்றளவு.\n(From one vertex of an equilateral triangle with side 40 cm, an equilateral triangle with 6 cm side is removed. The perimeter of the remaining portion is :)", "options": ["112 செ.மீ (112 cm)", "116 செ.மீ (116 cm)", "118 செ.மீ (118 cm)", "114 செ.மீ (114 cm)"], "ans": [3], "exp": "வெட்டப்பட்ட பின் பக்கங்கள்: (40 − 6) + (40 − 6) + 40 + 6 = 34 + 34 + 40 + 6 = 114 செ.மீ."}, {"id": "MATH22_06S1_111", "paper": "P2022_06S1", "num": 111, "topic": "BODMAS / குறியீடு மாற்றம்", "q": "A க்கு பதில் + எனவும், B க்கு பதில் × எனவும், C க்கு பதில் − எனவும், D க்கு பதில் ÷ எனவும் எடுத்துக் கொண்டால் 4B3C5A30D2 என்பது :\n(If A represent +, B represent ×, C represent −, D represent ÷, then 4B3C5A30D2 :)", "options": ["4", "10", "−5", "22"], "ans": [3], "exp": "4 × 3 − 5 + 30 ÷ 2. BODMAS விதிப்படி: 12 − 5 + 15 = 7 + 15 = 22."}, {"id": "MATH22_06S1_112", "paper": "P2022_06S1", "num": 112, "topic": "வடிவியல் (Angle Bisector Theorem)", "q": "படத்தில் கொடுக்கப்பட்டுள்ளது படி ∠R ன் இரு சமவெட்டி RS ஆகும். PS = 3 செ.மீ, SQ = 4 செ.மீ மற்றும் RQ = 6 செ.மீ எனில் PR -யைக் காண்க.\n(In the given figure RS is bisector of ∠R. If PS = 3 cm, SQ = 4 cm and RQ = 6 cm find PR ?)\n<svg viewBox=\"0 0 180 120\" width=\"170\" height=\"114\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0;\"><polygon points=\"90,20 30,98 150,98\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"90\" y1=\"20\" x2=\"82\" y2=\"98\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"90\" y=\"14\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1e293b\">R</text><text x=\"20\" y=\"103\" font-size=\"12\" fill=\"#1e293b\">P</text><text x=\"80\" y=\"113\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1e293b\">S</text><text x=\"155\" y=\"103\" font-size=\"12\" fill=\"#1e293b\">Q</text><text x=\"55\" y=\"112\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e293b\">3 cm</text><text x=\"116\" y=\"112\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e293b\">4 cm</text><text x=\"132\" y=\"58\" font-size=\"11\" fill=\"#1e293b\">6 cm</text></svg>", "options": ["3.5 செ.மீ (3.5 cm)", "2.7 செ.மீ (2.7 cm)", "7.9 செ.மீ (7.9 cm)", "4.5 செ.மீ (4.5 cm)"], "ans": [3], "exp": "கோண இருசமவெட்டி தேற்றத்தின்படி: PR / RQ = PS / SQ ⇒ PR / 6 = 3 / 4 ⇒ PR = 18 / 4 = 4.5 செ.மீ."}, {"id": "MATH22_06S1_113", "paper": "P2022_06S1", "num": 113, "topic": "கூட்டு வட்டி & தனி வட்டி (CI & SI)", "q": "15% ஆண்டு வட்டியில் 3 ஆண்டுகளுக்கு கிடைத்த தனிவட்டிக்கும் கூட்டுவட்டிக்கும் இடையேயுள்ள வித்தியாசம் Rs. 1134 எனில், அசல் :\n(The difference between Simple Interest and Compound Interest on a principal at 15% per annum for 3 years is Rs. 1134, then principal is :)", "options": ["Rs. 16,000", "Rs. 15,000", "Rs. 14,000", "Rs. 17,000"], "ans": [0], "exp": "3 ஆண்டு CI − SI = P(r/100)²(3 + r/100). r = 15 எனில்: P × (3/20)² × (63/20) = P × (567/8000) = 1134. எனவே P = 1134 × 8000 / 567 = 2 × 8000 = Rs. 16,000."}, {"id": "MATH22_06S1_114", "paper": "P2022_06S1", "num": 114, "topic": "எண்ணியல் (Number System)", "q": "7 பில்லியன் எண்ணில் எத்தனை இலட்சங்கள் உள்ளன.\n(How many lakhs are there in 7 billion ?)", "options": ["7,000 இலட்சங்கள் (7,000 lakhs)", "70,000 இலட்சங்கள் (70,000 lakhs)", "700 இலட்சங்கள் (700 lakhs)", "70 இலட்சங்கள் (70 lakhs)"], "ans": [1], "exp": "7 பில்லியன் = 7,000,000,000. 1 இலட்சம் = 100,000. எனவே 7,000,000,000 / 100,000 = 70,000 இலட்சங்கள்."}, {"id": "MATH22_06S1_115", "paper": "P2022_06S1", "num": 115, "topic": "நேரியல் சமன்பாடுகள் (Linear Equations)", "q": "ஒரு பண்ணையில் சில கோழிகளும் மாடுகளும் இருந்தன. அவற்றின் மொத்த தலைகளின் எண்ணிக்கை 77. மேலும் மொத்த கால்களின் எண்ணிக்கை 248 எனில் அப்பண்ணையில் உள்ள கோழிகளின் எண்ணிக்கை என்ன ?\n(In a farm there are some hens and cows. Sum of heads are 77 and sum of the legs are 248. Then find number of hens in farm.)", "options": ["20", "30", "45", "50"], "ans": [1], "exp": "கோழிகள் = h, மாடுகள் = c. h + c = 77; 2h + 4c = 248 ⇒ h + 2c = 124. இரண்டிலிருந்து ஒன்றைக் கழிக்க: c = 47. எனவே கோழிகள் h = 77 − 47 = 30."}, {"id": "MATH22_06S1_116", "paper": "P2022_06S1", "num": 116, "topic": "சதவீதம் (Percentage)", "q": "600 இன் x% என்பது 450 எனில், x இன் மதிப்பைக் காண்க :-\n(If x% of 600 is 450, then find the value of x.)", "options": ["60", "75", "45", "100"], "ans": [1], "exp": "(x / 100) × 600 = 450 ⇒ 6x = 450 ⇒ x = 75."}, {"id": "MATH22_06S1_117", "paper": "P2022_06S1", "num": 117, "topic": "விகிதமுறு எண்கள் (Properties)", "q": "விகிதமுறு எண்களுக்கு பூஜ்ஜியம் என்ற எண்ணால் வகுத்தல் _______ பண்பு உண்மையாகாது.\n(_______ property is not true for division of rational numbers by the number zero.)", "options": ["அடைப்பு (closure)", "சேர்ப்பு (associative)", "நேர்மாறு (inverse)", "சமனி (Identity)"], "ans": [0], "exp": "எந்த எண்ணையும் பூஜ்ஜியத்தால் வகுப்பது வரையறுக்கப்படாதது என்பதால், விகிதமுறு எண்களின் தொகுப்பு பூஜ்ஜியத்தால் வகுத்தலுக்கு அடைப்புப் பண்பு (closure property) நிறைவு செய்யாது."}, {"id": "MATH22_06S1_118", "paper": "P2022_06S1", "num": 118, "topic": "நிகழ்தகவு (Probability)", "q": "ஒரு சீட்டுக்கட்டில் 52 சீட்டுக்கள் உள்ளன. அதில் ஒரு படச்சீட்டை எடுக்க நிகழ்தகவு :\n(The probability of getting a face card from a pack of 52 cards is :)", "options": ["2/13", "4/13", "3/13", "5/13"], "ans": [2], "exp": "ஒரு சீட்டுக்கட்டில் 12 படச்சீட்டுகள் (4 J, 4 Q, 4 K) உள்ளன. நிகழ்தகவு = 12 / 52 = 3 / 13."}, {"id": "MATH22_06S1_119", "paper": "P2022_06S1", "num": 119, "topic": "வடிவியல் (Incentre)", "q": "கொடுக்கப்பட்ட முக்கோணம் ΔPQR ன் உள்வட்ட மையம் :\n(The incentre of the ΔPQR is :)\n<svg viewBox=\"0 0 180 155\" width=\"165\" height=\"142\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0;\"><polygon points=\"75,18 28,132 145,132\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"18\" x2=\"82\" y2=\"132\" stroke=\"#475569\" stroke-width=\"1.2\"/><line x1=\"75\" y1=\"18\" x2=\"145\" y2=\"132\" stroke=\"#475569\" stroke-width=\"1.2\"/><line x1=\"28\" y1=\"132\" x2=\"116\" y2=\"84\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><line x1=\"75\" y1=\"18\" x2=\"54\" y2=\"69\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><line x1=\"54\" y1=\"69\" x2=\"145\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><text x=\"75\" y=\"13\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e293b\">P</text><text x=\"18\" y=\"137\" font-size=\"11\" fill=\"#1e293b\">Q</text><text x=\"150\" y=\"137\" font-size=\"11\" fill=\"#1e293b\">R</text><text x=\"82\" y=\"146\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e293b\">M</text><text x=\"46\" y=\"68\" font-size=\"10\" fill=\"#1e293b\">U</text><text x=\"120\" y=\"83\" font-size=\"10\" fill=\"#1e293b\">L</text><text x=\"68\" y=\"64\" font-size=\"10\" fill=\"#1e293b\">N</text><text x=\"86\" y=\"100\" font-size=\"10\" fill=\"#1e293b\">S</text><text x=\"102\" y=\"85\" font-size=\"10\" fill=\"#1e293b\">T</text><text x=\"65\" y=\"44\" font-size=\"8\" fill=\"#1e293b\">20°</text><text x=\"80\" y=\"44\" font-size=\"8\" fill=\"#1e293b\">20°</text><text x=\"42\" y=\"120\" font-size=\"8\" fill=\"#1e293b\">30°</text><text x=\"52\" y=\"128\" font-size=\"8\" fill=\"#1e293b\">30°</text></svg>", "options": ["N", "S", "M", "T"], "ans": [0], "exp": "உள்வட்ட மையம் என்பது முக்கோணத்தின் கோண இருசமவெட்டிகள் சந்திக்கும் புள்ளி. ∠P-ஐ சமமாகப் பிரிக்கும் (20°, 20°) கோடும் ∠Q-ஐ சமமாகப் பிரிக்கும் (30°, 30°) கோடும் N என்ற புள்ளியில் சந்திக்கின்றன."}, {"id": "MATH22_06S1_120", "paper": "P2022_06S1", "num": 120, "topic": "அளவியல் (Sector of a Circle)", "q": "வட்டகோணப் பகுதியின் வில்லின் நீளம் 44 செ.மீ மற்றும் அதன் சுற்றளவு 86 செ.மீ எனில் வட்ட கோணப்பகுதியின் மையக்கோணம் _______ டிகிரியில் காண்க.\n(Length of the arc of a sector is 44 cm. Perimeter of the sector is 86 cm. The central angle of the sector is _______ degree.)", "options": ["120", "130", "140", "150"], "ans": [0], "exp": "சுற்றளவு P = l + 2r ⇒ 86 = 44 + 2r ⇒ 2r = 42 ⇒ r = 21 செ.மீ. வில்லின் நீளம் l = (θ/360) × 2πr ⇒ 44 = (θ/360) × 2 × (22/7) × 21 ⇒ 44 = (θ/360) × 132 ⇒ θ = (44 × 360) / 132 = 120°."}, {"id": "MATH25_91", "paper": "P2025", "num": 91, "topic": "சதவீதம் (Percentage)", "q": "ஓர் எண்ணானது 25% அதிகரிக்கப்பட்டு பிறகு 20% குறைக்கப்படுகிறது எனில் அந்த எண்ணில் ஏற்பட்ட சதவீத மாற்றத்தைக் காண்க.\n(A number is increased by 25% and then decreased by 20%. Find the percentage change in that number.)", "options": ["5%", "10%", "மாற்றம் இல்லை (No change)", "20%"], "ans": [2], "exp": "எண் 100 எனக் கொள்வோம். 25% அதிகரித்தபின் = 125. பின்னர் 20% குறைக்க = 125 × (80/100) = 100. எனவே எந்த மாற்றமும் இல்லை (No change)."}, {"id": "MATH25_92", "paper": "P2025", "num": 92, "topic": "அளவீடுகள் (Measurements)", "q": "1 அவுன்ஸ் (ounce) என்பதன் அளவு என்ன?\n(What is the value of 1 ounce?)", "options": ["50 ml", "30 ml", "100 ml", "500 ml"], "ans": [1], "exp": "1 திரவ அவுன்ஸ் (1 fluid ounce) என்பது சுமார் 29.57 மி.லி; இது தோராயமாக 30 மி.லி (30 ml) எனக் கொள்ளப்படுகிறது."}, {"id": "MATH25_94", "paper": "P2025", "num": 94, "topic": "விகிதம் (Ratio)", "q": "5 : 7-ன் சமான விகிதமானது:\n(An equivalent ratio of 5 : 7 is:)", "options": ["7 : 5", "8 : 10", "10 : 14", "14 : 10"], "ans": [2], "exp": "இரு எண்களையும் 2 ஆல் பெருக்க: (5 × 2) : (7 × 2) = 10 : 14."}, {"id": "MATH25_98", "paper": "P2025", "num": 98, "topic": "அளவியல் (Mensuration)", "q": "ஓர் இணைகரத்தின் அடிப்பக்கமானது அதன் உயரத்தைப் போல மூன்று மடங்காகவும் அதன் பரப்பளவு 243 ச.செ.மீ ஆகவும் இருப்பின், அடிப்பக்கம் மற்றும் உயரம் முறையே:\n(The base of a parallelogram is thrice its height. If the area is 243 sq.cm., then base and height are:)", "options": ["24 செ.மீ, 8 செ.மீ", "8 செ.மீ, 24 செ.மீ", "27 செ.மீ, 9 செ.மீ", "9 செ.மீ, 8 செ.மீ"], "ans": [2], "exp": "உயரம் h, அடிப்பக்கம் b = 3h. பரப்பளவு = b × h = 3h² = 243 ⇒ h² = 81 ⇒ h = 9 செ.மீ. எனவே b = 3 × 9 = 27 செ.மீ."}, {"id": "MATH25_99", "paper": "P2025", "num": 99, "topic": "வடிவியல் (Geometry)", "q": "முக்கோணத்தின் பக்க அளவுகள் கொடுக்கப்பட்டுள்ளது:\n(i) 7 செ.மீ, 10 செ.மீ, 5 செ.மீ\n(ii) 7 செ.மீ, 7 செ.மீ, 7 செ.மீ\n(iii) 9 செ.மீ, 3 செ.மீ, 4 செ.மீ\n(iv) 7 செ.மீ, 10 செ.மீ, 6 செ.மீ\nஎந்த பக்க அளவுகளைக் கொண்டு முக்கோணம் வரைய முடியாது?", "options": ["(i)", "(ii)", "(iii)", "(iv)"], "ans": [2], "exp": "முக்கோண சமனிலி விதிப்படி, இரு பக்கங்களின் கூடுதல் மூன்றாவது பக்கத்தை விட அதிகமாக இருக்க வேண்டும். (iii)-ல் 3 + 4 = 7 < 9 என்பதால் முக்கோணம் வரைய முடியாது."}, {"id": "MATH25_101", "paper": "P2025", "num": 101, "topic": "தொடர்வரிசைகள் (Fibonacci)", "q": "10-வது மற்றும் 9-வது பிபனோசி எண்களுக்கிடையிலான வித்தியாசம் என்ன?\n(The difference between the 10th and 9th Fibonacci number is:)", "options": ["20", "19", "18", "21"], "ans": [3], "exp": "பிபனோசி தொடர்: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. F₁₀ − F₉ = F₈ = 55 − 34 = 21."}, {"id": "MATH25_102", "paper": "P2025", "num": 102, "topic": "எண்ணியல் (HCF & LCM)", "q": "36 மற்றும் 48 ஆகிய எண்களின் மீ.பெ.கா மற்றும் மீ.சி.ம.-வின் விகிதம்:\n(The ratio of the HCF and LCM of the numbers 36 and 48 is:)", "options": ["12 : 144", "144 : 12", "48 : 12", "3 : 4"], "ans": [0], "exp": "36 = 2² × 3², 48 = 2⁴ × 3. மீ.பெ.கா (HCF) = 2² × 3 = 12. மீ.சி.ம (LCM) = 2⁴ × 3² = 144. விகிதம் = 12 : 144."}, {"id": "MATH25_103", "paper": "P2025", "num": 103, "topic": "புள்ளியியல் / வரலாறு (Statistics)", "q": "இந்தியப் புள்ளியியலின் தந்தை யார்?\n(Who is the father of Indian Statistics?)", "options": ["பெர்னார்ட் ரெய்மன் (Bernhard Riemann)", "பிரசந்த சந்திர மகலெனோபிஸ் (P.C. Mahalanobis)", "பிதாகரஸ் (Pythagoras)", "கார்ல் பியர்சன் (Karl Pearson)"], "ans": [1], "exp": "இந்தியப் புள்ளியியல் நிறுவனத்தை (ISI) நிறுவிய பிரசந்த சந்திர மகலெனோபிஸ் (P.C. Mahalanobis) இந்தியப் புள்ளியியலின் தந்தை என அழைக்கப்படுகிறார்."}, {"id": "MATH25_106", "paper": "P2025", "num": 106, "topic": "வடிவியல் / வட்டம் (Circles)", "q": "12 செ.மீ ஆரமுள்ள வட்டத்தின் மையத்திலிருந்து 3√7 செ.மீ தூரத்தில் அமைந்த நாணின் நீளம்:\n(The length of the chord at a distance of 3√7 cm from the centre of a circle of radius 12 cm is:)", "options": ["16 செ.மீ", "12 செ.மீ", "9 செ.மீ", "18 செ.மீ"], "ans": [3], "exp": "அரை நாண் = √(r² − d²) = √(12² − (3√7)²) = √(144 − 63) = √81 = 9 செ.மீ. முழு நாணின் நீளம் = 2 × 9 = 18 செ.மீ."}, {"id": "MATH25_109", "paper": "P2025", "num": 109, "topic": "சதவீதம் (Percentage)", "q": "ஓர் எண்ணின் x% இலிருந்து x-ஐக் கழித்தால் x கிடைக்கும் எனில், அந்த எண்:\n(When x is subtracted from x% of a number to give x, then the number is _____.)", "options": ["60", "100", "150", "200"], "ans": [3], "exp": "அந்த எண் N எனில், (x/100)N − x = x ⇒ (x/100)N = 2x ⇒ N = 200."}, {"id": "MATH25_110", "paper": "P2025", "num": 110, "topic": "அளவியல் (Mensuration)", "q": "ஒரு முக்கோணத்தின் பரப்பு 108 செ.மீ² மற்றும் அடிப்பக்கம் 18 செ.மீ எனில் அதன் உயரம்:\n(If the area of a triangle is 108 cm² and base is 18 cm, then the height is:)", "options": ["8 செ.மீ", "16 செ.மீ", "12 செ.மீ", "14 செ.மீ"], "ans": [2], "exp": "முக்கோணப் பரப்பு = (1/2) × b × h ⇒ 108 = (1/2) × 18 × h ⇒ 9h = 108 ⇒ h = 12 செ.மீ."}, {"id": "MATH25_111", "paper": "P2025", "num": 111, "topic": "வடிவியல் (Geometry)", "q": "சாய்சதுரத்தின் மூலை விட்டங்களுக்கு இடையே உள்ள கோணம்:\n(The angle between the diagonals of a rhombus is:)", "options": ["120°", "180°", "90°", "100°"], "ans": [2], "exp": "சாய்சதுரத்தின் மூலை விட்டங்கள் ஒன்றையொன்று செங்கோணத்தில் (90°) இருசமக் கூறிடும்."}, {"id": "MATH25_113", "paper": "P2025", "num": 113, "topic": "வடிவியல் (Geometry)", "q": "படத்தில் ΔABC-ல் பக்கம் CB ஆனது D வரை நீட்டப்பட்டுள்ளது. ∠ABD = 145°, ∠C = 60° மற்றும் ∠A = z எனில் z-ன் மதிப்பு:\n<svg viewBox='0 0 260 110' width='240' height='100' xmlns='http://www.w3.org/2000/svg' style='display:block;margin:8px 0;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='20' y1='85' x2='240' y2='85' stroke='#1e293b' stroke-width='2'/><polygon points='85,85 160,20 225,85' fill='none' stroke='#1e293b' stroke-width='2'/><text x='156' y='15' font-size='12' fill='#0f172a'>A</text><text x='155' y='40' font-size='12' font-weight='bold' fill='#2563eb'>z</text><text x='80' y='100' font-size='12' fill='#0f172a'>B</text><text x='35' y='100' font-size='12' fill='#0f172a'>D</text><text x='222' y='100' font-size='12' fill='#0f172a'>C</text><text x='54' y='74' font-size='11' font-weight='bold' fill='#dc2626'>145°</text><text x='188' y='79' font-size='11' font-weight='bold' fill='#059669'>60°</text></svg>", "options": ["z = 60°", "z = 35°", "z = 85°", "z = 205°"], "ans": [2], "exp": "வெளிக்கோணப் பண்புப்படி, வெளிக்கோணம் = இரு உள்ளெதிர்க் கோணங்களின் கூடுதல். எனவே 145° = z + 60° ⇒ z = 145° − 60° = 85°."}, {"id": "MATH25_116", "paper": "P2025", "num": 116, "topic": "எண்ணியல் / சுருக்குக (Simplification)", "q": "சுருக்குக (Simplify):  2/5 ÷ (1/5 of [3/4 − 1/2] − 1)", "options": ["-8/19", "4", "1 7/18", "-7/19"], "ans": [0], "exp": "3/4 − 1/2 = 1/4. (1/5) × (1/4) = 1/20. 1/20 − 1 = −19/20. இறுதியாக (2/5) ÷ (−19/20) = (2/5) × (−20/19) = −8/19."}, {"id": "MATH25_120", "paper": "P2025", "num": 120, "topic": "இயற்கணிதம் (Algebra)", "q": "m = 8 மற்றும் n = −3 எனில் m + n − mn என்ற கோவையின் மதிப்பு:\n(If m = 8 and n = −3, then find the value of m + n − mn.)", "options": ["-29", "-24", "29", "1/29"], "ans": [2], "exp": "m + n − mn = 8 + (−3) − (8)(−3) = 5 − (−24) = 5 + 24 = 29."}, {"id": "MATH25_123", "paper": "P2025", "num": 123, "topic": "இயற்கணிதம் (Algebra)", "q": "x − 1/x = 5 எனில் x³ − 1/x³-ன் மதிப்பு:\n(If x − 1/x = 5, then the value of x³ − 1/x³ is:)", "options": ["140", "120", "4", "20"], "ans": [0], "exp": "முற்றொருமை: (x − 1/x)³ = x³ − 1/x³ − 3(x − 1/x). எனவே x³ − 1/x³ = 5³ + 3(5) = 125 + 15 = 140."}, {"id": "MATH25_124", "paper": "P2025", "num": 124, "topic": "தொடர்வரிசைகள் / அமைப்புகள் (Patterns)", "q": "2, 6, 12, 20, 30, ... என்னும் எண் அமைப்பின் பொது வடிவம்:\n(The generalization of the number pattern 2, 6, 12, 20, 30, ...)", "options": ["2n", "n + 1", "n(n − 1)", "n(n + 1)"], "ans": [3], "exp": "1×2 = 2, 2×3 = 6, 3×4 = 12, 4×5 = 20, 5×6 = 30. இதன் பொது வடிவம் n(n + 1)."}, {"id": "MATH25_125", "paper": "P2025", "num": 125, "topic": "அளவியல் (Mensuration)", "q": "ஒரு செவ்வக வடிவத் தோட்டத்தின் பரிமாணங்கள் முறையே 70 மீ மற்றும் 40 மீ. தோட்டத்தின் உட்புறமாக நான்கு பக்கங்களிலும் 2 மீ அகலமுள்ள பாதை அமைக்கப்படுகிறது. பாதையின் பரப்பு:\n(A rectangular garden is 70 m × 40 m. An inside path of 2 m wide runs along all four sides. Area of the path is:)", "options": ["424 மீ²", "456 மீ²", "224 மீ²", "316 மீ²"], "ans": [0], "exp": "வெளிப் பரப்பு = 70 × 40 = 2800 மீ². உள் பரிமாணங்கள் = (70 − 4) × (40 − 4) = 66 × 36 = 2376 மீ². பாதையின் பரப்பு = 2800 − 2376 = 424 மீ²."}, {"id": "MATH25_126", "paper": "P2025", "num": 126, "topic": "எண்ணியல் (Co-primes)", "q": "பின்வரும் இணைகளில் எவை சார்பகா இணைகள்?\n(Which of the following pairs is Co-prime?)", "options": ["20, 25", "52, 91", "71, 81", "81, 99"], "ans": [2], "exp": "இரு எண்களின் மீ.பெ.கா (HCF) 1 எனில் அவை சார்பகா எண்கள். gcd(20, 25) = 5; gcd(52, 91) = 13; gcd(81, 99) = 9; ஆனால் 71 பகா எண் என்பதால் gcd(71, 81) = 1."}, {"id": "MATH25_127", "paper": "P2025", "num": 127, "topic": "புள்ளியியல் (Data Handling)", "q": "பட விளக்கப்படத்தை ஆங்கிலத்தில் __________ எனவும் அழைக்கலாம்.\n(A pictograph is also known as __________.)", "options": ["picto word", "picto phrase", "picto gram", "picto graft"], "ans": [2], "exp": "பட விளக்கப்படம் (Pictograph) என்பது 'பிக்டோகிராம்' (Pictogram) என்றும் அழைக்கப்படுகிறது."}, {"id": "MATH25_129", "paper": "P2025", "num": 129, "topic": "அடுக்குகள் (Standard Form)", "q": "2 × 10⁻⁴-ன் திட்ட வடிவம்:\n(The standard form of 2 × 10⁻⁴ is:)", "options": ["0.0002", "0.001", "0.002", "0.003"], "ans": [0], "exp": "2 × 10⁻⁴ = 2 / 10000 = 0.0002."}, {"id": "MATH25_132", "paper": "P2025", "num": 132, "topic": "எண்ணியல் (Factors)", "q": "36-ன் காரணிகள்:\n(The factors of 36 are:)", "options": ["9, 4, 6", "1, 2, 3, 4, 6, 9, 12, 18, 36", "1, 2, 3, 4", "5, 6, 7"], "ans": [1], "exp": "36-ஐ மீதியின்றி வகுக்கும் அனைத்து மிகை முழு எண்கள்: 1, 2, 3, 4, 6, 9, 12, 18, 36."}, {"id": "MATH25_133", "paper": "P2025", "num": 133, "topic": "அமைப்புகள் / தர்க்கம் (Patterns)", "q": "கொடுக்கப்பட்டுள்ள தொகுப்பிலிருந்து சரியான அட்டையைத் தேர்ந்தெடுத்து ஒரு முழுமையான அமைப்பை உருவாக்கவும்: [ ? ] [ ○ ○ ○ ] [ ● ● ● ] [ ○ ○ ○ ○ ]", "options": ["[ ○ ]", "[ ● ]", "[ ○ ○ ]", "[ ● ● ]"], "ans": [3], "exp": "வரிசையில் வெள்ளை வட்டங்கள் 3 → 4 என +1 அதிகரிக்கின்றன. அதேபோல் கருப்பு வட்டங்களும் 2 → 3 என அமைந்தால் (●●, ○○○, ●●●, ○○○○) முழுமையான இணையான அமைப்பு கிடைக்கும்."}, {"id": "MATH25_138", "paper": "P2025", "num": 138, "topic": "நேர் மற்றும் எதிர் மாறல் (Proportion)", "q": "ஒரு இராணுவ முகாமில் 200 போர் வீரர்கள் தங்கியுள்ளனர். அவர்களுக்கு 40 நாட்களுக்குத் தேவையான உணவுப் பொருள் உள்ளன. 50 வீரர்கள் கூடுதலாக வந்தால் உணவுப் பொருள் எத்தனை நாட்களுக்குப் போதுமானதாக இருக்கும்?\n(In a camp, food for 200 soldiers lasts 40 days. If 50 more join, how long will it last?)", "options": ["30 நாட்கள்", "31 நாட்கள்", "32 நாட்கள்", "33 நாட்கள்"], "ans": [2], "exp": "இது எதிர் மாறல்: 200 × 40 = (200 + 50) × d ⇒ 8000 = 250 × d ⇒ d = 8000 / 250 = 32 நாட்கள்."}, {"id": "MATH25_139", "paper": "P2025", "num": 139, "topic": "அடுக்குகள் (Exponents)", "q": "3ᵃ × 4ᵇ = 5184 என்றவாறு அமையும் இரு மிகை முழுக்கள் a, b ஆனது:\n(Let a and b be positive integers such that 3ᵃ × 4ᵇ = 5184, values of a and b are:)", "options": ["4, 3", "2, 5", "3, 2", "3, 4"], "ans": [0], "exp": "5184 = 81 × 64 = 3⁴ × 4³. எனவே a = 4 மற்றும் b = 3."}, {"id": "MATH25_140", "paper": "P2025", "num": 140, "topic": "இயற்கணிதம் (Factorisation)", "q": "எந்த ஒரு எண்ணையும், இரண்டு அல்லது அதற்கு மேற்பட்ட எண்களின் பெருக்கற்பலனாக எழுதுவதை __________ என்கிறோம்.\n(Expressing any number as the product of two or more numbers is called __________.)", "options": ["முற்றொருமைகள் (Identities)", "வர்க்கமூலம் (Square root)", "கனமூலம் (Cubic root)", "காரணிப்படுத்துதல் (Factorisation)"], "ans": [3], "exp": "ஒரு எண் அல்லது கோவையை அதன் காரணிகளின் பெருக்கற்பலனாக எழுதும் செயல்முறை 'காரணிப்படுத்துதல்' (Factorisation) எனப்படும்."}, {"id": "MATH25_143", "paper": "P2025", "num": 143, "topic": "அளவியல் (Mensuration)", "q": "ஒரு இருசமபக்கச் சரிவகம் வடிவில் உள்ள மைதானத்தின் இணைப்பக்கங்கள் 42 மீ மற்றும் 36 மீ. இணைப்பக்கங்களுக்கு இடையே உள்ள தொலைவு 30 மீ எனில் அதனைச் சமப்படுத்த ஒரு ச.மீ-க்கு ₹100 வீதம் ஆகும் செலவு:\n(Parallel sides of an isosceles trapezium ground are 42 m and 36 m, height 30 m. Cost of levelling at Rs. 100 per sq.m is:)", "options": ["₹1,15,000", "₹1,16,000", "₹1,17,000", "₹1,18,000"], "ans": [2], "exp": "சரிவகத்தின் பரப்பு = (1/2) × h × (a + b) = (1/2) × 30 × (42 + 36) = 15 × 78 = 1170 ச.மீ. செலவு = 1170 × 100 = ₹1,17,000."}, {"id": "MATH25_146", "paper": "P2025", "num": 146, "topic": "இயற்கணிதம் (Factorisation)", "q": "காரணிப்படுத்துக (Factorize): 2x² + 15x − 27", "options": ["(x + 9)(2x − 3)", "(x − 9)(2x + 3)", "(x + 9)(2x + 3)", "(x − 9)(2x − 3)"], "ans": [0], "exp": "பெருக்கற்பலன் = 2 × (−27) = −54, கூடுதல் = +15 ⇒ எண்கள் +18, −3. 2x² + 18x − 3x − 27 = 2x(x + 9) − 3(x + 9) = (x + 9)(2x − 3)."}, {"id": "MATH25_147", "paper": "P2025", "num": 147, "topic": "புள்ளியியல் (Statistics)", "q": "2x, 4x, 6x, 8x, 10x-ன் இடைநிலை அளவு 24 எனில் x-ன் மதிப்பு:\n(If the median of 2x, 4x, 6x, 8x, 10x is 24, then the value of x is:)", "options": ["4", "6", "8", "24"], "ans": [0], "exp": "தரவு ஏறுவரிசையில் உள்ளது. நடு மதிப்பான 3-வது உறுப்பு 6x = 24 ⇒ x = 4."}, {"id": "MATH25_148", "paper": "P2025", "num": 148, "topic": "இயற்கணிதம் (Algebra)", "q": "a + b = 10 மற்றும் 3ab = 36 எனில் a² + b² மதிப்பு:\n(If a + b = 10 and 3ab = 36, then the value of a² + b² is:)", "options": ["64", "67", "78", "76"], "ans": [3], "exp": "3ab = 36 ⇒ ab = 12. a² + b² = (a + b)² − 2ab = 10² − 2(12) = 100 − 24 = 76."}, {"id": "MATH25_150", "paper": "P2025", "num": 150, "topic": "வடிவியல் / வட்டம் (Circles)", "q": "வட்டத்தின் சம விற்கள் __________ கோணங்களைத் தாங்கும்.\n(Equal arcs of a circle subtend __________ angles at the centre.)", "options": ["சம (equal)", "எதிர் (opposite)", "சமமில்லாத (not equal)", "இவற்றில் ஏதுமில்லை (none of these)"], "ans": [0], "exp": "வட்டத்தின் சம நீளமுள்ள விற்கள் மையத்தில் சமமான கோணங்களைத் தாங்கும்."}, {"id": "MATH26_91", "paper": "P2026", "num": 91, "topic": "புள்ளியியல் (Data Handling)", "q": "பட்டை வரைபடத்தில் உள்ள பட்டைகளின் இடைவெளியானது:\n(The spaces between any two bars in a bar graph __________.)", "options": ["சமமாக இருக்காது (are not the same)", "வெவ்வேறாக இருக்கும் (can be different)", "சமமாக இருக்கும் (are the same)", "இவை அனைத்தும் (all of these)"], "ans": [2], "exp": "ஒரு பட்டை வரைபடத்தில் (Bar graph) அனைத்துப் பட்டைகளின் அகலமும் அவற்றிற்கு இடையேயான இடைவெளியும் எப்போதும் சமமாக இருக்க வேண்டும்."}, {"id": "MATH26_92", "paper": "P2026", "num": 92, "topic": "புள்ளியியல் (Statistics)", "q": "1, 2, 3, ... n என்பதன் சராசரி 6n/11 எனில் ‘n’-ன் மதிப்பு:\n(If the mean of 1, 2, 3, ... n is 6n/11, then the value of ‘n’ is:)", "options": ["10", "12", "11", "13"], "ans": [2], "exp": "முதல் n இயல் எண்களின் சராசரி = (n + 1)/2. எனவே (n + 1)/2 = 6n/11 ⇒ 11n + 11 = 12n ⇒ n = 11."}, {"id": "MATH26_93", "paper": "P2026", "num": 93, "topic": "புள்ளியியல் (Statistics)", "q": "20-க்கும் 40-க்கும் இடையிலுள்ள ஒற்றை எண்களின் முகடு காண்க.\n(Find the mode of the odd numbers between 20 and 40.)", "options": ["29", "39", "31", "முகடு இல்லை (No-mode)"], "ans": [3], "exp": "21, 23, 25, ..., 39 ஆகிய ஒவ்வொரு ஒற்றை எண்ணும் ஒரே ஒரு முறை மட்டுமே வருவதால் இத்தரவிற்கு முகடு இல்லை (No mode)."}, {"id": "MATH26_94", "paper": "P2026", "num": 94, "topic": "விகிதம் (Ratio)", "q": "முக்கோணம் மற்றும் சதுரம் ஆகியவற்றின் பக்கங்களின் எண்ணிக்கைகளுக்கு இடையேயுள்ள விகிதம்:\n(The ratio of the number of sides of a triangle to the number of sides of a square is:)", "options": ["4 : 3", "3 : 4", "3 : 5", "3 : 2"], "ans": [1], "exp": "முக்கோணத்தின் பக்கங்கள் = 3, சதுரத்தின் பக்கங்கள் = 4. எனவே விகிதம் = 3 : 4."}, {"id": "MATH26_95", "paper": "P2026", "num": 95, "topic": "அளவியல் (Mensuration)", "q": "பரப்பளவு 140 ச.செ.மீ-உம் இணைப்பக்க அளவுகளின் கூடுதல் 10 செ.மீ-உம் கொண்ட சரிவகத்தின் உயரம்:\n(In a trapezium, if the sum of parallel sides is 10 cm and area is 140 sq.cm, then the height is:)", "options": ["7 செ.மீ", "40 செ.மீ", "14 செ.மீ", "28 செ.மீ"], "ans": [3], "exp": "சரிவகத்தின் பரப்பு = (1/2) × h × (a + b) ⇒ 140 = (1/2) × h × 10 ⇒ 5h = 140 ⇒ h = 28 செ.மீ."}, {"id": "MATH26_96", "paper": "P2026", "num": 96, "topic": "ஆயத்தொலை வடிவியல் (Coordinate Geometry)", "q": "y = px, இங்கு p ∈ ℤ என்ற நேர்கோடானது __________ வழியே செல்லும்.\n(y = px, where p ∈ ℤ passes through:)", "options": ["(1, −1)", "(1, 0)", "(0, 1)", "(0, 0)"], "ans": [3], "exp": "x = 0 எனில் y = p(0) = 0. எனவே y = px என்ற நேர்கோடு எப்போதும் ஆதிப்புள்ளி (0, 0) வழியே செல்லும்."}, {"id": "MATH26_97", "paper": "P2026", "num": 97, "topic": "எண்ணியல் (Factors)", "q": "ஒரு எண்ணின் காரணிகள் 1, 2, 3, 5, 6, 10, 15 மற்றும் 30 ஆகும். அந்த எண் என்ன?\n(The factors of a number are 1, 2, 3, 5, 6, 10, 15 and 30. What is the number?)", "options": ["30", "10", "15", "25"], "ans": [0], "exp": "ஒரு எண்ணின் மிகப்பெரிய காரணி அந்த எண்ணே ஆகும். எனவே அந்த எண் 30."}, {"id": "MATH26_98", "paper": "P2026", "num": 98, "topic": "இயற்கணிதம் (Polynomials)", "q": "p(x) மற்றும் q(x) என்பன படி 3 உடைய இரு கோவைகள் எனில் p(x) + q(x)-ன் படி:\n(If p(x) and q(x) are two expressions of degree 3, then the degree of p(x) + q(x) is:)", "options": ["6", "0", "3", "வரையறுக்கப்படவில்லை (undefined)"], "ans": [2], "exp": "ஒரே படி 3 கொண்ட இரு பல்லுறுப்புக்கோவைகளைக் கூட்டும்போது, x³ உறுப்பு ரத்தாகா நிலையில் அதன் அதிகபட்சப் படி 3 ஆகவே இருக்கும்."}, {"id": "MATH26_99", "paper": "P2026", "num": 99, "topic": "வடிவியல் (Geometry)", "q": "ஒரு முக்கோணத்தின் மூன்று பக்கங்களின் மையக்குத்துக் கோடுகளும் சந்திக்கும் புள்ளி, அதன் __________ ஆகும்.\n(The point of concurrence of the three perpendicular bisectors of a triangle is called its:)", "options": ["சுற்றுவட்ட மையம் (circumcentre)", "செங்கோட்டு மையம் (orthocentre)", "கோண இரு சமவெட்டி (angle bisector)", "மையக்கோட்டுச் சந்தி (centroid)"], "ans": [0], "exp": "முக்கோணத்தின் மூன்று பக்கங்களின் மையக்குத்துக் கோடுகள் சந்திக்கும் புள்ளி 'சுற்றுவட்ட மையம்' (Circumcentre) ஆகும்."}, {"id": "MATH26_100", "paper": "P2026", "num": 100, "topic": "பின்னங்கள் (Fractions)", "q": "3/8 அல்லது 3/7-ல் எது பெரியது?\n(Which is greater: 3/8 or 3/7?)", "options": ["3/7", "3/8", "4/7", "3/9"], "ans": [0], "exp": "தொகுதிகள் சமமாக இருக்கும்போது (இரண்டிலும் 3), சிறிய பகுதியைக் கொண்ட பின்னமே பெரியது. 7 < 8 என்பதால் 3/7 பெரியது."}, {"id": "MATH26_101", "paper": "P2026", "num": 101, "topic": "எண்ணியல் (Prime Numbers)", "q": "மிகச்சிறிய மற்றும் மிகப்பெரிய ஈரிலக்கப் பகா எண்களை எழுதுக.\n(Write the smallest and largest two-digit prime numbers.)", "options": ["2, 99", "11, 99", "11, 97", "13, 99"], "ans": [2], "exp": "மிகச்சிறிய ஈரிலக்கப் பகா எண் 11. 99 = 9 × 11 (பகு எண்), 98 இரட்டை எண். மிகப்பெரிய ஈரிலக்கப் பகா எண் 97."}, {"id": "MATH26_102", "paper": "P2026", "num": 102, "topic": "தசம எண்கள் (Decimals)", "q": "99/1000 என்ற எண்ணின் தசம வடிவம்:\n(Convert 99/1000 into a decimal number.)", "options": ["9.9", "0.099", "0.0999", "99"], "ans": [1], "exp": "1000-ஆல் வகுக்கும்போது தசமப் புள்ளி இடப்பக்கம் மூன்று இடங்கள் நகரும்: 99/1000 = 0.099."}, {"id": "MATH26_103", "paper": "P2026", "num": 103, "topic": "எண்ணியல் (Rational Numbers)", "q": "இவற்றுள் எந்த விகிதமுறு எண்ணிற்கு கூட்டல் நேர்மாறு உள்ளது?\n(Which of these rational numbers have an additive inverse?)", "options": ["7", "−5/7", "0", "இவை அனைத்தும் (All of these)"], "ans": [3], "exp": "ஒவ்வொரு விகிதமுறு எண்ணுக்கும் கூட்டல் நேர்மாறு உண்டு: 7 → −7, −5/7 → 5/7, 0 → 0."}, {"id": "MATH26_104", "paper": "P2026", "num": 104, "topic": "இயற்கணிதம் (Algebra)", "q": "ஒரு வகுப்பறையில் உள்ள கரும்பலகையின் நீளம் மற்றும் அகலம் முறையே 5xy² மற்றும் 8x²y³ எனில் கரும்பலகையின் பரப்பளவு:\n(If length and breadth of a blackboard are 5xy² and 8x²y³, then its area is:)", "options": ["40x²y²", "40x⁵y³", "40xy", "40x³y⁵"], "ans": [3], "exp": "பரப்பளவு = நீளம் × அகலம் = (5xy²)(8x²y³) = 40 × x^(1+2) × y^(2+3) = 40x³y⁵."}, {"id": "MATH26_105", "paper": "P2026", "num": 105, "topic": "புள்ளியியல் / சராசரி (Average)", "q": "இரண்டு எண்களின் சராசரி 15.5. அவற்றுள் ஒரு எண் 13.5 எனில், மற்றொரு எண்:\n(The average of two numbers is 15.5. One number is 13.5; the other is:)", "options": ["17.5", "13.5", "15.5", "2.5"], "ans": [0], "exp": "இரு எண்களின் கூடுதல் = 2 × 15.5 = 31. மற்றொரு எண் = 31 − 13.5 = 17.5."}, {"id": "MATH26_106", "paper": "P2026", "num": 106, "topic": "எண்ணியல் (Prime Numbers)", "q": "ஒரு சோடி பகா எண்களின் வேறுபாடு 2 எனில் அது __________ எனப்படும்.\n(A pair of prime numbers whose difference is 2 is called __________.)", "options": ["அடுத்தடுத்த இரு பகா எண்கள் (Consecutive primes)", "ஒற்றை பகா எண்கள் (Odd primes)", "இரட்டைப் பகா எண்கள் (Twin primes)", "பகு எண்கள் (Composite numbers)"], "ans": [2], "exp": "வேறுபாடு 2 ஆக உள்ள இரு பகா எண்கள் (எ.கா. 3, 5; 5, 7; 11, 13) 'இரட்டைப் பகா எண்கள்' (Twin primes) எனப்படும்."}, {"id": "MATH26_107", "paper": "P2026", "num": 107, "topic": "மரவுரு வரைபடம் (Tree Diagram)", "q": "‘a’-ன் 16 மடங்கிலிருந்து 10 குறைவு — இதனை மரவுரு வரைபடமாக மாற்றினால் சரியான அமைப்பு:\n(The tree diagram of ‘16 times a and 10 less’ is:)", "options": ["வேர்: ×, இடது: 16, வலது: a, கீழ்: (−, 10)", "வேர்: −, இடது: (× → 16, a), வலது: 10", "வேர்: ×, இடது: 10, வலது: a, கீழ்: (−, 16)", "வேர்: −, இடது: (× → 10, a), வலது: 16"], "ans": [1], "exp": "‘a’-ன் 16 மடங்கிலிருந்து 10 குறைவு என்பது (16 × a) − 10. எனவே இறுதிச் செயல் ‘−’ வேராகவும், அதன் இடது கிளையில் ‘16 × a’ மற்றும் வலது கிளையில் ‘10’ எனவும் அமையும்."}, {"id": "MATH26_108", "paper": "P2026", "num": 108, "topic": "மரவுரு வரைபடம் (Tree Diagram)", "q": "கொடுக்கப்பட்ட மரவுரு வரைபடத்தை எண் கோவையாக மாற்றுக:\n<svg viewBox='0 0 220 110' width='200' height='100' xmlns='http://www.w3.org/2000/svg' style='display:block;margin:8px 0;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='110' y1='22' x2='60' y2='55' stroke='#334155' stroke-width='1.8'/><line x1='110' y1='22' x2='160' y2='55' stroke='#334155' stroke-width='1.8'/><line x1='60' y1='55' x2='28' y2='90' stroke='#334155' stroke-width='1.8'/><line x1='60' y1='55' x2='92' y2='90' stroke='#334155' stroke-width='1.8'/><line x1='160' y1='55' x2='128' y2='90' stroke='#334155' stroke-width='1.8'/><line x1='160' y1='55' x2='192' y2='90' stroke='#334155' stroke-width='1.8'/><circle cx='110' cy='22' r='13' fill='#dbeafe' stroke='#2563eb'/><text x='106' y='26' font-size='14' font-weight='bold' fill='#1e3a8a'>+</text><circle cx='60' cy='55' r='13' fill='#f1f5f9' stroke='#334155'/><text x='56' y='59' font-size='14' font-weight='bold'>×</text><circle cx='160' cy='55' r='13' fill='#f1f5f9' stroke='#334155'/><text x='156' y='59' font-size='14' font-weight='bold'>÷</text><text x='18' y='105' font-size='12' font-weight='bold'>10</text><text x='84' y='105' font-size='12' font-weight='bold'>16</text><text x='124' y='105' font-size='12' font-weight='bold'>6</text><text x='188' y='105' font-size='12' font-weight='bold'>2</text></svg>", "options": ["(10 ÷ 6) + (16 ÷ 2)", "(10 × 16) + (6 ÷ 2)", "(6 ÷ 10) + (2 ÷ 16)", "(6 × 10) + (2 ÷ 16)"], "ans": [1], "exp": "இடது கிளை (10 × 16), வலது கிளை (6 ÷ 2), இரண்டும் ‘+’ ஆல் இணைக்கப்பட்டுள்ளதால் எண் கோவை: (10 × 16) + (6 ÷ 2)."}, {"id": "MATH26_109", "paper": "P2026", "num": 109, "topic": "இயற்கணிதம் / நேரிய தொடர்பு (Algebra)", "q": "கொடுக்கப்பட்டுள்ள அட்டவணையின் மூலம் x மற்றும் y-ன் மதிப்புகளுக்கு இடையேயான சரியான தொடர்பைத் தேர்ந்தெடுக்க:\nx: −2, −1, 0, 1, 2\ny: 3, 4, 5, 6, 7", "options": ["y = x + 4", "y = x + 5", "y = x + 6", "y = x + 7"], "ans": [1], "exp": "x = 0 எனில் y = 5; x = 1 எனில் y = 6; x = −2 எனில் y = 3. அனைத்து மதிப்புகளுக்கும் y = x + 5 பொருந்துகிறது."}, {"id": "MATH26_110", "paper": "P2026", "num": 110, "topic": "அளவியல் (Mensuration)", "q": "ஒரு வட்டத்தின் பரப்பளவிற்கும் அதன் அரைவட்டத்தின் பரப்பளவிற்கும் இடையேயுள்ள விகிதம்:\n(The ratio of the area of a circle to the area of its semicircle is:)", "options": ["2 : 1", "1 : 2", "4 : 1", "1 : 4"], "ans": [0], "exp": "வட்டப் பரப்பு : அரைவட்டப் பரப்பு = πr² : (πr²/2) = 2 : 1."}, {"id": "MATH26_111", "paper": "P2026", "num": 111, "topic": "வடிவியல் (Geometry)", "q": "ABC என்பது ஒரு முக்கோணம் என்க. AM என்பது அதன் நடுக்கோடுகளில் ஒன்றாகும். BM = 9.6 செ.மீ எனில் பக்கம் BC-ன் நீளம் என்ன?\n(AM is a median of ΔABC. If BM = 9.6 cm, find the length of side BC.)", "options": ["7 செ.மீ", "19.2 செ.மீ", "6 செ.மீ", "18.36 செ.மீ"], "ans": [1], "exp": "நடுக்கோடு எதிர்ப்பக்கத்தை இருசமக் கூறிடும். எனவே M என்பது BC-ன் மையப்புள்ளி. BC = 2 × BM = 2 × 9.6 = 19.2 செ.மீ."}, {"id": "MATH26_112", "paper": "P2026", "num": 112, "topic": "அளவியல் (Mensuration)", "q": "சாய்சதுர வடிவில் உள்ள ஒரு பூங்காவின் சுற்றளவு 400 மீ மற்றும் ஒரு மூலை விட்டத்தின் அளவு 160 மீ எனில் அதன் பரப்பு:\n(A rhombus park has perimeter 400 m and one diagonal 160 m. Its area is:)", "options": ["9600 மீ²", "9800 மீ²", "9460 மீ²", "9260 மீ²"], "ans": [0], "exp": "பக்கம் a = 400/4 = 100 மீ. d₁/2 = 80 மீ. பிதாகரஸ் தேற்றப்படி d₂/2 = √(100² − 80²) = √3600 = 60 மீ ⇒ d₂ = 120 மீ. பரப்பு = (1/2) × 160 × 120 = 9600 மீ²."}, {"id": "MATH26_113", "paper": "P2026", "num": 113, "topic": "எண்ணியல் (Co-primes)", "q": "பின்வரும் இணைகளில் எவை சார்பகா எண்கள் ஆகும்?\n(Which of the following pairs is co-prime?)", "options": ["51, 17", "19, 23", "81, 99", "51, 63"], "ans": [1], "exp": "gcd(51, 17) = 17; gcd(81, 99) = 9; gcd(51, 63) = 3; ஆனால் 19 மற்றும் 23 இரண்டும் பகா எண்கள் என்பதால் gcd(19, 23) = 1."}, {"id": "MATH26_114", "paper": "P2026", "num": 114, "topic": "அடுக்குகள் (Exponents)", "q": "சுருக்குக (Simplify): [(3²)⁻³ × (2³)⁻²] / [(2²)⁻⁴ × (3⁻⁵) × (4⁻³)]", "options": ["84 1/3", "85", "85 1/3", "83 1/5"], "ans": [2], "exp": "தொகுதி = 3⁻⁶ × 2⁻⁶. பகுதி = 2⁻⁸ × 3⁻⁵ × 2⁻⁶ = 3⁻⁵ × 2⁻¹⁴. சுருக்க: 3^(−6+5) × 2^(−6+14) = 3⁻¹ × 2⁸ = 256/3 = 85 1/3."}, {"id": "MATH26_115", "paper": "P2026", "num": 115, "topic": "விகிதமுறு எண்கள் (Rational Numbers)", "q": "இரு விகிதமுறு எண்களின் கூடுதல் 8/9 ஆகும். ஒரு எண் −6/11 எனில், மற்றொரு எண்:\n(The sum of two rational numbers is 8/9. If one is −6/11, the other is:)", "options": ["34/99", "−142/99", "142/99", "−34/99"], "ans": [2], "exp": "மற்றொரு எண் = 8/9 − (−6/11) = 8/9 + 6/11 = (88 + 54)/99 = 142/99."}, {"id": "MATH26_116", "paper": "P2026", "num": 116, "topic": "எண்ணியல் / வர்க்கங்கள் (Squares)", "q": "மிகப்பெரிய நான்கு இலக்க முழுவர்க்க எண்:\n(The greatest four-digit perfect square number is:)", "options": ["9180", "9801", "9901", "9081"], "ans": [1], "exp": "100² = 10000 (ஐந்து இலக்கம்). எனவே மிகப்பெரிய நான்கு இலக்க முழுவர்க்கம் 99² = 9801."}, {"id": "MATH26_117", "paper": "P2026", "num": 117, "topic": "வடிவியல் / பிதாகரஸ் (Pythagoras)", "q": "கீழ்க்காண்பனவற்றுள் எது செங்கோண முக்கோணத்தை அமைக்காது?\n(Which one of the following is not a right-angled triangle?)", "options": ["3 செ.மீ, 4 செ.மீ, 5 செ.மீ", "6 செ.மீ, 8 செ.மீ, 10 செ.மீ", "2 செ.மீ, 3 செ.மீ, 4 செ.மீ", "12 செ.மீ, 16 செ.மீ, 20 செ.மீ"], "ans": [2], "exp": "3² + 4² = 5²; 6² + 8² = 10²; 12² + 16² = 20². ஆனால் 2² + 3² = 13 ≠ 4² (16)."}, {"id": "MATH26_118", "paper": "P2026", "num": 118, "topic": "இயற்கணித முற்றொருமைகள் (Identities)", "q": "பின்வருவனவற்றுள் எது தவறு?\n(i) a² + 1/a² = (a + 1/a)² − 2\n(ii) a² + 1/a² = (a − 1/a)² + 2\n(iii) (a + 1/a)² − (a − 1/a)² = 4\n(iv) (a + 1/a)² + (a − 1/a)² = 2(a² + 1/a²)²", "options": ["(i)", "(ii)", "(iii)", "(iv)"], "ans": [3], "exp": "(a + 1/a)² + (a − 1/a)² = 2(a² + 1/a²) மட்டுமே; வலப்பக்கத்தில் வர்க்கம் ² தவறாகத் தரப்பட்டுள்ளதால் (iv) தவறானது."}, {"id": "MATH26_119", "paper": "P2026", "num": 119, "topic": "இயற்கணித சமனிலிகள் (Inequalities)", "q": "தீர்க்க (Solve): 5 − 7x ≥ 40", "options": ["x > −5", "x < −5", "x ≥ −5", "x ≤ −5"], "ans": [3], "exp": "5 − 7x ≥ 40 ⇒ −7x ≥ 35. இருபுறமும் −7 ஆல் வகுக்கக் குறியீடு மாறும்: x ≤ −5."}, {"id": "MATH26_120", "paper": "P2026", "num": 120, "topic": "முறுடுகள் (Surds)", "q": "பின்வருவனவற்றில் பெரிய எண்ணைத் தேர்ந்தெடுக்க:\n∛4, ∜5, ∜6, ⁶√7", "options": ["∜5", "∜6", "∛4", "⁶√7"], "ans": [2], "exp": "3, 4, 6-ன் மீ.சி.ம = 12. 12-வது மூலத்திற்கு மாற்ற: ∛4 = ¹²√(4⁴) = ¹²√256; ∜5 = ¹²√125; ∜6 = ¹²√216; ⁶√7 = ¹²√49. எனவே பெரிய எண் ∛4."}];
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_KEY = "tntet_math_app_v1";
+
+const paperMap = {};
+PAPERS.forEach(p => paperMap[p.id] = p);
+
+let state = loadState();
+let quizMode = "practice"; // 'practice' | 'exam'
+let session = null; // { title, items, answers, idx, submitted, timerSec, timerId, sourcePaperId }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function formatQ(s) {
+  const parts = String(s).split(/(<svg[\s\S]*?<\/svg>|<\/?(?:sup|sub|u|i)>)/gi);
+  return parts.map(p => {
+    if (/^<svg[\s\S]*<\/svg>$/i.test(p)) return p;
+    if (/^<\/?(?:sup|sub|u|i)>$/i.test(p)) return p;
+    return escapeHtml(p).replace(/\n/g, "<br>");
+  }).join("");
+}
+
+function kpClass(type) {
+  if (type === "official") return "kp-official";
+  if (type === "tentative") return "kp-tentative";
+  if (type === "pdf") return "kp-pdf";
+  return "kp-ref";
+}
+
+function setMode(m) {
+  quizMode = m;
+  document.getElementById("modePracticeBtn").classList.toggle("active", m === "practice");
+  document.getElementById("modeExamBtn").classList.toggle("active", m === "exam");
+}
+
+function switchView(v) {
+  ["home","quiz","result","study","syl"].forEach(name => {
+    const el = document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1));
+    if (el) el.classList.toggle("active", name === v);
+  });
+  document.getElementById("navHome").classList.toggle("active", v === "home");
+  document.getElementById("navQuiz").classList.toggle("active", v === "quiz" || v === "result");
+  document.getElementById("navStudy").classList.toggle("active", v === "study");
+  document.getElementById("navSyl").classList.toggle("active", v === "syl");
+  if (v === "home") renderHome();
+  if (v === "study") renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  document.getElementById("statDone").textContent = state.totalAttempted;
+  const acc = state.totalAttempted ? Math.round((state.totalCorrect / state.totalAttempted) * 100) : 0;
+  document.getElementById("statAcc").textContent = acc + "%";
+  document.getElementById("statBm").textContent = state.bookmarks.length;
+  document.getElementById("bmCardSub").textContent = `புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (${state.bookmarks.length})`;
+  document.getElementById("mistakeCardSub").textContent = `முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (${state.mistakes.length})`;
+
+  const list = document.getElementById("paperList");
+  list.innerHTML = PAPERS.map(p => {
+    const best = state.paperBest[p.id];
+    const badgeText = best !== undefined ? `${best}/${p.count}` : "தொடங்கு →";
+    const yearShort = p.id.startsWith("P2022") ? "2022" : p.short;
+    return `<button class="paper-card" onclick="startPaperQuiz('${p.id}')">
+      <div class="paper-icon">${escapeHtml(yearShort)}</div>
+      <div class="paper-info">
+        <div class="paper-title">${escapeHtml(p.short)} – ${p.count} வினாக்கள்</div>
+        <div class="paper-meta">
+          <span class="key-pill ${kpClass(p.keyType)}">${escapeHtml(p.keyLabel)}</span>
+        </div>
+      </div>
+      <div class="paper-score">${badgeText}</div>
+    </button>`;
+  }).join("");
+}
+
+function resetAllProgress() {
+  if (!confirm("அனைத்து மதிப்பெண், புக்மார்க் மற்றும் தவறான வினாப் பதிவுகளையும் அழிக்கவா?")) return;
+  state = { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+  saveState();
+  renderHome();
+}
+
+function clearTimer() {
+  if (session && session.timerId) {
+    clearInterval(session.timerId);
+    session.timerId = null;
+  }
+}
+
+function startQuiz(title, items, opts = {}) {
+  clearTimer();
+  if (!items.length) {
+    alert("இந்தப் பிரிவில் தற்போது வினாக்கள் இல்லை.");
+    return;
+  }
+  session = {
+    title,
+    items,
+    answers: {},
+    idx: 0,
+    submitted: false,
+    timerSec: opts.timed ? items.length * 60 : 0,
+    timerId: null,
+    sourcePaperId: opts.paperId || null,
+    mode: opts.forceMode || quizMode
+  };
+  const timerPill = document.getElementById("timerPill");
+  if (session.timerSec > 0) {
+    timerPill.style.display = "inline-block";
+    updateTimerText();
+    session.timerId = setInterval(() => {
+      session.timerSec--;
+      updateTimerText();
+      if (session.timerSec <= 0) {
+        clearTimer();
+        submitQuiz();
+      }
+    }, 1000);
+  } else {
+    timerPill.style.display = "none";
+  }
+  document.getElementById("palettePanel").classList.remove("open");
+  switchView("quiz");
+  renderCurrentQ();
+}
+
+function updateTimerText() {
+  const m = Math.floor(session.timerSec / 60);
+  const s = session.timerSec % 60;
+  document.getElementById("timerPill").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function startPaperQuiz(paperId) {
+  const meta = paperMap[paperId];
+  const items = QUESTIONS.filter(q => q.paper === paperId);
+  startQuiz(`${meta.short} – கணிதம்`, items, { paperId, timed: quizMode === "exam" });
+}
+
+function startMockQuiz() {
+  const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 30);
+  startQuiz("மாதிரித் தேர்வு (30)", shuffled, { timed: true });
+}
+
+function startBookmarkQuiz() {
+  const items = QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+  startQuiz("சேமித்த வினாக்கள்", items, { forceMode: "practice" });
+}
+
+function startMistakeQuiz() {
+  const items = QUESTIONS.filter(q => state.mistakes.includes(q.id));
+  startQuiz("தவறானவை மீள் பயிற்சி", items, { forceMode: "practice" });
+}
+
+function startAllQuiz() {
+  startQuiz("முழுத் தொகுப்பு (291)", [...QUESTIONS], { timed: false });
+}
+
+function resumeOrStartQuiz() {
+  if (session && !session.submitted) {
+    switchView("quiz");
+    renderCurrentQ();
+  } else {
+    startMockQuiz();
+  }
+}
+
+function exitQuiz() {
+  clearTimer();
+  switchView("home");
+}
+
+function togglePalette() {
+  const p = document.getElementById("palettePanel");
+  p.classList.toggle("open");
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palGrid");
+  if (!session) return;
+  const answeredCount = Object.keys(session.answers).length;
+  document.getElementById("palAnsCount").textContent = `${answeredCount}/${session.items.length} பதிலளித்தவை`;
+  grid.innerHTML = session.items.map((q, i) => {
+    let cls = "pal-dot";
+    if (i === session.idx) cls += " cur";
+    const ans = session.answers[q.id];
+    if (ans !== undefined) {
+      if (session.mode === "practice" || session.submitted) {
+        cls += q.ans.includes(ans) ? " ok" : " bad";
+      } else {
+        cls += " ans";
+      }
+    }
+    if (state.bookmarks.includes(q.id)) cls += " bm";
+    return `<button class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function jumpQ(i) {
+  session.idx = i;
+  renderCurrentQ();
+}
+
+function moveQ(delta) {
+  const next = session.idx + delta;
+  if (next >= 0 && next < session.items.length) {
+    session.idx = next;
+    renderCurrentQ();
+  }
+}
+
+function toggleBookmark() {
+  const q = session.items[session.idx];
+  const i = state.bookmarks.indexOf(q.id);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(q.id);
+  saveState();
+  renderCurrentQ();
+}
+
+function selectAnswer(idx) {
+  const q = session.items[session.idx];
+  if (session.mode === "practice" && session.answers[q.id] !== undefined) return;
+  session.answers[q.id] = idx;
+  renderCurrentQ();
+}
+
+function renderCurrentQ() {
+  if (!session) return;
+  const q = session.items[session.idx];
+  const meta = paperMap[q.paper];
+  const chosen = session.answers[q.id];
+  const revealed = session.mode === "practice" && chosen !== undefined;
+  const isBm = state.bookmarks.includes(q.id);
+  const isSpecial = q.ans.length === 0 || q.ans.length > 1;
+
+  document.getElementById("quizTitle").textContent = session.title;
+  document.getElementById("progText").textContent = `வினா ${session.idx + 1} / ${session.items.length}`;
+  document.getElementById("progFill").style.width = `${((session.idx + 1) / session.items.length) * 100}%`;
+  const bmBtn = document.getElementById("bmBtn");
+  bmBtn.textContent = isBm ? "★" : "☆";
+  bmBtn.classList.toggle("bookmarked", isBm);
+
+  document.getElementById("prevBtn").disabled = session.idx === 0;
+  document.getElementById("nextBtn").disabled = session.idx === session.items.length - 1;
+
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (revealed) {
+      if (q.ans.includes(idx)) cls += " correct";
+      else if (chosen === idx) cls += " wrong";
+    } else if (chosen === idx) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" onclick="selectAnswer(${idx})">
+      <span class="opt-key">${LETTERS[idx]}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  }).join("");
+
+  const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+  const expHtml = revealed
+    ? `<div class="exp-box ${isSpecial ? "special" : ""}"><strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}</div>`
+    : "";
+
+  document.getElementById("quizCard").innerHTML = `
+    <div class="qc-meta">
+      <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+      <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+    </div>
+    <div class="q-text">${formatQ(q.q)}</div>
+    <div class="opt-list">${optsHtml}</div>
+    ${expHtml}
+  `;
+  if (document.getElementById("palettePanel").classList.contains("open")) renderPalette();
+}
+
+function submitQuiz() {
+  clearTimer();
+  if (!session) return;
+  session.submitted = true;
+  let ok = 0, bad = 0, skip = 0;
+
+  session.items.forEach(q => {
+    const chosen = session.answers[q.id];
+    if (chosen === undefined) {
+      skip++;
+    } else if (q.ans.includes(chosen)) {
+      ok++;
+      state.totalAttempted++;
+      state.totalCorrect++;
+      const mi = state.mistakes.indexOf(q.id);
+      if (mi >= 0) state.mistakes.splice(mi, 1);
+    } else {
+      bad++;
+      state.totalAttempted++;
+      if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+    }
+  });
+
+  if (session.sourcePaperId) {
+    const prev = state.paperBest[session.sourcePaperId] || 0;
+    if (ok > prev) state.paperBest[session.sourcePaperId] = ok;
+  }
+  saveState();
+
+  const total = session.items.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  document.getElementById("scoreRing").style.setProperty("--deg", `${pct * 3.6}deg`);
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resFrac").textContent = `${ok} / ${total}`;
+  document.getElementById("resOk").textContent = ok;
+  document.getElementById("resBad").textContent = bad;
+  document.getElementById("resSkip").textContent = skip;
+  document.getElementById("resSub").textContent = session.title;
+  document.getElementById("resHeading").textContent = pct >= 80 ? "அருமை! மிகச் சிறந்த மதிப்பெண்!" : (pct >= 50 ? "நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்க." : "மீள் பயிற்சி செய்து மதிப்பெண்ணை உயர்த்தலாம்.");
+
+  renderReview(false);
+  switchView("result");
+}
+
+function renderReview(onlyMistakes) {
+  const wrap = document.getElementById("reviewWrap");
+  const list = session.items.filter(q => {
+    if (!onlyMistakes) return true;
+    const chosen = session.answers[q.id];
+    return chosen !== undefined && !q.ans.includes(chosen);
+  });
+  if (!list.length) {
+    wrap.innerHTML = '<div class="empty">தவறான வினாக்கள் இல்லை! 🎉</div>';
+    return;
+  }
+  wrap.innerHTML = list.map((q, i) => {
+    const meta = paperMap[q.paper];
+    const chosen = session.answers[q.id];
+    const isOk = chosen !== undefined && q.ans.includes(chosen);
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    const statusTxt = chosen === undefined ? "விடப்பட்டது" : (isOk ? "✓ சரி" : `✗ தவறு (உங்கள் விடை: ${(LETTERS[chosen])})`);
+    const statusClr = chosen === undefined ? "var(--muted)" : (isOk ? "var(--ok)" : "var(--bad)");
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <strong style="font-size:0.78rem;color:${statusClr}">${statusTxt}</strong>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${formatQ(q.q)}</div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>சரியான விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function reviewMistakesOnly() {
+  renderReview(true);
+}
+
+function retryQuiz() {
+  if (!session) return;
+  startQuiz(session.title, session.items, { paperId: session.sourcePaperId, timed: session.mode === "exam" });
+}
+
+function initStudy() {
+  const sel = document.getElementById("studyPaper");
+  sel.innerHTML = '<option value="ALL">அனைத்துத் தாள்களும் (291)</option>' +
+    PAPERS.map(p => `<option value="${p.id}">${escapeHtml(p.short)} (${p.count})</option>`).join("");
+}
+
+function renderStudy() {
+  const pf = document.getElementById("studyPaper").value;
+  const qtxt = document.getElementById("studySearch").value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    if (pf !== "ALL" && q.paper !== pf) return false;
+    if (!qtxt) return true;
+    return q.q.toLowerCase().includes(qtxt)
+      || q.options.some(o => o.toLowerCase().includes(qtxt))
+      || (q.exp && q.exp.toLowerCase().includes(qtxt));
+  });
+  document.getElementById("studyCount").textContent = filtered.length;
+  const wrap = document.getElementById("studyList");
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="empty">தேடலுக்குப் பொருந்தும் வினாக்கள் இல்லை.</div>';
+    return;
+  }
+  wrap.innerHTML = filtered.map(q => {
+    const meta = paperMap[q.paper];
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${formatQ(q.q)}</div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        ${q.options.map((o, i) => `<span style="display:inline-block;margin-right:10px;${q.ans.includes(i) ? "color:var(--ok);font-weight:700;" : ""}">(${LETTERS[i]}) ${escapeHtml(o)}</span>`).join("")}
+      </div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+initStudy();
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f274c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNTET ஆங்கிலம் ஆப்">
+<title>TNTET 2012–2026 – ஆங்கிலம் (English) பயிற்சி ஆப் (ஆப்லைன்)</title>
+<style>
+  :root {
+    --primary: #0f274c;
+    --primary-mid: #1e4682;
+    --accent: #d4af37;
+    --accent-dark: #9f7306;
+    --bg: #eef2f8;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #5a6577;
+    --border: #dce3ee;
+    --ok: #16793b;
+    --ok-bg: #e6f6ec;
+    --bad: #c0261b;
+    --bad-bg: #feeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fff5da;
+    --shadow: 0 4px 16px rgba(15,39,76,0.08);
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+  /* App Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .app-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .app-logo svg { width: 100%; height: 100%; display: block; }
+  .app-title-wrap { flex: 1; min-width: 0; }
+  .app-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-sub {
+    margin: 1px 0 0;
+    font-size: 0.72rem;
+    opacity: 0.88;
+  }
+  .offline-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(212,175,55,0.2);
+    border: 1px solid rgba(212,175,55,0.6);
+    color: #ffe89e;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 16px;
+  }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .section-head {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 14px 2px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-card {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 12px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .quick-card:active { transform: scale(0.98); }
+  .quick-card h3 { margin: 0; font-size: 0.94rem; }
+  .quick-card p { margin: 4px 0 0; font-size: 0.74rem; opacity: 0.92; }
+  .qc-blue { background: linear-gradient(135deg, #163d77, #2760b2); }
+  .qc-gold { background: linear-gradient(135deg, #8a6303, #c49212); }
+  .qc-red { background: linear-gradient(135deg, #8e1d15, #c93b31); }
+  .qc-teal { background: linear-gradient(135deg, #0f5f57, #1d8a7e); }
+
+  .mode-bar {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .mode-opt {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-opt.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15,39,76,0.04);
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .paper-card:active { transform: scale(0.99); }
+  .paper-card:hover { border-color: var(--primary-mid); }
+  .paper-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eaf1fc;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .paper-info { flex: 1; min-width: 0; }
+  .paper-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 0; }
+  .paper-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .key-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .kp-official { background: var(--ok-bg); color: var(--ok); }
+  .kp-tentative { background: var(--warn-bg); color: var(--warn); }
+  .kp-pdf { background: #e6eefc; color: #1d4ed8; }
+  .kp-ref { background: #f3e9fc; color: #6b21a8; }
+  .paper-score {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0f4fa;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Quiz Screen */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .qh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #f6f8fc;
+    color: var(--primary);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn.bookmarked {
+    background: #fff3c4;
+    border-color: #d4af37;
+    color: #7c5600;
+  }
+  .qh-title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .timer-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #feeceb;
+    color: var(--bad);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .prog-track {
+    height: 7px;
+    background: #e5ebf5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .qh-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .qc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eaf1fc;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: pre-line;
+    margin: 0 0 14px;
+    color: #131c2b;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fafcff;
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: var(--primary-mid); background: #f2f6fd; }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e6edf8;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary-mid);
+    background: #eaf1fc;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary-mid); color: #fff; }
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #0c4421;
+    font-weight: 600;
+  }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
+
+  .exp-box {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok);
+    font-size: 0.86rem;
+    color: #114724;
+  }
+  .exp-box.special {
+    background: var(--warn-bg);
+    border-left-color: var(--accent-dark);
+    color: #5b3e00;
+  }
+
+  .quiz-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+  .btn-gold { background: var(--accent-dark); color: #fff; }
+  .btn-danger { background: var(--bad); color: #fff; }
+
+  /* Question Palette Drawer */
+  .palette-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .palette-panel.open { display: block; }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pal-dot {
+    border: 1px solid var(--border);
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 7px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pal-dot.cur { outline: 2px solid var(--primary); }
+  .pal-dot.ans { background: #dce8fc; color: var(--primary); border-color: #93b4eb; }
+  .pal-dot.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .pal-dot.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  .pal-dot.bm::after { content: " ★"; color: #c49212; }
+
+  /* Result Screen */
+  .result-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .score-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: conic-gradient(var(--accent) 0deg, var(--accent) var(--deg, 0deg), rgba(255,255,255,0.2) var(--deg, 0deg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner strong { font-size: 1.55rem; line-height: 1.1; }
+  .score-ring-inner span { font-size: 0.7rem; opacity: 0.86; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .res-pill {
+    background: rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+  .res-pill strong { display: block; font-size: 1.15rem; }
+
+  /* Study / Search View */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-bar select, .filter-bar input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  /* Syllabus View */
+  .syl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .syl-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--primary); }
+  .syl-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+  .syl-card li { margin-bottom: 4px; }
+  .syl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  .syl-table th, .syl-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .syl-table th { background: var(--primary); color: #fff; }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(15,39,76,0.08);
+    display: flex;
+    justify-content: center;
+    z-index: 60;
+  }
+  .bottom-nav-inner {
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn .ico { font-size: 1.25rem; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+  .nav-btn.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 42px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+  }
+
+  .note-mini {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--accent-dark);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 0.76rem;
+    color: #5b3e00;
+    margin: 12px 0;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 14px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { grid-template-columns: 1fr; }
+    .pal-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="app-logo" title="தமிழ்நாடு ஆசிரியர் முன்னேற்றச் சங்கம்"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" class="w-full h-full" role="img" aria-label="தமிழ்நாடு ஆசிரியர் முன்னேற்றக் கழகம் லோகோ">
+  <defs>
+    <radialGradient id="blueRingGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2b84d2"/>
+      <stop offset="55%" stop-color="#155da0"/>
+      <stop offset="100%" stop-color="#0b3c6e"/>
+    </radialGradient>
+    <radialGradient id="greenInnerGrad" cx="45%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#3ca45c"/>
+      <stop offset="60%" stop-color="#1c7a40"/>
+      <stop offset="100%" stop-color="#0f5429"/>
+    </radialGradient>
+    <linearGradient id="goldBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc7a"/>
+      <stop offset="50%" stop-color="#c9962b"/>
+      <stop offset="100%" stop-color="#f2cf66"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffe45e"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="ribbonRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c81e1e"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#6b0f1a"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Text Paths -->
+    <path id="topArcPath" d="M 55 156 A 125 125 0 0 1 305 156"/>
+    <path id="bottomArcPath" d="M 52 162 A 128 128 0 0 0 308 162"/>
+    <path id="ribbonTextPath" d="M 88 292 Q 180 330 272 292"/>
+  </defs>
+
+  <!-- Outer Gold Rim -->
+  <circle cx="180" cy="156" r="144" fill="url(#goldBorderGrad)"/>
+  <!-- Blue Ring -->
+  <circle cx="180" cy="156" r="138" fill="url(#blueRingGrad)"/>
+  <!-- Inner Gold Ring -->
+  <circle cx="180" cy="156" r="108" fill="url(#goldBorderGrad)"/>
+  <!-- Inner Green Circle -->
+  <circle cx="180" cy="156" r="103" fill="url(#greenInnerGrad)"/>
+
+  <!-- Subtle Gloss Highlight -->
+  <ellipse cx="148" cy="108" rx="64" ry="44" transform="rotate(-22 148 108)" fill="url(#glossGrad)"/>
+
+  <!-- Sun Rays -->
+  <g fill="url(#sunGrad)" opacity="0.95">
+    <polygon points="180,170 112,86 124,80"/>
+    <polygon points="180,170 144,64 156,61"/>
+    <polygon points="180,170 204,61 216,64"/>
+    <polygon points="180,170 236,80 248,86"/>
+    <polygon points="180,170 264,109 272,120"/>
+    <polygon points="180,170 276,144 278,158"/>
+    <polygon points="180,170 82,158 84,144"/>
+    <polygon points="180,170 88,120 96,109"/>
+  </g>
+
+  <!-- Half Sun -->
+  <path d="M 134 172 A 46 46 0 0 1 226 172 Z" fill="url(#sunGrad)"/>
+
+  <!-- Open Book -->
+  <g>
+    <!-- Gold backing -->
+    <path d="M 102 190 L 122 169 Q 155 166 180 175 Q 205 166 238 169 L 258 190 Q 214 185 180 194 Q 146 185 102 190 Z" fill="#d4af37"/>
+    <!-- Left page -->
+    <path d="M 108 186 L 126 171 Q 154 169 178 177 L 178 190 Q 148 182 108 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+    <!-- Right page -->
+    <path d="M 252 186 L 234 171 Q 206 169 182 177 L 182 190 Q 212 182 252 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+  </g>
+
+  <!-- Flame & Torch -->
+  <g>
+    <!-- Flame outer -->
+    <path d="M 180 60 C 194 74, 198 88, 190 99 C 186 105, 174 105, 170 99 C 162 88, 166 74, 180 60 Z" fill="url(#flameGrad)" stroke="#d97706" stroke-width="1"/>
+    <!-- Flame inner -->
+    <path d="M 180 73 C 187 82, 188 90, 184 96 C 182 99, 178 99, 176 96 C 172 90, 173 82, 180 73 Z" fill="#fffdf0"/>
+    <!-- Torch bowl -->
+    <path d="M 162 98 L 198 98 L 192 108 L 168 108 Z" fill="#fefce8" stroke="#926b25" stroke-width="1.5"/>
+    <rect x="169" y="108" width="22" height="5" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Hand & Arm -->
+    <path d="M 171 174 L 170 144 C 166 139, 165 130, 168 124 L 168 113 L 191 113 C 195 117, 196 124, 194 130 C 197 137, 195 144, 189 148 L 190 174 Z" fill="#ffffff" stroke="#7c5a20" stroke-width="1.5"/>
+    <!-- Torch handle visible inside fist -->
+    <rect x="174" y="143" width="12" height="19" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Fingers crease -->
+    <path d="M 169 120 L 185 120 M 168 127 L 185 127 M 169 134 L 184 134" stroke="#7c5a20" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Thumb -->
+    <path d="M 183 119 C 190 119, 192 126, 187 132" fill="none" stroke="#7c5a20" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Icons in Pale Gold -->
+  <g fill="#ebd78a" stroke="#0f5429" stroke-width="0.6">
+    <!-- Computer Monitor -->
+    <rect x="132" y="200" width="32" height="22" rx="2"/>
+    <rect x="135" y="203" width="26" height="16" rx="1" fill="#186f38"/>
+    <rect x="145" y="222" width="6" height="5"/>
+    <rect x="139" y="227" width="18" height="2.5" rx="1"/>
+    <rect x="133" y="231" width="30" height="5" rx="1"/>
+    <!-- Vertical Pen -->
+    <rect x="177.5" y="199" width="5" height="28" rx="1"/>
+    <polygon points="177.5,227 182.5,227 180,236"/>
+    <!-- Human Brain Head Profile -->
+    <path d="M 200 225 L 196 223 L 199 216 C 198 206, 206 198, 217 199 C 227 200, 232 208, 230 218 C 228 224, 224 228, 222 232 L 222 238 L 207 238 L 207 231 C 203 230, 201 228, 200 225 Z"/>
+    <circle cx="215" cy="212" r="8" fill="#186f38"/>
+    <circle cx="212" cy="210" r="2.2" fill="#ebd78a"/>
+    <circle cx="218" cy="211" r="2.6" fill="#ebd78a"/>
+    <circle cx="215" cy="216" r="2" fill="#ebd78a"/>
+  </g>
+
+  <!-- Stars -->
+  <polygon points="56,149 58.6,156.5 66.5,156.5 60.1,161.2 62.5,168.8 56,164.1 49.5,168.8 51.9,161.2 45.5,156.5 53.4,156.5" fill="#ffffff"/>
+  <polygon points="304,149 306.6,156.5 314.5,156.5 308.1,161.2 310.5,168.8 304,164.1 297.5,168.8 299.9,161.2 293.5,156.5 300.4,156.5" fill="#ffffff"/>
+
+  <!-- Ring Texts -->
+  <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="16" font-weight="800" letter-spacing="0.2">
+    <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">தமிழ்நாடு ஆசிரியர் முன்னேற்றக்கழகம்</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.6">
+    <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">TAMILNADU AASIRIYAR MUNNETRA KAZHAGAM</textPath>
+  </text>
+
+  <!-- Curved Red Motto Ribbon -->
+  <g>
+    <!-- Left & Right Folded Ribbon Tails -->
+    <path d="M 74 282 L 32 308 L 54 313 L 40 330 L 82 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 286 282 L 328 308 L 306 313 L 320 330 L 278 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Dark folds -->
+    <polygon points="72,299 88,308 82,315 66,307" fill="#4c0519"/>
+    <polygon points="288,299 272,308 278,315 294,307" fill="#4c0519"/>
+    <!-- Main Front Ribbon Banner -->
+    <path d="M 68 271 Q 180 315 292 271 L 284 307 Q 180 350 76 307 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+    <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="20" font-weight="800">
+      <textPath href="#ribbonTextPath" startOffset="50%" text-anchor="middle">அறிவு! உரிமை! அறம்!</textPath>
+    </text>
+  </g>
+</svg></div>
+    <div class="app-title-wrap">
+      <h1 class="app-title">TNTET ஆங்கிலம் (English) பயிற்சி ஆப்</h1>
+      <p class="app-sub">2012–2026 • 10 தாள்கள் • 300 வினாக்கள் • பாடத்திட்டம்</p>
+    </div>
+    <span class="offline-dot">● ஆப்லைன்</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- HOME VIEW -->
+  <section id="viewHome" class="view active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">300</div>
+        <div class="stat-lbl">மொத்த வினாக்கள்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDone">0</div>
+        <div class="stat-lbl">முயற்சித்தவை</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statAcc">0%</div>
+        <div class="stat-lbl">துல்லியம்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBm">0</div>
+        <div class="stat-lbl">சேமித்தவை (★)</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>பயிற்சி முறையைத் தேர்வு செய்க</span></div>
+    <div class="mode-bar">
+      <button class="mode-opt active" id="modePracticeBtn" onclick="setMode('practice')">⚡ பயிற்சி முறை (உடனடி விடை)</button>
+      <button class="mode-opt" id="modeExamBtn" onclick="setMode('exam')">⏱ தேர்வு முறை (இறுதியில் விடை)</button>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card qc-blue" onclick="startMockQuiz()">
+        <h3>🎯 மாதிரித் தேர்வு (30)</h3>
+        <p>அனைத்து ஆண்டுகளிலும் இருந்து 30 சீரற்ற வினாக்கள் (30 நிமிடம்)</p>
+      </button>
+      <button class="quick-card qc-gold" onclick="startBookmarkQuiz()">
+        <h3>⭐ சேமித்த வினாக்கள்</h3>
+        <p id="bmCardSub">புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (0)</p>
+      </button>
+      <button class="quick-card qc-red" onclick="startMistakeQuiz()">
+        <h3>🔄 தவறானவை மீள் பயிற்சி</h3>
+        <p id="mistakeCardSub">முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (0)</p>
+      </button>
+      <button class="quick-card qc-teal" onclick="startAllQuiz()">
+        <h3>🔬 முழுத் தொகுப்பு (300)</h3>
+        <p>அனைத்து 300 ஆங்கிலம் வினாக்களையும் வரிசையாகப் பயிற்சி செய்க</p>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <span>தாள் வாரியான தேர்வு (10 தாள்கள்)</span>
+      <button class="icon-btn" onclick="resetAllProgress()" style="font-size:0.7rem;padding:4px 8px;">முன்னேற்றம் அழி</button>
+    </div>
+    <div id="paperList" class="paper-list"></div>
+
+    
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="view">
+    <div class="quiz-header">
+      <div class="qh-top">
+        <button class="icon-btn" onclick="exitQuiz()">← முகப்பு</button>
+        <div class="qh-title" id="quizTitle">தேர்வு</div>
+        <span class="timer-pill" id="timerPill" style="display:none;">30:00</span>
+        <button class="icon-btn" id="bmBtn" onclick="toggleBookmark()">☆</button>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="qh-sub">
+        <span id="progText">வினா 1 / 30</span>
+        <button class="icon-btn" onclick="togglePalette()" style="padding:2px 8px;font-size:0.72rem;">வினா அட்டவணை ▾</button>
+      </div>
+    </div>
+
+    <div id="palettePanel" class="palette-panel">
+      <div style="font-size:0.76rem;color:var(--muted);display:flex;justify-content:space-between;">
+        <span>எந்த வினாவிற்கும் நேராகச் செல்ல எண்னைத் தட்டுக</span>
+        <span id="palAnsCount"></span>
+      </div>
+      <div id="palGrid" class="pal-grid"></div>
+    </div>
+
+    <div id="quizCard" class="quiz-card"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-outline" id="prevBtn" onclick="moveQ(-1)">← முந்தையது</button>
+      <button class="btn btn-gold" onclick="submitQuiz()">சமர்ப்பி ✓</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="moveQ(1)">அடுத்தது →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="view">
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <strong id="resPct">0%</strong>
+          <span id="resFrac">0 / 30</span>
+        </div>
+      </div>
+      <h2 style="margin:0;font-size:1.2rem;" id="resHeading">தேர்வு முடிவு</h2>
+      <p style="margin:4px 0 0;font-size:0.84rem;opacity:0.9;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="res-pill"><strong id="resOk">0</strong>சரியானவை</div>
+        <div class="res-pill"><strong id="resBad">0</strong>தவறானவை</div>
+        <div class="res-pill"><strong id="resSkip">0</strong>விடாதவை</div>
+      </div>
+    </div>
+
+    <div class="quiz-actions" style="margin-bottom:14px;">
+      <button class="btn btn-outline" onclick="switchView('home')">🏠 முகப்பு</button>
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 மீண்டும்</button>
+      <button class="btn btn-gold" onclick="reviewMistakesOnly()">தவறுகளைப் பார்</button>
+    </div>
+
+    <div id="reviewWrap"></div>
+  </section>
+
+  <!-- STUDY / SEARCH VIEW -->
+  <section id="viewStudy" class="view">
+    <div class="filter-bar">
+      <select id="studyPaper" onchange="renderStudy()"></select>
+      <input type="search" id="studySearch" placeholder="வினா / விளக்கம் தேடுக..." oninput="renderStudy()">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:0.82rem;color:var(--muted);">
+      <span>காட்டப்படும் வினாக்கள்: <strong id="studyCount">300</strong></span>
+      <button class="icon-btn" onclick="window.print()">🖨 அச்சிடு / PDF</button>
+    </div>
+    <div id="studyList"></div>
+  </section>
+
+  <!-- SYLLABUS VIEW -->
+  <section id="viewSyl" class="view">
+    <div class="syl-card">
+      <h3>TNTET தாள்-II (கணிதம் & ஆங்கிலம்) தேர்வு அமைப்பு</h3>
+      <table class="syl-table">
+        <thead><tr><th>பகுதி</th><th>பாடம்</th><th>மதிப்பெண்கள்</th></tr></thead>
+        <tbody>
+          <tr><td>பகுதி I</td><td>குழந்தை மேம்பாடும் கற்பித்தலும் (உளவியல்)</td><td>30</td></tr>
+          <tr><td>பகுதி II</td><td>மொழி – I (தமிழ்)</td><td>30</td></tr>
+          <tr><td>பகுதி III</td><td>மொழி – II (ஆங்கிலம்)</td><td>30</td></tr>
+          <tr><td>பகுதி IV</td><td>கணிதம் (30) + ஆங்கிலம் (30)</td><td>60</td></tr>
+          <tr><th colspan="2">மொத்தம்</th><th>150</th></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="syl-card">
+      <h3>1. குழந்தை மேம்பாடும் கற்பித்தலும் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>11–14 வயது குழந்தைகளின் வளர்ச்சி மற்றும் மேம்பாடு</li>
+        <li>கற்றல் கோட்பாடுகள்: பியாஜே, வைகாட்ஸ்கி, கோல்பர்க், புரூனர்</li>
+        <li>நுண்ணறிவு, ஆளுமை, ஊக்கம், தனியாள் வேறுபாடு</li>
+        <li>உள்ளடக்கிய கல்வி (Inclusive Education), CCE, NCF 2005, RTE 2009</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>2. கணிதம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>எண்ணியல், இயற்கணிதம், வாழ்வியல் கணிதம்</li>
+        <li>அளவியல், வடிவியல் & செய்முறை வடிவியல், பிதாகரஸ் தேற்றம்</li>
+        <li>தகவல் செயலாக்கம் & புள்ளியியல், நிகழ்தகவு</li>
+        <li>கணிதம் கற்பித்தல் முறை (Pedagogy of Mathematics)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>3. ஆங்கிலம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>இயற்பியல்: அளவீட்டியல், விசை, இயக்கம், அழுத்தம், வெப்பம், ஒளி, ஒலி, மின்னோட்டவியல், காந்தவியல், விண்வெளி</li>
+        <li>வேதியியல்: பருப்பொருட்கள், அணு அமைப்பு, காற்று, நீர், அமில-கார-உப்பு, கார்பன் சேர்மங்கள், பலபடிகள்</li>
+        <li>உயிரியல்: செல், திசுக்கள், மனித உடலியல், ஊட்டச்சத்து, நுண்ணுயிரிகள், சுற்றுச்சூழல்</li>
+        <li>ஆங்கிலம் கற்பித்தல் முறை (Pedagogy of English)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>4. மொழி – I (தமிழ்) & மொழி – II (ஆங்கிலம்)</h3>
+      <ul>
+        <li>தமிழ் (30): 6–10ஆம் வகுப்பு இலக்கணம் (எழுத்து, சொல், பொருள், யாப்பு, அணி), செய்யுள், உரைநடை, பத்தி வினா, கற்பித்தல் முறை</li>
+        <li>ஆங்கிலம் (30): Parts of Speech, Tenses, Voices, Degrees of Comparison, Direct/Indirect Speech, Vocabulary, Comprehension, Pedagogy</li>
+      </ul>
+      <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">குறிப்பு: 6–8ஆம் வகுப்பு சமச்சீர் கல்விப் பாடநூல்களை அடிப்படையாகக் கொண்டது; வினாத்தரம் 12ஆம் வகுப்பு அளவு வரை தொடர்புடையது.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" id="navHome" onclick="switchView('home')"><span class="ico">🏠</span><span>முகப்பு</span></button>
+    <button class="nav-btn" id="navQuiz" onclick="resumeOrStartQuiz()"><span class="ico">📝</span><span>தேர்வு</span></button>
+    <button class="nav-btn" id="navStudy" onclick="switchView('study')"><span class="ico">📖</span><span>வினாக்கள்</span></button>
+    <button class="nav-btn" id="navSyl" onclick="switchView('syl')"><span class="ico">📚</span><span>பாடத்திட்டம்</span></button>
+  </div>
+</nav>
+
+<script>
+const PAPERS = [{"id": "P2012", "label": "TNTET 2012 – தாள்-II ஆங்கிலம்", "short": "2012", "count": 30}, {"id": "P2013", "label": "TNTET 2013 – தாள்-II ஆங்கிலம்", "short": "2013", "count": 30}, {"id": "P2019", "label": "TNTET 2019 – தாள்-II ஆங்கிலம்", "short": "2019", "count": 30}, {"id": "P2022_03S2", "label": "TNTET 2022 CBT – 03 பிப் 2023 Shift-2", "short": "2022 (03S2)", "count": 30}, {"id": "P2022_04S1", "label": "TNTET 2022 CBT – 04 பிப் 2023 Shift-1", "short": "2022 (04S1)", "count": 30}, {"id": "P2022_04S2", "label": "TNTET 2022 CBT – 04 பிப் 2023 Shift-2", "short": "2022 (04S2)", "count": 30}, {"id": "P2022_05S1", "label": "TNTET 2022 CBT – 05 பிப் 2023 Shift-1", "short": "2022 (05S1)", "count": 30}, {"id": "P2022_06S1", "label": "TNTET 2022 CBT – 06 பிப் 2023 Shift-1", "short": "2022 (06S1)", "count": 30}, {"id": "P2025", "label": "TNTET 2025 – Series A ஆங்கிலம்", "short": "2025", "count": 30}, {"id": "P2026", "label": "Special TNTET 2026 – Series M ஆங்கிலம்", "short": "2026", "count": 30}];
+const QUESTIONS = [{"id": "ENG12_61", "paper": "P2012", "num": 61, "topic": "Grammar - Adjectives", "q": "Pick out the adjective which can best fill in the blank given in the sentence below:\nThe _____ chapters are lacking in interest.", "options": ["later", "latest", "latter", "letter"], "ans": [2], "exp": "'latter' என்பது வரிசையில்/இடத்தில் பின்பகுதியைக் குறிக்கும் (பிந்தைய அத்தியாயங்கள்). 'later' நேரத்தையும், 'latest' மிகச் சமீபத்தியதையும், 'letter' கடிதத்தையும் குறிக்கும்."}, {"id": "ENG12_62", "paper": "P2012", "num": 62, "topic": "Grammar - Voice", "q": "Which is the most appropriate passive form for the sentence?\n“One should keep one’s promises.”", "options": ["We should keep our promises", "Promises should be kept", "Promises need not be kept", "Promises may be kept"], "ans": [1], "exp": "'should + keep' என்ற செய்வினை (Active) அமைப்பு செயப்பாட்டு வினையில் (Passive) 'should be + kept' என மாறும். 'One' பொதுவான எழுவாய் என்பதால் 'by one' தவிர்க்கப்படும்."}, {"id": "ENG12_63", "paper": "P2012", "num": 63, "topic": "Grammar - Sentence Transformation", "q": "The most appropriate conversion to simple sentence from the compound sentence “We must eat, or we cannot live”, is:", "options": ["We must live to eat", "We must not live to eat", "We must eat and live", "We must eat to live"], "ans": [3], "exp": "நோக்கத்தைக் குறிக்க 'to + verb' (infinitive) பயன்படுத்தி தனி வாக்கியமாக (Simple sentence) மாற்றும்போது 'We must eat to live' என்பதே சரியான பொருளைத் தரும்."}, {"id": "ENG12_64", "paper": "P2012", "num": 64, "topic": "Vocabulary", "q": "In which classification of work can we categorise teaching?", "options": ["Clerical", "Managerial", "Skilled", "Professional"], "ans": [3], "exp": "கற்பித்தல் என்பது சிறப்புக் கல்வி, பயிற்சி மற்றும் நெறிமுறைகள் தேவைப்படும் தொழில்முறைப் பணி (Professional) வகையைச் சேர்ந்தது."}, {"id": "ENG12_65", "paper": "P2012", "num": 65, "topic": "Writing - Letters", "q": "Choose the most appropriate complimentary closing for a letter addressed to a Sub-Inspector of Police:", "options": ["Yours lovingly", "Lovingly yours", "Yours truly", "Yours affectionately"], "ans": [2], "exp": "அரசு அலுவலருக்கு எழுதும் அதிகாரப்பூர்வக் கடிதத்தில் (Formal letter) 'Yours truly' அல்லது 'Yours faithfully' போன்ற முறையான முடிப்புகளே பொருத்தமானவை."}, {"id": "ENG12_66", "paper": "P2012", "num": 66, "topic": "Comprehension - Ordering", "q": "Sequence the middle sentences (P, Q, R, S) properly between S1 and S6:\nS1: There was no limit to insanitation.\nP: There were only a few latrines.\nQ: They refused point-blank to clean them.\nR: Pools of water were everywhere.\nS: I pointed it out to the volunteers.\nS6: So I asked for a broom to clean them myself.", "options": ["RSPQ", "QPSR", "RPSQ", "QSPR"], "ans": [2], "exp": "சுகாதாரக்கேட்டை விளக்கும் R மற்றும் P ஆகியவை முதலில் வரும்; அதைத் தன்னார்வலர்களிடம் சுட்டிக்காட்டிய S தொடர்ந்து, அவர்கள் மறுத்த Q இறுதியில் வந்து S6-உடன் இணையும் (RPSQ)."}, {"id": "ENG12_67", "paper": "P2012", "num": 67, "topic": "Grammar - Error Spotting", "q": "Identify the one expression (A, B, C or D) that must be changed to correct the sentence:\nThings [A: will be] better if I [B: will get] a job and [C: earn] some money. Then I [D: won't have] to live with my parents.", "options": ["A: will be", "B: will get", "C: earn", "D: won't have"], "ans": [1], "exp": "First Conditional வாக்கியத்தில் 'if' பகுதி Simple Present Tense-ல் இருக்க வேண்டும். எனவே 'if I will get' என்பதற்குப் பதில் 'if I get' என வர வேண்டும்."}, {"id": "ENG12_68", "paper": "P2012", "num": 68, "topic": "Grammar - Error Spotting", "q": "Identify the expression (A, B, C or D) that must be changed to correct the sentence:\nThe [A: company claimed] to bring the best [B: products and services] [C: on the doorstep] [D: of their consumers].", "options": ["A: company claimed", "B: products and services", "C: on the doorstep", "D: of their consumers"], "ans": [3], "exp": "'company' என்பது ஒருமைப் பெயர்ச்சொல் (singular noun). எனவே 'of their consumers' என்பதற்குப் பதில் 'of its consumers' என ஒருமை உடைமைச் சொல் வர வேண்டும்."}, {"id": "ENG12_69", "paper": "P2012", "num": 69, "topic": "Grammar - Error Spotting", "q": "Identify the errors in the sentences given below:\n“It is raining. Mohan and Sumesh were walking on the park. The path is wet. Mohan slips and fell.”", "options": ["raining, were, on", "were, on, fell", "were, on, slips", "were, slips, fell"], "ans": [2], "exp": "‘on the park’ என்பது ‘in the park’ என இருக்க வேண்டும். காலநிலை (Tense) ஒத்திசைவில் ‘were’ (are) மற்றும் ‘slips’ (slipped) ஆகியவை தவறாகப் பயன்படுத்தப்பட்டுள்ளன."}, {"id": "ENG12_70", "paper": "P2012", "num": 70, "topic": "Grammar - Clauses", "q": "Choose the most appropriate clause that can replace the adjective phrase in the sentence:\n‘Madhu met a girl with blue eyes’", "options": ["whose eyes are blue", "whose eyes were blue", "those eyes were blue", "those eyes are blue"], "ans": [1], "exp": "முதன்மை வாக்கியத்தின் வினை 'met' இறந்த காலத்தில் (Past tense) உள்ளதால், பெயரடைத் துணைத்தொடரும் (Adjective clause) இறந்த காலத்தில் 'whose eyes were blue' என வர வேண்டும்."}, {"id": "ENG12_71", "paper": "P2012", "num": 71, "topic": "Grammar - Parts of Speech", "q": "In the sentence “The train came rushing down the hill”, the word ‘down’ functions as a/an:", "options": ["Noun", "Preposition", "Verb", "Adverb"], "ans": [1], "exp": "'down' என்ற சொல் 'the hill' என்ற பெயர்ச்சொல் தொடரின் (object) முன் வந்து இருப்பிட/திசைத் தொடர்பைக் காட்டுவதால் அது Preposition (இடைச்சொல்) ஆகும்."}, {"id": "ENG12_72", "paper": "P2012", "num": 72, "topic": "Grammar - Articles", "q": "Fill in the blank with the most appropriate article:\nSmt. Sheela became _______ Principal of the College in 2005.", "options": ["a", "the", "an", "no article"], "ans": [1], "exp": "குறிப்பிட்ட ஒரு கல்லூரியின் ஒரே முதல்வர் என்ற தனிப்பட்ட பதவியைக் குறிப்பிடுவதால் 'the Principal' என நிச்சயச் சுட்டிச்சொல் (definite article 'the') பயன்படுத்தப்படுகிறது."}, {"id": "ENG12_73", "paper": "P2012", "num": 73, "topic": "Vocabulary - Odd One Out", "q": "Pick the odd one from among the words given below:\nPretty, attractive, beautiful, smart, lively", "options": ["attractive", "lively", "beautiful", "pretty"], "ans": [1], "exp": "Pretty, attractive, beautiful ஆகியவை புற அழகைக் குறிக்கின்றன; 'lively' என்பது சுறுசுறுப்பான, உயிர்ப்பான குணத்தைக் குறிப்பதால் அதுவே வேறுபட்டது."}, {"id": "ENG12_74", "paper": "P2012", "num": 74, "topic": "Grammar - Sentence Types", "q": "Which of the following is not an instruction?", "options": ["What an idea!", "Sit down", "Be silent", "Queue up"], "ans": [0], "exp": "'Sit down', 'Be silent', 'Queue up' ஆகியவை கட்டளை/அறிவுறுத்தல் (Imperative) வாக்கியங்கள். 'What an idea!' என்பது வியப்பு வாக்கியம் (Exclamatory sentence)."}, {"id": "ENG12_75", "paper": "P2012", "num": 75, "topic": "Reading Comprehension", "q": "[Passage: Most of us use the products of science... It would be the height of absurdity to say that because an engine driver can run an engine and Plato or Socrates could not, the engine driver is more advanced than, or is superior to, Plato or Socrates...]\nWhich one of the following statements is correct?", "options": ["An engine driver cannot be compared to Plato or Socrates.", "Plato or Socrates is in no way inferior to the engine driver.", "Plato or Socrates surpassed the engine driver in every respect.", "An engine driver is cleverer than Plato or Socrates."], "ans": [1], "exp": "இயந்திரத்தை இயக்கத் தெரியாது என்பதற்காகப் பிளேட்டோவோ சாக்ரடீஸோ என்ஜின் ஓட்டுநரை விடக் குறைவானவர்கள் அல்லர் என்பதே பத்தியின் மையக் கருத்து."}, {"id": "ENG12_76", "paper": "P2012", "num": 76, "topic": "Reading Comprehension", "q": "[Passage on science and progress]\nPeople today are very proud because they:", "options": ["live in a philosophically advanced age", "live in a spiritually advanced age", "enjoy digital communications", "live in a scientifically advanced age"], "ans": [3], "exp": "அறிவியலின் தயாரிப்புகளைப் பயன்படுத்தி முன்னேறிய ஆங்கிலம் யுகத்தில் வாழ்வதை நினைத்து இன்றைய மக்கள் பெருமைப்படுகிறார்கள் எனப் பத்தி கூறுகிறது."}, {"id": "ENG12_77", "paper": "P2012", "num": 77, "topic": "Reading Comprehension", "q": "[Passage on science and progress]\nMany of us make use of machines:", "options": ["with full knowledge of their genesis", "without knowing how they were invented", "with very little knowledge of their mechanism", "without any knowledge of their historical significance"], "ans": [1], "exp": "பத்தியின் முதல் வரியே, ஆங்கிலம் சாதனங்கள் எவ்வாறு தோன்றின/கண்டுபிடிக்கப்பட்டன என்பதைச் சிந்திக்காமல் நாம் பயன்படுத்துகிறோம் என்கிறது."}, {"id": "ENG12_78", "paper": "P2012", "num": 78, "topic": "Reading Comprehension", "q": "[Passage on science and progress]\nIn this passage, Plato and Socrates are mentioned to emphasize that:", "options": ["they had a great respect for learning", "they were men of great scholarship", "people as individuals in the modern age are not more advanced than their predecessors", "the engine is a better mode of locomotion than Plato’s chariot."], "ans": [2], "exp": "நமது காலம் முன்னேறியதாக இருந்தாலும், தனிமனிதர்களாக நாம் முன்னோர்களை விட மேம்பட்டவர்கள் அல்ல என்பதை வலியுறுத்தவே பிளேட்டோ மற்றும் சாக்ரடீஸ் எடுத்துக்காட்டப்படுகிறார்கள்."}, {"id": "ENG12_79", "paper": "P2012", "num": 79, "topic": "Reading Comprehension", "q": "[Passage on science and progress]\nThe phrase ‘height of absurdity’ implies:", "options": ["the possible extent of rationality", "the impossible extent of rationality", "the possible extent of irrationality", "the impossible extent of rationality"], "ans": [2], "exp": "'absurdity' என்பது பகுத்தறிவற்ற/அபத்தமான தன்மையைக் குறிக்கும்; எனவே 'height of absurdity' என்பது பகுத்தறிவின்மையின் (irrationality) உச்சகட்ட எல்லையைக் குறிக்கிறது."}, {"id": "ENG12_80", "paper": "P2012", "num": 80, "topic": "Vocabulary - Homophones", "q": "If a ‘medal’ is an award made of gold, silver or bronze, choose the homophone for the word:", "options": ["meddle", "muddle", "middle", "medel"], "ans": [0], "exp": "'medal' (பதக்கம்) மற்றும் 'meddle' (தலையிடுதல்) ஆகியவை ஒரே உச்சரிப்பைக் கொண்ட, வெவ்வேறு பொருளுடைய ஒலிஒத்த சொற்கள் (Homophones)."}, {"id": "ENG12_81", "paper": "P2012", "num": 81, "topic": "Pedagogy", "q": "Verbal guidance is least effective in the learning of:", "options": ["Attitudes", "Relationships", "Skills", "Facts"], "ans": [2], "exp": "நடைமுறைத் திறன்கள் (Skills — நீச்சல், தட்டச்சு போன்றவை) வாய்மொழி வழிகாட்டுதலை விட நேரடிப் பயிற்சியின் மூலமே சிறப்பாகக் கற்கப்படுகின்றன."}, {"id": "ENG12_82", "paper": "P2012", "num": 82, "topic": "Vocabulary - Usage", "q": "Choose the word that best completes the sentence:\nMy landlady was very _____ when I met with an accident.", "options": ["merciful", "pitiful", "sympathetic", "hearty"], "ans": [2], "exp": "விபத்து போன்ற துயரச் சூழலில் மற்றவர்களின் வலியைப் புரிந்துகொண்டு ஆறுதலாக நடந்துகொள்வதைக் குறிக்க 'sympathetic' (அனுதாபமுள்ள) என்பதே மிகப் பொருத்தமான சொல்."}, {"id": "ENG12_83", "paper": "P2012", "num": 83, "topic": "Grammar - Verb Patterns", "q": "Choose the word that best completes the sentence:\nThe receptionist _____ to ring another hotel to see if they had a room.", "options": ["offered", "suggested", "recommended", "invited"], "ans": [0], "exp": "'to + infinitive' (to ring) அமைப்புடன் நேரடியாகப் பொருந்தும் வினைச்சொல் 'offered'. 'suggested' என்பதற்குப் பிறகு '-ing' வடிவம் அல்லது 'that'-தொடரே வரும்."}, {"id": "ENG12_84", "paper": "P2012", "num": 84, "topic": "Vocabulary - Usage", "q": "Choose the word that best completes the sentence:\nI assure you I have no wish to _______ my responsibility.", "options": ["shirk", "refuse", "abandon", "disobey"], "ans": [0], "exp": "பொறுப்பு அல்லது கடமையைத் தட்டிக்கழிப்பதைக் குறிக்க 'shirk responsibility' என்ற நிலையான ஆங்கிலச் சொற்றொடர் பயன்படுத்தப்படுகிறது."}, {"id": "ENG12_85", "paper": "P2012", "num": 85, "topic": "Vocabulary - Usage", "q": "Choose the word that best completes the sentence:\nHas there been any _______ on the strike from the Government?", "options": ["reaction", "response", "comment", "criticism"], "ans": [1], "exp": "வேலைநிறுத்தம் போன்ற ஒரு கோரிக்கை/நடவடிக்கைக்கு அரசின் அதிகாரப்பூர்வப் பதில் நடவடிக்கையைக் குறிக்க 'response' என்பதே சரியான சொல்."}, {"id": "ENG12_86", "paper": "P2012", "num": 86, "topic": "Vocabulary - Idioms & Phrases", "q": "Identify the most suitable explanation for the idiom used in the sentence:\nThe boy backed up his friend’s claim.", "options": ["accepted", "supported", "explained", "denied"], "ans": [1], "exp": "'backed up' என்ற கூட்டுவினை (phrasal verb) ஒருவருக்கு ஆதரவளித்தல் / உறுதிப்படுத்துதல் ('supported') என்று பொருள்படும்."}, {"id": "ENG12_87", "paper": "P2012", "num": 87, "topic": "Grammar - Question Tag", "q": "Choose the appropriate tag for an imperative request/command sentence (stem omitted in original paper):\n[Example: Open the door, _____?]", "options": ["will you", "shall you", "may you", "won’t you"], "ans": [0], "exp": "சாதாரண கட்டளை/வேண்டுகோள் வாக்கியங்களுக்கு (Imperative sentences) 'will you?' என்ற question tag பயன்படுத்தப்படுகிறது."}, {"id": "ENG12_88", "paper": "P2012", "num": 88, "topic": "Grammar - Conjunctions", "q": "Supply appropriate connecting words:\nI met a boy _____ told me _____ I could find you.", "options": ["who, were", "that, were", "that, where", "who, where"], "ans": [3], "exp": "நபரைக் குறிக்க 'who' (relative pronoun) மற்றும் இடத்தைக் குறிக்க 'where' (எங்கே காணலாம்) ஆகியவையே சரியான இணைப்புச் சொற்கள்."}, {"id": "ENG12_89", "paper": "P2012", "num": 89, "topic": "Writing - Discourses", "q": "The former President of India, Dr. A.P.J. Abdul Kalam has consented to address the students of your school on the eve of Annual Day. Which discourse among the ones listed below is best suitable for informing the parents of the students about the same?", "options": ["letter", "diary", "notice", "slogan"], "ans": [0], "exp": "பெற்றோருக்குத் தனிப்பட்ட முறையில் தகவலையும் அழைப்பையும் அனுப்புவதற்கு 'letter' (கடிதம்) என்பதே மிகவும் பொருத்தமான வடிவம். 'diary' தனிப்பட்ட குறிப்பேடு."}, {"id": "ENG12_90", "paper": "P2012", "num": 90, "topic": "Phonetics - Syllabification", "q": "How many syllables are there in the word ‘examination’?", "options": ["4", "3", "5", "6"], "ans": [2], "exp": "'examination' = ex-am-i-na-tion (5 உயிரொலி அலகுகள் / penta-syllabic word)."}, {"id": "ENG13_61", "paper": "P2013", "num": 61, "topic": "Vocabulary - Spelling", "q": "Identify the right spelling:", "options": ["inscripsion", "inscreption", "inscription", "inscrepsion"], "ans": [2], "exp": "'inscription' (கல்வெட்டு / பொறிப்பு) என்பதே சரியான ஆங்கில எழுத்துக்கூட்டு."}, {"id": "ENG13_62", "paper": "P2013", "num": 62, "topic": "Vocabulary - Blended Words", "q": "‘netizen’ means:", "options": ["computer programmer", "data entry operator", "an internet user", "telephone operator"], "ans": [2], "exp": "'internet + citizen' என்ற கலப்புச் சொல்லான 'netizen' என்பது இணையப் பயனரைக் (an internet user) குறிக்கும்."}, {"id": "ENG13_63", "paper": "P2013", "num": 63, "topic": "Grammar - Non-Finite Verbs", "q": "Find out the ‘infinitive’ among the following sentences:", "options": ["Seeing is believing", "To err is human", "Work while you work", "Make hay while the sun shines"], "ans": [1], "exp": "'to + வினைச்சொல் அடிவடிவம்' (To err) என்பது infinitive ஆகும். 'Seeing is believing' என்பது Gerund."}, {"id": "ENG13_64", "paper": "P2013", "num": 64, "topic": "Grammar - Phrases", "q": "Replace the adjective phrase in italics with an adjective:\nA crown *made of gold* was presented to the king.", "options": ["A gold crown", "A golden crown", "a crown of gold", "A crown of gold"], "ans": [1], "exp": "'made of gold' என்ற பெயரடைத் தொடரை (adjective phrase) ஒற்றைப் பெயரடையாக மாற்றும்போது 'A golden crown' என வரும்."}, {"id": "ENG13_65", "paper": "P2013", "num": 65, "topic": "Vocabulary - Compound Words", "q": "Identify the correct compound word of the pattern ‘Adj + Noun’:", "options": ["Sky blue", "Black Board", "School girl", "Down cast"], "ans": [1], "exp": "'Black' (Adjective) + 'Board' (Noun) = Black Board. மற்றவை: Sky blue (Noun+Adj), School girl (Noun+Noun), Down cast (Adv+Verb)."}, {"id": "ENG13_66", "paper": "P2013", "num": 66, "topic": "Vocabulary - Phrasal Verbs", "q": "She ______ her children with love and care.", "options": ["brings up", "brings in", "brings about", "brings out"], "ans": [0], "exp": "'bring up' என்பது குழந்தைகளை வளர்த்து ஆளாக்குதல் என்ற பொருளைத் தரும்."}, {"id": "ENG13_67", "paper": "P2013", "num": 67, "topic": "Grammar - Sentence Types", "q": "What kind of thought does the sentence express?\n“O, for five golden guineas!”", "options": ["Request", "Assertions", "Strong feelings", "Wish"], "ans": [2], "exp": "வியப்புக்குறியுடன் 'O, for...!' என வருவது ஆழமான உணர்ச்சி/உணர்வுப் பெருக்கை (Strong feelings) வெளிப்படுத்தும் வியப்பு வாக்கியம்."}, {"id": "ENG13_68", "paper": "P2013", "num": 68, "topic": "Vocabulary - Antonyms", "q": "“What are you doing here?” he cried in a very ‘gruff’ voice.\nIdentify the antonym of the word ‘gruff’:", "options": ["Unfriendly and impatient", "Friendly and amicable", "Deep and rough", "Pleasant"], "ans": [3], "exp": "'gruff' என்றால் கரடுமுரடான / கடுமையான குரல். குரல் தன்மைக்கு நேரடி எதிர்ச்சொல்லாக 'Pleasant' (இனிமையான) மிகப் பொருத்தமாக அமைகிறது."}, {"id": "ENG13_69", "paper": "P2013", "num": 69, "topic": "Grammar - Sentence Pattern", "q": "Identify the sentence pattern given below:\nExperience makes one wiser.", "options": ["S+V+O", "S+V+A", "S+V+O+C", "S+V+IO+DO"], "ans": [2], "exp": "Experience (S) + makes (V) + one (O) + wiser (C - Object Complement). எனவே S+V+O+C."}, {"id": "ENG13_70", "paper": "P2013", "num": 70, "topic": "Grammar - Prepositions", "q": "______ music, he is also interested in painting.", "options": ["Beside", "Besides", "Apart", "Both"], "ans": [1], "exp": "'Besides' என்றால் 'அதோடு மட்டுமின்றி' (in addition to). 'Beside' என்றால் 'அருகில்' என்று பொருள்படும்."}, {"id": "ENG13_71", "paper": "P2013", "num": 71, "topic": "Grammar - Modals", "q": "Which semi-modal refers to a discontinued habit?", "options": ["dare", "need", "ought to", "used to"], "ans": [3], "exp": "கடந்த காலத்தில் வழக்கமாகச் செய்து, தற்போது கைவிடப்பட்ட பழக்கத்தைக் குறிக்க 'used to' என்ற semi-modal பயன்படுத்தப்படுகிறது."}, {"id": "ENG13_72", "paper": "P2013", "num": 72, "topic": "Writing - Letters", "q": "What is the correct salutation for an informal letter?", "options": ["Dear Sir", "Dear Granny", "Yours truly", "Respected Sir"], "ans": [1], "exp": "நண்பர்கள் மற்றும் உறவினர்களுக்கு எழுதும் தனிப்பட்ட கடிதத்தில் (Informal letter) 'Dear Granny' போன்ற நெருக்கமான விளிப்பே சரியானது."}, {"id": "ENG13_73", "paper": "P2013", "num": 73, "topic": "Grammar - Reported Speech", "q": "Find out the correct indirect speech from the options given below:\nShe said to the teacher, “May I play now?”", "options": ["She asked the teacher might she play then.", "She asked the teacher if she might play then.", "She asked the teacher if she might played then.", "She asked the teacher whether she might played then."], "ans": [1], "exp": "ஆம்/இல்லை வினாவை அயற்கூற்றாக மாற்றும்போது 'if/whether' இணைக்கப்படும்; 'may' → 'might', 'now' → 'then' என மாறி 'might play' (அடிவடிவம்) என வரும்."}, {"id": "ENG13_74", "paper": "P2013", "num": 74, "topic": "Literature - Figures of Speech", "q": "Identify the figure of speech:\n“He lifted his head from his drinking, as cattle do.”", "options": ["Simile", "Metaphor", "Pun", "Personification"], "ans": [0], "exp": "'as' என்ற உவமைச் சொல்லைப் பயன்படுத்தி கால்நடைகளுடன் ஒப்பிடுவதால் இது Simile (உவமையணி) ஆகும்."}, {"id": "ENG13_75", "paper": "P2013", "num": 75, "topic": "Grammar - Question Tag", "q": "Choose the appropriate question tag:\n“Let us go for a walk, ______”", "options": ["shall we?", "will we?", "can we?", "should we?"], "ans": [0], "exp": "'Let us / Let's' எனத் தொடங்கும் அழைப்பு/யோசனை வாக்கியங்களுக்கு எப்போதும் 'shall we?' என்பதே சரியான question tag."}, {"id": "ENG13_76", "paper": "P2013", "num": 76, "topic": "Vocabulary - Synonyms", "q": "Match the words with their meanings:\n(a) miracle  (i) greed\n(b) obscure  (ii) fully grown\n(c) ripe     (iii) magical happening\n(d) avarice  (iv) unclear", "options": ["(iv) (iii) (ii) (i)", "(iii) (iv) (ii) (i)", "(iii) (ii) (i) (iv)", "(ii) (iii) (iv) (i)"], "ans": [1], "exp": "miracle → magical happening (iii); obscure → unclear (iv); ripe → fully grown (ii); avarice → greed (i)."}, {"id": "ENG13_77", "paper": "P2013", "num": 77, "topic": "Pedagogy - Reading Skills", "q": "_________ is used to find quickly the main ideas of the text.", "options": ["Skimming", "Reading", "Scanning", "Underlining"], "ans": [0], "exp": "ஒரு உரையின் மையக் கருத்தை விரைவாகப் புரிந்துகொள்ளப் படிக்கும் முறை 'Skimming'. குறிப்பிட்ட தகவலைத் (எண், தேதி) தேடுவது 'Scanning'."}, {"id": "ENG13_78", "paper": "P2013", "num": 78, "topic": "Phonetics - Syllabification", "q": "Choose the correct syllabification for the word ‘Laboratory’:", "options": ["la-bo-ra-to-ry", "la-bo-ra-troy", "lab-o-ra-to-ry", "labo-ra-tory"], "ans": [2], "exp": "'Laboratory' என்பது lab-o-ra-to-ry என 5 அசைகளாகப் (pentasyllabic) பிரிக்கப்படுகிறது."}, {"id": "ENG13_79", "paper": "P2013", "num": 79, "topic": "Grammar - Tenses", "q": "Choose the correct option:\nI met my friend while I _______ the road.", "options": ["am crossing", "crossed", "were crossing", "was crossing"], "ans": [3], "exp": "கடந்த காலத்தில் ஒரு செயல் நடந்துகொண்டிருக்கும்போது ('while I was crossing') மற்றொரு செயல் ('I met') நிகழ்ந்தது என்பதால் Past Continuous 'was crossing' சரி."}, {"id": "ENG13_80", "paper": "P2013", "num": 80, "topic": "Literature - Rhyme Scheme", "q": "“Now this road that I travel\nIs dirty and battered\nIt’s littered with dreams\nThat are broken and battered.”\nThe rhyme scheme used here is:", "options": ["abcb", "abcd", "abab", "abba"], "ans": [0], "exp": "முடிவுச் சொற்கள்: travel (a), battered (b), dreams (c), battered (b). எனவே இயைபுத் திட்டம் 'abcb'."}, {"id": "ENG13_81", "paper": "P2013", "num": 81, "topic": "Comprehension - Ordering", "q": "Arrange the sentences in order:\n(a) It was infested with thieves and robbers.\n(b) Once he travelled on his horse through a lonely road.\n(c) Hubert was a little boy of fourteen.\n(d) They took away his horse and beat him black and blue.", "options": ["c b a d", "a b c d", "b a d c", "d c a b"], "ans": [0], "exp": "Hubert அறிமுகம் (c) → குதிரைப் பயணம் (b) → திருடர் நிறைந்த சாலை (a) → குதிரையைப் பறித்தது (d). வரிசை: c b a d."}, {"id": "ENG13_82", "paper": "P2013", "num": 82, "topic": "Vocabulary - Word Formation", "q": "Choose the correct noun form of ‘dedicate’:", "options": ["dedicative", "dedication", "dedicated", "dedicate"], "ans": [1], "exp": "'dedicate' (வினைச்சொல்) என்பதன் பெயர்ச்சொல் வடிவம் 'dedication' (அர்ப்பணிப்பு)."}, {"id": "ENG13_83", "paper": "P2013", "num": 83, "topic": "Literature - Poetry", "q": "‘Cinquain’ poem contains ________ lines.", "options": ["8", "5", "6", "7"], "ans": [1], "exp": "பிரெஞ்சுச் சொல்லான 'cinq' (ஐந்து) அடிப்படையில் 'Cinquain' என்பது 5 வரிகளைக் கொண்ட கவிதை வடிவம்."}, {"id": "ENG13_84", "paper": "P2013", "num": 84, "topic": "Pedagogy", "q": "Semantic mapping is a _______ strategy for vocabulary expansion.", "options": ["audio", "visual", "aural and oral", "oral"], "ans": [1], "exp": "சொற்களுக்கு இடையிலான பொருள் தொடர்புகளை வரைபடமாகக் காட்டும் 'Semantic mapping' என்பது ஒரு காட்சி வழி (visual) கற்றல் உத்தி."}, {"id": "ENG13_85", "paper": "P2013", "num": 85, "topic": "Grammar - Verbs", "q": "Auxiliary verbs are:", "options": ["content words", "structural words", "inflexions", "helping words"], "ans": [3], "exp": "முதன்மை வினைக்குக் காலம், நிலை மற்றும் வினா/எதிர்மறைப் பொருள் உருவாக்க உதவும் வினைச்சொற்கள் 'helping words' (துணைவினைகள்) எனப்படுகின்றன."}, {"id": "ENG13_86", "paper": "P2013", "num": 86, "topic": "Grammar - Sentence Errors", "q": "Putting two sentences together without a full stop or connective is called ________.", "options": ["Run-Out", "Run-Off", "Run-On", "Run-UP"], "ans": [2], "exp": "இரு தனி வாக்கியங்களை முற்றுப்புள்ளியோ இணைப்புச்சொல்லோ இன்றிச் சேர்த்து எழுதுவது 'Run-on sentence' எனப்படும்."}, {"id": "ENG13_87", "paper": "P2013", "num": 87, "topic": "Phonetics - Syllabification", "q": "‘Philharmonic’ is a _________.", "options": ["Tetra syllabic word", "Tri syllabic word", "Penta syllabic word", "Di syllabic word"], "ans": [0], "exp": "'Philharmonic' = Phil-har-mon-ic (4 அசைகள் / Tetra syllabic word)."}, {"id": "ENG13_88", "paper": "P2013", "num": 88, "topic": "Vocabulary - Affixes", "q": "What suffix would ‘faith’ take to become an ‘adverb’?", "options": ["-ful", "-less", "-fully", "-ness"], "ans": [2], "exp": "'faith' + '-fully' = 'faithfully' (நம்பிக்கையுடன் / விசுவாசமாக — இது ஒரு adverb / வினையடை)."}, {"id": "ENG13_89", "paper": "P2013", "num": 89, "topic": "Vocabulary - Compound Words", "q": "Under which category does the compound word ‘school girl’ come?", "options": ["Noun + Verb", "Noun + Noun", "Verb + Noun", "Adjective + Noun"], "ans": [1], "exp": "'school' (Noun) + 'girl' (Noun) = school girl (பெயர்ச்சொல் + பெயர்ச்சொல் கூட்டுச்சொல்)."}, {"id": "ENG13_90", "paper": "P2013", "num": 90, "topic": "Vocabulary - Homophones", "q": "The word pair (know, no) are called _______.", "options": ["synonyms", "homonyms", "homophones", "antonyms"], "ans": [2], "exp": "'know' (அறி) மற்றும் 'no' (இல்லை) ஆகியவை ஒரே ஒலிப்பு, வெவ்வேறு எழுத்துக்கூட்டு மற்றும் பொருள் கொண்ட 'homophones' ஆகும்."}, {"id": "ENG19_61", "paper": "P2019", "num": 61, "topic": "Grammar - Conditionals", "q": "“If you heat ice, it melts.” The conditional clause here is:", "options": ["First", "Second", "Third", "Zero"], "ans": [3], "exp": "எப்போதும் மாறாத ஆங்கிலம் உண்மைகளையும் பொது விதிகளையும் 'If + Simple Present, Simple Present' என்ற வடிவத்தில் கூறுவது Zero Conditional ஆகும்."}, {"id": "ENG19_62", "paper": "P2019", "num": 62, "topic": "Grammar - Sentence Errors", "q": "Pick out the one used as an example for a run-on sentence:", "options": ["Ashwin loved visiting Kanyakumari Santhi preferred just to stay at home in Sattur.", "How are you, Velu ?", "Hamlet, speak no more!", "Add two 5’s and four 2’s."], "ans": [0], "exp": "இரண்டு முழு வாக்கியங்களும் முற்றுப்புள்ளியோ, அரைப்புள்ளியோ அல்லது இணைப்புச்சொல்லோ இன்றி நேரடியாகச் சேர்க்கப்பட்டுள்ளதால் (A) ஒரு run-on sentence ஆகும்."}, {"id": "ENG19_63", "paper": "P2019", "num": 63, "topic": "Vocabulary - Phrasal Verbs", "q": "Match the Phrasal Verbs (Column A) with their meanings (Column B):\n(a) break down  (i) end a relationship\n(b) break into  (ii) to escape from someone’s grip\n(c) break away  (iii) stop working\n(d) break up    (iv) break and enter illegally", "options": ["(iii) (iv) (i) (ii)", "(iv) (iii) (i) (ii)", "(iii) (iv) (ii) (i)", "(iv) (iii) (ii) (i)"], "ans": [2], "exp": "break down → stop working (iii); break into → enter illegally (iv); break away → escape from grip (ii); break up → end a relationship (i)."}, {"id": "ENG19_64", "paper": "P2019", "num": 64, "topic": "Literature - Figures of Speech", "q": "In Litotes, an affirmative is conveyed by negation of the opposite, suggesting a strong expression by means of a weaker (e.g., “The man is no fool”). It is the opposite of _________.", "options": ["Synecdoche", "Metonymy", "Hyperbole", "Pun"], "ans": [2], "exp": "மிகைப்படுத்திக் கூறுவது Hyperbole; அதற்கு நேர்மாறாக எதிர்மறை வழியே குறைத்துக் கூறி அழுத்தம் தருவது Litotes (குறைத்துக்கூறல் அணி)."}, {"id": "ENG19_65", "paper": "P2019", "num": 65, "topic": "Vocabulary - British & American English", "q": "Choose the correct American English word for ‘tap’:", "options": ["Fall", "Wallet", "Faucet", "Cookie"], "ans": [2], "exp": "பிரிட்டிஷ் ஆங்கிலத்தில் 'tap' (நீர்க்குழாய்) என்பது அமெரிக்க ஆங்கிலத்தில் 'Faucet' என அழைக்கப்படுகிறது."}, {"id": "ENG19_66", "paper": "P2019", "num": 66, "topic": "Vocabulary - Idioms & Phrases", "q": "Pick out the idiom which does NOT match with its meaning:", "options": ["To be at logger heads – To disagree strongly", "To be on cloud nine – To be extremely happy", "To give a piece of one’s mind – To behave in an unnatural way", "To be at the end of one’s tether – To have no power or patience"], "ans": [2], "exp": "'To give a piece of one's mind' என்பது கோபத்தை வெளிப்படையாகத் தெரிவித்தல் / கடிந்துகொள்ளுதல் என்று பொருள்படும்; 'செயற்கையாக நடந்துகொள்ளுதல்' என்பது தவறான பொருள்."}, {"id": "ENG19_67", "paper": "P2019", "num": 67, "topic": "Literature - Poetry", "q": "Edward Lear’s ‘The Duck and the Kangaroo’ is a humorous poem of a kind known as _________.", "options": ["Blank verse", "Limerick", "Nonsense verse", "Octave"], "ans": [2], "exp": "எட்வர்ட் லியரின் 'The Duck and the Kangaroo' வேடிக்கையும் கற்பனையும் கலந்த நகைச்சுவைக் கவிதையாகும்; இது Nonsense verse வகையைச் சேர்ந்தது."}, {"id": "ENG19_68", "paper": "P2019", "num": 68, "topic": "Vocabulary - Antonyms", "q": "Choose the opposite of the italicised word:\nThe rabbit was *eventually* caught.", "options": ["incidentally", "spectacularly", "initially", "uneventful"], "ans": [2], "exp": "'eventually' என்றால் 'இறுதியாக / கடைசியில்'. அதன் எதிர்ச்சொல் 'initially' (தொடக்கத்தில் / முதலில்)."}, {"id": "ENG19_69", "paper": "P2019", "num": 69, "topic": "Vocabulary - Etymology", "q": "The word ‘Vendetta’ is borrowed from which language?", "options": ["Italian", "Spanish", "Sanskrit", "Latin"], "ans": [0], "exp": "நீண்டகாலப் பகை அல்லது பழிவாங்கும் உணர்வைக் குறிக்கும் 'Vendetta' என்ற சொல் இத்தாலிய மொழியிலிருந்து (Italian) பெறப்பட்டது."}, {"id": "ENG19_70", "paper": "P2019", "num": 70, "topic": "Literature - Figures of Speech", "q": "Name the poetic device used in “Murmuring of innumerable bees”.", "options": ["pun", "hyperbole", "irony", "onomatopoeia"], "ans": [3], "exp": "'Murmuring' என்பது தேனீக்களின் ரீங்கார ஒலியை அப்படியே பிரதிபலிக்கும் ஒலிக்குறிப்புச் சொல் என்பதால் இது Onomatopoeia ஆகும்."}, {"id": "ENG19_71", "paper": "P2019", "num": 71, "topic": "Grammar - Phrases", "q": "Match the phrases in Column A with their kinds in Column B:\n(a) A boy with blue eyes   (i) Adverb phrase\n(b) In a beautiful style   (ii) Noun phrase\n(c) To do such a thing     (iii) Adjective phrase\n(d) Living in dark stables (iv) Noun phrase", "options": ["(ii) (iv) (i) (iii)", "(i) (ii) (iii) (iv)", "(iii) (iv) (i) (ii)", "(iii) (i) (iv) (ii)"], "ans": [3], "exp": "'with blue eyes' (a) boy-ஐ விவரிக்கும் Adjective phrase (iii); 'In a beautiful style' (b) செயல்முறையைக் கூறும் Adverb phrase (i); (c) மற்றும் (d) ஆகியவை Noun phrases (iv, ii)."}, {"id": "ENG19_72", "paper": "P2019", "num": 72, "topic": "Grammar - Error Spotting", "q": "Find the incorrect sentence:", "options": ["The queen bee, with her workers preside over the hive.", "Pinky, Lilly and Sheela go to the same school.", "Either of the two boys has done this.", "You, who are my friend, should not blame me."], "ans": [0], "exp": "'with her workers' இடையில் வந்த இணைத்தொடர்; முதன்மை எழுவாய் 'The queen bee' ஒருமை என்பதால் 'preside' என்பதற்குப் பதில் 'presides' என வர வேண்டும்."}, {"id": "ENG19_73", "paper": "P2019", "num": 73, "topic": "Vocabulary - British & American English", "q": "Choose the incorrect British English – American English pair:", "options": ["Pedlar – Peddler", "Visualise – Visualize", "Center – Centre", "Honour – Honor"], "ans": [2], "exp": "இடம் மாறித் தரப்பட்டுள்ளது: பிரிட்டிஷ் ஆங்கிலம் 'Centre', அமெரிக்க ஆங்கிலம் 'Center'. மற்ற மூன்று இணைகளும் சரியானவை."}, {"id": "ENG19_74", "paper": "P2019", "num": 74, "topic": "Literature - Figures of Speech", "q": "“We ran as if to meet the moon”. The alliterated words are:", "options": ["ran, meet", "meet, moon", "ran, moon", "ran, as, moon"], "ans": [1], "exp": "ஒரே மெய்யொலி (/m/) முதல் எழுத்தாக மீண்டும் வரும் சொற்கள் 'meet, moon' ஆகும்; இது Alliteration (மோனை)."}, {"id": "ENG19_75", "paper": "P2019", "num": 75, "topic": "Vocabulary - Word Types", "q": "The word ‘Park’ is a _________.", "options": ["Heterophone", "Heteronym", "Homophone", "Homograph"], "ans": [3], "exp": "'Park' என்பது பூங்கா (noun) மற்றும் வாகனத்தை நிறுத்துதல் (verb) என ஒரே எழுத்துக்கூட்டுடன் வெவ்வேறு பொருள் தரும் Homograph ஆகும்."}, {"id": "ENG19_76", "paper": "P2019", "num": 76, "topic": "Literature - Authors", "q": "O’ Henry was the ‘nom de plume’ (pen name) of _________.", "options": ["William Blake", "William Shakespeare", "William Wordsworth", "William Sydney Porter"], "ans": [3], "exp": "அமெரிக்கச் சிறுகதை ஆசிரியரான வில்லியம் சிட்னி போர்ட்டர் (William Sydney Porter) 'O' Henry' என்ற புனைப்பெயரில் எழுதினார்."}, {"id": "ENG19_77", "paper": "P2019", "num": 77, "topic": "General Knowledge / Prose", "q": "In which state is the ‘Hornbill’ festival celebrated?", "options": ["West Bengal", "Assam", "Maharashtra", "Nagaland"], "ans": [3], "exp": "பழங்குடியினரின் கலை, பண்பாட்டுத் திருவிழாவான 'Hornbill Festival' நாகாலாந்து (Nagaland) மாநிலத்தில் ஆண்டுதோறும் கொண்டாடப்படுகிறது."}, {"id": "ENG19_78", "paper": "P2019", "num": 78, "topic": "Literature - Poetry", "q": "Poetry written in iambic pentameters that do not rhyme is _________.", "options": ["Free verse", "Blank verse", "Nonsense verse", "Full verse"], "ans": [1], "exp": "எதுகை/மோனை இயைபு (rhyme) இன்றி, 'iambic pentameter' அளவில் எழுதப்படும் கவிதை வடிவம் Blank verse எனப்படும்."}, {"id": "ENG19_79", "paper": "P2019", "num": 79, "topic": "Vocabulary - Synonyms", "q": "What is the meaning of the word ‘Opulence’?", "options": ["happiness", "brightness", "weakness", "richness"], "ans": [3], "exp": "'Opulence' என்றால் மிகுந்த செல்வச் செழிப்பு / ஆடம்பரம் (richness / great wealth)."}, {"id": "ENG19_80", "paper": "P2019", "num": 80, "topic": "Grammar - Adjectives", "q": "Match the Adjectives with their kinds:\n(a) such  (i) Adjective of Quality\n(b) few   (ii) Adjective of Quantity\n(c) new   (iii) Adjective of Number\n(d) much  (iv) Demonstrative Adjective", "options": ["(iii) (iv) (i) (ii)", "(iv) (iii) (i) (ii)", "(iii) (iv) (ii) (i)", "(iv) (ii) (i) (iii)"], "ans": [1], "exp": "such → Demonstrative (iv); few → Number (iii); new → Quality (i); much → Quantity (ii)."}, {"id": "ENG19_81", "paper": "P2019", "num": 81, "topic": "Literature - Poets", "q": "Leslie Norris was a prize-winning _________ poet.", "options": ["Irish", "Welsh", "Scottish", "American"], "ans": [1], "exp": "'A Tiger in the Zoo' கவிதையை இயற்றிய லெஸ்லி நாரிஸ் (Leslie Norris) வேல்ஸ் (Welsh) நாட்டைச் சேர்ந்த புகழ்பெற்ற கவிஞர்."}, {"id": "ENG19_82", "paper": "P2019", "num": 82, "topic": "Vocabulary - Sounds", "q": "A series of short detached sounds is called _________.", "options": ["Limerick", "Staccato", "Octave", "Sestet"], "ans": [1], "exp": "இசையிலும் மொழியிலும் விட்டுவிட்டு ஒலிக்கும் குறுகிய தனித்த ஒலிகளின் தொடர் 'Staccato' எனப்படுகிறது."}, {"id": "ENG19_83", "paper": "P2019", "num": 83, "topic": "Vocabulary - Phrasal Verbs", "q": "Choose the correct meaning of the phrasal verb “come down with”:", "options": ["to climb", "to contract illness", "to meet", "to come"], "ans": [1], "exp": "'come down with' என்றால் காய்ச்சல் அல்லது நோயால் பாதிக்கப்படுதல் (to contract illness)."}, {"id": "ENG19_84", "paper": "P2019", "num": 84, "topic": "Vocabulary - Usage", "q": "“A canner can <u>can</u> anything that he can can. But he can’t can a can, can he?”\nPick out the meaning of the underlined ‘can’:", "options": ["A person who preserves things in containers for sale", "Process of preserving", "A container", "Sense of ability"], "ans": [1], "exp": "துணைவினை 'can'-ஐத் தொடர்ந்து வரும் முதன்மை வினைச்சொல்லான 'can' என்பது உணவுப்பொருட்களை டப்பாவில் அடைத்துப் பதப்படுத்தும் செயலைக் (Process of preserving) குறிக்கிறது."}, {"id": "ENG19_85", "paper": "P2019", "num": 85, "topic": "Grammar - Error Spotting", "q": "Which part of the given sentence has an error?\n[A: Little effort] [B: has been done] [C: to solve] [D: the problem.]", "options": ["Little effort", "has been done", "to solve", "the problem"], "ans": [1], "exp": "'effort' என்ற சொல்லுடன் 'do' அல்ல, 'make' என்ற வினையே இணைந்து வரும். எனவே 'has been done' என்பதற்குப் பதில் 'has been made' என வர வேண்டும்."}, {"id": "ENG19_86", "paper": "P2019", "num": 86, "topic": "Literature - Prose & Quotes", "q": "“I hated every minute of training, but I said, ‘Don’t quit. Suffer now and live the rest of your life as a champion.’”\nThese are the words of _________.", "options": ["Mary Kom", "Mithali Raj", "Mohammad Ali", "Milka Singh"], "ans": [2], "exp": "இந்த உலகப் புகழ்பெற்ற ஊக்கமளிக்கும் வரிகளைக் கூறியவர் அமெரிக்கக் குத்துச்சண்டை ஜாம்பவான் முகமது அலி (Muhammad Ali)."}, {"id": "ENG19_87", "paper": "P2019", "num": 87, "topic": "Literature - Prose", "q": "The prose piece “Living Amicably” is an excerpt taken from:", "options": ["Wings of Fire", "My Experiments with Truth", "Das Kapital", "Unbreakable"], "ans": [0], "exp": "'Living Amicably' என்ற உரைநடைப் பகுதி டாக்டர் ஏ.பி.ஜே. அப்துல் கலாம் எழுதிய 'Wings of Fire' (அக்னிச் சிறகுகள்) சுயசரிதையிலிருந்து எடுக்கப்பட்டது."}, {"id": "ENG19_88", "paper": "P2019", "num": 88, "topic": "Phonetics - Pronunciation", "q": "The word ‘geode’ should be pronounced as:", "options": ["je-ode", "ge-ode", "gi-ode", "ji-ode"], "ans": [0], "exp": "'geode' என்ற சொல்லில் உள்ள 'g' மென்மையான 'j' (/dʒ/) ஒலியில் 'je-ode' (/ˈdʒiː.əʊd/) என உச்சரிக்கப்படுகிறது."}, {"id": "ENG19_89", "paper": "P2019", "num": 89, "topic": "Vocabulary - Poetry Glossary", "q": "“Among the clover-scented grass, among the new-mown hay” — What is the meaning of ‘new-mown’?", "options": ["Recently cut", "Recently ploughed", "Recently watered", "Recently sowed"], "ans": [0], "exp": "'mow' என்றால் புல்லை அறுத்தல்; எனவே 'new-mown hay' என்பது புதிதாக/சமீபத்தில் அறுக்கப்பட்ட (Recently cut) வைக்கோல் எனப் பொருள்படும்."}, {"id": "ENG19_90", "paper": "P2019", "num": 90, "topic": "Grammar - Sentence Structure", "q": "Choose an option with an improper structure:", "options": ["The old man walks his dog daily.", "She had always been short and fat and slightly bent.", "The war has been going on for two years now.", "Jim may be able to help, mayn’t he ?"], "ans": [3], "exp": "'mayn't he?' என்ற question tag நடைமுறையில் தவறான/வழக்கற்ற அமைப்பாகும்; இங்கு 'can't he?' அல்லது 'won't he?' என்பதே பொருந்தும்."}, {"id": "ENG22_03S2_61", "paper": "P2022_03S2", "num": 61, "topic": "Literature - Prose", "q": "You are the farmer of the story “The Apple Tree and the Farmer”. Which memories come to your mind when you taste the fruit of the tree?", "options": ["Your Childhood memories", "Your Grandfather’s memories", "Your Daughter’s memories", "Your Father’s memories"], "ans": [0], "exp": "'The Apple Tree and the Farmer' கதையில் ஆப்பிள் பழத்தைச் சுவைத்தவுடன் விவசாயிக்குத் தனது குழந்தைப் பருவ நினைவுகள் ('Childhood memories') நினைவுக்கு வருகின்றன."}, {"id": "ENG22_03S2_62", "paper": "P2022_03S2", "num": 62, "topic": "Literature - Figures of Speech", "q": "“Having a friend is like planting a flower.” What figure of speech is used here?", "options": ["Personification", "Metaphor", "Simile", "Oxymoron"], "ans": [2], "exp": "'like' என்ற உவமைச் சொல் பயன்படுத்தி நட்பைச் செடி நடுதலுடன் ஒப்பிடுவதால் இது Simile (உவமையணி)."}, {"id": "ENG22_03S2_63", "paper": "P2022_03S2", "num": 63, "topic": "Literature - Figures of Speech", "q": "“Thro’ scudding drifts, the rainy Hyades / Vext the dim sea…”\nThe figure of speech employed in the above line is _________.", "options": ["Metaphor", "Personification", "Transferred Epithet", "Oxymoron"], "ans": [1], "exp": "மழை நட்சத்திரக் கூட்டமான 'Hyades' கடலை வருத்துவதாக மனித உணர்வோடு கூறப்பட்டுள்ளதால் இது Personification ஆகும்."}, {"id": "ENG22_03S2_64", "paper": "P2022_03S2", "num": 64, "topic": "Grammar - Parts of Speech", "q": "Find out the part of speech of the underlined word:\nThere was a <u>collection</u> of books in the rack.", "options": ["Noun", "Verb", "Adjective", "Adverb"], "ans": [0], "exp": "'a' என்ற சுட்டிச்சொல்லின் பின்பு வரும் 'collection' என்பது குழுப்பெயர்ச்சொல் (Collective Noun)."}, {"id": "ENG22_03S2_65", "paper": "P2022_03S2", "num": 65, "topic": "Literature - Prose", "q": "Match the awards/medal of P.V. Sindhu with the year:\n(a) Padma Shri                      (i) 2013\n(b) Arjuna Award                    (ii) 2017\n(c) Silver Medal in Olympics        (iii) 2016\n(d) Rajiv Gandhi Khel Ratna Award   (iv) 2015", "options": ["(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"], "ans": [2], "exp": "Arjuna Award (2013), Padma Shri (2015), Rajiv Gandhi Khel Ratna (2016) ஆகிய சரியான இணைகள் விருப்பம் (a)-(iv), (b)-(i)-ல் மட்டுமே உள்ளன."}, {"id": "ENG22_03S2_66", "paper": "P2022_03S2", "num": 66, "topic": "Literature - Poetry", "q": "“I told my wrath, my wrath <u>did end</u> / I told it not, my wrath <u>did grow</u>.”\nWilliam Blake used “did end” and “did grow” instead of “ended” and “grew” to emphasize his _________.", "options": ["patience", "brilliancy", "thoughts", "wrath"], "ans": [3], "exp": "'did + அடிவடிவ வினை' என்ற அமைப்பு கவிஞரின் கோபம் ('wrath') தணிந்ததையும் வளர்ந்ததையும் அழுத்தமாகக் காட்டப் பயன்படுத்தப்பட்டுள்ளது."}, {"id": "ENG22_03S2_67", "paper": "P2022_03S2", "num": 67, "topic": "Vocabulary - Synonyms", "q": "Find out the synonym for the underlined word:\nRama looked at Ravana <u>furiously</u>.", "options": ["Politely", "Gently", "Angrily", "Calmly"], "ans": [2], "exp": "'furiously' என்றால் மிகுந்த கோபத்துடன் ('Angrily'). மற்ற மூன்றும் அதற்கு எதிர்ப்பொருள் கொண்டவை."}, {"id": "ENG22_03S2_68", "paper": "P2022_03S2", "num": 68, "topic": "Literature - Figures of Speech", "q": "The poetic device “Zoomorphism” means:", "options": ["Comparing things with animal terms", "Comparing things with human qualities", "Comparing things with living things’ qualities", "Comparing things with non-living things’ qualities"], "ans": [0], "exp": "விலங்குகளின் பண்புகளை அல்லது வடிவத்தை மனிதர்களுக்கோ பொருட்களுக்கோ ஏற்றிக் கூறுவது 'Zoomorphism' ஆகும்."}, {"id": "ENG22_03S2_69", "paper": "P2022_03S2", "num": 69, "topic": "Grammar - Question Tag", "q": "Fill in the blank with a suitable question tag:\nEveryone is perfect, _________.", "options": ["isn’t they?", "Are they?", "Aren’t they?", "is they?"], "ans": [2], "exp": "'Everyone' என்பது ஒருமை வினையை ('is') எடுத்தாலும், question tag-ல் 'they' என்ற பன்மைப் பிரதிபெயருடன் எதிர்மறையாக 'Aren't they?' என்றே வரும்."}, {"id": "ENG22_03S2_70", "paper": "P2022_03S2", "num": 70, "topic": "Literature - Prose", "q": "“True Stories from History and Biography” is about:", "options": ["Nathaniel Hawthorne", "Leo Tolstoy", "Sir Isaac Newton", "John Keats"], "ans": [2], "exp": "நத்தானியல் ஹாதோர்ன் எழுதிய 'True Stories from History and Biography' தொகுப்பு சர் ஐசக் நியூட்டன் ('Sir Isaac Newton') வாழ்க்கை வரலாற்றை உள்ளடக்கியது."}, {"id": "ENG22_03S2_71", "paper": "P2022_03S2", "num": 71, "topic": "Vocabulary - Euphemism", "q": "Choose the correct euphemistic expression:\nDue to COVID-19, my grandmother <i>died</i>.", "options": ["passed in", "passed away", "passed out", "passed with"], "ans": [1], "exp": "'died' என்ற கடுமையான சொல்லுக்குப் பதில் மென்மையாக/மரியாதையாகக் கூறப் பயன்படும் euphemism 'passed away'."}, {"id": "ENG22_03S2_72", "paper": "P2022_03S2", "num": 72, "topic": "Grammar - Tenses", "q": "Use the correct form of the verb:\nI _________ (play) basketball for three hours.", "options": ["am playing", "play", "have been playing", "played"], "ans": [2], "exp": "'for three hours' என்ற கால அளவு ஒரு செயல் தொடர்ந்து நடப்பதைக் காட்டுவதால் Present Perfect Continuous 'have been playing' சரி."}, {"id": "ENG22_03S2_73", "paper": "P2022_03S2", "num": 73, "topic": "Pedagogy - Reading Skills", "q": "Which one of the following is NOT a step in the process of developing reading skill?", "options": ["Skimming", "Editing", "Decoding", "Encoding"], "ans": [1], "exp": "'Editing' என்பது எழுத்துத் திறனின் (Writing skill) ஒரு நிலை; வாசிப்புத் திறனின் (Reading skill) படிநிலை அல்ல."}, {"id": "ENG22_03S2_74", "paper": "P2022_03S2", "num": 74, "topic": "Vocabulary - Idioms & Phrases", "q": "Match the idioms under column A with column B:\n(a) The lion’s share    (i) Extremely angry\n(b) Watch like a hawk   (ii) Very uncomfortable\n(c) Fish out of water   (iii) Watching carefully", "options": ["(a)-(ii), (b)-(iii), (c)-(i)", "(a)-(i), (b)-(iii), (c)-(ii)", "(a)-(iii), (b)-(i), (c)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii)"], "ans": [1], "exp": "Watch like a hawk → Watching carefully (iii); Fish out of water → Very uncomfortable (ii). எனவே விருப்பம் (a)-(i), (b)-(iii), (c)-(ii) பொருந்தும் ('The lion's share' என்பதன் உண்மையான பொருள் 'மிகப்பெரிய பங்கு' ஆகும்)."}, {"id": "ENG22_03S2_75", "paper": "P2022_03S2", "num": 75, "topic": "Vocabulary - Synonyms", "q": "Choose the correct synonym for the underlined word:\nWhile the mill was at rest, Isaac Newton <u>pried</u> into its internal machinery.", "options": ["investigate", "invent", "construct", "made"], "ans": [0], "exp": "'pried into' என்றால் ஆர்வத்தோடு உள்நுழைந்து ஆராய்தல் ('investigate')."}, {"id": "ENG22_03S2_76", "paper": "P2022_03S2", "num": 76, "topic": "Literature - Rhyme Scheme", "q": "Choose the rhyme scheme of the lines from Browning’s ‘Incident of the French Camp’:\n“With neck out-thrust, you fancy how,\nLegs wide, arms locked behind,\nAs if to balance the prone brow\nOppressive with its mind.”", "options": ["abab", "aabb", "abba", "aaaa"], "ans": [0], "exp": "முடிவுச் சொற்கள்: how (a), behind (b), brow (a), mind (b). எனவே இயைபுத் திட்டம் 'abab'."}, {"id": "ENG22_03S2_77", "paper": "P2022_03S2", "num": 77, "topic": "Grammar - Conditionals", "q": "Complete the conditional clause:\nIf I had found her address, I _________ her an invitation.", "options": ["would have sent", "would have send", "would sent", "would send"], "ans": [0], "exp": "Third Conditional அமைப்பு: 'If + had + V3, would have + V3'. எனவே 'would have sent' என்பதே சரி."}, {"id": "ENG22_03S2_78", "paper": "P2022_03S2", "num": 78, "topic": "Literature - Figures of Speech", "q": "“Shows only my teeth like a snake’s bare fangs!”\nMention the figure of speech used here:", "options": ["Apostrophe", "Assonance", "Metaphor", "Simile"], "ans": [3], "exp": "'like' என்ற உவமைச் சொல் உள்ளதால் இது Simile (உவமையணி) ஆகும்."}, {"id": "ENG22_03S2_79", "paper": "P2022_03S2", "num": 79, "topic": "Grammar - Tenses", "q": "Choose the correct option to complete the sentence:\nYou will certainly _________ rewards for what you are doing.", "options": ["get", "was getting", "had got", "be getting"], "ans": [0], "exp": "'will' என்ற துணைவினைக்குப் பிறகு எப்போதும் வினைச்சொல்லின் அடிவடிவம் (base verb 'get') மட்டுமே வர வேண்டும்."}, {"id": "ENG22_03S2_80", "paper": "P2022_03S2", "num": 80, "topic": "Writing - Developing Hints", "q": "Which of the following is NOT one of the processes to be followed while developing hints?", "options": ["Read the hints carefully", "Strike out unnecessary words", "Understand the passage well", "Give a suitable title"], "ans": [1], "exp": "'Strike out unnecessary words' என்பது சுருக்கக் குறிப்பு (Précis / Note making) தயாரிக்கும் படி; குறிப்பு விரிவாக்கத்தில் (Developing hints) சொற்களை விரிவாக்கியே எழுத வேண்டும்."}, {"id": "ENG22_03S2_81", "paper": "P2022_03S2", "num": 81, "topic": "Grammar - Question Tag", "q": "Choose the right question tag:\nShe rarely comes late, _________.", "options": ["is she?", "doesn’t she?", "does she?", "don’t she?"], "ans": [2], "exp": "'rarely' என்பது எதிர்மறைப் பொருள் தரும் சொல் (semi-negative). எனவே tag நேர்மறையாக 'does she?' என வர வேண்டும்."}, {"id": "ENG22_03S2_82", "paper": "P2022_03S2", "num": 82, "topic": "Vocabulary - Phrasal Verbs", "q": "A multi-word verb made up of a main verb and a particle (preposition or adverb) is called a:", "options": ["Phrase", "Phrasal verb", "Clause", "Non-finite"], "ans": [1], "exp": "ஒரு முதன்மை வினையுடன் இடைச்சொல் அல்லது வினையடை சேர்ந்து புதிய பொருள் தரும் கூட்டுவினை 'Phrasal verb' எனப்படும்."}, {"id": "ENG22_03S2_83", "paper": "P2022_03S2", "num": 83, "topic": "Grammar - Tenses", "q": "Fill in the blank with the correct tense form:\nShe said that John _________ in her study for months.", "options": ["was helping", "helped", "had been helping", "has been helping"], "ans": [2], "exp": "'She said' இறந்த காலத்தில் உள்ளதாலும் 'for months' என்ற கால அளவு உள்ளதாலும் Past Perfect Continuous 'had been helping' சரி."}, {"id": "ENG22_03S2_84", "paper": "P2022_03S2", "num": 84, "topic": "Vocabulary - Antonyms", "q": "Choose the correct antonym for the italicised word:\nAjay <i>mastered</i> the techniques of painting.", "options": ["Proficient", "Unskilled", "Experienced", "Skilled"], "ans": [1], "exp": "'mastered' என்றால் முழுமையாகக் கைத்தேர்ந்தல். இதன் எதிர்ச்சொல் 'Unskilled' (திறமையற்ற)."}, {"id": "ENG22_03S2_85", "paper": "P2022_03S2", "num": 85, "topic": "Vocabulary - Idioms & Phrases", "q": "“He never pushed ideas down anyone’s throat” means he never _________.", "options": ["favoured", "compelled", "opposed", "accepted"], "ans": [1], "exp": "ஒரு கருத்தை மற்றவர் மீது வலுக்கட்டாயமாகத் திணிப்பதை 'push down someone's throat' ('compelled') என்ற மரபுத்தொடர் குறிக்கும்."}, {"id": "ENG22_03S2_86", "paper": "P2022_03S2", "num": 86, "topic": "Literature - Figures of Speech", "q": "A _________ is a figure of speech that directly compares two things (without using ‘like’ or ‘as’).", "options": ["Personification", "Simile", "Metaphor", "Alliteration"], "ans": [2], "exp": "'like' அல்லது 'as' இன்றி இரு பொருட்களை நேரடியாக ஒன்றாக ஒப்பிட்டு உருவகிப்பது 'Metaphor'."}, {"id": "ENG22_03S2_87", "paper": "P2022_03S2", "num": 87, "topic": "Literature - Prose", "q": "The character “Moti” in the story “Crossing the River” is _________.", "options": ["a poor village girl", "a poor milkmaid", "a village farmer", "a little boy"], "ans": [1], "exp": "'Crossing the River' கதையில் ஆற்றைக் கடந்து பால் விற்கும் ஏழைப் பால்காரப் பெண் ('a poor milkmaid') பெயர் மோதி."}, {"id": "ENG22_03S2_88", "paper": "P2022_03S2", "num": 88, "topic": "Grammar - Conjunctions", "q": "“I have not yet decided whether I will have the cake or the ice-cream.”\nIdentify the type of connector employed here:", "options": ["Coordinating", "Correlative", "Subordinate", "Main"], "ans": [1], "exp": "'whether ... or' என்பது இணையாகச் செயல்படும் 'Correlative conjunction' ஆகும்."}, {"id": "ENG22_03S2_89", "paper": "P2022_03S2", "num": 89, "topic": "Linguistics - Morphology", "q": "A minimal unit of meaning or grammatical function is called a:", "options": ["Morpheme", "Syntax", "Pragmatics", "Phoneme"], "ans": [0], "exp": "பொருள் அல்லது இலக்கணப் பணியுடைய மிகச்சிறிய சொல் அலகு 'Morpheme' (உருபன்). மிகச்சிறிய ஒலி அலகு 'Phoneme' (ஒலியன்)."}, {"id": "ENG22_03S2_90", "paper": "P2022_03S2", "num": 90, "topic": "Grammar - Clauses", "q": "Choose the sentence which does NOT have a dependent clause:", "options": ["They rested when evening came.", "With a great effort he lifted the box.", "If he is at home, I shall meet him.", "The evil that men do lives after them."], "ans": [1], "exp": "'With a great effort' என்பது ஒரு Phrase மட்டுமே; இத்தொடரில் ஒரு முதன்மை வாக்கியம் மட்டுமே உள்ள தனி வாக்கியம் (Simple sentence) என்பதால் dependent clause இல்லை."}, {"id": "ENG22_04S1_61", "paper": "P2022_04S1", "num": 61, "topic": "Vocabulary - Homophones", "q": "Fill in the blank with a word that conveys the correct meaning:\n_________ grow well in coastal lands.", "options": ["Beaches", "Beeches", "Peaches", "Dates"], "ans": [1], "exp": "'Beeches' என்பது மர வகையின் பன்மைச் சொல் (grow என்ற வினைக்கு ஏற்புடையது). 'Beaches' கடற்கரைகள், 'Dates' பாலைவனத்தில் வளரும் பேரீச்சை."}, {"id": "ENG22_04S1_62", "paper": "P2022_04S1", "num": 62, "topic": "Grammar - Modals", "q": "Choose the correct modal verb indicating permission:\n_________ I use your phone, please?", "options": ["Shall", "Will", "Can", "Would"], "ans": [2], "exp": "அனுமதி கேட்கப் பயன்படுத்தப்படும் modal verb 'Can' (Can I use your phone, please?)."}, {"id": "ENG22_04S1_63", "paper": "P2022_04S1", "num": 63, "topic": "Literature - Figures of Speech", "q": "_________ is a figure of speech where an adjective describing a noun is transferred to another noun in a sentence.", "options": ["Repetition", "Metaphor", "Synecdoche", "Transferred epithet"], "ans": [3], "exp": "ஒரு பெயர்ச்சொல்லின் பண்பு வேறொரு பெயர்ச்சொல்லுக்கு மாற்றிக் கூறப்படுவது 'Transferred epithet' (எ.கா., sleepless night)."}, {"id": "ENG22_04S1_64", "paper": "P2022_04S1", "num": 64, "topic": "Grammar - Tenses", "q": "Fill in the blank with the appropriate form of the verb:\nWhen the burglars broke into the house, everybody _________ soundly.", "options": ["was sleeping", "is sleeping", "slept", "have slept"], "ans": [0], "exp": "கடந்த காலத்தில் ('broke into') நடைபெற்றுக்கொண்டிருந்த பின்னணிச் செயலைக் குறிக்க 'everybody' (ஒருமை) உடன் 'was sleeping' வரும்."}, {"id": "ENG22_04S1_65", "paper": "P2022_04S1", "num": 65, "topic": "Phonetics - Syllabification", "q": "Which of the following is a monosyllabic word?", "options": ["ago", "moral", "rhythm", "delay"], "ans": [2], "exp": "'rhythm' என்பது ஒரே ஒரு உயிரொலி அசை (syllable) கொண்ட சொல். மற்றவை இரு அசைச் சொற்கள்: a-go, mor-al, de-lay."}, {"id": "ENG22_04S1_66", "paper": "P2022_04S1", "num": 66, "topic": "Grammar - Conditionals", "q": "Complete the conditional sentence:\nIf I _________ (be) a fish, I would swim.", "options": ["am", "is", "were", "are"], "ans": [2], "exp": "கற்பனையான நிகழ்கால நிபந்தனையில் (Second Conditional), 'I' உடன் கூட 'were' என்பதே சரியான இலக்கண வடிவம்."}, {"id": "ENG22_04S1_67", "paper": "P2022_04S1", "num": 67, "topic": "Writing - Letters", "q": "The part ‘superscript’ in a letter is meant for:", "options": ["Leave-taking part", "Receiver’s address on the cover", "Communication part", "Greeting part"], "ans": [1], "exp": "கடித உறையின் மேல் எழுதப்படும் பெறுநரின் முகவரி ('Receiver's address on the cover') 'Superscription / Superscript' எனப்படும்."}, {"id": "ENG22_04S1_68", "paper": "P2022_04S1", "num": 68, "topic": "Literature - Prose", "q": "In the famous Japanese folk tale ‘The Envious Neighbour’, which among the following is NOT correct?", "options": ["The old farmer was a kind person", "The dog helped the farmer", "The prince rewarded the neighbour", "The wicked old people mended their ways"], "ans": [2], "exp": "இளவரசர் பரிசளித்தது நல்லவரான வயதான விவசாயிக்கே அன்றிப் பொறாமை கொண்ட அண்டைவீட்டாருக்கு அல்ல."}, {"id": "ENG22_04S1_69", "paper": "P2022_04S1", "num": 69, "topic": "Grammar - Voice", "q": "Choose the right passive voice for: ‘Who taught her English?’", "options": ["By whom was she taught English?", "By whom she is taught English?", "Who has taught English?", "English is taught by whom?"], "ans": [0], "exp": "'Who' → 'By whom', 'taught' (Past Simple) → 'was + taught' என வினா அமைப்பில் 'By whom was she taught English?' என மாறும்."}, {"id": "ENG22_04S1_70", "paper": "P2022_04S1", "num": 70, "topic": "Vocabulary - Word Formation", "q": "Which of the following is NOT a suitable derivative for the word ‘common’?", "options": ["Uncommon", "Commonly", "Commonment", "Commonness"], "ans": [2], "exp": "'Commonment' என்ற சொல் ஆங்கிலத்தில் இல்லை. Uncommon, Commonly, Commonness ஆகியவை சரியான வழிச்சொற்கள்."}, {"id": "ENG22_04S1_71", "paper": "P2022_04S1", "num": 71, "topic": "Grammar - Articles", "q": "Choose the correct article:\n_________ Earth revolves around the Sun.", "options": ["An", "The", "A", "This"], "ans": [1], "exp": "பூமி, சூரியன், சந்திரன் போன்ற உலகில் ஒன்றே ஒன்றான தனித்துவமான பொருட்களுக்கு முன் நிச்சயச் சுட்டிச்சொல் 'The' பயன்படுத்தப்படுகிறது."}, {"id": "ENG22_04S1_72", "paper": "P2022_04S1", "num": 72, "topic": "Vocabulary - Blended Words", "q": "Choose the suitable combination for the blended word ‘motel’:", "options": ["motorway + hotel", "motorcar + hotel", "motor + hotel", "motorist + hotel"], "ans": [0], "exp": "'motel' என்பது 'motorway' (அல்லது motor) மற்றும் 'hotel' இணைந்த கலப்புச் சொல் (தமிழ்நாடு பாடநூல் வரையறைப்படி: motorway + hotel)."}, {"id": "ENG22_04S1_73", "paper": "P2022_04S1", "num": 73, "topic": "Literature - Figures of Speech", "q": "Repeating the same words or phrases to emphasize a feeling or idea in a poem is called:", "options": ["Alliteration", "Simile", "Repetition", "Metaphor"], "ans": [2], "exp": "ஒரு உணர்வையோ கருத்தையோ வலியுறுத்த ஒரே சொற்களை/தொடர்களை மீண்டும் கூறுவது 'Repetition'."}, {"id": "ENG22_04S1_74", "paper": "P2022_04S1", "num": 74, "topic": "Grammar - Determiners", "q": "Fill in the blank with the correct determiner:\nThere are _________ biscuits in the plate.", "options": ["few", "some", "many", "much"], "ans": [1], "exp": "எண்ணக்கூடிய பன்மைப் பெயர்ச்சொல்லுடன் ('biscuits') நேர்மறை வாக்கியத்தில் குறிப்பிட்ட அளவு இருப்பதைக் காட்ட 'some' மிகப் பொருத்தமானது."}, {"id": "ENG22_04S1_75", "paper": "P2022_04S1", "num": 75, "topic": "Writing - Note Making", "q": "When we develop a note made from an original text, it is called _________.", "options": ["Developing Hints", "Note Making", "Note Taking", "Summary Writing"], "ans": [3], "exp": "மூல உரையிலிருந்து எடுத்த குறிப்புகளை (notes) இணைத்துப் பத்தியாக எழுதுவது 'Summary Writing' (சுருக்கி வரைதல்) ஆகும்."}, {"id": "ENG22_04S1_76", "paper": "P2022_04S1", "num": 76, "topic": "Vocabulary - Idioms & Phrases", "q": "Match the idioms with their meanings:\n(1) take five             (a) blissfully happy\n(2) seventh heaven        (b) confused or in a state of disorder\n(3) on cloud nine         (c) take a short break\n(4) at sixes and sevens   (d) very happy about something", "options": ["c, d, a, b", "d, c, b, a", "c, a, d, b", "c, b, d, a"], "ans": [2], "exp": "take five → take a short break (c); seventh heaven → blissfully happy (a); on cloud nine → very happy (d); at sixes and sevens → confused/disorder (b)."}, {"id": "ENG22_04S1_77", "paper": "P2022_04S1", "num": 77, "topic": "Verbal Reasoning", "q": "In a code language, CARE is 27; then what is READ?", "options": ["28", "30", "27", "29"], "ans": [0], "exp": "எழுத்து வரிசை எண் கூட்டுத்தொகை: CARE = 3+1+18+5 = 27. அதேபோல் READ = 18+5+1+4 = 28."}, {"id": "ENG22_04S1_78", "paper": "P2022_04S1", "num": 78, "topic": "Literature - Authors", "q": "The English writer of the children’s classic ‘Black Beauty’ is _________.", "options": ["Mary Botham Howitt", "Ogden Nash", "John Masefield", "Anna Sewell"], "ans": [3], "exp": "'Black Beauty' என்ற உலகப் புகழ்பெற்ற குழந்தை இலக்கிய நாவலை எழுதியவர் ஆன்னா சீவெல் (Anna Sewell)."}, {"id": "ENG22_04S1_79", "paper": "P2022_04S1", "num": 79, "topic": "Grammar - Error Spotting", "q": "Among the following sentences, which one is INCORRECT?", "options": ["He has grey hair.", "What is the time by your watch?", "I cannot cope up with this pressure.", "I prefer coffee to tea."], "ans": [2], "exp": "'cope with' என்பதே சரியான பயன்பாடு; 'cope up with' என 'up' சேர்த்துப் பயன்படுத்துவது இலக்கணப் பிழை."}, {"id": "ENG22_04S1_80", "paper": "P2022_04S1", "num": 80, "topic": "General Knowledge", "q": "The Paralympic Games are for _________.", "options": ["disabled people", "children", "women", "men"], "ans": [0], "exp": "பாராலிம்பிக் விளையாட்டுப் போட்டிகள் மாற்றுத்திறனாளிகளுக்காக ('disabled people') நடத்தப்படுகின்றன."}, {"id": "ENG22_04S1_81", "paper": "P2022_04S1", "num": 81, "topic": "Literature - Poetry", "q": "“And out of its leprous hide / Sprouting leaves.”\nWhat does the phrase ‘leprous hide’ mean?", "options": ["Covered with roots", "Covered with flowers", "Covered with leaves", "Covered with scales"], "ans": [3], "exp": "கீவ் படேலின் 'On Killing a Tree' கவிதையில் 'leprous hide' என்பது செதில்களால்/கரடுமுரடான பட்டையால் மூடப்பட்ட மரத்தோலை ('Covered with scales') குறிக்கிறது."}, {"id": "ENG22_04S1_82", "paper": "P2022_04S1", "num": 82, "topic": "Grammar - Parts of Speech", "q": "_________ is a word (part of speech) which expresses some sudden feeling.", "options": ["Conjunction", "Interjection", "Adjective", "Adverb"], "ans": [1], "exp": "திடீர் மகிழ்ச்சி, வருத்தம், வியப்பு போன்ற உணர்ச்சிகளை வெளிப்படுத்தும் சொல் 'Interjection' (வியப்பிடைச்சொல் — எ.கா., Oh!, Alas!, Hurrah!)."}, {"id": "ENG22_04S1_83", "paper": "P2022_04S1", "num": 83, "topic": "Vocabulary - Idioms & Phrases", "q": "What does “arm in arm” mean in: “The two men started up the street, arm in arm”?", "options": ["with arms linked together", "with weapons in hands", "with handcuffs on wrists", "with holding armour"], "ans": [0], "exp": "'arm in arm' என்றால் இருவர் ஒருவரோடொருவர் கைகோர்த்துக் கொண்டு ('with arms linked together') நடத்தல்."}, {"id": "ENG22_04S1_84", "paper": "P2022_04S1", "num": 84, "topic": "Vocabulary - Synonyms", "q": "Find the synonym for the underlined word:\nThe narrator was <u>quiet</u> when Pongo questioned him.", "options": ["furious", "noisy", "silent", "agitated"], "ans": [2], "exp": "'quiet' என்றால் அமைதியான / பேசாமல் இருத்தல் ('silent')."}, {"id": "ENG22_04S1_85", "paper": "P2022_04S1", "num": 85, "topic": "Literature - Prose", "q": "A means of transmitting and receiving both voice and picture for a personal conversation is called _________.", "options": ["Photographer", "Phototelegrams", "Phonotelephote", "Jovian"], "ans": [2], "exp": "ஜூல்ஸ் வெர்ன் எழுதிய 'A Day in 2889' கதையில் ஒலியையும் ஒளியையும் (குரலும் உருவமும்) ஒருங்கே அனுப்பும் சாதனம் 'Phonotelephote' எனப்படுகிறது."}, {"id": "ENG22_04S1_86", "paper": "P2022_04S1", "num": 86, "topic": "Literature - Prose", "q": "The word “Spring Fields” refers to _________.", "options": ["a novel", "a place in London", "a team", "a short story"], "ans": [2], "exp": "சச்சின் டெண்டுல்கர் பாடப்பகுதியில் 'Spring Fields' என்பது பள்ளியின் கிரிக்கெட் அணியை/இடத்தைக் குறிக்கும்; 10-ஆம் வகுப்பு 'His First Flight' / 'Learning the Game' அடிப்படையில் 'a team'."}, {"id": "ENG22_04S1_87", "paper": "P2022_04S1", "num": 87, "topic": "Literature - Authors", "q": "Ruskin Bond was honoured with the Sahitya Akademi Award in 1992 for his work _________.", "options": ["Room on the Roof", "The Blue Umbrella", "Our Trees Still Grow in Dehra", "An Island of Trees"], "ans": [2], "exp": "ரஸ்கின் பாண்ட் 1992-ல் சாகித்திய அகாதமி விருதை 'Our Trees Still Grow in Dehra' என்ற சிறுகதைத் தொகுப்புக்காகப் பெற்றார்."}, {"id": "ENG22_04S1_88", "paper": "P2022_04S1", "num": 88, "topic": "Literature - Poets & Quotes", "q": "“A thing of beauty is a joy forever” was said by _________.", "options": ["William Wordsworth", "John Keats", "William Shakespeare", "Robert Blake"], "ans": [1], "exp": "'Endymion' கவிதையின் முதல் வரியான இதனை எழுதியவர் காதல்/இயற்கைக் கவிஞர் ஜான் கீட்ஸ் (John Keats)."}, {"id": "ENG22_04S1_89", "paper": "P2022_04S1", "num": 89, "topic": "Vocabulary", "q": "The act of trimming a plant is called _________.", "options": ["Chiming", "Pruning", "Sprightliness", "Cutting"], "ans": [1], "exp": "செடிகளின் தேவையற்ற கிளைகளைக் கவாத்து செய்து சீரமைப்பது 'Pruning' எனப்படும்."}, {"id": "ENG22_04S1_90", "paper": "P2022_04S1", "num": 90, "topic": "Grammar - Sentence Types", "q": "State which of the following is a complex sentence:", "options": ["We must eat to live, but we should not live to eat.", "Unless you have a valid passport, you cannot leave the country.", "This is not the way to answer.", "Smita carried out the survey and presented her report."], "ans": [1], "exp": "'Unless' என்ற subordinating conjunction உடன் சார்ந்த துணைத்தொடர் உள்ளதால் (B) Complex sentence. (A, D: Compound; C: Simple)."}, {"id": "ENG22_04S2_61", "paper": "P2022_04S2", "num": 61, "topic": "Grammar - Plurals", "q": "The plural form of the word ‘genius’ is:", "options": ["genii", "geniuses", "genies", "genias"], "ans": [1], "exp": "மிக உயர்ந்த அறிவுத்திறன் கொண்டவர்கள் என்ற பொருளில் 'genius' என்பதன் சரியான பன்மை 'geniuses' (அல்லது லத்தீன் வழிப் பன்மை 'genii' — அன்றாட/ஆங்கிலப் பாடநூல் வழக்கில் 'geniuses')."}, {"id": "ENG22_04S2_62", "paper": "P2022_04S2", "num": 62, "topic": "Literature - Rhyme Scheme", "q": "“With neck out-thrust, you fancy how,\nLegs wide, arms locked behind,\nAs if to balance the prone brow\nOppressive with its mind.”\nThe rhyme scheme of the poem is:", "options": ["abba", "aabb", "abab", "aacb"], "ans": [2], "exp": "முடிவுச் சொற்கள்: how (a), behind (b), brow (a), mind (b). எனவே இயைபுத் திட்டம் 'abab'."}, {"id": "ENG22_04S2_63", "paper": "P2022_04S2", "num": 63, "topic": "Grammar - Modals", "q": "Choose the correct usage of the modal verb:\nWe <u>should</u> help the needy.", "options": ["Ability", "Possibility", "Request", "Advise"], "ans": [3], "exp": "'should' என்பது தார்மீகக் கடமை அல்லது அறிவுரை ('advise / duty') வழங்கப் பயன்படுகிறது."}, {"id": "ENG22_04S2_64", "paper": "P2022_04S2", "num": 64, "topic": "General Knowledge / Prose", "q": "The Madras Crocodile Bank, one of the largest reptile zoos in the world, is located at:", "options": ["The East Coast Road, Kovalam in Chennai", "The Coromandel Coast, Karaikal in Puducherry", "Malabar Coast, Cochin in Kerala", "The Western Coastal Plain, Kanyakumari in Tamil Nadu"], "ans": [0], "exp": "சென்னை முதலைப் பண்ணை (Madras Crocodile Bank) கிழக்குக் கடற்கரைச் சாலையில் கோவளம் (சென்னை) பகுதியில் அமைந்துள்ளது."}, {"id": "ENG22_04S2_65", "paper": "P2022_04S2", "num": 65, "topic": "Vocabulary - Homophones", "q": "Fill in the blank with a suitable homophone:\nSiva wears a belt around her _________.", "options": ["Waste", "Waist", "Waiste", "Weist"], "ans": [1], "exp": "'Waist' என்றால் இடுப்பு; 'Waste' என்றால் வீணடித்தல்/கழிவு. இடுப்பில் பெல்ட் அணிவதால் 'Waist' சரி."}, {"id": "ENG22_04S2_66", "paper": "P2022_04S2", "num": 66, "topic": "Vocabulary - Synonyms", "q": "Choose the correct synonym of the underlined word:\nHis dream <u>shattered</u> since his family did not encourage and support him.", "options": ["Destroyed", "Benefited", "Succeeded", "Depressed"], "ans": [0], "exp": "'shattered' என்றால் சிதைந்து/உடைந்து போனது ('Destroyed')."}, {"id": "ENG22_04S2_67", "paper": "P2022_04S2", "num": 67, "topic": "Literature - Mythology", "q": "Who is the Moon Goddess?\n(i) Cynthia  (ii) Athena  (iii) Demeter  (iv) Aphrodite", "options": ["(i)", "(iii)", "(iv)", "(ii)"], "ans": [0], "exp": "கிரேக்கப் புராணத்தின்படி சிந்தியா (Cynthia / Artemis) நிலவுக் கடவுள்; Athena (அறிவு), Demeter (வேளாண்மை), Aphrodite (காதல்)."}, {"id": "ENG22_04S2_68", "paper": "P2022_04S2", "num": 68, "topic": "Vocabulary - Phrasal Verbs", "q": "Choose the correct phrasal verb for: “To go away from home for a vacation”.", "options": ["get in", "get off", "get on", "get away"], "ans": [3], "exp": "'get away' என்றால் அன்றாடப் பணிகளிலிருந்து விடுப்பு எடுத்து ஓய்வுக்காக வெளியே செல்லுதல் (vacation)."}, {"id": "ENG22_04S2_69", "paper": "P2022_04S2", "num": 69, "topic": "Grammar - Modals", "q": "_________ you shut the door, please?", "options": ["Will", "Would", "Can", "Could"], "ans": [3], "exp": "'Could you... please?' என்பது மிகவும் பணிவான வேண்டுகோளைக் குறிக்கும் சிறந்த modal verb அமைப்பாகும்."}, {"id": "ENG22_04S2_70", "paper": "P2022_04S2", "num": 70, "topic": "Grammar - Sentence Pattern", "q": "Choose the right pattern of the given sentence:\nDuring the war, many people lost their homes.", "options": ["A S V IO DO", "A S V DO", "S V IO DO", "S V C A"], "ans": [1], "exp": "During the war (A) + many people (S) + lost (V) + their homes (DO). எனவே A S V DO."}, {"id": "ENG22_04S2_71", "paper": "P2022_04S2", "num": 71, "topic": "Grammar - Tenses", "q": "Identify the tense form of:\n‘We are meeting the Prime Minister tomorrow.’", "options": ["Present Continuous Tense", "Past Continuous Tense", "Future Continuous Tense", "Present Perfect Continuous Tense"], "ans": [0], "exp": "'are meeting' (am/is/are + V-ing) என்பது Present Continuous Tense ஆகும் (இது திட்டமிடப்பட்ட எதிர்கால நிகழ்வையும் குறிக்கும்)."}, {"id": "ENG22_04S2_72", "paper": "P2022_04S2", "num": 72, "topic": "Literature - Poetry", "q": "Find the genre of the poem: “A silly poem with five lines in which the first, second and fifth lines rhyme with each other.”", "options": ["Sonnet", "Lyric", "Limerick", "Ode"], "ans": [2], "exp": "ஐந்து வரிகளுடன் aabba என்ற இயைபுத் திட்டம் கொண்ட நகைச்சுவைக் கவிதை 'Limerick' எனப்படும்."}, {"id": "ENG22_04S2_73", "paper": "P2022_04S2", "num": 73, "topic": "Literature - Figures of Speech", "q": "Which of the given options is a metaphor?", "options": ["Her voice is music to his ears", "The flowers nodded their heads", "The bus is slow as a snail", "The boat danced in the puddle"], "ans": [0], "exp": "அவளது குரலை நேரடியாக இசையாக உருவகிப்பதால் 'Her voice is music to his ears' என்பது Metaphor. (B, D: Personification; C: Simile)."}, {"id": "ENG22_04S2_74", "paper": "P2022_04S2", "num": 74, "topic": "Literature - Authors", "q": "Whose pen name is George Eliot?", "options": ["Enid Blyton", "Robert Frost", "Shanthini Govindan", "Mary Ann Evans"], "ans": [3], "exp": "புகழ்பெற்ற ஆங்கில நாவலாசிரியர் மேரி ஆன் எவான்ஸ் (Mary Ann Evans) 'George Eliot' என்ற புனைப்பெயரில் எழுதினார்."}, {"id": "ENG22_04S2_75", "paper": "P2022_04S2", "num": 75, "topic": "Grammar - Plurals", "q": "Choose the plural form of ‘daughter-in-law’:", "options": ["daughters-in-law", "daughter-in-laws", "daughters-in-laws", "daughter-ins-law"], "ans": [0], "exp": "கூட்டுப் பெயர்ச்சொற்களில் முதன்மைப் பெயர்ச்சொல்லுக்கே ('daughter') பன்மைச் சிகுதி சேர்க்கப்படும்: 'daughters-in-law'."}, {"id": "ENG22_04S2_76", "paper": "P2022_04S2", "num": 76, "topic": "General Knowledge", "q": "The Red Cross Society is an International _________.", "options": ["Humanitarian Service Organisation", "Health Organisation", "American Organisation", "Children Organisation"], "ans": [0], "exp": "செஞ்சிலுவைச் சங்கம் (Red Cross Society) என்பது சர்வதேச மனிதாபிமானச் சேவை அமைப்பு ('Humanitarian Service Organisation')."}, {"id": "ENG22_04S2_77", "paper": "P2022_04S2", "num": 77, "topic": "Grammar - Word Order", "q": "Which sentence is correctly arranged in a proper word order?", "options": ["She was determined to / not be a coward / in such a situation; / And she lived up to her word.", "In such a situation; / not be a coward / and she lived up to her word / she was determined to", "And she lived up to her word / in such a situation; / not be a coward / she was determined to", "She was determined to / in such a situation; / and she lived up to her word / not be a coward"], "ans": [0], "exp": "தெளிவான இலக்கண மற்றும் பொருள் வரிசையைக் கொண்ட வாக்கியம் விருப்பம் (A) ஆகும்."}, {"id": "ENG22_04S2_78", "paper": "P2022_04S2", "num": 78, "topic": "Grammar - Prepositions", "q": "She has been playing hockey _________ 3 hours.", "options": ["since", "in", "for", "from"], "ans": [2], "exp": "'3 hours' என்பது கால அளவு (period of time) என்பதால் 'for' பயன்படுத்தப்படுகிறது. தொடக்க நேரத்தைக் குறிக்கவே 'since' பயன்படும்."}, {"id": "ENG22_04S2_79", "paper": "P2022_04S2", "num": 79, "topic": "Grammar - Voice", "q": "Convert the active sentence into passive:\n“She has won the first prize.”", "options": ["The first prize has won by her", "The first prize has been won by her", "The first prize had been won by her", "The first prize won by her"], "ans": [1], "exp": "Present Perfect (has won) செயப்பாட்டு வினையில் 'has been + V3' ('has been won') என மாறும்."}, {"id": "ENG22_04S2_80", "paper": "P2022_04S2", "num": 80, "topic": "Grammar - Sentence Pattern", "q": "Identify the pattern of the following sentence:\nReading made him a complete man.", "options": ["SVOA", "SVOC", "SVIODO", "SVCA"], "ans": [1], "exp": "Reading (S) + made (V) + him (O) + a complete man (C - Object Complement). எனவே SVOC."}, {"id": "ENG22_04S2_81", "paper": "P2022_04S2", "num": 81, "topic": "Grammar - Subject-Verb Agreement", "q": "Identify the correct verb to fix the error in:\n“Neither his friends nor Victor <u>are</u> aware of the news.”", "options": ["were", "have been", "was", "is"], "ans": [3], "exp": "'Neither...nor' அமைப்பில் வினைச்சொல்லுக்கு அருகில் உள்ள எழுவாய்க்கு ('Victor' - ஒருமை) ஏற்ப வினை இருக்க வேண்டும்; எனவே 'are' என்பதற்குப் பதில் 'is' சரி."}, {"id": "ENG22_04S2_82", "paper": "P2022_04S2", "num": 82, "topic": "Linguistics - Word Formation", "q": "The process of producing a noun from another part of speech by adding a derivational affix is called _________.", "options": ["Nominalisation", "Affixation", "Passivisation", "Pluralisation"], "ans": [0], "exp": "வினை அல்லது பெயரடைச் சொல்லுடன் பின்னொட்டு சேர்த்துப் பெயர்ச்சொல்லாக (noun) மாற்றும் முறை 'Nominalisation' எனப்படும்."}, {"id": "ENG22_04S2_83", "paper": "P2022_04S2", "num": 83, "topic": "Vocabulary - Antonyms", "q": "Choose the correct antonym for ‘moist’:", "options": ["Marshy", "Slimy", "Sultry", "Arid"], "ans": [3], "exp": "'moist' என்றால் ஈரப்பதமான. இதன் எதிர்ச்சொல் 'Arid' (வறண்ட / ஈரப்பதமற்ற)."}, {"id": "ENG22_04S2_84", "paper": "P2022_04S2", "num": 84, "topic": "Literature - Figures of Speech", "q": "_________ is a figure of speech in which a part is made to represent the whole or vice-versa.", "options": ["Imagery", "Synecdoche", "Symbolism", "Hyperbole"], "ans": [1], "exp": "ஒரு பகுதி முழுமையையோ அல்லது முழுமை ஒரு பகுதியையோ குறிக்கும் அணி 'Synecdoche' (எ.கா., all hands on deck)."}, {"id": "ENG22_04S2_85", "paper": "P2022_04S2", "num": 85, "topic": "Vocabulary - Blended Words", "q": "Identify the correct blend word for ‘email’:", "options": ["Electro + mail", "Execute + mail", "Electric + mail", "Electronic + mail"], "ans": [3], "exp": "'email' என்பது 'Electronic + mail' என்ற கலப்புச் சொல்லின் சுருக்க வடிவம்."}, {"id": "ENG22_04S2_86", "paper": "P2022_04S2", "num": 86, "topic": "Grammar - Non-Finite Verbs", "q": "Fill in the blank with the correct infinitive:\nSolar energy is used _________ electricity.", "options": ["to collect", "to collecting", "far collected", "in collect"], "ans": [0], "exp": "நோக்கத்தைக் குறிக்க 'to + அடிவடிவ வினை' (infinitive) 'to collect' என்பதே சரி."}, {"id": "ENG22_04S2_87", "paper": "P2022_04S2", "num": 87, "topic": "Vocabulary - Idioms & Phrases", "q": "The idiomatic expression “At Sixes and Sevens” means _________.", "options": ["moving very slowly", "completely perfect", "take a gap/break", "in a state of disorder"], "ans": [3], "exp": "'At sixes and sevens' என்றால் குழப்பமான / ஒழுங்கற்ற நிலை ('in a state of disorder')."}, {"id": "ENG22_04S2_88", "paper": "P2022_04S2", "num": 88, "topic": "Grammar - Degrees of Comparison", "q": "“We have not watched such a thrilling movie as this.”\nIdentify the correct comparative degree:", "options": ["This movie is more thrilling than most other movies we never watched.", "This movie is most thrilling than many other movie, we have ever watched.", "This is the most thrilling movie, we have ever watched.", "This movie is more thrilling than any other movie, we have ever watched."], "ans": [3], "exp": "'more thrilling than any other' என்பதே சரியான Comparative degree அமைப்பு. (விருப்பம் C Superlative degree)."}, {"id": "ENG22_04S2_89", "paper": "P2022_04S2", "num": 89, "topic": "Grammar - Conditionals", "q": "If he had more money, he _________ (travel).", "options": ["would have travelled", "will travel", "would travel", "shall travel"], "ans": [2], "exp": "Second Conditional அமைப்பு ('If + Simple Past [had], would + V1'). எனவே 'would travel' சரி."}, {"id": "ENG22_04S2_90", "paper": "P2022_04S2", "num": 90, "topic": "Vocabulary - One Word Substitutions", "q": "One who studies languages and their structure is called a _________.", "options": ["Pathologist", "Linguist", "Ornithologist", "Geologist"], "ans": [1], "exp": "மொழிகளையும் அவற்றின் அமைப்பையும் ஆராய்பவர் 'Linguist' (மொழியியலாளர்)."}, {"id": "ENG22_05S1_61", "paper": "P2022_05S1", "num": 61, "topic": "Writing - Non-Verbal", "q": "The process by which data are presented in a non-verbal form is called _________.", "options": ["Encoding", "Decoding", "Idioms", "Notice"], "ans": [0], "exp": "உரை வடிவத் தகவலைப் படம், அட்டவணை போன்ற சொற்களற்ற வடிவில் (non-verbal form) மாற்றுவது 'Encoding'."}, {"id": "ENG22_05S1_62", "paper": "P2022_05S1", "num": 62, "topic": "Grammar - Sentence Pattern", "q": "Choose the right pattern:\nI gave him a pen yesterday.", "options": ["SVOC", "SVIODOA", "ASVA", "SVCA"], "ans": [1], "exp": "I (S) + gave (V) + him (IO) + a pen (DO) + yesterday (A). எனவே SVIODOA."}, {"id": "ENG22_05S1_63", "paper": "P2022_05S1", "num": 63, "topic": "Grammar - Plurals", "q": "_________ is an example of a zero plural word.", "options": ["ivies", "sheep", "geese", "cacti"], "ans": [1], "exp": "ஒருமையிலும் பன்மையிலும் ஒரே வடிவம் கொண்ட ('sheep → sheep') சொல் zero plural எனப்படும்."}, {"id": "ENG22_05S1_64", "paper": "P2022_05S1", "num": 64, "topic": "Grammar - Conjunctions", "q": "Choose the correct conjunction:\nHe saw a tiger _________ he ran away.", "options": ["yet", "and so", "or", "still"], "ans": [1], "exp": "காரணத்தையும் அதன் விளைவையும் இணைக்க 'and so' (எனவே/அதனால்) என்ற இணைப்புச்சொல் பொருத்தமானது."}, {"id": "ENG22_05S1_65", "paper": "P2022_05S1", "num": 65, "topic": "Vocabulary - Synonyms", "q": "Give the correct meaning for the underlined word:\n“Monsoon clouds began to gather, darkening the upper sky and softening the light falling on the <u>austere</u> scene.”", "options": ["Simple and refined", "Stormy", "Peaceful", "Suddenly"], "ans": [0], "exp": "பாடநூல் சொற்களஞ்சியத்தின்படி 'austere' என்றால் ஆடம்பரமற்ற, எளிமையான மற்றும் செம்மையான ('Simple and refined')."}, {"id": "ENG22_05S1_66", "paper": "P2022_05S1", "num": 66, "topic": "Grammar - Sentence Pattern", "q": "Choose the right pattern:\n“She gave money to the poor.”", "options": ["SVDOIO", "SVIODO", "SVOA", "SVOC"], "ans": [0], "exp": "She (S) + gave (V) + money (DO) + to the poor (IO). எனவே SVDOIO."}, {"id": "ENG22_05S1_67", "paper": "P2022_05S1", "num": 67, "topic": "Vocabulary - Synonyms", "q": "Match the following:\n(a) Bully      (i) sad and depressed\n(b) Empathy    (ii) make others feel ashamed\n(c) Dejected   (iii) teasing others\n(d) Humiliate  (iv) understand other’s feelings", "options": ["(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)", "(a)-(i), (b)-(iv), (c)-(iii), (d)-(ii)", "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"], "ans": [3], "exp": "Bully → teasing others (iii); Empathy → understand other's feelings (iv); Dejected → sad and depressed (i); Humiliate → make others feel ashamed (ii)."}, {"id": "ENG22_05S1_68", "paper": "P2022_05S1", "num": 68, "topic": "Grammar - Articles", "q": "Fill in the blank with a suitable article:\nIndia is _________ largest democracy in the world.", "options": ["the", "a", "an", "zero article"], "ans": [0], "exp": "Superlative degree ('largest') பெயரடைக்கு முன் எப்போதும் 'the' என்ற நிச்சயச் சுட்டிச்சொல் வர வேண்டும்."}, {"id": "ENG22_05S1_69", "paper": "P2022_05S1", "num": 69, "topic": "Literature - Prose", "q": "Where does Shree’s Amma work (in the lesson ‘Cyber Safety’)?", "options": ["Supermarket", "Jewellery Shop", "Textile Shop", "Fruit Stall"], "ans": [2], "exp": "8-ஆம் வகுப்பு 'Cyber Safety' பாடத்தில் ஸ்ரீயின் அம்மா ஒரு துணிக்கடையில் ('Textile Shop') பணியாற்றுகிறார்."}, {"id": "ENG22_05S1_70", "paper": "P2022_05S1", "num": 70, "topic": "Vocabulary - Synonyms", "q": "What is the meaning of the word ‘gaped’?", "options": ["Stared", "A space between two objects", "Glanced", "Took pleasure in the taste"], "ans": [0], "exp": "'gaped' என்றால் வியப்புடன் வாய்பிளந்து வெறித்துப் பார்த்தல் ('Stared')."}, {"id": "ENG22_05S1_71", "paper": "P2022_05S1", "num": 71, "topic": "Vocabulary - Homophones", "q": "Choose the exact homophone:\nThe sugar had a negative _________ on the science experiment.", "options": ["effect", "affect", "affact", "efect"], "ans": [0], "exp": "'negative' என்ற பெயரடையைத் தொடர்ந்து பெயர்ச்சொல்லான 'effect' (விளைவு) வர வேண்டும். 'affect' என்பது வினைச்சொல்."}, {"id": "ENG22_05S1_72", "paper": "P2022_05S1", "num": 72, "topic": "General Knowledge / Prose", "q": "Muhammad Ali was an _________ boxer.", "options": ["American", "Indonesian", "Indian", "Italian"], "ans": [0], "exp": "முகமது அலி (Muhammad Ali) புகழ்பெற்ற அமெரிக்க ('American') குத்துச்சண்டை வீரர்."}, {"id": "ENG22_05S1_73", "paper": "P2022_05S1", "num": 73, "topic": "Literature - Figures of Speech", "q": "_________ means to endow a non-human character with human traits and behaviour.", "options": ["Metaphor", "Anthropomorphism", "Consonance", "Anaphora"], "ans": [1], "exp": "விலங்குகளுக்கோ மனிதரல்லாத கதாபாத்திரங்களுக்கோ மனிதப் பண்புகளையும் நடத்தைகளையும் அளிப்பது 'Anthropomorphism'."}, {"id": "ENG22_05S1_74", "paper": "P2022_05S1", "num": 74, "topic": "Grammar - Conjunctions", "q": "Choose the appropriate linker:\n_________ I got up early, I managed to reach school on time.", "options": ["If", "While", "As", "unless"], "ans": [2], "exp": "காரணத்தைக் கூற ('அதிகாலையில் எழுந்ததால்') 'As' என்ற இணைப்புச்சொல் பொருத்தமானது."}, {"id": "ENG22_05S1_75", "paper": "P2022_05S1", "num": 75, "topic": "Grammar - Conjunctions", "q": "Choose the correct conjunction:\n“Raj will succeed _________ he works hard.”", "options": ["Although", "If", "Unless", "After"], "ans": [1], "exp": "கடினமாக உழைத்தால் வெற்றி பெறுவான் என்ற நிபந்தனையைக் குறிக்க 'If' சரியான இணைப்புச்சொல்."}, {"id": "ENG22_05S1_76", "paper": "P2022_05S1", "num": 76, "topic": "Grammar - Modals", "q": "Choose the correct modal verb:\nYou _________ stop when the traffic lights turn red.", "options": ["can", "must", "might", "will"], "ans": [1], "exp": "கட்டாயமான சாலை விதியை உணர்த்த 'must' என்ற modal verb பயன்படுத்தப்படுகிறது."}, {"id": "ENG22_05S1_77", "paper": "P2022_05S1", "num": 77, "topic": "Literature - Figures of Speech", "q": "In which figure of speech is an inanimate object given human qualities and abilities?", "options": ["Metaphor", "Transferred Epithet", "Imagery", "Personification"], "ans": [3], "exp": "உயிரற்ற பொருளுக்கு மனிதப் பண்புகளை ஏற்றிக் கூறுவது 'Personification' (ஆளுருவக அணி)."}, {"id": "ENG22_05S1_78", "paper": "P2022_05S1", "num": 78, "topic": "Vocabulary - Affixes", "q": "Pick out a suitable prefix for ‘Manage’:", "options": ["un-", "dis-", "mis-", "de-"], "ans": [2], "exp": "'mis-' + 'manage' = 'mismanage' (தவறாக நிர்வகித்தல்)."}, {"id": "ENG22_05S1_79", "paper": "P2022_05S1", "num": 79, "topic": "Writing - Discourses", "q": "A written or printed announcement is known as a _________.", "options": ["Notice", "Notes", "Summary", "Letter"], "ans": [0], "exp": "பொதுமக்கள் அல்லது மாணவர்களுக்காக எழுத்து/அச்சு வடிவில் வெளியிடப்படும் அறிவிப்பு 'Notice' எனப்படும்."}, {"id": "ENG22_05S1_80", "paper": "P2022_05S1", "num": 80, "topic": "Grammar - Non-Finite Verbs", "q": "Find the odd one out among the following sentences:", "options": ["Jumping is fun", "I have an idea to offer", "The wrecked boat washed upon shore", "We could read well"], "ans": [3], "exp": "(A) Gerund, (B) Infinitive, (C) Participle ஆகிய மூன்றிலும் Non-finite verbs உள்ளன. 'We could read well' வாக்கியத்தில் மட்டுமே Modal + finite verb உள்ளது."}, {"id": "ENG22_05S1_81", "paper": "P2022_05S1", "num": 81, "topic": "Phonetics - Syllabification", "q": "Choose the correct penta-syllabic word (5 syllables):", "options": ["inferiority", "initiative", "intelligent", "identification"], "ans": [1], "exp": "'initiative' = i-ni-ti-a-tive (5 அசைகள் / penta-syllabic word). மற்றவை: in-fe-ri-or-i-ty (6), in-tel-li-gent (4), i-den-ti-fi-ca-tion (6)."}, {"id": "ENG22_05S1_82", "paper": "P2022_05S1", "num": 82, "topic": "Grammar - Conditionals", "q": "Complete the conditional sentence:\nIf you had studied well, you _________ have failed in the exam.", "options": ["would not", "will not", "would", "shall not"], "ans": [0], "exp": "Third Conditional-ல் பொருளுக்கேற்ப 'நன்கு படித்திருந்தால் தோல்வியடைந்திருக்க மாட்டாய்' என்பதால் 'would not' சரி."}, {"id": "ENG22_05S1_83", "paper": "P2022_05S1", "num": 83, "topic": "Vocabulary - Synonyms", "q": "“Rampaging through the heavens, never stopping day or night!”\nWhich phrase could replace ‘rampaging’?", "options": ["Going through", "Getting through", "Taking through", "Looking through"], "ans": [0], "exp": "ரயில் வேகமாகப் பாய்ந்து செல்வதைக் குறிக்கும் 'rampaging' என்ற சொல்லுக்கு விருப்பங்களில் பொருந்தக்கூடிய சொற்றொடர் 'Going through'."}, {"id": "ENG22_05S1_84", "paper": "P2022_05S1", "num": 84, "topic": "Grammar - Prepositions", "q": "Choose the correct preposition:\nWe shall meet them _________ the club this evening.", "options": ["in", "at", "on", "over"], "ans": [1], "exp": "குறிப்பிட்ட சந்திப்பு இடத்தைக் ('the club') குறிக்க 'at' என்ற இடைச்சொல் பயன்படுத்தப்படுகிறது."}, {"id": "ENG22_05S1_85", "paper": "P2022_05S1", "num": 85, "topic": "Literature - Rhyme Scheme", "q": "“One infant grows up and becomes a jockey,\nAnother plays basketball or hockey,\nThis one the prize ring hates to enter,\nThat one becomes a tackle or center.”\nFind out the rhyme scheme:", "options": ["abab", "abcd", "aabb", "acda"], "ans": [2], "exp": "முடிவுச் சொற்கள்: jockey (a), hockey (a), enter (b), center (b). எனவே இயைபுத் திட்டம் 'aabb'."}, {"id": "ENG22_05S1_86", "paper": "P2022_05S1", "num": 86, "topic": "Grammar - Reported Speech", "q": "Rewrite in indirect form:\nSita said, “We watched a film yesterday.”", "options": ["Sita said that they have watched a film the day before", "Sita said that they had watched a film the day before", "Sita said that they had watched a film yesterday", "Sita said that they have been watched a film the day before"], "ans": [1], "exp": "Simple Past ('watched') → Past Perfect ('had watched'); 'we' → 'they'; 'yesterday' → 'the day before'."}, {"id": "ENG22_05S1_87", "paper": "P2022_05S1", "num": 87, "topic": "Literature - Authors", "q": "William Shakespeare was _________.", "options": ["a poet and a playwright", "an actor", "a scientist", "a philosopher"], "ans": [0], "exp": "வில்லியம் ஷேக்ஸ்பியர் உலகப் புகழ்பெற்ற ஆங்கிலக் கவிஞரும் நாடகாசிரியரும் ('a poet and a playwright') ஆவார்."}, {"id": "ENG22_05S1_88", "paper": "P2022_05S1", "num": 88, "topic": "Vocabulary - Antonyms / Odd One Out", "q": "Pick out the odd one out for the word “Ample”:", "options": ["Great", "Generous", "Plentiful", "Restricted"], "ans": [3], "exp": "'Ample' என்றால் போதுமான / ஏராளமான (Great, Generous, Plentiful). 'Restricted' (கட்டுப்படுத்தப்பட்ட/குறைவான) அதற்கு எதிரானது."}, {"id": "ENG22_05S1_89", "paper": "P2022_05S1", "num": 89, "topic": "Literature - Rhyme Scheme", "q": "“Speak gently! – It is better far,\nTo rule by love, than fear.\nSpeak gently – let not harsh words mar,\nThe good we might do here!”\nPick out the rhyme scheme:", "options": ["aabb", "abba", "aaab", "abab"], "ans": [3], "exp": "முடிவுச் சொற்கள்: far (a), fear (b), mar (a), here (b). எனவே இயைபுத் திட்டம் 'abab'."}, {"id": "ENG22_05S1_90", "paper": "P2022_05S1", "num": 90, "topic": "Vocabulary - Etymology", "q": "The origin of the word ‘chutney’ is _________.", "options": ["Tamil", "Urdu", "Hindi", "Malayalam"], "ans": [2], "exp": "'chutney' என்ற சொல் இந்தி மொழிச் சொல்லான 'chatni' (சட்னி) என்பதிலிருந்து ஆங்கிலத்திற்குச் சென்றது."}, {"id": "ENG22_06S1_61", "paper": "P2022_06S1", "num": 61, "topic": "Vocabulary - Synonyms", "q": "Choose the word which is NOT the synonym of ‘Ample’:", "options": ["Restricted", "Generous", "Great", "Plentiful"], "ans": [0], "exp": "Generous, Great, Plentiful ஆகியவை 'Ample' (ஏராளமான) என்ற சொல்லின் ஒத்த சொற்கள்; 'Restricted' என்பது எதிர்ச்சொல்."}, {"id": "ENG22_06S1_62", "paper": "P2022_06S1", "num": 62, "topic": "Vocabulary - Word Formation", "q": "Give the adjective form of the word ‘amusement’:", "options": ["amused", "amusing", "amusable", "amusingly"], "ans": [0, 1], "exp": "'amused' (மகிழ்ச்சியடைந்த) மற்றும் 'amusing' (வேடிக்கையான/மகிழ்வூட்டும்) ஆகிய இரண்டும் 'amusement' என்ற பெயர்ச்சொல்லின் சரியான பெயரடை (adjective) வடிவங்கள்."}, {"id": "ENG22_06S1_63", "paper": "P2022_06S1", "num": 63, "topic": "Grammar - Prepositions", "q": "Choose the most appropriate preposition:\n“The final match will be held _________ India and Australia.”", "options": ["among", "between", "with", "since"], "ans": [1], "exp": "இரு நாடுகளுக்கு/நபர்களுக்கு இடையில் ('India and Australia') என்று குறிப்பிட 'between' பயன்படுத்தப்படுகிறது; மூன்றிற்கு மேற்பட்டவற்றுக்கு 'among'."}, {"id": "ENG22_06S1_64", "paper": "P2022_06S1", "num": 64, "topic": "Vocabulary - Definitions", "q": "Define ‘Rhetoric’:", "options": ["The art of using writing", "The art of using listening", "The art of using reading", "The art of using eloquence"], "ans": [3], "exp": "கவர்ச்சியாகவும் வன்மையாகவும் பேசி/எழுதி ஈர்க்கும் சொல்வன்மைக் கலை ('The art of using eloquence') 'Rhetoric' எனப்படும்."}, {"id": "ENG22_06S1_65", "paper": "P2022_06S1", "num": 65, "topic": "Vocabulary - Analogy", "q": "Pick out the related word:\nPig : Swine flu, Dog : Rabies, Rat : ?", "options": ["Malaria", "Dengue", "Typhoid", "Plague"], "ans": [3], "exp": "பன்றிக்காய்ச்சல் பன்றியாலும், ரேபிஸ் நாயாலும் பரவுவது போலப் பிளேக் ('Plague') எலியால் பரவும் நோயாகும்."}, {"id": "ENG22_06S1_66", "paper": "P2022_06S1", "num": 66, "topic": "Vocabulary - Synonyms", "q": "Choose the correct synonym for the underlined word:\nWith this <u>princely</u> sum.", "options": ["very small", "very large", "very safe", "very easy"], "ans": [1], "exp": "'princely sum' என்பது மிகப் பெரிய தொகையை ('very large') குறிக்கும்."}, {"id": "ENG22_06S1_67", "paper": "P2022_06S1", "num": 67, "topic": "Grammar - Conjunctions", "q": "Choose the appropriate linker:\nI was not well, _________ I did not attend the class.", "options": ["so", "and", "but", "because"], "ans": [0], "exp": "முதல் வாக்கியம் காரணமும் இரண்டாவது அதன் விளைவும் என்பதால் 'so' (எனவே) சரியான இணைப்புச்சொல்."}, {"id": "ENG22_06S1_68", "paper": "P2022_06S1", "num": 68, "topic": "Vocabulary - Usage", "q": "Satellite photographs help us to predict tomorrow’s _________.", "options": ["Weather", "Climate", "Season", "Rainbow"], "ans": [0], "exp": "நாளைய வானிலையைக் குறிக்க 'Weather' (குறுகிய கால நிலை) என்பதே சரி; 'Climate' நீண்ட காலத் தட்பவெப்பநிலையைக் குறிக்கும்."}, {"id": "ENG22_06S1_69", "paper": "P2022_06S1", "num": 69, "topic": "Literature - Authors", "q": "Nathaniel Hawthorne was _________.", "options": ["An American novelist", "A British novelist", "A German novelist", "A Bengali novelist"], "ans": [0], "exp": "நத்தானியல் ஹாதோர்ன் (Nathaniel Hawthorne) ஒரு புகழ்பெற்ற அமெரிக்க நாவலாசிரியர் ('An American novelist')."}, {"id": "ENG22_06S1_70", "paper": "P2022_06S1", "num": 70, "topic": "Grammar - Pronoun Order", "q": "Which of the following sentences is correct?", "options": ["I and you loves music", "I and you love music", "You and I love music", "You and I loves music"], "ans": [2], "exp": "மரியாதை இலக்கணப்படி (231 விதி) 'You and I' என வரிசைப்படுத்தப்பட வேண்டும்; பன்மை எழுவாய் என்பதால் 'love' வரும்."}, {"id": "ENG22_06S1_71", "paper": "P2022_06S1", "num": 71, "topic": "Literature - Figures of Speech", "q": "Identify the figure of speech:\n“All the world’s a stage.”", "options": ["Simile", "Personification", "Alliteration", "Metaphor"], "ans": [3], "exp": "'like' அல்லது 'as' இன்றி உலகத்தை நேரடியாக நாடக மேடையாக உருவகிப்பதால் இது 'Metaphor'."}, {"id": "ENG22_06S1_72", "paper": "P2022_06S1", "num": 72, "topic": "Vocabulary - Compound Words", "q": "Match the compound words:\n(a) Baking soda   (i) Noun + Noun\n(b) Snow fall     (ii) Adjective + Noun\n(c) Black board   (iii) Noun + Verb\n(d) Eye sight     (iv) Gerund + Noun", "options": ["(c)-(i), (d)-(iii), (a)-(ii), (b)-(iv)", "(b)-(i), (c)-(iv), (d)-(ii), (a)-(iii)", "(a)-(iii), (b)-(iv), (d)-(ii), (c)-(i)", "(d)-(i), (c)-(ii), (a)-(iv), (b)-(iii)"], "ans": [3], "exp": "Baking soda → Gerund + Noun (iv); Snow fall → Noun + Verb (iii); Black board → Adjective + Noun (ii); Eye sight → Noun + Noun (i)."}, {"id": "ENG22_06S1_73", "paper": "P2022_06S1", "num": 73, "topic": "Vocabulary - Abbreviations", "q": "Choose the correct expansion of the abbreviation AIBA:", "options": ["All India Boxing Association", "All India Base Ball Association", "All India Basket Ball Association", "Association Internationale de Boxe Amateur"], "ans": [3], "exp": "சர்வதேச குத்துச்சண்டை அமைப்பான AIBA-வின் விரிவாக்கம் 'Association Internationale de Boxe Amateur'."}, {"id": "ENG22_06S1_74", "paper": "P2022_06S1", "num": 74, "topic": "Grammar - Prepositions", "q": "We’d discussed this point _________ ourselves many times over the past months.", "options": ["among", "by", "between", "for"], "ans": [0], "exp": "பலருக்கு இடையே ('ourselves') கலந்துரையாடியதைக் குறிக்க 'among' பயன்படுத்தப்படுகிறது."}, {"id": "ENG22_06S1_75", "paper": "P2022_06S1", "num": 75, "topic": "Vocabulary - Synonyms", "q": "Give the synonym for the word ‘damaged’:", "options": ["stipulated", "dilapidated", "inculcated", "renovated"], "ans": [1], "exp": "'dilapidated' என்றால் சிதிலமடைந்த / சேதமடைந்த ('damaged' / in a state of disrepair)."}, {"id": "ENG22_06S1_76", "paper": "P2022_06S1", "num": 76, "topic": "Vocabulary - Idioms & Phrases", "q": "What does the underlined phrase mean?\nThe policeman <u>on the beat</u> moved up the avenue impressively.", "options": ["Moving around hitting everyone with a stick.", "On duty walking around the assigned area.", "Marching with his heart beating fast.", "Hitting the culprit with a stick."], "ans": [1], "exp": "'on the beat' என்பது காவலர் தனக்கு ஒதுக்கப்பட்ட பகுதியில் ரோந்துப் பணியில் ஈடுபட்டிருப்பதைக் ('On duty walking around the assigned area') குறிக்கும்."}, {"id": "ENG22_06S1_77", "paper": "P2022_06S1", "num": 77, "topic": "Vocabulary - One Word Substitutions", "q": "The method of tree-ring dating is called _________.", "options": ["chronology", "data chronology", "Dendrochronology", "Gelotology"], "ans": [2], "exp": "மரத்தின் ஆண்டு வளையங்களைக் கொண்டு வயதைக் கணக்கிடும் ஆங்கிலம் முறை 'Dendrochronology' எனப்படும்."}, {"id": "ENG22_06S1_78", "paper": "P2022_06S1", "num": 78, "topic": "Grammar - Modals", "q": "The auxiliary ‘Dare’ does NOT come under:", "options": ["Semi-modals", "Quasi-modals", "Marginals", "Prepositions"], "ans": [3], "exp": "'Dare' என்பது semi-modal / quasi-modal / marginal modal வகையைச் சேர்ந்தது; அது 'Preposition' (இடைச்சொல்) அல்ல."}, {"id": "ENG22_06S1_79", "paper": "P2022_06S1", "num": 79, "topic": "Grammar - Tenses", "q": "Fill in the blank with the correct tense:\nWhen Usha looked out of the window, dark clouds _________ (gather) over the mountains.", "options": ["gathered", "have gathered", "had gathered", "gathers"], "ans": [2], "exp": "உஷா ஜன்னலைப் பார்ப்பதற்கு முன்பே ('looked out') மேகங்கள் கூடிவிட்டன என்பதைக் காட்ட Past Perfect 'had gathered' மிகப் பொருத்தமானது."}, {"id": "ENG22_06S1_80", "paper": "P2022_06S1", "num": 80, "topic": "Vocabulary - Synonyms", "q": "Find the synonym of the underlined word:\n“…then as trade <u>slackened</u> we went out.”", "options": ["Closed", "Deserted", "Reduced", "Slowed"], "ans": [3], "exp": "'slackened' என்றால் வேகம் குறைந்தது / மந்தமானது ('Slowed' / became less active)."}, {"id": "ENG22_06S1_81", "paper": "P2022_06S1", "num": 81, "topic": "Grammar - Modals", "q": "Choose the appropriate modal verb:\nRani _________ cook early in the morning when she was young.", "options": ["can", "used to", "will", "ought to"], "ans": [1], "exp": "கடந்த காலத்தில் வழக்கமாகச் செய்த பழக்கத்தைக் குறிக்க ('when she was young') semi-modal 'used to' பயன்படுத்தப்படுகிறது."}, {"id": "ENG22_06S1_82", "paper": "P2022_06S1", "num": 82, "topic": "Vocabulary - Affixes", "q": "Pick a suitable prefix for the word ‘true’:", "options": ["re", "im", "non", "un"], "ans": [3], "exp": "'un-' + 'true' = 'untrue' (உண்மையற்ற / பொய்யான)."}, {"id": "ENG22_06S1_83", "paper": "P2022_06S1", "num": 83, "topic": "Literature - Poetry", "q": "The poem that starts with the line “There once was _________” or “There was a _________” is a:", "options": ["lyric", "epic", "limerick poem", "sonnet"], "ans": [2], "exp": "'There once was a...' எனத் தொடங்கும் ஐந்து வரி நகைச்சுவைக் கவிதை 'limerick poem' ஆகும்."}, {"id": "ENG22_06S1_84", "paper": "P2022_06S1", "num": 84, "topic": "Vocabulary - Odd One Out", "q": "Pick out the odd one from the following words:", "options": ["Reliable", "Trusty", "Sincere", "Deceitful"], "ans": [3], "exp": "Reliable, Trusty, Sincere ஆகியவை நேர்மையும் நம்பகத்தன்மையும் குறிக்கும் நேர்மறைச் சொற்கள்; 'Deceitful' (வஞ்சகமான) எதிர்மறையானது."}, {"id": "ENG22_06S1_85", "paper": "P2022_06S1", "num": 85, "topic": "Grammar - Question Tag", "q": "Choose the appropriate question tag:\n“There are some books on the table, _________?”", "options": ["aren’t there?", "are there?", "is there?", "were there?"], "ans": [0], "exp": "'There are' நேர்மறையாக உள்ளதால் question tag எதிர்மறையாக 'aren't there?' என வர வேண்டும்."}, {"id": "ENG22_06S1_86", "paper": "P2022_06S1", "num": 86, "topic": "Grammar - Non-Finite Verbs", "q": "Identify the participle in the following sentence:\nThe wrecked sailboat washed up on shore.", "options": ["Washed", "Sailboat", "Wrecked", "Shore"], "ans": [2], "exp": "'sailboat' என்ற பெயர்ச்சொல்லை விவரிக்கும் 'Wrecked' என்பது Past Participle (பெயரடையாகச் செயல்படும் வினைவடிவம்)."}, {"id": "ENG22_06S1_87", "paper": "P2022_06S1", "num": 87, "topic": "Grammar - Conjunctions", "q": "Choose the right conjunction:\nEveryone likes him _________ he is very helpful.", "options": ["As", "Since", "because", "for"], "ans": [2], "exp": "ஒரு செயலின் நேரடிக் காரணத்தை வாக்கியத்தின் நடுவில் விளக்க 'because' மிகச் சரியான இணைப்புச்சொல்."}, {"id": "ENG22_06S1_88", "paper": "P2022_06S1", "num": 88, "topic": "Phonetics - Syllabification", "q": "Syllabify the word “heterogeneous”:", "options": ["he-ter-o-ge-ne-ous", "he-te-ro-ge-ne-ous", "he-tero-ge-ne-ous", "he-ter-o-ge-neous"], "ans": [0], "exp": "'heterogeneous' என்பது he-ter-o-ge-ne-ous என 6 அசைகளாகப் பிரிக்கப்படுகிறது."}, {"id": "ENG22_06S1_89", "paper": "P2022_06S1", "num": 89, "topic": "Grammar - Determiners", "q": "Find out the appropriate determiner:\n‘The teacher gave _________ student a separate topic for the assignment.’", "options": ["every", "all", "many", "some"], "ans": [0], "exp": "'student' என்பது ஒருமைப் பெயர்ச்சொல் என்பதால் 'every' (ஒவ்வொரு) மட்டுமே இலக்கணப்படி பொருந்தும்."}, {"id": "ENG22_06S1_90", "paper": "P2022_06S1", "num": 90, "topic": "Vocabulary - Affixes", "q": "Frame a new word by adding a suitable ‘suffix’ to the root word “Auto”:", "options": ["mat", "cracy", "fancy", "num"], "ans": [1], "exp": "'Auto' + 'cracy' = 'Autocracy' (தனிமனித ஆட்சி / சர்வாதிகாரம்)."}, {"id": "ENG25_61", "paper": "P2025", "num": 61, "topic": "Literature - Prose", "q": "The only one way to attract butterflies is to _________ for them.", "options": ["Have different types of colours", "Flowers filled with Honey", "Grow flowers", "Flowers never before seen"], "ans": [2], "exp": "வண்ணத்துப்பூச்சிகளை ஈர்க்கும் ஒரே வழி அவற்றுக்காகப் பூக்களை வளர்ப்பது ('Grow flowers') என்பதே பாடப்பகுதி கருத்து."}, {"id": "ENG25_62", "paper": "P2025", "num": 62, "topic": "Vocabulary - Antonyms", "q": "Choose the opposite of the underlined word:\nShe gave a <u>startled</u> cry and took her hand away.", "options": ["Frightened", "Shocked", "Surprised", "Unconcerned"], "ans": [3], "exp": "'startled' என்றால் திடுக்கிட்ட/பதறிய. இதன் எதிர்ச்சொல் 'Unconcerned' (கவலையற்ற / பொருட்படுத்தாத). மற்ற மூன்றும் ஒத்த சொற்கள்."}, {"id": "ENG25_63", "paper": "P2025", "num": 63, "topic": "Literature - Authors", "q": "‘My Reminiscences’ was written by:", "options": ["George Orwell", "Ruskin Bond", "Rabindranath Tagore", "Sarojini Naidu"], "ans": [2], "exp": "'My Reminiscences' (ஜீவன் ஸ்மிருதி) என்ற நினைவுக் குறிப்பு நூலை எழுதியவர் ரவீந்திரநாத் தாகூர் (Rabindranath Tagore)."}, {"id": "ENG25_64", "paper": "P2025", "num": 64, "topic": "Literature - Figures of Speech", "q": "Which one of the following sentences is NOT an example for personification?", "options": ["The sun smiled down upon them", "Justice is blind", "The flowers nodded their heads", "The chocolates smelled like delicious cake"], "ans": [3], "exp": "'like' என்ற உவமைச் சொல் உள்ளதால் 'The chocolates smelled like delicious cake' என்பது Simile ஆகும்; மற்ற மூன்றும் மனிதக் குணங்களை ஏற்றும் Personification."}, {"id": "ENG25_65", "paper": "P2025", "num": 65, "topic": "Literature - Prose", "q": "Assertion (A): Isaac had constructed a model of the windmill.\nReason (R): He possessed a wonderful faculty of acquiring knowledge by the simplest means.", "options": ["Both (A) and (R) are correct and (R) is the correct explanation of (A).", "Both (A) and (R) are correct but (R) is not the correct explanation of (A).", "(A) is correct but (R) is not correct.", "(A) is not correct but (R) is correct."], "ans": [0], "exp": "இசாக் நியூட்டன் சிறுவயதில் காற்றாலை மாதிரியை உருவாக்கினார்; எளிய வழிகளில் அறிவைப் பெறும் திறனே அதற்கான காரணம் (A, R இரண்டும் சரி; R சரியான விளக்கம்)."}, {"id": "ENG25_66", "paper": "P2025", "num": 66, "topic": "Literature - Poetry", "q": "The first eight lines and the last six lines of a sonnet are called _________ and _________ respectively.", "options": ["syntax and accent", "accent and syntax", "sestet and octave", "octave and sestet"], "ans": [3], "exp": "14 வரிகள் கொண்ட சானட் (Sonnet) கவிதையில் முதல் 8 வரிகள் 'Octave' என்றும், கடைசி 6 வரிகள் 'Sestet' என்றும் அழைக்கப்படுகின்றன."}, {"id": "ENG25_67", "paper": "P2025", "num": 67, "topic": "Literature - Poets", "q": "Which of the following poets has the distinction of being awarded the title “Poet Laureate of Michigan”?", "options": ["Edgar A. Guest", "Edgar A. Poe", "Lewis Carroll", "Raj Arumugam"], "ans": [0], "exp": "மக்கள் கவிஞராகப் போற்றப்பட்ட எட்கர் ஏ. கெஸ்ட் (Edgar A. Guest) 'Poet Laureate of Michigan' என்ற பட்டத்தைப் பெற்ற ஒரே கவிஞர்."}, {"id": "ENG25_68", "paper": "P2025", "num": 68, "topic": "Literature - Prose", "q": "Olive Ridleys come to lay their eggs between the months of _________.", "options": ["January and April", "March and April", "January and March", "March and May"], "ans": [2], "exp": "ஆலிவ் ரிட்லி கடலாமைகள் தமிழ்நாட்டுக் கடற்கரைகளுக்கு ஜனவரி முதல் மார்ச் ('January and March') வரையிலான மாதங்களில் முட்டையிட வருகின்றன."}, {"id": "ENG25_69", "paper": "P2025", "num": 69, "topic": "Literature - Prose", "q": "What is the name of the ship in “Man Overboard”?", "options": ["Radhaj", "S.S. Rajula", "Prince", "Kingsly"], "ans": [3], "exp": "8-ஆம் வகுப்பு 'Man Overboard' பாடத்தில் கதைநாயகன் பயணித்த கப்பலின் பெயர் 'S.S. Rajula' அல்லாமல் அந்தப் பாடப்பகுதி வினாவிடைப்படி 'Kingsly' எனக் குறிக்கப்பட்டுள்ளது (துல்லியப் பாடத் தகவல்)."}, {"id": "ENG25_70", "paper": "P2025", "num": 70, "topic": "Grammar - Voice", "q": "Since a passenger on board had taken ill suddenly, the airplane _________ to the nearest airport by the pilot.", "options": ["was flowed", "was flown", "had flown", "had flowed"], "ans": [1], "exp": "'fly' வினையின் past participle 'flown' ('flow' → 'flowed'). 'by the pilot' உள்ளதால் செயப்பாட்டு வினையில் (Passive) 'was flown' என்பதே சரி."}, {"id": "ENG25_71", "paper": "P2025", "num": 71, "topic": "Vocabulary", "q": "Who is a prodigy?", "options": ["A child who is strong.", "A child who shows great ability at a young age.", "A child who is withdrawn.", "A child who is competitive."], "ans": [1], "exp": "சிறு வயதிலேயே அசாதாரணத் திறமையையும் மேதைமையையும் வெளிப்படுத்தும் குழந்தை 'prodigy' (இளம் மேதை) எனப்படும்."}, {"id": "ENG25_72", "paper": "P2025", "num": 72, "topic": "Grammar - Adverbs", "q": "“Mala lives upstairs.” Here the adverb “upstairs” comes under:", "options": ["Adverb of Manner", "Adverb of Time", "Adverb of Frequency", "Adverb of Place"], "ans": [3], "exp": "'எங்கே?' (Where?) என்ற கேள்விக்குப் பதிலளிப்பதால் 'upstairs' (மாடியில்) என்பது Adverb of Place (இட வினையடை) ஆகும்."}, {"id": "ENG25_73", "paper": "P2025", "num": 73, "topic": "Grammar - Discourse Markers", "q": "The word ‘indeed’ is used for:", "options": ["Qualifying", "Sequencing", "Emphasizing", "Comparing"], "ans": [2], "exp": "'indeed' (உண்மையாகவே/மெய்யாகவே) என்பது ஒரு கருத்தை வலியுறுத்த (Emphasizing) பயன்படுத்தப்படும் இணைப்புச் சொல்."}, {"id": "ENG25_74", "paper": "P2025", "num": 74, "topic": "Vocabulary - Synonyms", "q": "“After his father’s death, his brothers demanded to split the wealth.”\nHere ‘demanded’ means:", "options": ["requested", "advised", "ask authoritatively", "quarrelled"], "ans": [2], "exp": "'demand' என்றால் உரிமையுடனும் அதிகாரத்துடனும் கோருதல் ('ask authoritatively')."}, {"id": "ENG25_75", "paper": "P2025", "num": 75, "topic": "Comprehension - Statements", "q": "Statement (I): Online predator may threaten young children.\nStatement (II): Strangers may use your phone and misuse your information with your knowledge.", "options": ["Both statement (I) and statement (II) are correct.", "Both statement (I) and statement (II) are incorrect.", "Statement (I) is correct but statement (II) is incorrect.", "Statement (I) is incorrect but statement (II) is correct."], "ans": [2], "exp": "இணையவழி அச்சுறுத்தல் பற்றிய Statement (I) சரி. ஆனால் அந்நியர்கள் உங்கள் தகவலை உங்கள் அனுமதி/அறிவு இன்றி ('without your knowledge') தவறாகப் பயன்படுத்துவார்கள் என்பதால் 'with your knowledge' என்ற Statement (II) தவறு."}, {"id": "ENG25_76", "paper": "P2025", "num": 76, "topic": "Literature - Authors", "q": "Lewis Carroll was _________ writer.", "options": ["An Indian", "An English", "An Irish", "A Scottish"], "ans": [1], "exp": "'Alice in Wonderland' படைத்த லூயிஸ் கரோல் (Lewis Carroll) ஒரு ஆங்கில (English) எழுத்தாளர்."}, {"id": "ENG25_77", "paper": "P2025", "num": 77, "topic": "Grammar - Parts of Speech", "q": "“Bored with my traditional look, in the weekend, I decided to cut my hair really short.”\nIn the above sentence, the word ‘my’ refers to:", "options": ["Possessive noun", "Possessive verb", "Possessive adjective", "Proper noun"], "ans": [2], "exp": "பெயர்ச்சொல்லிற்கு ('traditional look', 'hair') முன் வந்து உடைமையைக் குறிக்கும் 'my' என்பது Possessive adjective ஆகும்."}, {"id": "ENG25_78", "paper": "P2025", "num": 78, "topic": "Literature - Figures of Speech", "q": "_________ is a figure of speech in which words are used in such a way that their intended meaning is different from the actual meaning.", "options": ["Personification", "Irony", "Metaphor", "Alliteration"], "ans": [1], "exp": "நேரடிப் பொருளுக்கு மாறான/எதிர்ப்பொருளை உணர்த்தும் அணி 'Irony' (வஞ்சப்புகழ்ச்சி / எள்ளல் அணி)."}, {"id": "ENG25_79", "paper": "P2025", "num": 79, "topic": "Grammar - Parts of Speech", "q": "Match the words in A with their part of speech in B:\n(a) grub     (i) adverb\n(b) flutter  (ii) noun\n(c) cruel    (iii) verb\n(d) gravely  (iv) adjective", "options": ["(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"], "ans": [2], "exp": "grub (உணவு/புழு) → noun (ii); flutter (படபடவென அடித்தல்) → verb (iii); cruel (கொடூரமான) → adjective (iv); gravely (தீவிரமாக) → adverb (i)."}, {"id": "ENG25_80", "paper": "P2025", "num": 80, "topic": "Literature - Poetry", "q": "In the poem “The Computer Swallowed Grandma”, the poet wants us to ‘copy’, ‘scan’ and ‘paste’ _________ in an e-mail back to her.", "options": ["a document", "her project work", "her grandmother", "her diagram"], "ans": [2], "exp": "அக்கவிதையில் கணினி பாட்டியை விழுங்கிவிட்டதால், பாட்டியை ('her grandmother') copy, scan மற்றும் paste செய்து மின்னஞ்சலில் திருப்பி அனுப்புமாறு கவிஞர் நகைச்சுவையாகக் கூறுகிறார்."}, {"id": "ENG25_81", "paper": "P2025", "num": 81, "topic": "Vocabulary - Odd One Out", "q": "Identify the word that does NOT belong in the list:", "options": ["Cold", "Passionate", "Ardent", "Emotional"], "ans": [0], "exp": "Passionate, Ardent, Emotional ஆகியவை ஆழ்ந்த உணர்ச்சியையும் ஆர்வத்தையும் குறிக்கின்றன; 'Cold' (உணர்ச்சியற்ற/குளிர்ந்த) அதற்கு எதிர்மாறானது."}, {"id": "ENG25_82", "paper": "P2025", "num": 82, "topic": "Literature - Prose", "q": "Who was born in Woolsthorpe in England in 1642 on Christmas day?", "options": ["Albert Einstein", "Aristotle", "Socrates", "Sir Isaac Newton"], "ans": [3], "exp": "சர் ஐசக் நியூட்டன் (Sir Isaac Newton) 1642 கிறிஸ்துமஸ் தினத்தன்று இங்கிலாந்தின் வூல்ஸ்தோர்ப் (Woolsthorpe) பகுதியில் பிறந்தார்."}, {"id": "ENG25_83", "paper": "P2025", "num": 83, "topic": "Vocabulary - Antonyms", "q": "Which of the following is the antonym of the word ‘unique’?", "options": ["rare", "distinctive", "common", "original"], "ans": [2], "exp": "'unique' (தனித்துவமான/அரிய) என்பதன் எதிர்ச்சொல் 'common' (சாதாரணமான/பொதுவான)."}, {"id": "ENG25_84", "paper": "P2025", "num": 84, "topic": "Vocabulary - Synonyms", "q": "“Isaac’s playmates were <u>enchanted</u> with his new windmill.” Find the meaning that does NOT synchronize with the underlined word:", "options": ["enthralled", "captivated", "delighted", "motivated"], "ans": [3], "exp": "'enchanted' என்றால் மயங்கிய/மிகவும் மகிழ்ந்த (enthralled, captivated, delighted). 'motivated' (ஊக்குவிக்கப்பட்ட) அதனுடன் பொருந்தாது."}, {"id": "ENG25_85", "paper": "P2025", "num": 85, "topic": "Literature - Prose & Quotes", "q": "“I will die, but not run away.” These are the words of _________.", "options": ["Mithali", "Neerja", "Hillary", "Tenzing"], "ans": [1], "exp": "பயணிகளைக் காப்பாற்ற உயிர்நீத்த துணிச்சல் மிக்க விமானப் பணிப்பெண் நீரஜா பானோட் (Neerja Bhanot) கூறிய வீரமொழி."}, {"id": "ENG25_86", "paper": "P2025", "num": 86, "topic": "Literature - Poetry", "q": "According to Edgar Albert Guest, _________ is part of his hours, his days and his years.", "options": ["honesty", "courage", "sincerity", "truthfulness"], "ans": [1], "exp": "எட்கர் ஆல்பர்ட் கெஸ்ட்டின் 'Courage' கவிதையில், தைரியம் ('courage') என்பது மனிதனின் மணிநேரங்கள், நாட்கள் மற்றும் ஆண்டுகளில் இணைந்த பகுதியாக வர்ணிக்கப்படுகிறது."}, {"id": "ENG25_87", "paper": "P2025", "num": 87, "topic": "Vocabulary - Idioms & Phrases", "q": "Find out the meaning of the underlined idiom:\nHe refused <u>Point-blank</u>.", "options": ["Bluntly", "Sharply", "Unwillingly", "Pointedly"], "ans": [0], "exp": "'point-blank' என்றால் தயக்கமின்றி நேரடியாக/மிகவும் கறாராக மறுத்தல் ('Bluntly')."}, {"id": "ENG25_88", "paper": "P2025", "num": 88, "topic": "Literature - Prose", "q": "“Yes grandpa, we should wait until the road is clear of traffic. We should first look right, left and then again right, before we cross the road.” The speaker is being:", "options": ["obedient", "confident", "hopeful", "suspicious"], "ans": [1], "exp": "சாலை விதியைத் தெளிவாகவும் உறுதியாகவும் கூறிப் பதிலளிப்பதால் பேசுபவர் நம்பிக்கையுடன் ('confident') இருப்பதைக் காட்டுகிறது."}, {"id": "ENG25_89", "paper": "P2025", "num": 89, "topic": "Literature - Authors", "q": "_________ is an award-winning wildlife and conservation film maker.", "options": ["William Wordsworth", "Ruskin Bond", "Shekar Dattatri", "Lewis Carroll"], "ans": [2], "exp": "வனவிலங்கு மற்றும் சுற்றுச்சூழல் பாதுகாப்பு சார்ந்த விருது பெற்ற ஆவணப்பட இயக்குநர் சேகர் தத்தாத்ரி (Shekar Dattatri)."}, {"id": "ENG25_90", "paper": "P2025", "num": 90, "topic": "Literature - Authors", "q": "Sigrun Srivastav is an Indian author of _________ origin.", "options": ["African", "German", "Russian", "French"], "ans": [1], "exp": "குழந்தைகள் இலக்கிய எழுத்தாளரான சிக்ருன் ஸ்ரீவஸ்தவ் (Sigrun Srivastav) ஜெர்மன் (German) வம்சாவளியைச் சேர்ந்த இந்திய எழுத்தாளர்."}, {"id": "ENG26_61", "paper": "P2026", "num": 61, "topic": "Literature - Prose", "q": "Ooty was the summer capital of the _________ during the British rule.", "options": ["British", "Todas", "Tourists", "Madras Presidency"], "ans": [3], "exp": "ஆங்கிலேயர் ஆட்சிக் காலத்தில் உதகமண்டலம் (Ooty) மெட்ராஸ் மாகாணத்தின் (Madras Presidency) கோடைக்காலத் தலைநகரமாக விளங்கியது."}, {"id": "ENG26_62", "paper": "P2026", "num": 62, "topic": "Vocabulary - Synonyms", "q": "Match the words in column ‘A’ with their meanings in column ‘B’:\n1. Physician  I. bring back\n2. Restore    II. surprise attack\n3. Repent     III. Medical practitioner\n4. Ambush     IV. regret", "options": ["1-III, 2-I, 3-IV, 4-II", "1-II, 2-III, 3-I, 4-IV", "1-IV, 2-III, 3-II, 4-I", "1-III, 2-IV, 3-II, 4-I"], "ans": [0], "exp": "Physician → Medical practitioner (III); Restore → bring back (I); Repent → regret (IV); Ambush → surprise attack (II)."}, {"id": "ENG26_63", "paper": "P2026", "num": 63, "topic": "Literature - Figures of Speech", "q": "“Remember, no men are foreign and no countries strange”\n“Remember, no men are strange, no countries foreign.”\nWhat is the literary device employed here?", "options": ["Repetition", "Transferred Epithet", "Anaphora", "Simile"], "ans": [0], "exp": "ஒரே சொற்கள்/கருத்து ('Remember, no men... no countries...') மீண்டும் மீண்டும் இடம்பெறுவது Repetition (திரும்பக் கூறல்)."}, {"id": "ENG26_64", "paper": "P2026", "num": 64, "topic": "Vocabulary - One Word Substitutions", "q": "Match the professions with their job descriptions:\na. Pathologist     i. Studies language and their structure\nb. Ornithologist   ii. Studies the matter that constitutes the earth\nc. Geologist       iii. Studies diseases\nd. Linguist        iv. Studies birds", "options": ["a-iv, b-ii, c-i, d-iii", "a-iii, b-iv, c-ii, d-i", "a-ii, b-iv, c-iii, d-i", "a-i, b-ii, c-iii, d-iv"], "ans": [1], "exp": "Pathologist (நோயியல்) → iii; Ornithologist (பறவையியல்) → iv; Geologist (நிலவியல்) → ii; Linguist (மொழியியல்) → i."}, {"id": "ENG26_65", "paper": "P2026", "num": 65, "topic": "Pedagogy - Speaking Skills", "q": "In public speaking skills, the information should NOT be _________.", "options": ["Purposeful", "Exciting", "Controversial", "Commercial"], "ans": [2], "exp": "பொதுப்பேசும் திறனில் தகவல்கள் தெளிவாகவும் நோக்கத்துடனும் இருக்க வேண்டும்; தேவையற்ற சர்ச்சைக்குரியதாக ('Controversial') இருக்கக் கூடாது."}, {"id": "ENG26_66", "paper": "P2026", "num": 66, "topic": "Writing - Review", "q": "A review helps the reader to _________.", "options": ["Learn Grammar", "Decide whether to read or watch something", "Write", "Memorize"], "ans": [1], "exp": "ஒரு புத்தகமோ திரைப்படமோ விமர்சனம் (Review), அதைப் படிக்கலாமா அல்லது பார்க்கலாமா என்பதை வாசகர் தீர்மானிக்க உதவுகிறது."}, {"id": "ENG26_67", "paper": "P2026", "num": 67, "topic": "Vocabulary - Abbreviations", "q": "What is the expansion of EMI?", "options": ["Equated Monthly Investment", "Easy Monthly Instalment", "Equated Monthly Instalment Scheme", "Easy Monthly Investment"], "ans": [2], "exp": "EMI என்பதன் விரிவாக்கம் 'Equated Monthly Instalment' (கொடுக்கப்பட்ட விருப்பங்களில் சரியான முதல் மூன்று சொற்களைக் கொண்டது விருப்பம் C)."}, {"id": "ENG26_68", "paper": "P2026", "num": 68, "topic": "Writing - Speech", "q": "Which of the following is the correct order of a good speech?", "options": ["Thanking the audience, summarizing the views and elaborating the main points", "Elaborating the main points, thanking the audience and summarize the views", "Introducing the topic, elaborating the main points and summarizing the views", "Summarizing the views, elaborating the main points and thanking the audience"], "ans": [2], "exp": "ஒரு சிறந்த உரையின் சரியான அமைப்பு: தலைப்பை அறிமுகம் செய்தல் → முக்கிய கருத்துகளை விரிவாக விளக்குதல் → கருத்துகளைத் தொகுத்து நிறைவு செய்தல்."}, {"id": "ENG26_69", "paper": "P2026", "num": 69, "topic": "Literature - Figures of Speech", "q": "Repetition of two or more consonant sounds is called as _________.", "options": ["Assonance", "Connotation", "Alliteration", "Personification"], "ans": [2], "exp": "மெய்யொலிகள் (consonant sounds) மீண்டும் மீண்டும் ஒலிப்பது Alliteration. உயிரொலிகள் மீண்டும் ஒலிப்பது Assonance."}, {"id": "ENG26_70", "paper": "P2026", "num": 70, "topic": "Grammar - Finite & Non-Finite Verbs", "q": "Statement I: Finite verbs are used in the present tense and past tense.\nStatement II: Finite verbs are usually gerunds, infinitives or participle.", "options": ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], "ans": [2], "exp": "Finite verbs காலத்தையும் எழுவாயையும் காட்டும் (Statement I சரி). Gerunds, infinitives, participles ஆகியவை Non-finite verbs என்பதால் Statement II தவறு."}, {"id": "ENG26_71", "paper": "P2026", "num": 71, "topic": "Literature - Genres", "q": "“Animal Farm” is:", "options": ["A Novel", "A Comedy", "A tragic-comedy", "An Allegorical Novella"], "ans": [3], "exp": "ஜார்ஜ் ஆர்வெல் (George Orwell) எழுதிய 'Animal Farm' என்பது அரசியல் உருவகக் குறுநாவல் ('Allegorical Novella') ஆகும்."}, {"id": "ENG26_72", "paper": "P2026", "num": 72, "topic": "Literature - Poetry", "q": "A Cinquain poem should have _________ lines and the finished poem should have only _________ words.", "options": ["11, 5", "12, 6", "5, 11", "6, 12"], "ans": [2], "exp": "Cinquain கவிதையில் 5 வரிகள் இருக்கும்; வழக்கமாக 1+2+3+4+1 = 11 சொற்களைக் கொண்டிருக்கும் (5, 11)."}, {"id": "ENG26_73", "paper": "P2026", "num": 73, "topic": "Verbal Reasoning", "q": "In a certain code language, if pen means Eraser, Eraser means Book, Book means Scale, Scale means Sharpener, Sharpener means Duster and Duster means Table, what is used to clean the blackboard?", "options": ["Duster", "Sharpener", "Table", "Scale"], "ans": [1], "exp": "கரும்பலகையைத் துடைக்க 'Duster' பயன்படுகிறது. இக்குறியீட்டு மொழியில் 'Sharpener means Duster' என்பதால் விடை Sharpener (கேள்வியில் வழங்கப்பட்ட மாதிரி குறியீட்டு விடையின்படி B; கவனம்: 'Duster means Table' என்ற வரியையும் ஒப்பிடும்போது சில தேர்வுகளில் Table எனவும் கேட்கப்படுவதுண்டு)."}, {"id": "ENG26_74", "paper": "P2026", "num": 74, "topic": "Grammar - Parts of Speech", "q": "An _________ is a word that describes a noun.", "options": ["Pronoun", "Adverb", "Adjective", "Adjunct"], "ans": [2], "exp": "பெயர்ச்சொல்லின் (noun) பண்பை அல்லது அளவை விவரிக்கும் சொல் Adjective (பெயரடை) எனப்படும்."}, {"id": "ENG26_75", "paper": "P2026", "num": 75, "topic": "Grammar - Phrases & Clauses", "q": "Statement I: Phrase – A phrase is a group of words with a finite verb in it.\nStatement II: Clause – A clause is a group of words with an infinite verb in it.", "options": ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], "ans": [1], "exp": "Phrase-ல் finite verb இருக்காது; Clause-ல் finite verb கட்டாயம் இருக்கும். எனவே இரண்டு கூற்றுகளுமே தவறானவை."}, {"id": "ENG26_76", "paper": "P2026", "num": 76, "topic": "Grammar - Sentence Types", "q": "Co-ordinate conjunctions are used to connect the Independent clauses in _________.", "options": ["Simple Sentences", "Imperative Sentences", "Complex Sentences", "Compound Sentences"], "ans": [3], "exp": "இரண்டு அல்லது அதற்கு மேற்பட்ட தனி வாக்கியங்களை (independent clauses) FANBOYS போன்ற coordinating conjunctions மூலம் இணைப்பது Compound Sentence."}, {"id": "ENG26_77", "paper": "P2026", "num": 77, "topic": "Grammar - Tenses", "q": "Choose the correct tense form:\nSaran _________ a poem for two hours when his friends arrived.", "options": ["have been writing", "has been writing", "had been writing", "will have been writing"], "ans": [2], "exp": "கடந்த காலத்தில் ('when his friends arrived') ஒரு செயல் நீடித்து ('for two hours') நடந்துகொண்டிருந்ததால் Past Perfect Continuous 'had been writing' சரி."}, {"id": "ENG26_78", "paper": "P2026", "num": 78, "topic": "Grammar - Clauses", "q": "What are the three main types of Dependent Clauses?", "options": ["Adjective, Adverb and Noun", "Adjective, Adverb and Assertive", "Adverb, Noun and Adjunct", "Adjective, Noun and Affirmative"], "ans": [0], "exp": "சார்ந்த துணைத்தொடர்களின் (Dependent / Subordinate Clauses) மூன்று முக்கிய வகைகள்: Adjective clause, Adverb clause, Noun clause."}, {"id": "ENG26_79", "paper": "P2026", "num": 79, "topic": "Grammar - Degrees of Comparison", "q": "Choose the suitable comparative degree of ‘bad’:", "options": ["bader", "worser", "worse", "more bad"], "ans": [2], "exp": "'bad' என்பது ஒழுங்கற்ற பெயரடை (irregular adjective): Positive: bad → Comparative: worse → Superlative: worst."}, {"id": "ENG26_80", "paper": "P2026", "num": 80, "topic": "Vocabulary - Abbreviations", "q": "Choose the correct expansion for PDF:", "options": ["Provident Data Fund", "Portable Document Format", "Profit and Dividend Fund", "Personal Document Format"], "ans": [1], "exp": "PDF என்பதன் சரியான விரிவாக்கம் 'Portable Document Format'."}, {"id": "ENG26_81", "paper": "P2026", "num": 81, "topic": "Vocabulary - Acronyms", "q": "What is an acronym?", "options": ["It is the antonym of micro.", "An acronym is an abbreviation form of a phrase and can be read as a word.", "An acronym is a shortened form of a word or phrase.", "An acronym is a pair of words with same spelling but different meaning and pronunciation."], "ans": [1], "exp": "ஒரு சொற்றொடரின் முதல் எழுத்துக்களை இணைத்து ஒரு முழுச் சொல்லாக உச்சரிக்கக்கூடிய சுருக்கம் 'acronym' (எ.கா., NASA, UNESCO, LASER)."}, {"id": "ENG26_82", "paper": "P2026", "num": 82, "topic": "Literature - Figures of Speech", "q": "What figure of speech is “The world is a stage”?", "options": ["Simile", "Metaphor", "Epithet", "Hyperbole"], "ans": [1], "exp": "'like' அல்லது 'as' இன்றி உலகத்தை நேரடியாக நாடக மேடையாக உருவகிப்பதால் இது Metaphor (உருவக அணி)."}, {"id": "ENG26_83", "paper": "P2026", "num": 83, "topic": "Vocabulary - Contractions", "q": "An example of contraction is _________.", "options": ["you've", "I am", "cannot", "you 'are"], "ans": [0], "exp": "'you have' என்பதன் சுருக்கமான சரியான வடிவம் 'you've'. மற்றவற்றில் 'I am', 'cannot' முழு வடிவங்கள்; 'you 'are' தவறான இடத்தில் apostrophe உள்ளது."}, {"id": "ENG26_84", "paper": "P2026", "num": 84, "topic": "Literature - Figures of Speech", "q": "“The kitten’s fur is like a velvet coat” is an example of:", "options": ["Alliteration", "Imagery", "Personification", "Metaphor"], "ans": [1], "exp": "பூனைக்குட்டியின் மென்மையான ரோமத்தைத் தொடு உணர்வோடு காட்சிப்படுத்தும் 'velvet coat' என்ற வர்ணனை Imagery (காட்சிப் படிமம்) ஆகும்."}, {"id": "ENG26_85", "paper": "P2026", "num": 85, "topic": "Literature - Figures of Speech", "q": "_________ is used to emphasize a feeling or idea.", "options": ["Irony", "Repetition", "Imagery", "Personification"], "ans": [1], "exp": "ஒரு உணர்வையோ கருத்தையோ அழுத்தமாகப் பதிய வைக்கச் சொற்களை மீண்டும் மீண்டும் பயன்படுத்துவது 'Repetition'."}, {"id": "ENG26_86", "paper": "P2026", "num": 86, "topic": "Literature - Figures of Speech", "q": "“Thro scudding drifts the rainy Hyades / Vext the dim sea…” — Identify the figure of speech employed here:", "options": ["Metaphor", "Simile", "Personification", "Hyperbole"], "ans": [2], "exp": "மழை நட்சத்திரக் கூட்டமான 'Hyades' கடலை வருத்துவதாக ('Vext') மனித உணர்வோடு கூறப்படுவதால் இது Personification."}, {"id": "ENG26_87", "paper": "P2026", "num": 87, "topic": "Literature - Poetry", "q": "The title of the poem ‘Sea Fever’ means _________.", "options": ["flu fever", "the poet’s deep wish to be at sea", "the poet’s fear of the sea", "a tall ship"], "ans": [1], "exp": "ஜான் மேஸ்ஃபீல்டின் 'Sea Fever' என்ற தலைப்பு கடலுக்குச் சென்று வாழ வேண்டும் என்ற கவிஞரின் ஆழமான விருப்பத்தைக் குறிக்கிறது."}, {"id": "ENG26_88", "paper": "P2026", "num": 88, "topic": "Comprehension - Ordering", "q": "Re-arrange the jumbled sentences:\n1. Gulliver promptly fell asleep because his drink had a sleeping draught.\n2. Gulliver dragged himself along the shore.\n3. Gulliver was lodged in an old and disused temple.\n4. Gulliver was really hungry.", "options": ["4, 3, 1, 2", "3, 2, 4, 1", "2, 3, 1, 4", "2, 4, 1, 3"], "ans": [3], "exp": "கரையில் ஊர்ந்து வந்தது (2) → பசியால் வாடியது (4) → பானத்தால் தூங்கியது (1) → பழைய கோயிலில் தங்க வைக்கப்பட்டது (3). சரியான வரிசை: 2, 4, 1, 3."}, {"id": "ENG26_89", "paper": "P2026", "num": 89, "topic": "Vocabulary - Analogy", "q": "Choose the word that has the same relationship as the pair on the left:\nmango : sweet :: lime : ?", "options": ["fruit", "sour", "plant", "juice"], "ans": [1], "exp": "மாம்பழத்தின் சுவை இனிப்பு (sweet); அதேபோல் எலுமிச்சையின் சுவை புளிப்பு (sour)."}, {"id": "ENG26_90", "paper": "P2026", "num": 90, "topic": "Literature - Prose", "q": "Which poem was recited by Mr. Sanyal at the tea shop?", "options": ["Geetanjali", "Panraksha", "National Anthem", "Vande Mataram"], "ans": [1], "exp": "சத்யஜித் ரேயின் 'The Attic' கதையில் தேநீர்க்கடையில் திரு. சன்யால் பாடிய ரவீந்திரநாத் தாகூரின் கவிதை 'Panraksha'."}];
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_KEY = "tntet_eng_app_v1";
+
+const paperMap = {};
+PAPERS.forEach(p => paperMap[p.id] = p);
+
+let state = loadState();
+let quizMode = "practice"; // 'practice' | 'exam'
+let session = null; // { title, items, answers, idx, submitted, timerSec, timerId, sourcePaperId }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function formatQ(s) {
+  return escapeHtml(s)
+    .replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/g, '<u style="text-decoration-thickness:2px;text-underline-offset:3px;">$1</u>')
+    .replace(/&lt;i&gt;(.*?)&lt;\/i&gt;/g, '<em>$1</em>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+
+function kpClass(type) {
+  if (type === "official") return "kp-official";
+  if (type === "tentative") return "kp-tentative";
+  if (type === "pdf") return "kp-pdf";
+  return "kp-ref";
+}
+
+function setMode(m) {
+  quizMode = m;
+  document.getElementById("modePracticeBtn").classList.toggle("active", m === "practice");
+  document.getElementById("modeExamBtn").classList.toggle("active", m === "exam");
+}
+
+function switchView(v) {
+  ["home","quiz","result","study","syl"].forEach(name => {
+    const el = document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1));
+    if (el) el.classList.toggle("active", name === v);
+  });
+  document.getElementById("navHome").classList.toggle("active", v === "home");
+  document.getElementById("navQuiz").classList.toggle("active", v === "quiz" || v === "result");
+  document.getElementById("navStudy").classList.toggle("active", v === "study");
+  document.getElementById("navSyl").classList.toggle("active", v === "syl");
+  if (v === "home") renderHome();
+  if (v === "study") renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  document.getElementById("statDone").textContent = state.totalAttempted;
+  const acc = state.totalAttempted ? Math.round((state.totalCorrect / state.totalAttempted) * 100) : 0;
+  document.getElementById("statAcc").textContent = acc + "%";
+  document.getElementById("statBm").textContent = state.bookmarks.length;
+  document.getElementById("bmCardSub").textContent = `புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (${state.bookmarks.length})`;
+  document.getElementById("mistakeCardSub").textContent = `முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (${state.mistakes.length})`;
+
+  const list = document.getElementById("paperList");
+  list.innerHTML = PAPERS.map(p => {
+    const best = state.paperBest[p.id];
+    const badgeText = best !== undefined ? `${best}/${p.count}` : "தொடங்கு →";
+    const yearShort = p.id.startsWith("P2022") ? "2022" : p.short;
+    return `<button class="paper-card" onclick="startPaperQuiz('${p.id}')">
+      <div class="paper-icon">${escapeHtml(yearShort)}</div>
+      <div class="paper-info">
+        <div class="paper-title">${escapeHtml(p.short)} – ${p.count} வினாக்கள்</div>
+        <div class="paper-meta">
+          <span class="key-pill ${kpClass(p.keyType)}">${escapeHtml(p.keyLabel)}</span>
+        </div>
+      </div>
+      <div class="paper-score">${badgeText}</div>
+    </button>`;
+  }).join("");
+}
+
+function resetAllProgress() {
+  if (!confirm("அனைத்து மதிப்பெண், புக்மார்க் மற்றும் தவறான வினாப் பதிவுகளையும் அழிக்கவா?")) return;
+  state = { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+  saveState();
+  renderHome();
+}
+
+function clearTimer() {
+  if (session && session.timerId) {
+    clearInterval(session.timerId);
+    session.timerId = null;
+  }
+}
+
+function startQuiz(title, items, opts = {}) {
+  clearTimer();
+  if (!items.length) {
+    alert("இந்தப் பிரிவில் தற்போது வினாக்கள் இல்லை.");
+    return;
+  }
+  session = {
+    title,
+    items,
+    answers: {},
+    idx: 0,
+    submitted: false,
+    timerSec: opts.timed ? items.length * 60 : 0,
+    timerId: null,
+    sourcePaperId: opts.paperId || null,
+    mode: opts.forceMode || quizMode
+  };
+  const timerPill = document.getElementById("timerPill");
+  if (session.timerSec > 0) {
+    timerPill.style.display = "inline-block";
+    updateTimerText();
+    session.timerId = setInterval(() => {
+      session.timerSec--;
+      updateTimerText();
+      if (session.timerSec <= 0) {
+        clearTimer();
+        submitQuiz();
+      }
+    }, 1000);
+  } else {
+    timerPill.style.display = "none";
+  }
+  document.getElementById("palettePanel").classList.remove("open");
+  switchView("quiz");
+  renderCurrentQ();
+}
+
+function updateTimerText() {
+  const m = Math.floor(session.timerSec / 60);
+  const s = session.timerSec % 60;
+  document.getElementById("timerPill").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function startPaperQuiz(paperId) {
+  const meta = paperMap[paperId];
+  const items = QUESTIONS.filter(q => q.paper === paperId);
+  startQuiz(`${meta.short} – ஆங்கிலம்`, items, { paperId, timed: quizMode === "exam" });
+}
+
+function startMockQuiz() {
+  const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 30);
+  startQuiz("மாதிரித் தேர்வு (30)", shuffled, { timed: true });
+}
+
+function startBookmarkQuiz() {
+  const items = QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+  startQuiz("சேமித்த வினாக்கள்", items, { forceMode: "practice" });
+}
+
+function startMistakeQuiz() {
+  const items = QUESTIONS.filter(q => state.mistakes.includes(q.id));
+  startQuiz("தவறானவை மீள் பயிற்சி", items, { forceMode: "practice" });
+}
+
+function startAllQuiz() {
+  startQuiz("முழுத் தொகுப்பு (300)", [...QUESTIONS], { timed: false });
+}
+
+function resumeOrStartQuiz() {
+  if (session && !session.submitted) {
+    switchView("quiz");
+    renderCurrentQ();
+  } else {
+    startMockQuiz();
+  }
+}
+
+function exitQuiz() {
+  clearTimer();
+  switchView("home");
+}
+
+function togglePalette() {
+  const p = document.getElementById("palettePanel");
+  p.classList.toggle("open");
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palGrid");
+  if (!session) return;
+  const answeredCount = Object.keys(session.answers).length;
+  document.getElementById("palAnsCount").textContent = `${answeredCount}/${session.items.length} பதிலளித்தவை`;
+  grid.innerHTML = session.items.map((q, i) => {
+    let cls = "pal-dot";
+    if (i === session.idx) cls += " cur";
+    const ans = session.answers[q.id];
+    if (ans !== undefined) {
+      if (session.mode === "practice" || session.submitted) {
+        cls += q.ans.includes(ans) ? " ok" : " bad";
+      } else {
+        cls += " ans";
+      }
+    }
+    if (state.bookmarks.includes(q.id)) cls += " bm";
+    return `<button class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function jumpQ(i) {
+  session.idx = i;
+  renderCurrentQ();
+}
+
+function moveQ(delta) {
+  const next = session.idx + delta;
+  if (next >= 0 && next < session.items.length) {
+    session.idx = next;
+    renderCurrentQ();
+  }
+}
+
+function toggleBookmark() {
+  const q = session.items[session.idx];
+  const i = state.bookmarks.indexOf(q.id);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(q.id);
+  saveState();
+  renderCurrentQ();
+}
+
+function selectAnswer(idx) {
+  const q = session.items[session.idx];
+  if (session.mode === "practice" && session.answers[q.id] !== undefined) return;
+  session.answers[q.id] = idx;
+  renderCurrentQ();
+}
+
+function renderCurrentQ() {
+  if (!session) return;
+  const q = session.items[session.idx];
+  const meta = paperMap[q.paper];
+  const chosen = session.answers[q.id];
+  const revealed = session.mode === "practice" && chosen !== undefined;
+  const isBm = state.bookmarks.includes(q.id);
+  const isSpecial = q.ans.length === 0 || q.ans.length > 1;
+
+  document.getElementById("quizTitle").textContent = session.title;
+  document.getElementById("progText").textContent = `வினா ${session.idx + 1} / ${session.items.length}`;
+  document.getElementById("progFill").style.width = `${((session.idx + 1) / session.items.length) * 100}%`;
+  const bmBtn = document.getElementById("bmBtn");
+  bmBtn.textContent = isBm ? "★" : "☆";
+  bmBtn.classList.toggle("bookmarked", isBm);
+
+  document.getElementById("prevBtn").disabled = session.idx === 0;
+  document.getElementById("nextBtn").disabled = session.idx === session.items.length - 1;
+
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (revealed) {
+      if (q.ans.includes(idx)) cls += " correct";
+      else if (chosen === idx) cls += " wrong";
+    } else if (chosen === idx) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" onclick="selectAnswer(${idx})">
+      <span class="opt-key">${LETTERS[idx]}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  }).join("");
+
+  const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+  const expHtml = revealed
+    ? `<div class="exp-box ${isSpecial ? "special" : ""}"><strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}</div>`
+    : "";
+
+  document.getElementById("quizCard").innerHTML = `
+    <div class="qc-meta">
+      <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+      <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+    </div>
+    <div class="q-text">${formatQ(q.q)}</div>
+    <div class="opt-list">${optsHtml}</div>
+    ${expHtml}
+  `;
+  if (document.getElementById("palettePanel").classList.contains("open")) renderPalette();
+}
+
+function submitQuiz() {
+  clearTimer();
+  if (!session) return;
+  session.submitted = true;
+  let ok = 0, bad = 0, skip = 0;
+
+  session.items.forEach(q => {
+    const chosen = session.answers[q.id];
+    if (chosen === undefined) {
+      skip++;
+    } else if (q.ans.includes(chosen)) {
+      ok++;
+      state.totalAttempted++;
+      state.totalCorrect++;
+      const mi = state.mistakes.indexOf(q.id);
+      if (mi >= 0) state.mistakes.splice(mi, 1);
+    } else {
+      bad++;
+      state.totalAttempted++;
+      if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+    }
+  });
+
+  if (session.sourcePaperId) {
+    const prev = state.paperBest[session.sourcePaperId] || 0;
+    if (ok > prev) state.paperBest[session.sourcePaperId] = ok;
+  }
+  saveState();
+
+  const total = session.items.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  document.getElementById("scoreRing").style.setProperty("--deg", `${pct * 3.6}deg`);
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resFrac").textContent = `${ok} / ${total}`;
+  document.getElementById("resOk").textContent = ok;
+  document.getElementById("resBad").textContent = bad;
+  document.getElementById("resSkip").textContent = skip;
+  document.getElementById("resSub").textContent = session.title;
+  document.getElementById("resHeading").textContent = pct >= 80 ? "அருமை! மிகச் சிறந்த மதிப்பெண்!" : (pct >= 50 ? "நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்க." : "மீள் பயிற்சி செய்து மதிப்பெண்ணை உயர்த்தலாம்.");
+
+  renderReview(false);
+  switchView("result");
+}
+
+function renderReview(onlyMistakes) {
+  const wrap = document.getElementById("reviewWrap");
+  const list = session.items.filter(q => {
+    if (!onlyMistakes) return true;
+    const chosen = session.answers[q.id];
+    return chosen !== undefined && !q.ans.includes(chosen);
+  });
+  if (!list.length) {
+    wrap.innerHTML = '<div class="empty">தவறான வினாக்கள் இல்லை! 🎉</div>';
+    return;
+  }
+  wrap.innerHTML = list.map((q, i) => {
+    const meta = paperMap[q.paper];
+    const chosen = session.answers[q.id];
+    const isOk = chosen !== undefined && q.ans.includes(chosen);
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    const statusTxt = chosen === undefined ? "விடப்பட்டது" : (isOk ? "✓ சரி" : `✗ தவறு (உங்கள் விடை: ${(LETTERS[chosen])})`);
+    const statusClr = chosen === undefined ? "var(--muted)" : (isOk ? "var(--ok)" : "var(--bad)");
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <strong style="font-size:0.78rem;color:${statusClr}">${statusTxt}</strong>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${formatQ(q.q)}</div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>சரியான விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function reviewMistakesOnly() {
+  renderReview(true);
+}
+
+function retryQuiz() {
+  if (!session) return;
+  startQuiz(session.title, session.items, { paperId: session.sourcePaperId, timed: session.mode === "exam" });
+}
+
+function initStudy() {
+  const sel = document.getElementById("studyPaper");
+  sel.innerHTML = '<option value="ALL">அனைத்துத் தாள்களும் (300)</option>' +
+    PAPERS.map(p => `<option value="${p.id}">${escapeHtml(p.short)} (${p.count})</option>`).join("");
+}
+
+function renderStudy() {
+  const pf = document.getElementById("studyPaper").value;
+  const qtxt = document.getElementById("studySearch").value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    if (pf !== "ALL" && q.paper !== pf) return false;
+    if (!qtxt) return true;
+    return q.q.toLowerCase().includes(qtxt)
+      || q.options.some(o => o.toLowerCase().includes(qtxt))
+      || (q.exp && q.exp.toLowerCase().includes(qtxt));
+  });
+  document.getElementById("studyCount").textContent = filtered.length;
+  const wrap = document.getElementById("studyList");
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="empty">தேடலுக்குப் பொருந்தும் வினாக்கள் இல்லை.</div>';
+    return;
+  }
+  wrap.innerHTML = filtered.map(q => {
+    const meta = paperMap[q.paper];
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${formatQ(q.q)}</div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        ${q.options.map((o, i) => `<span style="display:inline-block;margin-right:10px;${q.ans.includes(i) ? "color:var(--ok);font-weight:700;" : ""}">(${LETTERS[i]}) ${escapeHtml(o)}</span>`).join("")}
+      </div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+initStudy();
+renderHome();
+</script>
+</body>
+</html>

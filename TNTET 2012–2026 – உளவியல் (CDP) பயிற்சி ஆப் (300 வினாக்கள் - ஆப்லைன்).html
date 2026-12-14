@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f274c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNTET CDP ஆப்">
+<title>TNTET 2012–2026 – உளவியல் (CDP) பயிற்சி ஆப் (ஆப்லைன்)</title>
+<style>
+  :root {
+    --primary: #0f274c;
+    --primary-mid: #1e4682;
+    --accent: #d4af37;
+    --accent-dark: #9f7306;
+    --bg: #eef2f8;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #5a6577;
+    --border: #dce3ee;
+    --ok: #16793b;
+    --ok-bg: #e6f6ec;
+    --bad: #c0261b;
+    --bad-bg: #feeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fff5da;
+    --shadow: 0 4px 16px rgba(15,39,76,0.08);
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+  /* App Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .app-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .app-logo svg { width: 100%; height: 100%; display: block; }
+  .app-title-wrap { flex: 1; min-width: 0; }
+  .app-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-sub {
+    margin: 1px 0 0;
+    font-size: 0.72rem;
+    opacity: 0.88;
+  }
+  .offline-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(212,175,55,0.2);
+    border: 1px solid rgba(212,175,55,0.6);
+    color: #ffe89e;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 16px;
+  }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .section-head {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 14px 2px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-card {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 12px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .quick-card:active { transform: scale(0.98); }
+  .quick-card h3 { margin: 0; font-size: 0.94rem; }
+  .quick-card p { margin: 4px 0 0; font-size: 0.74rem; opacity: 0.92; }
+  .qc-blue { background: linear-gradient(135deg, #163d77, #2760b2); }
+  .qc-gold { background: linear-gradient(135deg, #8a6303, #c49212); }
+  .qc-red { background: linear-gradient(135deg, #8e1d15, #c93b31); }
+  .qc-teal { background: linear-gradient(135deg, #0f5f57, #1d8a7e); }
+
+  .mode-bar {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .mode-opt {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-opt.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15,39,76,0.04);
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .paper-card:active { transform: scale(0.99); }
+  .paper-card:hover { border-color: var(--primary-mid); }
+  .paper-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eaf1fc;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .paper-info { flex: 1; min-width: 0; }
+  .paper-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 0; }
+  .paper-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .key-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .kp-official { background: var(--ok-bg); color: var(--ok); }
+  .kp-tentative { background: var(--warn-bg); color: var(--warn); }
+  .kp-pdf { background: #e6eefc; color: #1d4ed8; }
+  .kp-ref { background: #f3e9fc; color: #6b21a8; }
+  .paper-score {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0f4fa;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Quiz Screen */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .qh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #f6f8fc;
+    color: var(--primary);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn.bookmarked {
+    background: #fff3c4;
+    border-color: #d4af37;
+    color: #7c5600;
+  }
+  .qh-title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .timer-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #feeceb;
+    color: var(--bad);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .prog-track {
+    height: 7px;
+    background: #e5ebf5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .qh-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .qc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eaf1fc;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: pre-line;
+    margin: 0 0 14px;
+    color: #131c2b;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fafcff;
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: var(--primary-mid); background: #f2f6fd; }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e6edf8;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary-mid);
+    background: #eaf1fc;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary-mid); color: #fff; }
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #0c4421;
+    font-weight: 600;
+  }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
+
+  .exp-box {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok);
+    font-size: 0.86rem;
+    color: #114724;
+  }
+  .exp-box.special {
+    background: var(--warn-bg);
+    border-left-color: var(--accent-dark);
+    color: #5b3e00;
+  }
+
+  .quiz-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+  .btn-gold { background: var(--accent-dark); color: #fff; }
+  .btn-danger { background: var(--bad); color: #fff; }
+
+  /* Question Palette Drawer */
+  .palette-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .palette-panel.open { display: block; }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pal-dot {
+    border: 1px solid var(--border);
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 7px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pal-dot.cur { outline: 2px solid var(--primary); }
+  .pal-dot.ans { background: #dce8fc; color: var(--primary); border-color: #93b4eb; }
+  .pal-dot.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .pal-dot.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  .pal-dot.bm::after { content: " ★"; color: #c49212; }
+
+  /* Result Screen */
+  .result-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .score-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: conic-gradient(var(--accent) 0deg, var(--accent) var(--deg, 0deg), rgba(255,255,255,0.2) var(--deg, 0deg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner strong { font-size: 1.55rem; line-height: 1.1; }
+  .score-ring-inner span { font-size: 0.7rem; opacity: 0.86; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .res-pill {
+    background: rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+  .res-pill strong { display: block; font-size: 1.15rem; }
+
+  /* Study / Search View */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-bar select, .filter-bar input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  /* Syllabus View */
+  .syl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .syl-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--primary); }
+  .syl-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+  .syl-card li { margin-bottom: 4px; }
+  .syl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  .syl-table th, .syl-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .syl-table th { background: var(--primary); color: #fff; }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(15,39,76,0.08);
+    display: flex;
+    justify-content: center;
+    z-index: 60;
+  }
+  .bottom-nav-inner {
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn .ico { font-size: 1.25rem; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+  .nav-btn.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 42px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+  }
+
+  .note-mini {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--accent-dark);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 0.76rem;
+    color: #5b3e00;
+    margin: 12px 0;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 14px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { grid-template-columns: 1fr; }
+    .pal-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="app-logo" title="தமிழ்நாடு ஆசிரியர் முன்னேற்றச் சங்கம்"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" class="w-full h-full" role="img" aria-label="தமிழ்நாடு ஆசிரியர் முன்னேற்றக் கழகம் லோகோ">
+  <defs>
+    <radialGradient id="blueRingGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2b84d2"/>
+      <stop offset="55%" stop-color="#155da0"/>
+      <stop offset="100%" stop-color="#0b3c6e"/>
+    </radialGradient>
+    <radialGradient id="greenInnerGrad" cx="45%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#3ca45c"/>
+      <stop offset="60%" stop-color="#1c7a40"/>
+      <stop offset="100%" stop-color="#0f5429"/>
+    </radialGradient>
+    <linearGradient id="goldBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc7a"/>
+      <stop offset="50%" stop-color="#c9962b"/>
+      <stop offset="100%" stop-color="#f2cf66"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffe45e"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="ribbonRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c81e1e"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#6b0f1a"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Text Paths -->
+    <path id="topArcPath" d="M 55 156 A 125 125 0 0 1 305 156"/>
+    <path id="bottomArcPath" d="M 52 162 A 128 128 0 0 0 308 162"/>
+    <path id="ribbonTextPath" d="M 88 292 Q 180 330 272 292"/>
+  </defs>
+
+  <!-- Outer Gold Rim -->
+  <circle cx="180" cy="156" r="144" fill="url(#goldBorderGrad)"/>
+  <!-- Blue Ring -->
+  <circle cx="180" cy="156" r="138" fill="url(#blueRingGrad)"/>
+  <!-- Inner Gold Ring -->
+  <circle cx="180" cy="156" r="108" fill="url(#goldBorderGrad)"/>
+  <!-- Inner Green Circle -->
+  <circle cx="180" cy="156" r="103" fill="url(#greenInnerGrad)"/>
+
+  <!-- Subtle Gloss Highlight -->
+  <ellipse cx="148" cy="108" rx="64" ry="44" transform="rotate(-22 148 108)" fill="url(#glossGrad)"/>
+
+  <!-- Sun Rays -->
+  <g fill="url(#sunGrad)" opacity="0.95">
+    <polygon points="180,170 112,86 124,80"/>
+    <polygon points="180,170 144,64 156,61"/>
+    <polygon points="180,170 204,61 216,64"/>
+    <polygon points="180,170 236,80 248,86"/>
+    <polygon points="180,170 264,109 272,120"/>
+    <polygon points="180,170 276,144 278,158"/>
+    <polygon points="180,170 82,158 84,144"/>
+    <polygon points="180,170 88,120 96,109"/>
+  </g>
+
+  <!-- Half Sun -->
+  <path d="M 134 172 A 46 46 0 0 1 226 172 Z" fill="url(#sunGrad)"/>
+
+  <!-- Open Book -->
+  <g>
+    <!-- Gold backing -->
+    <path d="M 102 190 L 122 169 Q 155 166 180 175 Q 205 166 238 169 L 258 190 Q 214 185 180 194 Q 146 185 102 190 Z" fill="#d4af37"/>
+    <!-- Left page -->
+    <path d="M 108 186 L 126 171 Q 154 169 178 177 L 178 190 Q 148 182 108 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+    <!-- Right page -->
+    <path d="M 252 186 L 234 171 Q 206 169 182 177 L 182 190 Q 212 182 252 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+  </g>
+
+  <!-- Flame & Torch -->
+  <g>
+    <!-- Flame outer -->
+    <path d="M 180 60 C 194 74, 198 88, 190 99 C 186 105, 174 105, 170 99 C 162 88, 166 74, 180 60 Z" fill="url(#flameGrad)" stroke="#d97706" stroke-width="1"/>
+    <!-- Flame inner -->
+    <path d="M 180 73 C 187 82, 188 90, 184 96 C 182 99, 178 99, 176 96 C 172 90, 173 82, 180 73 Z" fill="#fffdf0"/>
+    <!-- Torch bowl -->
+    <path d="M 162 98 L 198 98 L 192 108 L 168 108 Z" fill="#fefce8" stroke="#926b25" stroke-width="1.5"/>
+    <rect x="169" y="108" width="22" height="5" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Hand & Arm -->
+    <path d="M 171 174 L 170 144 C 166 139, 165 130, 168 124 L 168 113 L 191 113 C 195 117, 196 124, 194 130 C 197 137, 195 144, 189 148 L 190 174 Z" fill="#ffffff" stroke="#7c5a20" stroke-width="1.5"/>
+    <!-- Torch handle visible inside fist -->
+    <rect x="174" y="143" width="12" height="19" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Fingers crease -->
+    <path d="M 169 120 L 185 120 M 168 127 L 185 127 M 169 134 L 184 134" stroke="#7c5a20" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Thumb -->
+    <path d="M 183 119 C 190 119, 192 126, 187 132" fill="none" stroke="#7c5a20" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Icons in Pale Gold -->
+  <g fill="#ebd78a" stroke="#0f5429" stroke-width="0.6">
+    <!-- Computer Monitor -->
+    <rect x="132" y="200" width="32" height="22" rx="2"/>
+    <rect x="135" y="203" width="26" height="16" rx="1" fill="#186f38"/>
+    <rect x="145" y="222" width="6" height="5"/>
+    <rect x="139" y="227" width="18" height="2.5" rx="1"/>
+    <rect x="133" y="231" width="30" height="5" rx="1"/>
+    <!-- Vertical Pen -->
+    <rect x="177.5" y="199" width="5" height="28" rx="1"/>
+    <polygon points="177.5,227 182.5,227 180,236"/>
+    <!-- Human Brain Head Profile -->
+    <path d="M 200 225 L 196 223 L 199 216 C 198 206, 206 198, 217 199 C 227 200, 232 208, 230 218 C 228 224, 224 228, 222 232 L 222 238 L 207 238 L 207 231 C 203 230, 201 228, 200 225 Z"/>
+    <circle cx="215" cy="212" r="8" fill="#186f38"/>
+    <circle cx="212" cy="210" r="2.2" fill="#ebd78a"/>
+    <circle cx="218" cy="211" r="2.6" fill="#ebd78a"/>
+    <circle cx="215" cy="216" r="2" fill="#ebd78a"/>
+  </g>
+
+  <!-- Stars -->
+  <polygon points="56,149 58.6,156.5 66.5,156.5 60.1,161.2 62.5,168.8 56,164.1 49.5,168.8 51.9,161.2 45.5,156.5 53.4,156.5" fill="#ffffff"/>
+  <polygon points="304,149 306.6,156.5 314.5,156.5 308.1,161.2 310.5,168.8 304,164.1 297.5,168.8 299.9,161.2 293.5,156.5 301.4,156.5" fill="#ffffff"/>
+
+  <!-- Ring Texts -->
+  <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="16" font-weight="800" letter-spacing="0.2">
+    <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">தமிழ்நாடு ஆசிரியர் முன்னேற்றக்கழகம்</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.6">
+    <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">TAMILNADU AASIRIYAR MUNNETRA KAZHAGAM</textPath>
+  </text>
+
+  <!-- Curved Red Motto Ribbon -->
+  <g>
+    <!-- Left & Right Folded Ribbon Tails -->
+    <path d="M 74 282 L 32 308 L 54 313 L 40 330 L 82 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 286 282 L 328 308 L 306 313 L 320 330 L 278 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Dark folds -->
+    <polygon points="72,299 88,308 82,315 66,307" fill="#4c0519"/>
+    <polygon points="288,299 272,308 278,315 294,307" fill="#4c0519"/>
+    <!-- Main Front Ribbon Banner -->
+    <path d="M 68 271 Q 180 315 292 271 L 284 307 Q 180 350 76 307 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+    <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="20" font-weight="800">
+      <textPath href="#ribbonTextPath" startOffset="50%" text-anchor="middle">அறிவு! உரிமை! அறம்!</textPath>
+    </text>
+  </g>
+</svg></div>
+    <div class="app-title-wrap">
+      <h1 class="app-title">TNTET உளவியல் (CDP) பயிற்சி ஆப்</h1>
+      <p class="app-sub">2012–2026 • 10 தாள்கள் • 300 வினாக்கள் • பாடத்திட்டம்</p>
+    </div>
+    <span class="offline-dot">● ஆப்லைன்</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- HOME VIEW -->
+  <section id="viewHome" class="view active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">300</div>
+        <div class="stat-lbl">மொத்த வினாக்கள்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDone">0</div>
+        <div class="stat-lbl">முயற்சித்தவை</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statAcc">0%</div>
+        <div class="stat-lbl">துல்லியம்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBm">0</div>
+        <div class="stat-lbl">சேமித்தவை (★)</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>பயிற்சி முறையைத் தேர்வு செய்க</span></div>
+    <div class="mode-bar">
+      <button class="mode-opt active" id="modePracticeBtn" onclick="setMode('practice')">⚡ பயிற்சி முறை (உடனடி விடை)</button>
+      <button class="mode-opt" id="modeExamBtn" onclick="setMode('exam')">⏱ தேர்வு முறை (இறுதியில் விடை)</button>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card qc-blue" onclick="startMockQuiz()">
+        <h3>🎯 மாதிரித் தேர்வு (30)</h3>
+        <p>அனைத்து ஆண்டுகளிலும் இருந்து 30 சீரற்ற வினாக்கள் (30 நிமிடம்)</p>
+      </button>
+      <button class="quick-card qc-gold" onclick="startBookmarkQuiz()">
+        <h3>⭐ சேமித்த வினாக்கள்</h3>
+        <p id="bmCardSub">புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (0)</p>
+      </button>
+      <button class="quick-card qc-red" onclick="startMistakeQuiz()">
+        <h3>🔄 தவறானவை மீள் பயிற்சி</h3>
+        <p id="mistakeCardSub">முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (0)</p>
+      </button>
+      <button class="quick-card qc-teal" onclick="startAllQuiz()">
+        <h3>📚 முழுத் தொகுப்பு (300)</h3>
+        <p>அனைத்து 300 வினாக்களையும் வரிசையாகப் பயிற்சி செய்க</p>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <span>தாள் வாரியான தேர்வு (10 தாள்கள்)</span>
+      <button class="icon-btn" onclick="resetAllProgress()" style="font-size:0.7rem;padding:4px 8px;">முன்னேற்றம் அழி</button>
+    </div>
+    <div id="paperList" class="paper-list"></div>
+
+    
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="view">
+    <div class="quiz-header">
+      <div class="qh-top">
+        <button class="icon-btn" onclick="exitQuiz()">← முகப்பு</button>
+        <div class="qh-title" id="quizTitle">தேர்வு</div>
+        <span class="timer-pill" id="timerPill" style="display:none;">30:00</span>
+        <button class="icon-btn" id="bmBtn" onclick="toggleBookmark()">☆</button>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="qh-sub">
+        <span id="progText">வினா 1 / 30</span>
+        <button class="icon-btn" onclick="togglePalette()" style="padding:2px 8px;font-size:0.72rem;">வினா அட்டவணை ▾</button>
+      </div>
+    </div>
+
+    <div id="palettePanel" class="palette-panel">
+      <div style="font-size:0.76rem;color:var(--muted);display:flex;justify-content:space-between;">
+        <span>எந்த வினாவிற்கும் நேராகச் செல்ல எண்னைத் தட்டுக</span>
+        <span id="palAnsCount"></span>
+      </div>
+      <div id="palGrid" class="pal-grid"></div>
+    </div>
+
+    <div id="quizCard" class="quiz-card"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-outline" id="prevBtn" onclick="moveQ(-1)">← முந்தையது</button>
+      <button class="btn btn-gold" onclick="submitQuiz()">சமர்ப்பி ✓</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="moveQ(1)">அடுத்தது →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="view">
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <strong id="resPct">0%</strong>
+          <span id="resFrac">0 / 30</span>
+        </div>
+      </div>
+      <h2 style="margin:0;font-size:1.2rem;" id="resHeading">தேர்வு முடிவு</h2>
+      <p style="margin:4px 0 0;font-size:0.84rem;opacity:0.9;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="res-pill"><strong id="resOk">0</strong>சரியானவை</div>
+        <div class="res-pill"><strong id="resBad">0</strong>தவறானவை</div>
+        <div class="res-pill"><strong id="resSkip">0</strong>விடாதவை</div>
+      </div>
+    </div>
+
+    <div class="quiz-actions" style="margin-bottom:14px;">
+      <button class="btn btn-outline" onclick="switchView('home')">🏠 முகப்பு</button>
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 மீண்டும்</button>
+      <button class="btn btn-gold" onclick="reviewMistakesOnly()">தவறுகளைப் பார்</button>
+    </div>
+
+    <div id="reviewWrap"></div>
+  </section>
+
+  <!-- STUDY / SEARCH VIEW -->
+  <section id="viewStudy" class="view">
+    <div class="filter-bar">
+      <select id="studyPaper" onchange="renderStudy()"></select>
+      <input type="search" id="studySearch" placeholder="வினா / விளக்கம் தேடுக..." oninput="renderStudy()">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:0.82rem;color:var(--muted);">
+      <span>காட்டப்படும் வினாக்கள்: <strong id="studyCount">300</strong></span>
+      <button class="icon-btn" onclick="window.print()">🖨 அச்சிடு / PDF</button>
+    </div>
+    <div id="studyList"></div>
+  </section>
+
+  <!-- SYLLABUS VIEW -->
+  <section id="viewSyl" class="view">
+    <div class="syl-card">
+      <h3>TNTET தாள்-II (கணிதம் & அறிவியல்) தேர்வு அமைப்பு</h3>
+      <table class="syl-table">
+        <thead><tr><th>பகுதி</th><th>பாடம்</th><th>மதிப்பெண்கள்</th></tr></thead>
+        <tbody>
+          <tr><td>பகுதி I</td><td>குழந்தை மேம்பாடும் கற்பித்தலும் (உளவியல்)</td><td>30</td></tr>
+          <tr><td>பகுதி II</td><td>மொழி – I (தமிழ்)</td><td>30</td></tr>
+          <tr><td>பகுதி III</td><td>மொழி – II (ஆங்கிலம்)</td><td>30</td></tr>
+          <tr><td>பகுதி IV</td><td>கணிதம் (30) + அறிவியல் (30)</td><td>60</td></tr>
+          <tr><th colspan="2">மொத்தம்</th><th>150</th></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="syl-card">
+      <h3>1. குழந்தை மேம்பாடும் கற்பித்தலும் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>11–14 வயது குழந்தைகளின் வளர்ச்சி மற்றும் மேம்பாடு</li>
+        <li>கற்றல் கோட்பாடுகள்: பியாஜே, வைகாட்ஸ்கி, கோல்பர்க், புரூனர்</li>
+        <li>நுண்ணறிவு, ஆளுமை, ஊக்கம், தனியாள் வேறுபாடு</li>
+        <li>உள்ளடக்கிய கல்வி (Inclusive Education), CCE, NCF 2005, RTE 2009</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>2. கணிதம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>எண்ணியல், இயற்கணிதம், வாழ்வியல் கணிதம்</li>
+        <li>அளவியல், வடிவியல் & செய்முறை வடிவியல், பிதாகரஸ் தேற்றம்</li>
+        <li>தகவல் செயலாக்கம் & புள்ளியியல், நிகழ்தகவு</li>
+        <li>கணிதம் கற்பித்தல் முறை (Pedagogy of Mathematics)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>3. அறிவியல் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>இயற்பியல்: அளவீட்டியல், விசை, இயக்கம், அழுத்தம், வெப்பம், ஒளி, ஒலி, மின்னோட்டவியல், காந்தவியல், விண்வெளி</li>
+        <li>வேதியியல்: பருப்பொருட்கள், அணு அமைப்பு, காற்று, நீர், அமில-கார-உப்பு, கார்பன் சேர்மங்கள், பலபடிகள்</li>
+        <li>உயிரியல்: செல், திசுக்கள், மனித உடலியல், ஊட்டச்சத்து, நுண்ணுயிரிகள், சுற்றுச்சூழல்</li>
+        <li>அறிவியல் கற்பித்தல் முறை (Pedagogy of Science)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>4. மொழி – I (தமிழ்) & மொழி – II (ஆங்கிலம்)</h3>
+      <ul>
+        <li>தமிழ் (30): 6–10ஆம் வகுப்பு இலக்கணம் (எழுத்து, சொல், பொருள், யாப்பு, அணி), செய்யுள், உரைநடை, பத்தி வினா, கற்பித்தல் முறை</li>
+        <li>ஆங்கிலம் (30): Parts of Speech, Tenses, Voices, Degrees of Comparison, Direct/Indirect Speech, Vocabulary, Comprehension, Pedagogy</li>
+      </ul>
+      <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">குறிப்பு: 6–8ஆம் வகுப்பு சமச்சீர் கல்விப் பாடநூல்களை அடிப்படையாகக் கொண்டது; வினாத்தரம் 12ஆம் வகுப்பு அளவு வரை தொடர்புடையது.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" id="navHome" onclick="switchView('home')"><span class="ico">🏠</span><span>முகப்பு</span></button>
+    <button class="nav-btn" id="navQuiz" onclick="resumeOrStartQuiz()"><span class="ico">📝</span><span>தேர்வு</span></button>
+    <button class="nav-btn" id="navStudy" onclick="switchView('study')"><span class="ico">📖</span><span>வினாக்கள்</span></button>
+    <button class="nav-btn" id="navSyl" onclick="switchView('syl')"><span class="ico">📚</span><span>பாடத்திட்டம்</span></button>
+  </div>
+</nav>
+
+<script>
+const PAPERS = [{"id": "P2012", "label": "TNTET 2012 – தாள்-II", "short": "2012", "keyType": "pdf", "keyLabel": "", "count": 30}, {"id": "P2013", "label": "TNTET 2013 – தாள்-II", "short": "2013", "keyType": "pdf", "keyLabel": "", "count": 30}, {"id": "P2019", "label": "TNTET 2019 – தாள்-II", "short": "2019", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2022_03S2", "label": "TNTET 2022 CBT – 03 பிப் 2023 (Shift-2)", "short": "2022 (03 Feb S2)", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2022_04S1", "label": "TNTET 2022 CBT – 04 பிப் 2023 (Shift-1)", "short": "2022 (04 Feb S1)", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2022_04S2", "label": "TNTET 2022 CBT – 04 பிப் 2023 (Shift-2)", "short": "2022 (04 Feb S2)", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2022_05S1", "label": "TNTET 2022 CBT – 05 பிப் 2023 (Shift-1)", "short": "2022 (05 Feb S1)", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2022_06S1", "label": "TNTET 2022 CBT – 06 பிப் 2023 (Shift-1)", "short": "2022 (06 Feb S1)", "keyType": "ref", "keyLabel": "", "count": 30}, {"id": "P2025", "label": "TNTET 2025 – Series A", "short": "2025 (A)", "keyType": "official", "keyLabel": "", "count": 30}, {"id": "P2026", "label": "Special TNTET 2026 – Series M", "short": "2026 (M)", "keyType": "tentative", "keyLabel": "", "count": 30}];
+const QUESTIONS = [{"id": "CDP12_01", "paper": "P2012", "origNo": "1", "q": "இராணுவ ஆல்பா சோதனை ஒரு", "options": ["செயற் சோதனை", "சொற்சோதனை", "மொழிசாரா சோதனை", "பண்பாட்டுச் சோதனை"], "ans": [1], "exp": "ஆல்பா சோதனை எழுதப் படிக்கத் தெரிந்தவர்களுக்கான சொற்சோதனை (Verbal test)."}, {"id": "CDP12_02", "paper": "P2012", "origNo": "2", "q": "டாரென்ஸ் ஆக்கத்திறன் சோதனையில் உள்ள மொழிச் சோதனை, படத் சோதனைகளின் எண்ணிக்கை முறையே", "options": ["5, 3", "6, 2", "7, 2", "7, 3"], "ans": [1], "exp": "(b) 6, 2."}, {"id": "CDP12_03", "paper": "P2012", "origNo": "3", "q": "தற்கால கல்வி முறையில் தேவைப்படும் மாற்றங்களாக நீவிர் கருதுவன யாவை? இவ்வினா தூண்டும் சிந்தனை", "options": ["குவி சிந்தனை", "விரி சிந்தனை", "தர்க்க சிந்தனை", "எதிர்மறை சிந்தனை"], "ans": [1], "exp": "பல விடைகளுக்கு இடமளிக்கும் வினா விரி சிந்தனையைத் (Divergent thinking) தூண்டும்."}, {"id": "CDP12_04", "paper": "P2012", "origNo": "4", "q": "ஒருவரது முகத்தில் மகிழ்ச்சி, சினம் போன்ற உணர்ச்சியை காணும்போது நம்மையும் அறியாமலேயே அனுபவிப்பது", "options": ["செயலற்ற பரிவு", "உணர்வு மிகுதி", "பின்பற்றல்", "செயலுற்ற பரிவு"], "ans": [0], "exp": "மற்றொருவரின் முகபாவனையில் வெளிப்படும் உணர்ச்சியை நம்மையும் அறியாமல் அனுபவிப்பது செயலற்ற பரிவு (Passive sympathy) ஆகும்."}, {"id": "CDP12_05", "paper": "P2012", "origNo": "5", "q": "“சமுதாய மக்களிடம் அடைவூக்கி உயர்ந்த நிலையில் காணப்பட்டால் பல துறைகளில் சாதனைகள் பெருகி, பொருளாதார வளர்ச்சி பெற்று அச்சமுதாயம் நவீனமடையும்” என குறிப்பிடப்பட்டுள்ள நூல்", "options": ["த அச்சீவிங் சொசைட்டி", "அச்சீவ்மண்ட் ஆஃப் சொசைட்டி", "சொசைட்டி அண்ட் அச்சீவ்மண்ட்", "சொசைட்டி அண்ட் இட்ஸ் டெவலப்மென்ட்"], "ans": [0], "exp": "டேவிட் மெக்கெல்லன்ட் எழுதிய 'The Achieving Society' நூல்."}, {"id": "CDP12_06", "paper": "P2012", "origNo": "6", "q": "ஆல்பிரட் ஆட்லர் ______ என்னும் கருத்தைத் தோற்றுவித்தார்", "options": ["ஓடிப்பஸ் சிக்கல்", "தாழ்வுச் சிக்கல்", "மன நலம்", "பண்பாடின்மை"], "ans": [1], "exp": "ஆட்லர் தாழ்வுச் சிக்கல் (Inferiority complex) கருத்தை அறிமுகப்படுத்தினார்."}, {"id": "CDP12_07", "paper": "P2012", "origNo": "7", "q": "பலிகடா ஆக்கப்படுதல் என்பது ______ தற்காப்பு நடத்தை", "options": ["காரணம் கற்பித்தல்", "அகநோக்குடைமை", "ஈடு செய்தல்", "இடமாற்றம்"], "ans": [3], "exp": "பலிகடா ஆக்கப்படுதல் இடமாற்றம் (Displacement) தற்காப்பு நடத்தைக்கு எடுத்துக்காட்டு."}, {"id": "CDP12_08", "paper": "P2012", "origNo": "8", "q": "நோயாளியின் பிரச்சனைக்கு முக்கியத்துவம் அளிக்கும் அறிவுரை பகர்தலின் வகை", "options": ["நெறிசார்ந்த அறிவுரை பகர்தல்", "நெறிசாரா அறிவுரை பகர்தல்", "சமரச முறை", "தொழில்சார் அறிவுரை பகர்தல்"], "ans": [0], "exp": "(a) நெறிசார்ந்த அறிவுரை பகர்தல் (Directive counselling)."}, {"id": "CDP12_09", "paper": "P2012", "origNo": "9", "q": "அறிவுரை பகர்தல் என்பது", "options": ["விசாரணை செய்தல்", "உபதேசம் செய்தல்", "தன்னை முழுமையாக புரிந்து கொள்ள உதவுதல்", "உளப்பகுப்பாய்வு முறை"], "ans": [2], "exp": "அறிவுரை பகர்தல் என்பது தன்னை முழுமையாகப் புரிந்துகொள்ள உதவுவதாகும்."}, {"id": "CDP12_10", "paper": "P2012", "origNo": "10", "q": "நாட்டச் சோதனை பெரும்பங்கு வகிப்பது", "options": ["தனிநபர் பிரச்சனைக்கான வழிகாட்டல்", "குழு வழிகாட்டல்", "கல்வியில் வழிகாட்டல்", "தொழில் தேர்வில் வழிகாட்டல்"], "ans": [3], "exp": "நாட்டச் சோதனை (Aptitude test) தொழில் வழிகாட்டலில் பெரும்பங்கு வகிக்கிறது."}, {"id": "CDP12_11", "paper": "P2012", "origNo": "11", "q": "முழுமையான எதிர்மறை செல்வாக்கு கொண்ட குழு", "options": ["ஆதாரக் குழு", "நடுநிலைக் குழு", "வழிநிலைக் குழு", "மூன்றாம் நிலைக் குழு"], "ans": [1], "exp": "(b) நடுநிலைக் குழு (intermediate group)."}, {"id": "CDP12_12", "paper": "P2012", "origNo": "12", "q": "வலுச்சண்டைக்கு போதல், தவறு ஏற்படின் அடுத்தவர் மீது பழி சுமத்துதல் போன்ற பண்புகளை உடையவர்", "options": ["அகமுகர்", "முன் கோபி", "புறமுகர்", "புற அகமுகர்"], "ans": [1], "exp": "(b) முன் கோபி (Short temper)."}, {"id": "CDP12_13", "paper": "P2012", "origNo": "13", "q": "கீழ்க்காண்பவைகளுள் எது புறத்தேற்று நுண்முறை அல்ல?", "options": ["ரோர்ஷாக் மைத்தட சோதனை", "வாக்கியம் நிரப்பல் சோதனை", "சொற்கள் தொடர்பு சோதனை", "கவர்ச்சி அளவை முறை"], "ans": [3], "exp": "கவர்ச்சி அளவை முறை (Interest inventory) புறத்தேற்று சோதனை அல்ல."}, {"id": "CDP12_14", "paper": "P2012", "origNo": "14", "q": "கவர்ச்சி பற்றிய ஸ்ட்ராங்கின் பிரபல மதிப்பீட்டுக் கருவி", "options": ["சுய கவர்ச்சி பட்டியல்", "தொழிற் கவர்ச்சி பட்டியல்", "இசைக் கவர்ச்சி பட்டியல்", "மொழிக் கவர்ச்சி பட்டியல்"], "ans": [1], "exp": "ஸ்ட்ராங்கின் தொழிற் கவர்ச்சி பட்டியல் (Vocational interest bank)."}, {"id": "CDP12_15", "paper": "P2012", "origNo": "15", "q": "உணர்ச்சி விண்ட நிலை (Schizophrenia) என்பது", "options": ["நரம்புத் தளர்ச்சி", "ஆளுமைக் கோளாறு நோய்", "தீவிர உளத்தடுமாற்ற நோய்", "உள-உடல் நோய்"], "ans": [2], "exp": "உணர்ச்சி விண்ட நிலை (Schizophrenia) என்பது சிந்தனை, புலனுணர்வு மற்றும் நடத்தை ஆகியவற்றைக் கடுமையாகப் பாதிக்கும் தீவிர உளத்தடுமாற்ற நோய் (Psychosis) ஆகும்."}, {"id": "CDP12_16", "paper": "P2012", "origNo": "16", "q": "எர்கோகிராப் என்னும் கருவியின் மூலம் ஆராயப்படுவது", "options": ["மனக்களைப்பு", "உடற்களைப்பு", "அலுப்பு", "ஆர்வமின்மை"], "ans": [1], "exp": "எர்கோகிராப் உடற்களைப்பை (Physical fatigue) அளவிடப் பயன்படுகிறது."}, {"id": "CDP12_17", "paper": "P2012", "origNo": "17", "q": "பார்வை கவனத்தில் ஏற்படும் மாறுதல்களைச் சோதனை மூலம் கண்டறிய உதவும் கருவி", "options": ["மேஸன்ஸ் தட்டு", "மார்க்விஸ் வட்டு", "டாசிஸ்டாஸ்கோப்", "குறுந்தகடு"], "ans": [2], "exp": "டாசிஸ்டாஸ்கோப் (Tachistoscope) கவன மாறுதலைச் சோதிக்கப் பயன்படுகிறது."}, {"id": "CDP12_18", "paper": "P2012", "origNo": "18", "q": "மீத்தெளிச் சாயல் (Eidetic imagery) பெற்றவராக கூறப்படும் கல்வியாளர்", "options": ["காந்தியடிகள்", "அரவிந்தர்", "டாக்டர் இராதாகிருஷ்ணன்", "தாகூர்"], "ans": [2], "exp": "(c) டாக்டர் இராதாகிருஷ்ணன்."}, {"id": "CDP12_19", "paper": "P2012", "origNo": "19", "q": "LAD என்பதன் விரிவாக்கம்", "options": ["Language Abbreviation Dictionary", "Linguistic Appraisal Department", "Learner Achievement Device", "Language Acquisition Device"], "ans": [3], "exp": "நோம் சாம்ஸ்கியின் மொழி கற்கும் சாதனம் (Language Acquisition Device)."}, {"id": "CDP12_20", "paper": "P2012", "origNo": "20", "q": "மனவெழுச்சி தூண்டல்கள் தாக்கும் மூளையின் ஒரு பகுதி", "options": ["ஹைப்போதாலாமஸ்", "பான்ஸ்", "முகுளம்", "சிறுமூளை"], "ans": [0], "exp": "மனவெழுச்சித் தூண்டல்கள் ஹைப்போதாலாமஸைப் (Hypothalamus) பாதிக்கின்றன."}, {"id": "CDP12_21", "paper": "P2012", "origNo": "21", "q": "நனவிலி மனத்தைப் பற்றிய ஆராய்ச்சிகளை வெளியிட்டவர்களுள் ஒருவர்", "options": ["வாட்சன்", "ரிவர்ஸ்", "வில்லியம் மக்டூகல்", "ஹல்"], "ans": [1], "exp": "W.H.R. ரிவர்ஸ் நனவிலி மனம் மற்றும் கனவுகள் குறித்து ஆராய்ச்சிகள் வெளியிட்டவர் (Instinct and the Unconscious). வாட்சன் நடத்தைவாதத்தை நிறுவியவர்; நனவிலி மனத்தை ஏற்காதவர்."}, {"id": "CDP12_22", "paper": "P2012", "origNo": "22", "q": "பிளாண்டரின் இடைவினைப் பகுத்தாய்வில் ______ பகுதிகள் ஆசிரியரின் செயல்பாட்டைப் பொறுத்து அமைகிறது", "options": ["1 - 8", "3 - 6", "1 - 7", "3 - 8"], "ans": [2], "exp": "பிளாண்டரின் 10 வகைகளில் 1 முதல் 7 வரை ஆசிரியர் செயல்பாடு."}, {"id": "CDP12_23", "paper": "P2012", "origNo": "23", "q": "Spiere – என்ற இலத்தீன் வார்த்தையின் பொருள்", "options": ["பார்த்தல்", "கேட்டல்", "செய்தல்", "தொடுதல்"], "ans": [0], "exp": "'Spiere' என்பதற்கு 'பார்த்தல்' (Look) என்று பொருள்."}, {"id": "CDP12_24", "paper": "P2012", "origNo": "24", "q": "கீழ்க் காண்பவைகளுள் எது குழந்தையின் வளர்ச்சி மற்றும் முன்னேற்றத்தின் அகக்காரணி அல்ல?", "options": ["உயிரியல் காரணி", "நுண்ணறிவு", "மனவெழுச்சி காரணி", "தாயின் கருவறைச் சூழல்"], "ans": [3], "exp": "உயிரியல் காரணி, நுண்ணறிவு, மனவெழுச்சி ஆகியவை குழந்தையின் அகக்காரணிகள் (Internal factors). தாயின் கருவறைச் சூழல் என்பது புறக்காரணி (External/Prenatal environmental factor) ஆகும்."}, {"id": "CDP12_25", "paper": "P2012", "origNo": "25", "q": "விளையாட்டு பற்றிய மனவியல் காலுதற் கொள்கையானது ______ கோட்பாட்டின் கருத்துகளுடன் நெருங்கிய தொடர்பு கொண்டது", "options": ["இயற்கை", "நடத்தை", "உளப்பகுப்பு", "நோக்கம்"], "ans": [2], "exp": "விளையாட்டு பற்றிய மனவியல் காலுதற் கொள்கை (Cathartic theory of play) அடக்கப்பட்ட உணர்ச்சிகளை வெளியேற்றும் கருத்தைக் கொண்டது; இது சிக்மண்ட் பிராய்டின் உளப்பகுப்புக் (Psychoanalysis) கோட்பாட்டுடன் நெருங்கிய தொடர்புடையது."}, {"id": "CDP12_26", "paper": "P2012", "origNo": "26", "q": "மாஸ்லோ மனிதனது தேவைகளுள் இரண்டாம் நிலையாகக் குறிப்பிடுவது", "options": ["அன்பு, ஏற்பு சார்ந்த தேவைகள்", "பாதுகாப்பு சார்ந்த தேவைகள்", "மதிப்பு நிலைத் தேவைகள்", "உயிர் வாழ்வதற்கான அடிப்படைத் தேவைகள்"], "ans": [1], "exp": "மாஸ்லோவின் இரண்டாம் நிலை பாதுகாப்புத் தேவைகள் (Safety needs)."}, {"id": "CDP12_27", "paper": "P2012", "origNo": "27", "q": "ஒழுக்க வளர்ச்சியில் நடைமுறை வழக்குக்கு முற்பட்ட நிலை காணப்படும் வயது வரம்பு", "options": ["2 - 7 ஆண்டுகள்", "3 - 7 ஆண்டுகள்", "5 - 10 ஆண்டுகள்", "4 - 10 ஆண்டுகள்"], "ans": [2], "exp": "பியாஜேயின் ஒழுக்க வளர்ச்சியில் பிறர் சார்பு நிலை / நடைமுறை வழக்குக்கு முற்பட்ட நிலை 5–10 வயது எனவும், கோல்பர்க்கின் மரபுவழிக்கு முந்தைய நிலை 4–10 வயது எனவும் குறிப்பிடப்படுகிறது."}, {"id": "CDP12_28", "paper": "P2012", "origNo": "28", "q": "எதிர்மறை வலுவூட்டல் துலங்கலை ______ ; தண்டனை துலங்கலை ______", "options": ["அதிகரிக்கும்; அதிகரிக்கும்", "குறைக்கும்; குறைக்கும்", "அதிகரிக்கும்; குறைக்கும்", "குறைக்கும்; அதிகரிக்கும்"], "ans": [2], "exp": "எதிர்மறை வலுவூட்டல் (விரும்பத்தகாத தூண்டலை நீக்குதல்) விரும்பத்தக்க துலங்கலை அதிகரிக்கும்; தண்டனை (விரும்பத்தகாத விளைவை அளித்தல்) தவறான துலங்கலைக் குறைக்கும்."}, {"id": "CDP12_29", "paper": "P2012", "origNo": "29", "q": "கற்றல் என்பது", "options": ["நடத்தை மாற்றம்", "முந்தைய அனுபவத்தைச் சார்ந்த நிரந்தர நடத்தை மாற்றம்", "உடல் வளர்ச்சி சார்ந்த நிரந்தர நடத்தை மாற்றம்", "தண்டனையின் காரணமாக விளையும் நடத்தை மாற்றம்"], "ans": [1], "exp": "முந்தைய அனுபவத்தால் ஏற்படும் ஒப்பீட்டளவில் நிரந்தர நடத்தை மாற்றமே கற்றல்."}, {"id": "CDP12_30", "paper": "P2012", "origNo": "30", "q": "நினைவு பற்றிய சோதனைகளை முதன்முதலில் நடத்தியவர்", "options": ["எப்பிங்ஹௌஸ்", "ஸ்டீபன்", "ஹார்லோ", "ஒயிட்"], "ans": [0], "exp": "ஹெர்மன் எப்பிங்ஹௌஸ் (Ebbinghaus) நினைவுப் பரிசோதனைகளை முதலில் நடத்தினார்."}, {"id": "CDP13_01", "paper": "P2013", "origNo": "1", "q": "நண்பர்களுக்கிடையே உள்ள நெருக்கத்தை அடிப்படையாகக் கொண்ட குழு வகைப்பாடு:", "options": ["பெந்தம் ஹூக்கர் வகைப்பாடு", "கிரெட்ச்னர் வகைப்பாடு", "சம்னர்ஸ் வகைப்பாடு", "கூலிஸ் வகைப்பாடு"], "ans": [3], "exp": "(d) கூலிஸ் வகைப்பாடு (Cooley's Classification)."}, {"id": "CDP13_02", "paper": "P2013", "origNo": "2", "q": "திடீரென மழலைகள் தூக்கத்திலேயே இறப்பதற்கான காரணம் (SIDS):", "options": ["மூச்சுத்திணறல்", "ஒலியுடன் கூடிய மூச்சுத்திணறல்", "வாந்தி", "கண்டறியப்படாத காரணம்"], "ans": [3], "exp": "திடீர் மழலை இறப்பு நோய்க்குறி (SIDS – Sudden Infant Death Syndrome) என்பது மருத்துவ ரீதியாகத் தெளிவான காரணம் கண்டறியப்படாத திடீர் இறப்பு ஆகும்."}, {"id": "CDP13_03", "paper": "P2013", "origNo": "3", "q": "ஒரு நடத்தை செயலில் உள்ளார்ந்த ஆர்வம் குறையும் பொழுது புற ஊக்கிகளை அளிப்பதால் ஏற்படுவது:", "options": ["சர்காடியன் விளைவு", "அதீத மெய்ப்பிப்பு விளைவு", "திருப்திகர விளைவு", "அனரெக்ஸியா நெர்வோஸா"], "ans": [1], "exp": "அதீத மெய்ப்பிப்பு விளைவு (Over Justification effect)."}, {"id": "CDP13_04", "paper": "P2013", "origNo": "4", "q": "உலகைப் பற்றிய உண்மை மற்றும் பொது அறிவை நினைவில் வைத்துக் கொள்ள உதவும் நினைவு:", "options": ["சொற்பொருள் சார்ந்த நினைவு", "நடைமுறை சார்ந்த நினைவு", "முரண்பாடான நினைவு", "தற்செயல் நினைவு"], "ans": [0], "exp": "சொற்பொருள் சார்ந்த நினைவு (Semantic memory)."}, {"id": "CDP13_05", "paper": "P2013", "origNo": "5", "q": "பொருத்துக (நெறிபிறழ் நடத்தை பற்றிய வரையறை — உளவியலாளர்):\n(a) சட்டத்தை உடைத்தெறிதல் — (i) ஹெட் பீல்டு\n(b) தண்டனைக்குரிய தவறுகளை மீண்டும் மீண்டும் செய்தல் — (ii) பிளாண்ட்\n(c) சமூக விரோத நடத்தை — (iii) வாலண்டைன்\n(d) மனமுறிவுகளை ஆக்ரோஷமாக எதிர்கொள்ளும் வழிகள் — (iv) குட்லின்", "options": ["(iii) (iv) (i) (ii)", "(i) (iii) (iv) (ii)", "(i) (iv) (ii) (iii)", "(iii) (ii) (i) (iv)"], "ans": [0], "exp": "சரியான பொருத்தம்: (A) (iii), (iv), (i), (ii)."}, {"id": "CDP13_06", "paper": "P2013", "origNo": "6", "q": "குழந்தைகளிடம் தீய பண்புகளை நீக்குவதிலும் மன நோயாளிகளிடையே காணப்படும் கட்டுப்படுத்தப்படாத பயம் போன்ற மனவெழுச்சியை நீக்குவதற்கும் பயன்படும் கோட்பாடு:", "options": ["கட்டுப்படுத்தப்பட்ட துலங்கல் கோட்பாடு", "கட்டுப்படுத்தப்பட்ட தூண்டல் கோட்பாடு", "கட்டுப்படுத்தப்படாத துலங்கல் கோட்பாடு", "கட்டுப்படுத்தப்படாத தூண்டல் கோட்பாடு"], "ans": [0], "exp": "குழந்தைகளிடம் தீய பழக்கங்களையும் மனநோயாளிகளிடம் கட்டுப்படுத்தப்படாத பயத்தையும் (Phobia) நீக்கப் பாவ்லோவின் கட்டுப்படுத்தப்பட்ட துலங்கல் கோட்பாடு (Deconditioning / Systematic desensitization) பயன்படுகிறது."}, {"id": "CDP13_07", "paper": "P2013", "origNo": "7", "q": "கூட்ட நெரிசலைக் கண்டு பயப்படுவதை குறிக்கும் சொல்:", "options": ["அக்ரோபோபியா", "நைக்ளோபோபியா", "ஆக்ளோபோபியா", "பைரோபோபியா"], "ans": [2], "exp": "கூட்ட பயம் ஆக்ளோபோபியா (Ochlophobia) எனப்படும்."}, {"id": "CDP13_08", "paper": "P2013", "origNo": "8", "q": "உட்காட்சிக் கற்றல் கோட்பாட்டில், ஒரு குழந்தையானது குறியீட்டு மொழியினை நன்கு அறியாத நிலையில் நவீன கணிதக் கணக்குகளை தீர்த்தல் இயலாது என்னும் உதாரணம் ______ உடன் தொடர்புடையது.", "options": ["நுண்ணறிவு", "ஆரம்பநிலை முயற்சிகள்", "மீட்சி செயல் மற்றும் பொதுமைப்பாடு", "அனுபவம்"], "ans": [3], "exp": "அனுபவம் (Experience)."}, {"id": "CDP13_09", "paper": "P2013", "origNo": "9", "q": "PGR-ன் விரிவாக்கம்:", "options": ["Prime Generic Reactor", "Psycho Growth Rate", "Polymerase Galvant Reaction", "Psycho Galvanic Reflex"], "ans": [3], "exp": "Psycho Galvanic Reflex (PGR)."}, {"id": "CDP13_10", "paper": "P2013", "origNo": "10", "q": "______ மூளையின் இரண்டு அரைக்கோளங்களையும் இணைக்கிறது மேலும் அவற்றிற்கிடையேயான தகவல் பரிமாற்றத்தினை அனுமதிக்கிறது.", "options": ["செரிபெல்லம்", "ஹைப்போதாலாமஸ்", "கார்பஸ் கொலோசம்", "மெட்யூலா"], "ans": [2], "exp": "கார்பஸ் கொலோசம் (Corpus Callosum)."}, {"id": "CDP13_11", "paper": "P2013", "origNo": "11", "q": "கற்பித்தல் கற்றல் மாதிரியின் 5 'E'-க்களின் முறையான வரிசையைக் கண்டுபிடி.", "options": ["Explain, Engage, Explore, Elaborate, Evaluate", "Engage, Explore, Explain, Elaborate, Evaluate", "Explain, Elaborate, Engage, Explore, Evaluate", "Engage, Elaborate, Explain, Explore, Evaluate"], "ans": [1], "exp": "Engage → Explore → Explain → Elaborate → Evaluate."}, {"id": "CDP13_12", "paper": "P2013", "origNo": "12", "q": "______ ஆளுமைப் பண்புகளான சமூக கலப்பு, சுயகட்டுப்பாடு மற்றும் பொறுப்பினை ஆராய்கிறது மேலும் இது ஆளுமையின் சாதாரண அம்சங்களை அடையாளம் காணவும் மதிப்பிடவும் பயன்படுகிறது.", "options": ["MMPI", "WAIS", "CPI", "TAT"], "ans": [2], "exp": "சாதாரண நபர்களின் சமூகக் கலப்பு, சுயகட்டுப்பாடு, பொறுப்பு போன்ற ஆளுமைப் பண்புகளை அளவிட CPI (California Psychological Inventory) பயன்படுகிறது. MMPI என்பது மருத்துவ/அசாதாரண ஆளுமைக் கோளாறுகளைக் கண்டறியப் பயன்படும் கருவி."}, {"id": "CDP13_13", "paper": "P2013", "origNo": "13", "q": "ஒரு விமானத்தின் காற்றியக்கவியல் பற்றிய விவாதம் நடக்கையில் அக்குழுவானது பறவைகள் எங்ஙனம் பறக்கிறது என்பது சார்ந்த உட்காட்சியினை விமானம் பறப்பதற்கான நிகழ்வோடு தொடர்புபடுத்துதல் ______ ஆகும்.", "options": ["நேரடி ஒப்புமை", "கற்பனை ஒப்புமை", "தனிநபர் ஒப்புமை", "அடையாள ஒப்புமை"], "ans": [0], "exp": "பறவைகள் பறக்கும் இயற்கை நிகழ்வை விமானத்தின் காற்றியக்கவியலுடன் ஒப்பிட்டுத் தீர்வு காண்பது நேரடி ஒப்புமை (Direct analogy – Synectics) ஆகும்."}, {"id": "CDP13_14", "paper": "P2013", "origNo": "14", "q": "ஒருவரின் நுண்ணறிவைக் கணக்கிடுவதில் வெக்ஸ்லர் பயன்படுத்தியது:", "options": ["மன வயது", "கால வயது", "விலக்கப்பட்ட நுண்ணறிவு ஈவு", "நுண்ணறிவு ஈவு"], "ans": [2], "exp": "விலக்கப்பட்ட நுண்ணறிவு ஈவு (Deviation Intelligence Quotient)."}, {"id": "CDP13_15", "paper": "P2013", "origNo": "15", "q": "______ ஒரு இயல்நிகழ்வாகும், இதில் ஒரு வார்த்தை அல்லது கருத்திற்கான வெளிப்பாடானது முழுமையாக அவ்வார்த்தை அல்லது கருத்து நினைவிலிருந்து நீங்கிய பொழுதிலும் அது தொடர்புடைய தகவல்களை நினைவு கூற உதவுகிறது.", "options": ["உருவரைப்படிவம்", "வெட்டொளி நினைவு", "நா-நுனி நிகழ்வு", "முதன்மைப்படுத்தல்"], "ans": [3], "exp": "முதன்மைப்படுத்தல் (Priming)."}, {"id": "CDP13_16", "paper": "P2013", "origNo": "16", "q": "தாய் கருவுற்றிருக்கும் போது ஏற்படும் மரபு சார்ந்த குறைபாட்டு நோய்களுள் பொருந்தாதது எது?", "options": ["பினைல் கீட்டோநியூரியா", "டௌன் குறைபாடு", "கதிர் அரிவாள் இரத்தசோகை", "சீரோப்தால்மியா"], "ans": [3], "exp": "சீரோப்தால்மியா வைட்டமின் A குறைபாட்டு நோய்; மரபணு நோய் அல்ல."}, {"id": "CDP13_17", "paper": "P2013", "origNo": "17", "q": "மனித வடிவம் மற்றும் வினைத்திறன் சார்ந்த பல்வேறு அளவீடுகளுக்கான மனிதரளவையியல் ஆய்வகத்தினை நிறுவியவர்", "options": ["லூயிஸ் டெர்மென்", "பிரான்சிஸ் கால்டன்", "ஆல்பர்ட் பினே", "டேவிட் வெஹ்லர்"], "ans": [1], "exp": "பிரான்சிஸ் கால்டன் (Francis Galton)."}, {"id": "CDP13_18", "paper": "P2013", "origNo": "18", "q": "மொழி மேம்பாட்டில், அண்மை வளர்ச்சி மண்டலம் (ZPD) ______ கோட்பாட்டின் மையக்கருத்தாக விளங்குகிறது.", "options": ["பியாஜே", "நவோம் சோம்ஸ்கி", "புரூணர்", "வைகாட்ஸ்கி"], "ans": [3], "exp": "லெவ் வைகாட்ஸ்கி (Vygotsky)."}, {"id": "CDP13_19", "paper": "P2013", "origNo": "19", "q": "______ நிலையானது இன்சுலினின் மிகை உற்பத்தியின் காரணமாக ஏற்படுவது, இது மிகக் குறைந்த இரத்த சர்க்கரை அளவினை விளைவிக்கும்.", "options": ["டயாபெடிஸ் மெலிடஸ்", "ஹைபோக்ளைகீமியா", "ஹைபர்க்ளைகீமியா", "தைராய்டு"], "ans": [1], "exp": "ஹைபோக்ளைகீமியா (Hypoglycemia)."}, {"id": "CDP13_20", "paper": "P2013", "origNo": "20", "q": "உயிரினங்களின் நடத்தை முறைகளை பாகுபடுத்தும் வகைப்பாட்டினை ______ எனலாம்.", "options": ["எதொகிராம்", "சோசியோமெட்டரி", "ஸ்கீமேடா", "எத்னோகிராபி"], "ans": [0], "exp": "எதொகிராம் (Ethogram)."}, {"id": "CDP13_21", "paper": "P2013", "origNo": "21", "q": "உணர இயலாத ஒரு இலக்கு நிலையானது நடத்தை ஊக்குவிப்புகளாக செயல்படுகிறது என்பதனை ______ பதத்தின் மூலம் அறியலாம்; இதனை வழி மொழிந்தவர் ______.", "options": ["கருவிசார் ஆக்கநிலையுறுத்தம், B.F. ஸ்கின்னர்", "முயன்று தவறிக் கற்றல், E.L. தார்ண்டைக்", "சுயஇயல்பாக்கம், மாஸ்லோ", "கற்பனை இறுதியாக்கம், ஆட்லர்"], "ans": [3], "exp": "ஆல்பிரட் ஆட்லரின் கற்பனை இறுதியாக்கம் (Fictional Finalism)."}, {"id": "CDP13_22", "paper": "P2013", "origNo": "22", "q": "பர்கின்ஜீ கோட்பாட்டின் மூலம் குறிப்பிடப்படும் மாற்றம்:", "options": ["தொடு உணர்வு", "ஒலி உணர்வு", "வண்ணச் செறிவு உணர்வு", "நறுமண உணர்வு"], "ans": [2], "exp": "வண்ணச் செறிவு உணர்வு (Sensation of Colour brightness)."}, {"id": "CDP13_23", "paper": "P2013", "origNo": "23", "q": "உறக்கம் என்பது ஓர் உயிரினத்தை பகல்-இரவு சுழற்சிக்கு பொருத்தப் பாட்டுடையதாக்கும் வழி எனக் கூறும் அணுகுமுறை:", "options": ["கனடியன் அணுகுமுறை", "கால்வானிக் அணுகுமுறை", "கிரிகோரியன் அணுகுமுறை", "சர்கேடியன் அணுகுமுறை"], "ans": [3], "exp": "சர்கேடியன் அணுகுமுறை (Circadian approach)."}, {"id": "CDP13_24", "paper": "P2013", "origNo": "24", "q": "தன் தந்தையிடமிருந்து கவனத்தை பெற முடியாத குழந்தை தன் ஆசிரியரிடமிருந்தோ அல்லது பிற வளர்ந்த ஆண்களிடமிருந்தோ கவனத்தை பெற விழையும் நடத்தை:", "options": ["கோபமான நடத்தை", "பின்னடைதல்", "அடக்குதல்", "இடமாற்றம்"], "ans": [3], "exp": "இடமாற்றம் (Displacement)."}, {"id": "CDP13_25", "paper": "P2013", "origNo": "25", "q": "தாய் மற்றும் சேய் இவர்களுக்கிடையேயான இடைவினையானது ஒருவர் மற்றொருவரின் சூழ்நிலையினை வடிவமைப்பதன் மூலம் ஒரு பொதுவான வளர்ச்சிப் பார்வைக்கு வழிவகுக்கிறது இதனை ______ என்று அழைக்கலாம்.", "options": ["சங்கமிப்பு மாதிரி", "பாத்திர நடிப்பு மாதிரி", "திரள் மாதிரி", "பரிவர்த்தனை மாதிரி"], "ans": [3], "exp": "பரிவர்த்தனை மாதிரி (Transactional model)."}, {"id": "CDP13_26", "paper": "P2013", "origNo": "26", "q": "______ 'ஹைபர் கைனெசிஸ்' என்றும் அழைக்கப்படுகிறது.", "options": ["பிடிவாத வலுவந்த நிலை கோளாறு", "கவன பற்றாக்குறை கோளாறு", "மன இறுக்கக் கோளாறு", "எல்லைக்கோட்டு ஆளுமை கோளாறு"], "ans": [1], "exp": "கவன பற்றாக்குறை கோளாறு (Attention Deficit Disorder)."}, {"id": "CDP13_27", "paper": "P2013", "origNo": "27", "q": "______ உளவியல் பிரிவானது நனவுமனத்தின் பொருளடக்கத்தினை பற்றி கற்பதே உளவியலின் முறையான பாடப் பொருள் என்று நம்புகிறது.", "options": ["அறிவாற்றல்", "உளப்பகுப்பாய்வு", "செயல்பாட்டியல்", "அமைப்பியல்"], "ans": [3], "exp": "அமைப்பியல் (Structuralism)."}, {"id": "CDP13_28", "paper": "P2013", "origNo": "28", "q": "பள்ளிச் செயல்பாடுகள் கடினத்தன்மையின் அடிப்படையில் ஏறு வரிசையில் அமைக்கப்பட வேண்டும். அப்போது தான் மாணவர்கள் தோல்வியடையாமல் முன்னேறுவர் என்பதைக் குறிப்பிடும் விதி:", "options": ["பயிற்சி விதி", "ஆயத்த விதி", "விளைவு விதி", "நாட்ட விதி"], "ans": [1], "exp": "ஆயத்த விதி (Law of Readiness)."}, {"id": "CDP13_29", "paper": "P2013", "origNo": "29", "q": "______ நிலையினை தனிநபர்கள் கடினமாக உணர்வது. ஏனெனில் அவர்கள் இரண்டு அல்லது அதற்கும் மேற்பட்ட எண்ணங்கள், மனப்பான்மைகள் அல்லது நடத்தைகளான ஒன்றோடு மற்றொன்று நிலைத்தன்மை அற்றதாக உணர்வதே எனலாம்.", "options": ["காரணமறிவு", "எண்ணமுரண்பாடு", "பொருத்தப்பாடின்மை", "தற்புலக்காட்சி"], "ans": [1], "exp": "எண்ணமுரண்பாடு (Cognitive Dissonance)."}, {"id": "CDP13_30", "paper": "P2013", "origNo": "30", "q": "E.G. வில்லியம்சனின் நெறிப்படுத்தும் அறிவுரை பகர்தலின் படிகளை வரிசைப்படுத்துக.\n(a) முன்னறிதல் (b) குறையறிதல் (c) அறிவுரை பகர்தல் (d) பின்-தொடர் செயல் (e) பகுத்தறிதல் (f) தொகுத்தறிதல்", "options": ["(e), (f), (b), (a), (c), (d)", "(e), (b), (c), (a), (f), (d)", "(d), (e), (b), (a), (f), (c)", "(f), (e), (b), (c), (a), (d)"], "ans": [0], "exp": "பகுத்தறிதல் → தொகுத்தறிதல் → குறையறிதல் → முன்னறிதல் → அறிவுரை பகர்தல் → பின்தொடர் செயல்."}, {"id": "CDP19_01", "paper": "P2019", "origNo": "1", "q": "கற்போர் நம்பிக்கை கொண்டு பள்ளி செயல்களில் வெற்றி காண்பதும் அனுபவங்களைப் பகிர்வதும் இதன் பயன்பாடாகும்:", "options": ["விளைவு விதி", "பயிற்சி விதி", "ஆயத்த விதி", "பயன்படுத்தாமை விதி"], "ans": [0], "exp": "தார்ண்டைக்கின் விளைவு விதி (Law of effect) வெற்றி அனுபவத்தை வலியுறுத்துகிறது."}, {"id": "CDP19_02", "paper": "P2019", "origNo": "2", "q": "முதிர்ச்சியடைதலால் முதன்மையாக நடைபெறாத செயலை அடையாளம் காண்க:", "options": ["தலைப்பிரட்டை நீந்துதல்", "பறவை பறத்தல்", "குழந்தை எழுந்து நடத்தல்", "பேசக் கற்றல்"], "ans": [3], "exp": "பேசக் கற்றல் (Learning to talk) கற்றல் மற்றும் சூழலால் முதன்மையாகப் பெறப்படுகிறது."}, {"id": "CDP19_03", "paper": "P2019", "origNo": "3", "q": "நாம் வாழைப்பழத்தைப் பற்றிய புலன் காட்சி அனுபவத்தைப் பெறுவதற்கு வாழைப்பழத்தின் உருவத்தையும் உணர்ச்சிகளைக் கொண்ட காட்சி உணர்வையும் நினைத்துப் பார்க்க முயற்சி செய்வது இதற்கு உதாரணமாகும்:", "options": ["கருத்தியல் கோட்பாடு", "வடிவமைப்புக் கோட்பாடு", "நடத்தையியல் கோட்பாடு", "செயல்பாட்டுக் கோட்பாடு"], "ans": [1], "exp": "வடிவமைப்புக் கோட்பாடு / அமைப்பியல் (Structuralism)."}, {"id": "CDP19_04", "paper": "P2019", "origNo": "4", "q": "கற்றல் வளைவில், சமநிலை காணப்படும். கீழ்க்கண்டவற்றுள் எது அதற்குத் தொடர்பானது அல்ல:", "options": ["எந்த முன்னேற்றமும் இல்லாத காலம்.", "அனைத்து வேலைகளுக்கும் சமமான கவனம் வழங்கப்படுகிறது.", "புதிய முறையை புரிந்து கொள்ள முடியாத நிலை.", "பொருத்தமான பரிசுகளை வழங்குவது."], "ans": [3], "exp": "பொருத்தமான பரிசுகளை வழங்குவது சமநிலையை (plateau) நீக்கும் முறையாகும்."}, {"id": "CDP19_05", "paper": "P2019", "origNo": "5", "q": "______ நினைவில் இருக்கும் போது, நம் முன்னால் இருக்கும் கருத்துக்கள் மற்றும் எண்ணங்களுடன் பொருந்துவதற்கு காலப்போக்கில் படிப்படியாக நிர்ணயிக்கப்படும்.", "options": ["குறுக்கீடு", "சுவடு சிதைவு", "சிதைவுகள்", "குறியீட்டு நீக்க"], "ans": [2], "exp": "சிதைவுகள் (Distortions)."}, {"id": "CDP19_06", "paper": "P2019", "origNo": "6", "q": "மகிழ்ச்சியின் மிதமான ______ நிலை என குறிப்பிடப்படுவது அமைதி நிலையினையும் நல்லுணர்வையும் வழங்குவதாக அமைகிறது.", "options": ["யூஃபோர்பியா", "யூட்டோபியா", "அனுரியா", "யூஃபோரியா"], "ans": [3], "exp": "யூஃபோரியா (Euphoria)."}, {"id": "CDP19_07", "paper": "P2019", "origNo": "7", "q": "உட்காட்சி கற்றல் ______ காரணியைச் சார்ந்தது அல்ல.", "options": ["ஆர்வம்", "அனுபவம்", "நுண்ணறிவு", "கற்றல் சூழ்நிலை"], "ans": [0], "exp": "ஆர்வம் (Aspiration) உட்காட்சி கற்றலின் நேரடிக் காரணியாகக் குறிப்பிடப்படவில்லை."}, {"id": "CDP19_08", "paper": "P2019", "origNo": "8", "q": "பண்டூராவின் முகமை தலைகீழ் முடிவுக் கொள்கை என்பது தனி நபர் பண்புகள், நடத்தை மற்றும் ______ காரணிகளோடு தொடர்பு கொள்வதன் விளைவாகும்.", "options": ["உணர்வுபூர்வமாக", "சமூகம்", "சூழ்நிலை", "உடல்ரீதியாக"], "ans": [2], "exp": "சூழ்நிலை (Environmental) காரணிகள்."}, {"id": "CDP19_09", "paper": "P2019", "origNo": "9", "q": "முழங்கால் உதறுதல் அல்லது பேட்டலார் தசைநார் மறிவினையின் கால அளவு (தூண்டலுக்கும் துலங்கலுக்கும் இடைப்பட்ட நேரம்):", "options": ["0.03 நொடி", "0.02 நொடி", "0.01 நொடி", "0.04 நொடி"], "ans": [1], "exp": "சுமார் 0.02 நொடி (20 ms)."}, {"id": "CDP19_10", "paper": "P2019", "origNo": "10", "q": "நடத்தை பிரச்சனைகளை எதிர் கொண்டிருக்கும் மாணவர்களுடன் கையாளுவதற்கு ரோஜர்ஸ் 2004 நடத்தை ______ அணுகுமுறை ஆகும்.", "options": ["சிறப்பு பள்ளி", "ஒட்டுமொத்த பள்ளி", "பள்ளிக்கு அப்பாற்பட்ட", "வீட்டில்"], "ans": [1], "exp": "ஒட்டுமொத்த பள்ளி (whole school) அணுகுமுறை."}, {"id": "CDP19_11", "paper": "P2019", "origNo": "11", "q": "IQ-வின் நிலைமாறா தன்மையை எந்த வாக்கியம் ஆதரிக்கிறது?", "options": ["வாழ்க்கையில் ஆரம்ப காலத்தில் தரப்படும் சிறப்பு பயிற்சி IQ வை அதிகரிக்கும்", "அனுபவத்தால் உண்மையான செயல்திறன் மாறுபடும்", "கால வயதோடு மன வயது அதிகரிக்கும்", "சில பையன்கள் தாமதமாக முன்னேறி, பின்னர் நல்ல நிலைக்கு வருவார்கள்"], "ans": [2], "exp": "கால வயதோடு மன வயது விகிதப்படி அதிகரிப்பதே IQ நிலைத்தன்மை."}, {"id": "CDP19_12", "paper": "P2019", "origNo": "12", "q": "______ இவர், ஒரு தனிநபர் வாழ்க்கையில் முழுமையான நல்வளர்ச்சிக்கான வாழ்விற்கான மேம்பாட்டுச் செயல்பாடுகளை கற்பதற்கு மேற்கொள்ளும் சில திறன் குறித்து விவரித்தார்.", "options": ["எலிசபெத் ஹர்லாக்", "கார்ல் ரோகர்ஸ்", "ஆல்பர்ட் பண்டூரா", "ராபர்ட் ஹாவிகர்ஸ்ட்"], "ans": [3], "exp": "ராபர்ட் ஹாவிகர்ஸ்ட் (Robert Havighurst)."}, {"id": "CDP19_13", "paper": "P2019", "origNo": "13", "q": "'வளர்ச்சி' (Growth) என்ற வார்த்தைக்கு, கீழ்க்கண்ட வாக்கியங்களில் எது தொடர்பாக இல்லை?", "options": ["சொற்களஞ்சியம் அதிகமாதல்", "உடல் எடை அதிகமாதல்", "முதிர்ச்சி அடைந்த பின்பும் நடக்கிறது", "அளவுகளில் மாறக்கூடியது"], "ans": [2], "exp": "உடல் வளர்ச்சி முதிர்ச்சி அடைந்த பின்பு நின்றுவிடும்; தொடர்வது மேம்பாடு (Development)."}, {"id": "CDP19_14", "paper": "P2019", "origNo": "14", "q": "தொடர் சங்கிலி கற்றலில் (chain learning) மிகவும் தேவையானது எது?", "options": ["S-R கற்றல்", "தனித்தனியான தொடர்புகளை செய்யக்கூடிய திறமை", "பொருள்களை வேறுபடுத்தி அறிதல்", "தொடர்களாக இணைத்தல்"], "ans": [3], "exp": "தொடர்களாக இணைத்தல் (Connecting in a sequence)."}, {"id": "CDP19_15", "paper": "P2019", "origNo": "15", "q": "பின்டர் பேட்டர்சன் அளவுகோலில் இருப்பது:", "options": ["14 துணை அலகுகள்", "13 துணை அலகுகள்", "16 துணை அலகுகள்", "15 துணை அலகுகள்"], "ans": [3], "exp": "15 துணை அலகுகள் (15 subsets)."}, {"id": "CDP19_16", "paper": "P2019", "origNo": "16", "q": "விலக்க நுண்ணறிவு ஈவினை பயன்படுத்தும் வெஹ்லரின் தேர்வு பின்வருவனவற்றுள் எந்த ஒரு நுண்ணறிவு ஈவு மதிப்பினை உருவாக்காது?", "options": ["வாய்மொழி நுண்ணறிவு ஈவு மதிப்பு", "செயல்திறன் நுண்ணறிவு ஈவு மதிப்பு", "முழு அளவுகோல் நுண்ணறிவு ஈவு மதிப்பு", "எண் சார்ந்த நுண்ணறிவு ஈவு மதிப்பு"], "ans": [3], "exp": "எண் சார்ந்த நுண்ணறிவு ஈவு மதிப்பு (Numerical IQ score)."}, {"id": "CDP19_17", "paper": "P2019", "origNo": "17", "q": "இடைநிலை மற்றும் உயர்நிலைப் பள்ளி மாணவர்கள் அறிவார்ந்த இயலாமை ______ நிலைக்கு பின்னால் அதிகமாக இருக்கக் கூடாது.", "options": ["புலனியக்கக் நிலை", "செயலுக்கு முற்பட்ட நிலை", "பருப்பொருள் நிலை", "கருத்தியல் நிலை"], "ans": [2], "exp": "பருப்பொருள் நிலை (Concrete operational)."}, {"id": "CDP19_18", "paper": "P2019", "origNo": "18", "q": "______ சதவிகிதம் கற்றல் ஒரு நாள் கழித்து மறந்து போகிறது.", "options": ["56%", "60%", "66%", "86%"], "ans": [2], "exp": "எப்பிங்ஹௌஸ் மறத்தல் வளைவுப்படி சுமார் 66%."}, {"id": "CDP19_19", "paper": "P2019", "origNo": "19", "q": "______ நிலையில் எரிக்சனின் உள சமூக வளர்ச்சிக் கொள்கையில் தனி மனிதன் சரியான மற்றும் தவறான உணர்வை ஏற்படுத்துகிறான்.", "options": ["நிலை III", "நிலை IX", "நிலை V", "நிலை VII"], "ans": [0], "exp": "நிலை III (முன்முயற்சி எதிர் குற்ற உணர்வு)."}, {"id": "CDP19_20", "paper": "P2019", "origNo": "20", "q": "தண்டிக்கப்படாமல் இருப்பதற்காக கிருஷ்ணன் தன்னுடைய பெற்றோர்களை எந்த கேள்வியும் கேட்காமல், சொற்பேச்சை கேட்கிறான். கோல்பர்க் கூற்றுப்படி எந்த வளர்ச்சி நிலையில் அவன் இருக்கிறான்?", "options": ["ப்ரீமோரல் நிலை 2", "ப்ரீமோரல் நிலை 1", "பாரம்பரிய ஒழுக்கநெறி நிலை 3", "பாரம்பரிய ஒழுக்கநெறி நிலை 4"], "ans": [1], "exp": "தண்டனை தவிர்ப்பு நிலை — ப்ரீமோரல் நிலை 1 (Premoral stage 1)."}, {"id": "CDP19_21", "paper": "P2019", "origNo": "21", "q": "பின்வருவனவற்றுள் எது ஆளுமையை மதிப்பீட்டிற்கான புறத்தேற்று நுண்முறைச் சோதனை இல்லை?", "options": ["களிமண் மாதிரி செய்தல்", "ஆர்தரின் தர அளவுகோல்", "ஷ்யாண்டி சோதனை", "மொசைக் சோதனை"], "ans": [1], "exp": "ஆர்தரின் தர அளவுகோல் (Arthur's Point Scale) செயல்திறன் நுண்ணறிவுச் சோதனை."}, {"id": "CDP19_22", "paper": "P2019", "origNo": "22", "q": "பங்கேற்பாளர்கள் செயல்பாடுகளில் ஈடுபட்டிருக்கும் போது அவர்களின் மூளைச் செயல்பாட்டை பதிவு செய்ய உதவுவது:", "options": ["நிலை உமிழ்வு டான்கிராம்", "நிலை உமிழ்வு வரைகலை", "திட்டமிட்ட எலக்ட்ரான் வரைகலை", "நேர்மின் எலக்ட்ரான் டான்கிராம்"], "ans": [1], "exp": "நிலை உமிழ்வு வரைகலை (Positron emission tomography - PET)."}, {"id": "CDP19_23", "paper": "P2019", "origNo": "23", "q": "அறிவுசார் ஆக்கநிலையுறுத்த கற்றல் செயல்பாட்டினில் அமைந்த 'வேறுபடுத்துதல்' திறனினை மேம்படுத்துவதில் பின்வரும் எந்த ஒரு நிகழ்வுத் தொடரானது முக்கியத்துவம் அல்லாதது?", "options": ["ஊக்குவித்தல்", "தூண்டல்", "துலங்கல்", "வலுவூட்டல்"], "ans": [0], "exp": "ஊக்குவித்தல் (Motivation)."}, {"id": "CDP19_24", "paper": "P2019", "origNo": "24", "q": "கெஸ்டவ் பெச்னரின் ______ முறையானது கருவிகளை வடிவமைத்தலிலும் மனித பொறியியலிலும் முக்கியப் பங்காற்றுகிறது.", "options": ["மன இயற்பியல்", "மனித இயற்பியல்", "நேனோ இயற்பியல்", "மின் இயற்பியல்"], "ans": [0], "exp": "மன இயற்பியல் (Psycho Physics)."}, {"id": "CDP19_25", "paper": "P2019", "origNo": "25", "q": "கேலனின் ஆளுமை வகைப்பாட்டில் 'எளிதாக எரிச்சலடைவோர்' மற்றும் 'எளிதாக தூண்டுதலுக்கிணங்கும்' ஆளுமைக்கு உட்பட்ட வகையினரை பின்வரும் எந்த ஒரு மனோநிலையின் கீழ் வகைப்படுத்தலாம்?", "options": ["கோலெரிக்", "ப்ளீக்மேடிக்", "மெலென்காலிக்", "சாங்குயின்"], "ans": [0], "exp": "கோலெரிக் (Choleric)."}, {"id": "CDP19_26", "paper": "P2019", "origNo": "26", "q": "தீவிர மன அழுத்தத்தில் உள்ள நோயாளிக்கு 70-150 வோல்ட் மின்சாரத்தை தலையில் செலுத்தும் சிகிச்சை முறை:", "options": ["மின் படிக சிகிச்சை", "மின் வினையூக்கி சிகிச்சை", "மின் மைய சிகிச்சை", "மின்னூற்குப்பு சிகிச்சை"], "ans": [3], "exp": "மின்னூற்குப்பு / மின் அதிர்ச்சி சிகிச்சை (Electro convulsive therapy - ECT)."}, {"id": "CDP19_27", "paper": "P2019", "origNo": "27", "q": "கீழ்க்கண்ட வினா வகைகளில் எது அடையாளம் வைத்து விடை கண்டுபிடிக்கும் அடிப்படையில் இல்லை?", "options": ["கோடிட்ட இடங்களை நிரப்புக", "பலவுள் தேர்வு", "சரி / தவறு", "சரியான இணையைக் கண்டுபிடி"], "ans": [0], "exp": "கோடிட்ட இடங்களை நிரப்புக (Fill up the blanks) என்பது நினைவுகூரல் வகை."}, {"id": "CDP19_28", "paper": "P2019", "origNo": "28", "q": "ஒரு கோட்பாட்டின் பண்புகளில் அல்லாதது:", "options": ["சோதனைத்தன்மை", "பகுத்தறிவுடைமை", "சுருக்கத்தன்மை", "முக்கியத்துவம்"], "ans": [3], "exp": "முக்கியத்துவம் (Significance)."}, {"id": "CDP19_29", "paper": "P2019", "origNo": "29", "q": "கார்னல்-காக்ஸ் செயல்திறன் சோதனை இச்சோதனையை விட கடினமானது:", "options": ["அலெக்ஸாண்டர் பேட்டரி சோதனை", "ஆர்தர் தரஅளவுகோல்", "மெரில்-பால்மர் சோதனை", "பின்ட்னர் - பாட்டர்சன் சோதனை"], "ans": [1], "exp": "ஆர்தர் தரஅளவுகோல் (Arthur's Point Scale)."}, {"id": "CDP19_30", "paper": "P2019", "origNo": "30", "q": "ஒரே பார்வையில் கவனத்தில் கொள்ளப்பட்ட பொருள்களின் எண்ணிக்கையை குறிப்பது:", "options": ["புரிதல் வீச்சு", "நினைவு வீச்சு", "தக்க வைத்தல்", "மனனம் செய்தல்"], "ans": [0], "exp": "புரிதல் / கவன வீச்சு (Apprehension span)."}, {"id": "CDP22_03S2_01", "paper": "P2022_03S2", "origNo": "1", "q": "பியாஜேயின் அறிவு வளர்ச்சி நிலைகளுள் எந்த நிலையில் தனிநபர் பகுத்தறிதலிலிருந்து சிக்கலான சிந்தனை முறைக்கு நகர்வர்?", "options": ["புலனியக்க நிலை", "செயலுக்கு முற்பட்ட நிலை", "முழுச்செயல் நிலை", "பகுப்பொருள் செயல்நிலை"], "ans": [2], "exp": "முழுச்செயல் நிலை (Formal operational stage) – கருத்தியல் மற்றும் சிக்கலான சிந்தனை உருவாகும் நிலை."}, {"id": "CDP22_03S2_02", "paper": "P2022_03S2", "origNo": "2", "q": "உடல் மற்றும் உளசார்ந்த குறைபாடுகள் ஏற்படக் காரணம்:", "options": ["சூழ்நிலை", "மரபு", "தனிநபர்", "மனநலம்"], "ans": [1], "exp": "மரபு (Heredity) – பிறவியிலேயே வரும் உடல் மற்றும் உளக் குறைபாடுகளுக்கு மரபு முக்கிய காரணமாகும்."}, {"id": "CDP22_03S2_03", "paper": "P2022_03S2", "origNo": "3", "q": "எந்த நிலையில் குழந்தையின் நடத்தை தன் மைய சிந்தனையில் உள்ளது?", "options": ["0 - 3 வருடங்கள்", "3 - 6 வருடங்கள்", "6 - 9 வருடங்கள்", "10 - 12 வருடங்கள்"], "ans": [1], "exp": "3 - 6 வருடங்கள் (செயலுக்கு முற்பட்ட நிலையில் தன்மையச் சிந்தனை / Egocentrism காணப்படும்)."}, {"id": "CDP22_03S2_04", "paper": "P2022_03S2", "origNo": "4", "q": "மனிதனின் அடிப்படை ஆளுமை பண்பு ______ அடிப்படையில் கணிக்கப்படுகிறது.", "options": ["சூழ்நிலை", "மரபு", "சமூகம்", "ஒப்பார்குழு"], "ans": [1], "exp": "மரபு (Heredity) – அடிப்படை ஆளுமைப் பண்புகள் மரபுவழியாகத் தீர்மானிக்கப்படுகின்றன."}, {"id": "CDP22_03S2_05", "paper": "P2022_03S2", "origNo": "5", "q": "எந்தவொரு பருவத்தில் ஒப்பார்குழு உறவுகள், பள்ளி சூழல் மற்றும் சுற்றுச்சூழல் காரணிகள் மனவெழுச்சி நடத்தையை பாதிக்கும்?", "options": ["குழவிப் பருவம்", "முதிர் பருவம்", "குழந்தைப் பருவம்", "குமரப் பருவம்"], "ans": [2], "exp": "குழந்தைப் பருவம் (Childhood) – பள்ளிச் சூழலும் ஒப்பார்குழு உறவுகளும் மனவெழுச்சி நடத்தையை ஆழமாகப் பாதிக்கின்றன."}, {"id": "CDP22_03S2_06", "paper": "P2022_03S2", "origNo": "6", "q": "மனவெழுச்சியை அடையாளப்படுத்துதல் மற்றும் அளவிடுதலில் அகநோக்கு அணுகுமுறையின் முக்கூறு மாதிரியை உருவாக்கியவர்:", "options": ["சார்லஸ் ஜி. மோரிஸ்", "வில்ஹெல்ம் உண்ட்", "மெக்டோகல்", "ஜோஸ் டெல்கேடோ"], "ans": [1], "exp": "வில்ஹெல்ம் உண்ட் (Wilhelm Wundt) – முக்கூறு உணர்வுக் கோட்பாட்டை (Tri-dimensional theory of feeling) உருவாக்கியவர்."}, {"id": "CDP22_03S2_07", "paper": "P2022_03S2", "origNo": "7", "q": "ஒரு புதிய சூழ்நிலைக்கு தகுந்தாற்போல் ஒருவர் தன்னை ஏற்புடையதாக்கிக் கொள்ளும் திறனை ______ என்று குறிப்பிடலாம்.", "options": ["ஊக்கம்", "தகவமைப்பு", "பொருத்துக்கொள்ளுதல்", "நுண்ணறிவு"], "ans": [1], "exp": "தகவமைப்பு (Adaptation) – புதிய சூழலுக்கு ஏற்பத் தன்னை மாற்றிக்கொள்ளும் திறன்."}, {"id": "CDP22_03S2_08", "paper": "P2022_03S2", "origNo": "8", "q": "______ இல்லாமை மனநோய்க்கான அறிகுறி அல்ல.", "options": ["தன்னம்பிக்கை", "உணர்ச்சி நிலைத்தன்மை", "சகிப்புத் தன்மை", "சுயமரியாதை"], "ans": [2], "exp": "சகிப்புத் தன்மை (Tolerance) – தன்னம்பிக்கை, உணர்ச்சி நிலைத்தன்மை, சுயமரியாதை இல்லாமை மனநோய் அறிகுறிகளாகக் கருதப்படுகின்றன."}, {"id": "CDP22_03S2_09", "paper": "P2022_03S2", "origNo": "9", "q": "______ வகை முத்திரையிடும் கோட்பாடு நெறி பிறழ்வு கோடு வகையின் கீழ் வருகிறது.", "options": ["தனியாள் கோட்பாடு", "சூழ்நிலை கோட்பாடு", "தேர்வு கோட்பாடு", "பரம்பரை கோட்பாடு"], "ans": [1], "exp": "சூழ்நிலை கோட்பாடு (Environmental Theory) – Labelling Theory சமூகச் சூழலை அடிப்படையாகக் கொண்டது."}, {"id": "CDP22_03S2_10", "paper": "P2022_03S2", "origNo": "10", "q": "ஆங்கிலம் தெரிந்த ஒருவருக்காக உருவாக்கப்பட்ட நுண்ணறிவு சோதனை ______ ஆகும்.", "options": ["ஆர்மி பீட்டா சோதனை", "கட்டமைப்பு வரைபட சோதனை", "ஆர்மி ஆல்ஃபா சோதனை", "உச்சரிப்புச் சோதனை"], "ans": [2], "exp": "ஆர்மி ஆல்ஃபா சோதனை (Army Alpha test) – ஆங்கிலம் அறிந்தவர்களுக்கான சொற்சோதனை."}, {"id": "CDP22_03S2_11", "paper": "P2022_03S2", "origNo": "11", "q": "ஆளுமை என்பது இட், ஈகோ மற்றும் சூப்பர் ஈகோ மனம் ஆகியவற்றின் தொகுப்பாகும் எனக் கூறியவர் யார்?", "options": ["எய்சென்க்", "அட்லர்", "முர்ரே", "ப்ராய்ட்"], "ans": [3], "exp": "சிக்மண்ட் ப்ராய்ட் (Sigmund Freud)."}, {"id": "CDP22_03S2_12", "paper": "P2022_03S2", "origNo": "12", "q": "நாட்ட சோதனை கீழ்கண்ட எதை சோதனையிட உதவும்?", "options": ["பொதுவான நுண்ணறிவு", "தனி ஒருவரின் பிரத்யேக செயற்பாடு", "உண்மையான அறிவு மற்றும் திறன் அடைதல்", "கற்கும் திறனை மதிப்பிட"], "ans": [1], "exp": "தனி ஒருவரின் பிரத்யேக செயற்பாடு (To test an individual potential to learn specialized activity)."}, {"id": "CDP22_03S2_13", "paper": "P2022_03S2", "origNo": "13", "q": "உலக அளவில் இளம் குற்றவாளிகளின் வயது வரம்பு ______ ஆகும்.", "options": ["10 முதல் 13 மற்றும் 14 முதல் 19", "15 முதல் 17 மற்றும் 16 முதல் 20", "6 முதல் 10 மற்றும் 11 முதல் 20", "5 முதல் 10 மற்றும் 16 முதல் 20"], "ans": [0], "exp": "10 முதல் 13 மற்றும் 14 முதல் 19 ஆண்டுகள்."}, {"id": "CDP22_03S2_14", "paper": "P2022_03S2", "origNo": "14", "q": "கற்றலில் தூண்டல்-துலங்கல் பிணைப்பு கோட்பாடு யாரால் முன் மொழியப்பட்டது?", "options": ["பாவ்லோவ்", "தார்ன்டைக்", "ஹல்லிஸ்", "ஸ்கின்னர்"], "ans": [1], "exp": "தார்ன்டைக் (E.L. Thorndike) – S-R Bond Theory."}, {"id": "CDP22_03S2_15", "paper": "P2022_03S2", "origNo": "15", "q": "பிரச்சனையைத் தீர்த்தலில் புதிர்நிலையை \"கிளை வழி நிலை\" எனக் கூறியவர் யார்?", "options": ["பாஸ்கல்", "கலீலியோ", "ஜான்டூயி", "நியூட்டன்"], "ans": [2], "exp": "ஜான் டூயி (John Dewey) – 'Forked road situation'."}, {"id": "CDP22_03S2_16", "paper": "P2022_03S2", "origNo": "16", "q": "______ பல சூழ்நிலைகளில் ஆண் மற்றும் பெண்களின் எதிர்பார்க்கப்படும் நடத்தை.", "options": ["பாலினம்", "பாலினம் ஸ்டீரியோடைப்", "பாலின பங்களிப்பு", "பாலின நிலை"], "ans": [2], "exp": "பாலின பங்களிப்பு (Gender Roles)."}, {"id": "CDP22_03S2_17", "paper": "P2022_03S2", "origNo": "17", "q": "அகநோக்கின் பொருள்:", "options": ["சுய மதிப்பீடு", "சுய பொருத்தப்பாடு", "சுய உற்றுநோக்கல்", "சுய மதிப்பு"], "ans": [2], "exp": "சுய உற்றுநோக்கல் (Self-Observation)."}, {"id": "CDP22_03S2_18", "paper": "P2022_03S2", "origNo": "18", "q": "ஒரு வகுப்பறை சூழலில் ஊக்கப்படுத்துவதற்கான ஒரு உத்தி:", "options": ["தண்டனை", "பழைய கற்றலை புதிய கற்றலுடன் இணைத்தல்", "மறத்தல்", "உரக்க வாசித்தல்"], "ans": [1], "exp": "பழைய கற்றலை புதிய கற்றலுடன் இணைத்தல் (Linking the new learning to the past)."}, {"id": "CDP22_03S2_19", "paper": "P2022_03S2", "origNo": "19", "q": "ஒரு மனிதன் தன் அனுபவத்தினாலும் மற்றவர்களாலும் அறிவை பெறுவதற்கு எது உந்துதலாக உள்ளது?", "options": ["மரபு", "சூழ்நிலை", "மொழி", "கற்றல்"], "ans": [2], "exp": "மொழி (Language)."}, {"id": "CDP22_03S2_20", "paper": "P2022_03S2", "origNo": "20", "q": "உளப்பாலின வளர்ச்சியை வித்திட்டவர் ______.", "options": ["இ.ஹச். எரிக்சன்", "ஜீன் பியாஜே", "கோல் பெர்க்", "சிக்மண்ட் பிராய்ட்"], "ans": [3], "exp": "சிக்மண்ட் பிராய்ட் (Sigmund Freud)."}, {"id": "CDP22_03S2_21", "paper": "P2022_03S2", "origNo": "21", "q": "'நல்ல பையன் - நல்ல பெண்' என்ற நோக்க நகர்வு கீழ்கண்டவற்றுள் எதை குறிக்கிறது?", "options": ["முந்தைய வழக்க படிநிலை", "வழக்கமான படிநிலை", "பிந்தைய வழக்க படிநிலை", "முந்தைய வழக்க படிநிலை மற்றும் பிந்தைய வழக்க படிநிலை"], "ans": [1], "exp": "வழக்கமான படிநிலை (Conventional level – Kohlberg)."}, {"id": "CDP22_03S2_22", "paper": "P2022_03S2", "origNo": "22", "q": "டைலரின் கோட்பாட்டின்படி ஆக்கத்திறன் நிலைகள் ______.", "options": ["4", "5", "6", "7"], "ans": [1], "exp": "5 நிலைகள் (Irving Taylor's 5 levels of creativity)."}, {"id": "CDP22_03S2_23", "paper": "P2022_03S2", "origNo": "23", "q": "கீழ்க்கண்டவற்றுள் எது கற்றல் விதி அல்ல?", "options": ["ஆயத்த விதி", "பயிற்சி விதி", "இயக்க விதி", "விளைவு விதி"], "ans": [2], "exp": "இயக்க விதி (Law of Motion) – தார்ன்டைக்கின் முதன்மை விதிகள்: ஆயத்தம், பயிற்சி, விளைவு."}, {"id": "CDP22_03S2_24", "paper": "P2022_03S2", "origNo": "24", "q": "ஆளுமையை மதிப்பிட 16 வகையான ஆளுமைக் காரணிகளின் பட்டியலை முன்மொழிந்தவர்:", "options": ["R.B. காட்டல்", "மேயர் ஃப்பிரைடுமேன்", "ரே ரோஸ்மேன்", "ஜங்"], "ans": [0], "exp": "R.B. காட்டல் (16PF – 16 Personality Factors)."}, {"id": "CDP22_03S2_25", "paper": "P2022_03S2", "origNo": "25", "q": "அறிவு மற்றும் உடலியக்கு புலன்கள் அதிக விளைவுமிக்க நிலையில் கீழ்காணும் ஒன்றில் இல்லாமல் பெறப்படுகின்றன:", "options": ["செயல்முறை இடைவினை", "மனவெழுச்சி இடைவினை", "ஒழுக்க இடைவினை", "வகுப்பறை இடைவினை"], "ans": [2], "exp": "ஒழுக்க இடைவினை (Moral Interaction)."}, {"id": "CDP22_03S2_26", "paper": "P2022_03S2", "origNo": "26", "q": "இந்த நிலையில் குழந்தைகள் எந்த ஒரு பிரச்சனையையும் தர்க்க வரிசையில் எடுக்கும் திறன் பெறுகிறார்கள்:", "options": ["தொட்டு உணரும் பருவம்", "மனச்செயல்பாடுகளுக்கு முந்தைய நிலை", "புலன்கள் உணர்வதை வைத்து சிந்தித்துச் செயல்படும் மனச் செயல்பாட்டு நிலை", "முறையாகச் சிந்தித்து எண்ணங்களின் அடிப்படையில் செயல்படும் மனநிலை"], "ans": [2], "exp": "புலன்கள் உணர்வதை வைத்து சிந்தித்துச் செயல்படும் மனச் செயல்பாட்டு நிலை (Concrete Operational Stage)."}, {"id": "CDP22_03S2_27", "paper": "P2022_03S2", "origNo": "27", "q": "பள்ளி வழிகாட்டு மையத்தில் குறை அடைவு உடைய மாணவர்களை ______ க்கு குறிப்பிடப்பட வேண்டும்.", "options": ["உடற்செயலியல் வல்லுனர்", "அறிவுரை பகரும் உளவியலார்", "மனவியல் நிபுணர்", "முடநீக்கு சிகிச்சை வல்லுநர்"], "ans": [1], "exp": "அறிவுரை பகரும் உளவியலார் (Counselling Psychologist)."}, {"id": "CDP22_03S2_28", "paper": "P2022_03S2", "origNo": "28", "q": "லூக்கன் கூற்றுப்படி மனநலம் என்பது:", "options": ["அமைதியாக வாழ்வது", "சமூகத்தில் வன்முறையோடு இருப்பது", "குழந்தைகளிடம் அன்பாக இருப்பது", "எல்லாவற்றையும் செய்வதற்கான சக்தியை கொண்டிருப்பது"], "ans": [0], "exp": "அமைதியாக வாழ்வது (Living peacefully)."}, {"id": "CDP22_03S2_29", "paper": "P2022_03S2", "origNo": "29", "q": "பொதுவான உளவியல் விவரிப்பது ______ நடத்தைகள்.", "options": ["சாதாரண மனிதர்கள்", "மாணாக்கர்", "அசாதாரண மனிதர்கள்", "நுகர்வோர்"], "ans": [0], "exp": "சாதாரண மனிதர்கள் (normal human beings)."}, {"id": "CDP22_03S2_30", "paper": "P2022_03S2", "origNo": "30", "q": "பின்வருவனவற்றுள் எந்த ஒன்று அறிவுரை பகர்தலில் உள்ள தொழில் நுட்பம் அல்ல?", "options": ["உறுதி படுத்துதலை உந்துதல்", "நாட்டதை மாற்றுதல்", "சூழலை மாற்றுதல்", "தேவையான திறன்களை கற்றல்"], "ans": [1], "exp": "நாட்டதை மாற்றுதல் (Changing aptitude) – நாட்டத்தை எளிதில் மாற்ற இயலாது; பிறவை நெறிசார் அறிவுரை பகர்தல் உத்திகள்."}, {"id": "CDP22_04S1_01", "paper": "P2022_04S1", "origNo": "1", "q": "அனைத்து உடல், அறிவு மற்றும் உளம் சார் செயற்பாடுகளை ______ தன்னுள் அடக்கியது.", "options": ["ஆளுமை", "நடத்தை", "நுண்ணறிவு", "நினைவாற்றல்"], "ans": [1], "exp": "நடத்தை (Behaviour – Conative, cognitive, and affective activities)."}, {"id": "CDP22_04S1_02", "paper": "P2022_04S1", "origNo": "2", "q": "இட் என்பதன் பொருள்:", "options": ["நனவிலி மனம்", "நனவு மனம்", "அரை நனவு மனம்", "அரை நனவிலி மனம்"], "ans": [0], "exp": "நனவிலி மனம் (Unconscious mind)."}, {"id": "CDP22_04S1_03", "paper": "P2022_04S1", "origNo": "3", "q": "நடத்தை என்னும் சொல் ______ இன் முழு வாழ்க்கைச் செயற்பாடுகளையும் அனுபவங்களையும் குறிக்கிறது.", "options": ["அனைத்து உயிரினங்கள்", "அனைத்து மனிதர்கள்", "அனைத்து விலங்குகள்", "உளவியல்"], "ans": [0], "exp": "அனைத்து உயிரினங்கள் (All living organisms)."}, {"id": "CDP22_04S1_04", "paper": "P2022_04S1", "origNo": "4", "q": "கீழ்க்கண்டவற்றுள் எந்த மண்டலம் கழிவுகளை வெளியேற்றவும், கிருமிகளை அழிக்கவும் செய்கிறது?", "options": ["செரிமான", "சுற்றோட்ட", "நரம்பியல்", "நிணநீர்"], "ans": [3], "exp": "நிணநீர் மண்டலம் (Lymphatic system)."}, {"id": "CDP22_04S1_05", "paper": "P2022_04S1", "origNo": "5", "q": "பழமை ஆக்க நிலையுறுத்தக் கோட்பாட்டை முதலில் முன்னுரைத்தவர்:", "options": ["B.F. ஸ்கின்னர்", "ஜான் பியாஜே", "E.L. தால்மன்", "பாவ்லாவ்"], "ans": [3], "exp": "பாவ்லாவ் (Ivan Pavlov – Classical conditioning)."}, {"id": "CDP22_04S1_06", "paper": "P2022_04S1", "origNo": "6", "q": "ஒரு தொழிற்சாலையில் ஏற்படும் வேலைநிறுத்த போராட்டத்தை நேரில் பார்வையிட்டு தகவல்களை சேகரித்து, புலன்விசாரணைக்கு உட்படுத்துவது ______ முறைக்கு ஓர் எடுத்துக்காட்டாகும்.", "options": ["பரிசோதனை", "கள ஆய்வு", "உற்று நோக்கல்", "தன்னாய்வு செய்தல்"], "ans": [1], "exp": "கள ஆய்வு (Field Study)."}, {"id": "CDP22_04S1_07", "paper": "P2022_04S1", "origNo": "7", "q": "பொருட்கள் அல்லது நிகழ்வுகளை எந்தவொரு செயல்பாடின்றியும் குழந்தைகள் உள்வாங்கிக் கொள்வது மற்றும் உருவகச் சிந்தனையானது எந்த நிலையில் தோன்றும்?", "options": ["உருவக", "செயல்படு", "குறியீட்டு", "பகுத்தறிவு"], "ans": [0], "exp": "உருவக நிலை (Iconic mode – Jerome Bruner)."}, {"id": "CDP22_04S1_08", "paper": "P2022_04S1", "origNo": "8", "q": "பின்வரும் கூற்று மற்றும் காரணத்திற்கு சரியான விடையைத் தேர்ந்தெடுக்கவும்:\nகூற்று [A]: மெல்லக் கற்போர், வேகமாகக் கற்போரைக் காட்டிலும் சிறந்த நினைவிலிருத்துபவராக தோன்றுகின்றனர்.\nகாரணம் [R]: விரைவாக கற்கும்போது மறத்தல் மெதுவாக இருக்கும் மற்றும் மெல்லக் கற்கும்போது மறத்தல் விரைவாக இருக்கும்", "options": ["கூற்று [A] சரி, ஆனால் காரணம் [R] தவறு", "கூற்று [A] மற்றும் காரணம் [R] ஆகிய இரண்டும் சரி; மற்றும் காரணம் [R] என்பது கூற்றிற்கு [A] சரியான விளக்கமாகும்", "கூற்று [A] தவறு, காரணம் [R] சரி", "கூற்று [A] மற்றும் காரணம் [R] ஆகிய இரண்டும் சரி, ஆனால் காரணம் [R] என்பது கூற்றிற்கான [A] சரியான விளக்கமல்ல"], "ans": [0], "exp": "கூற்று [A] சரி, ஆனால் காரணம் [R] தவறு."}, {"id": "CDP22_04S1_09", "paper": "P2022_04S1", "origNo": "9", "q": "கடின இலக்குகளின் அதிகரிப்பானது கற்றல் நிலையை குறைக்கும் என்பதே சிறந்த ஊக்கமாகும் என்ற கூற்றை கொண்ட வரையறையானது:", "options": ["மாஸ்லோ விதி", "யார்கிஸ் - டாட்சன் விதி", "அட்கின்சன் விதி", "டார்வினஸ் விதி"], "ans": [1], "exp": "யார்கிஸ் - டாட்சன் விதி (Yerkes - Dodson Law)."}, {"id": "CDP22_04S1_10", "paper": "P2022_04S1", "origNo": "10", "q": "வாழ்க்கையின் ______ நிலையில் தனிநபர் அனைத்து பரிமாணங்களிலும் வளர்ச்சி அடையும் குறிப்பினை வெளிப்படுத்துவர்.", "options": ["குமரப்பருவம்", "இளமைப்பருவம்", "வயது முதிர் பருவம்", "பிற்குழந்தைப்பருவம்"], "ans": [0], "exp": "குமரப்பருவம் (Adolescence)."}, {"id": "CDP22_04S1_11", "paper": "P2022_04S1", "origNo": "11", "q": "வளர்ச்சி என்பது ஒருவரின் ஒட்டு மொத்த ______ ஐ பொறுத்து அமைகிறது.", "options": ["ஆளுமை", "மனப்பான்மை", "நாட்டம்", "ஆர்வம்"], "ans": [0], "exp": "ஆளுமை (Personality)."}, {"id": "CDP22_04S1_12", "paper": "P2022_04S1", "origNo": "12", "q": "மனவெழுச்சி நுண்ணறிவு என்பதை முதலில் அறிமுகப்படுத்தியவர்:", "options": ["டேனியல் கோல்டுமேன்", "டேவிட் கருசோ", "ஜான் மேயர் மற்றும் பீட்டர் ஸ்லோவே", "ரியோவன் - பார் - ஆன்"], "ans": [2], "exp": "ஜான் மேயர் மற்றும் பீட்டர் ஸ்லோவே (John Mayer and Peter Salovey, 1990)."}, {"id": "CDP22_04S1_13", "paper": "P2022_04S1", "origNo": "13", "q": "இரண்டு அமெரிக்கன் பல்கலைக்கழக பேராசிரியர்களால் \"நுண்ணறிவு மனவெழுச்சி\" என்ற வார்த்தை ______ ஆம் ஆண்டு அறிமுகப்படுத்தப்பட்டது.", "options": ["1990", "1980", "1996", "1986"], "ans": [0], "exp": "1990."}, {"id": "CDP22_04S1_14", "paper": "P2022_04S1", "origNo": "14", "q": "அனைத்து பின் தங்கிய நபர்களில் ______ சதவீதம் பேர், பெரும்பாலான குழந்தைகள் மற்றும் இளம் பருவத்தினர் கடுமையான மன வளர்ச்சி குன்றிய நிலையில் உள்ளனர்.", "options": ["5", "4-5", "3-5", "3"], "ans": [2], "exp": "3-5 சதவீதம்."}, {"id": "CDP22_04S1_15", "paper": "P2022_04S1", "origNo": "15", "q": "பொதுவான கூறுகள் மற்றும் நடைமுறை ரீதியான செயல்பாட்டிற்கு அடிப்படையில் பல்வேறு நடத்தைசார் செயல்கள் இருப்பதாக கண்டுபிடித்தவர் ______.", "options": ["ஸ்பியர்மேன்", "பினட்", "தர்ஸ்டோன்", "தார்ண்டைக்"], "ans": [0], "exp": "ஸ்பியர்மேன் (Spearman – பொதுக் காரணி 'g' கோட்பாடு)."}, {"id": "CDP22_04S1_16", "paper": "P2022_04S1", "origNo": "16", "q": "ஆளுமையை இரண்டு வகைகளாக அகநோக்கல் மற்றும் புற நோக்கல் என பிரித்தவர் ______.", "options": ["முன்", "பிராய்டு", "ஜங்", "ஆல்போர்ட்"], "ans": [2], "exp": "கார்ல் ஜங் (Carl Jung)."}, {"id": "CDP22_04S1_17", "paper": "P2022_04S1", "origNo": "17", "q": "ஒரு 16 வயதுடைய பையனுக்கு மன வயது 20 எனில், அவனின் நுண்ணறிவு விகிதம்:", "options": ["120", "130", "140", "125"], "ans": [3], "exp": "IQ = (MA/CA) × 100 = (20/16) × 100 = 125."}, {"id": "CDP22_04S1_18", "paper": "P2022_04S1", "origNo": "18", "q": "வைகாட்ஸ்கியின் கட்டைகள் பின்வருவதை பரிசோதிக்க உதவுகின்றன:", "options": ["திரிபுக் காட்சி", "கவனவீச்சு", "பொதுமை கருத்து உருவாக்குதல்", "நினைவாற்றல் வீச்சு"], "ans": [2], "exp": "பொதுமை கருத்து உருவாக்குதல் (Concept formation)."}, {"id": "CDP22_04S1_19", "paper": "P2022_04S1", "origNo": "19", "q": "லெக்கி என்பவர் முன்மொழிந்த தற்கருத்து என்ற சொல்லை தன்நெறிப்படுத்தும் அறிவுரை பகர்தலில் ஏற்றுக்கொண்டவர் ______ ஆவார்.", "options": ["கார்ல் ரோஜர்ஸ்", "டோனால்ட் சூப்பர்", "ஆசுபெல்", "வில்லியம்சன்"], "ans": [0], "exp": "கார்ல் ரோஜர்ஸ் (Carl Rogers)."}, {"id": "CDP22_04S1_20", "paper": "P2022_04S1", "origNo": "20", "q": "மறத்தல் வளைகோடு வழங்கும் கருத்து என்பது:", "options": ["மீட்டறிதல் திறமை", "மறத்தல் காரணம்", "தக்கவைத்தல் சதவீதம்", "நினைவுகூர்தல் திறன்"], "ans": [2], "exp": "தக்கவைத்தல் சதவீதம் (Percentage of retention – Ebbinghaus curve)."}, {"id": "CDP22_04S1_21", "paper": "P2022_04S1", "origNo": "21", "q": "______ பரிசோதனை உளவியல் என்பதே கல்வி உளவியல் ஆகும்.", "options": ["மனித", "மனிதனற்ற", "விலங்கு", "தாவர"], "ans": [0], "exp": "மனித (Human)."}, {"id": "CDP22_04S1_22", "paper": "P2022_04S1", "origNo": "22", "q": "______ என்பவர் சமூக முகவர் ஆவர்.", "options": ["இரண்டாம் நிலைக்குழு", "மூன்றாம் நிலைக்குழு", "முதல் நிலைக்குழு", "நான்காம் நிலைக்குழு"], "ans": [2], "exp": "முதல் நிலைக்குழு (Primary group – குடும்பம்)."}, {"id": "CDP22_04S1_23", "paper": "P2022_04S1", "origNo": "23", "q": "நுண்ணறிவானது ______ பருவத்தில் செழுமை அடையும்.", "options": ["பின் முதிர்பருவம்", "முதிர் பருவம்", "குமரப் பருவம்", "பிள்ளைப்பருவம்"], "ans": [2], "exp": "குமரப் பருவம் (Adolescence)."}, {"id": "CDP22_04S1_24", "paper": "P2022_04S1", "origNo": "24", "q": "வகுப்பறை கற்பித்தலில் ஒரு ஆசிரியர் ______ யை அடிப்படையாகக் கொண்ட மாணவர்களின் நடத்தையைக் கட்டுப்படுத்த, மேலாண்மை செய்ய மற்றும் கணிக்க முடியும்.", "options": ["கலைத்திட்டம்", "மதிப்பீடு", "ஆய்வுகள்", "முறைகள்"], "ans": [1], "exp": "மதிப்பீடு (Evaluation)."}, {"id": "CDP22_04S1_25", "paper": "P2022_04S1", "origNo": "25", "q": "கற்போர் படிப்பிலிருந்து விலக கீழ்கண்டவற்றில் எது காரணமாகாது?", "options": ["ஆர்வமின்மை", "இணக்கமற்ற சூழல்", "ஊக்கமின்மை", "அவா"], "ans": [3], "exp": "அவா (Aspiration) – அவா கற்போரை ஊக்குவிக்கும்."}, {"id": "CDP22_04S1_26", "paper": "P2022_04S1", "origNo": "26", "q": "அகக்காட்சிக் கற்றலில், வலுவூட்டக் கற்றல் என்பது ______ மூலம் நடைபெறுகிறது.", "options": ["துலங்கல்", "உறுப்புகள்", "பின்னூட்டம்", "தூண்டல்"], "ans": [2], "exp": "பின்னூட்டம் (Feedback)."}, {"id": "CDP22_04S1_27", "paper": "P2022_04S1", "origNo": "27", "q": "பொறியியல் நாட்டம் என்பது இவ்வகையைச் சார்ந்தது:", "options": ["கலைத்தொழில் சார்ந்த நாட்டம்", "கலை சார்ந்த நாட்டம்", "இயந்திரம் சார்ந்த நாட்டம்", "கல்விச் செயல்பாடு சார்ந்த நாட்டம்"], "ans": [2], "exp": "இயந்திரம் சார்ந்த நாட்டம் (Mechanical aptitude)."}, {"id": "CDP22_04S1_28", "paper": "P2022_04S1", "origNo": "28", "q": "பின்வருவனவற்றுள் எந்த ஒன்று குமரப் பருவத்தினருக்கு தேவைப்படுவதில்லை?", "options": ["உடல்சார் தேவை", "சமூகத் தேவை", "ஒருமைப்பாட்டு தேவை", "சுயவயப்படுத்துதல் தேவை"], "ans": [2], "exp": "ஒருமைப்பாட்டு தேவை (Integrative need)."}, {"id": "CDP22_04S1_29", "paper": "P2022_04S1", "origNo": "29", "q": "நடத்தையியலார் கூற்றுப்படி, சிந்திப்பதை தொடங்கும் முன் எது முழுமையாக தேவைப்படுகிறது?", "options": ["ஆர்வம்", "தேவை", "ஊக்குவிப்பு", "மனக்கருத்தின் உருவம்"], "ans": [3], "exp": "மனக்கருத்தின் உருவம் (Images)."}, {"id": "CDP22_04S1_30", "paper": "P2022_04S1", "origNo": "30", "q": "குமரப்பருவத்தில், ஒரு பெண்குழந்தை கீழ்க்கண்டவற்றுள் எதைப் பற்றி நினைக்கும்?", "options": ["தான் ஒரு மனிதத் தன்மையுடையவள்", "தான் யாரென்று தெரியவில்லை", "தான் ஒரு பெண்", "தான் ஒரு ஆர்வமுள்ள பெண்"], "ans": [1], "exp": "தான் யாரென்று தெரியவில்லை (Identity crisis – \"I don't know who I am\")."}, {"id": "CDP22_04S2_01", "paper": "P2022_04S2", "origNo": "1", "q": "ஒரு தனிப்பட்ட மனிதர் தன்னுடைய விரக்தி அடைந்த ஆசைகளை, கற்பனையாக சாதித்து திருப்தி அடைவது ______ ஆகும்.", "options": ["அடக்குதல்", "பின்னோக்கிச் செல்லல்", "பகற் கனவு காணுதல்", "புறத்தெறிதல்"], "ans": [2], "exp": "பகற் கனவு காணுதல் (Fantasy)."}, {"id": "CDP22_04S2_02", "paper": "P2022_04S2", "origNo": "2", "q": "சொற்களை கையாளும் நுண்ணறிவு என்பது:", "options": ["மொழியியல் நுண்ணறிவு", "தர்க்க ரீதியான நுண்ணறிவு", "சமூக உறவு தொடர்பான நுண்ணறிவு", "இயற்கையை புரிந்துகொள்ளும் நுண்ணறிவு"], "ans": [0], "exp": "மொழியியல் நுண்ணறிவு (Linguistic Intelligence)."}, {"id": "CDP22_04S2_03", "paper": "P2022_04S2", "origNo": "3", "q": "மைத்தட சோதனையில் எத்தனை அட்டைகள் பயன்படுத்தப்படுகின்றன?", "options": ["5", "10", "15", "20"], "ans": [1], "exp": "10 அட்டைகள் (Rorschach Inkblot Test)."}, {"id": "CDP22_04S2_04", "paper": "P2022_04S2", "origNo": "4", "q": "பின்பற்றுதல் மற்றும் வலுப்படுத்துதல் ______ முக்கியப் பங்கு வகிக்கின்றன.", "options": ["பெற்றோர்களின் மொழி வளர்ச்சியில்", "மூத்தோர்களின் மொழி வளர்ச்சியில்", "குழந்தைகளின் மொழி வளர்ச்சியில்", "வயதானோரின் மொழி வளர்ச்சியில்"], "ans": [2], "exp": "குழந்தைகளின் மொழி வளர்ச்சியில்."}, {"id": "CDP22_04S2_05", "paper": "P2022_04S2", "origNo": "5", "q": "அறிவுரை பகர்தல் செயல்முறையில் அறிவுரை பகர்பவரின் ______ முதன்மை பெறுகிறது.", "options": ["தன்னம்பிக்கை", "சுய கட்டுப்பாடு", "சுய ஏற்புடைமை", "தன் மதிப்பு"], "ans": [2], "exp": "சுய ஏற்புடைமை (Self acceptance)."}, {"id": "CDP22_04S2_06", "paper": "P2022_04S2", "origNo": "6", "q": "ஆக்க செயற்பாட்டில் சிக்கலை வரையறுத்தல் மற்றும் விளக்கமளித்தலுக்கான நிலை ______.", "options": ["அடைக் காலம்", "தயார்படுத்துதல்", "உள் ஒளிர்தல்", "சரிபார்த்தல்"], "ans": [1], "exp": "தயார்படுத்துதல் (Preparation)."}, {"id": "CDP22_04S2_07", "paper": "P2022_04S2", "origNo": "7", "q": "உலகச் சுகாதார நிறுவனத்தின்படி (1965), குடிப்பவர் என்பவர் ஒரு ______.", "options": ["வெறியர்", "நோயாளி", "மன நோயாளி", "மிதமிஞ்சிய குடித்தல் உடையவர்"], "ans": [3], "exp": "மிதமிஞ்சிய குடித்தல் உடையவர் (Excessive drinkers)."}, {"id": "CDP22_04S2_08", "paper": "P2022_04S2", "origNo": "8", "q": "கற்றல் வளைவில் முன்னேற்றமில்லாத காலத்தை ______ என்று அழைக்கப்படுகிறது.", "options": ["ஜெனித்", "டிக்லைன்", "பிளாட்டு", "ஸ்பர்ட்"], "ans": [2], "exp": "பிளாட்டு / தேக்க நிலை (Plateau)."}, {"id": "CDP22_04S2_09", "paper": "P2022_04S2", "origNo": "9", "q": "\"மொழி தகவல் தொடர்புக்கு பயன்படுகிறது\" என்பது:", "options": ["உள இயக்கம் சார்", "அறிவுசார்", "மனவெழுச்சிசார்", "உயர்த்துதல்"], "ans": [1], "exp": "அறிவுசார் (Cognitive)."}, {"id": "CDP22_04S2_10", "paper": "P2022_04S2", "origNo": "10", "q": "சிக்கல் நடத்தையை மாற்ற யார் மாதிரியாக்க உத்தியை உருவாக்கியது?", "options": ["அசுபல்", "உட்ஸ்ஓர்த்", "ஆல்பர்ட் பன்டுரா", "ஜெரோம் புரூணர்"], "ans": [2], "exp": "ஆல்பர்ட் பன்டுரா (Albert Bandura – Modelling technique)."}, {"id": "CDP22_04S2_11", "paper": "P2022_04S2", "origNo": "11", "q": "பிராய்டின் கூற்றுப்படி அனைத்து மன செயல்பாடுகளையும் தூண்டும் மன ஆற்றல் ______ என அழைக்கப்படுகிறது.", "options": ["லிபிடோ", "நிர்ணயம்", "பதங்கமாதல்", "புறத்தேற்றம்"], "ans": [0], "exp": "லிபிடோ (Libido)."}, {"id": "CDP22_04S2_12", "paper": "P2022_04S2", "origNo": "12", "q": "தனி ஆள் ஆய்வின் மூன்றாம் நிலை:", "options": ["ஆய்வுக்குறிய காரணிகளுடன் தொடர்புடைய தரவுகள்", "மெய்யான திறனாய்வு மற்றும் சேகரிக்கப்பட்ட தரவுகளை பொருட்படுத்தல்", "குறைதீர்த்தல் பொருத்தப்பாடு மதிப்பீடுகளை அறிமுகப்படுத்தல்", "தனி நபரைப் பற்றிய இறுதி ஆய்வை அளித்தல்"], "ans": [1], "exp": "மெய்யான திறனாய்வு மற்றும் சேகரிக்கப்பட்ட தரவுகளை பொருட்படுத்தல் (Objective analysis and interpretation of collected data)."}, {"id": "CDP22_04S2_13", "paper": "P2022_04S2", "origNo": "13", "q": "கருத்துருவாக்குதலில் முக்கிய காரணி ______ ஆகும்.", "options": ["அனுபவம்", "கற்பித்தல்", "கருத்து", "பாடப்பொருள்"], "ans": [0], "exp": "அனுபவம் (Experience)."}, {"id": "CDP22_04S2_14", "paper": "P2022_04S2", "origNo": "14", "q": "குறை கூறுதல் (அ) கேலி செய்தல் யாருக்கு ஒரு போதும் பயன்படுத்தக் கூடாது?", "options": ["புறமுக மாணவர்கள்", "அகமுக மாணவர்கள்", "மெல்லக் கற்போர்", "இருமுக மாணவர்கள்"], "ans": [2], "exp": "மெல்லக் கற்போர் (Slow learners)."}, {"id": "CDP22_04S2_15", "paper": "P2022_04S2", "origNo": "15", "q": "கீழ்கண்டவற்றுள் எது ஒன்று உளவியலிற்கான செயல்முறையாக E.B. டிட்சனர் உருவாக்கினார்?", "options": ["உளப்பகுப்பு", "வடிவமைப்பு கோட்பாடு", "நடத்தையியல்", "செயல்பாட்டுவியல்"], "ans": [1], "exp": "வடிவமைப்பு கோட்பாடு (Structuralism)."}, {"id": "CDP22_04S2_16", "paper": "P2022_04S2", "origNo": "16", "q": "ஒரு நிகழ்வு அல்லது பொருளின் மீது சரியான கவனம் செலுத்த, உயிரிகளுக்குள்ளேயே காணப்படும் காரணியானது ______ என அழைக்கப்படுகிறது.", "options": ["அகவய தன்மையுடைய காரணி", "தன்னார்வ தன்மை காரணி", "புறவயப்பட்ட தன்மை காரணி", "வழக்கமான தன்மை காரணி"], "ans": [0], "exp": "அகவய தன்மையுடைய காரணி (Subjective Factors)."}, {"id": "CDP22_04S2_17", "paper": "P2022_04S2", "origNo": "17", "q": "______ என்பவர் தண்டனையை ஓர் வலுவூட்டியாக ஒப்புக்கொள்ளவில்லை ஏனெனில் தண்டனை மனவெழுச்சி தடுப்பை உருவாக்கும் என்பதால்.", "options": ["ஃபாவ்லோ", "வாட்சன்", "கோலர்", "ஸ்கின்னர்"], "ans": [3], "exp": "பி.எஃப். ஸ்கின்னர் (B.F. Skinner)."}, {"id": "CDP22_04S2_18", "paper": "P2022_04S2", "origNo": "18", "q": "குழந்தைகளின் ______ திறன்கள் ஆறு வயதிற்குள் முழுமையான வளர்ச்சி நிலையை அடைகின்றன.", "options": ["மன", "உடல்", "சமூகம்", "ஒழுக்கம்"], "ans": [0], "exp": "மன (Mental) – மூளை மற்றும் அடிப்படை மனத் திறன்களின் பெரும்பகுதி ஆறு வயதிற்குள் வளர்கின்றன."}, {"id": "CDP22_04S2_19", "paper": "P2022_04S2", "origNo": "19", "q": "கதாநாயக மனப்பான்மையை உருவாக்கும் பொருத்தமான பருவம் எது?", "options": ["குழந்தைப் பருவம்", "முன் குமரப் பருவம்", "குமரப் பருவம்", "முன் வயது வந்தோர் பருவம்"], "ans": [2], "exp": "குமரப் பருவம் (Adolescence – Hero-worship)."}, {"id": "CDP22_04S2_20", "paper": "P2022_04S2", "origNo": "20", "q": "மனவெழுச்சி நுண்ணறிவு என்பது சமூக நுண்ணறிவின் உள் அங்கமாகும். தமது மற்றும் பிறரது உணர்வுகள், மனவெழுச்சிகள் ஆகியவற்றை கண்டறிந்து முறைப்படுத்தும் அறிவை பெற்றிருப்பதோடு, அவற்றில் தனது சிந்தனைகளையும் செயல்களையும் நெறிப்படுத்தி மேம்படுத்திக் கொள்வதற்கு பயன்படுத்தும் ஆற்றலை பெற்றிருப்பது – வரையறுத்தவர்:", "options": ["ஹர்லாக்", "ஸ்கின்னர்", "ஜான் மேயர் மற்றும் பீட்டர் ஸ்லோவே", "ரோஸ் J.S."], "ans": [2], "exp": "ஜான் மேயர் மற்றும் பீட்டர் ஸ்லோவே (John D. Mayer and Peter Salovey)."}, {"id": "CDP22_04S2_21", "paper": "P2022_04S2", "origNo": "21", "q": "உண்மைத்தன்மை மற்றும் தரம் இல்லாத சுயவெளிப்பாடு ______ ஆக்கத்திறன் ஆகும்.", "options": ["படைப்பு", "கண்டுபிடிப்பு", "புதுமை", "வெளிப்பாட்டு"], "ans": [3], "exp": "வெளிப்பாட்டு ஆக்கத்திறன் (Expressive creativity – Taylor's theory)."}, {"id": "CDP22_04S2_22", "paper": "P2022_04S2", "origNo": "22", "q": "அறிவுரை பெறுபவரை மையமாகக் கொண்ட அணுகுமுறை ______ அணுகுமுறை ஆகும்.", "options": ["நெறிப்படுத்துதல் அறிவுரை பகர்தல்", "தன்நெறிப்படுத்துதல் அறிவுரை பகர்தல்", "சமரச அறிவுரை பகர்தல்", "உளவியல்சார் அறிவுரை பகர்தல்"], "ans": [1], "exp": "தன்நெறிப்படுத்துதல் / நெறிசாரா அறிவுரை பகர்தல் (Non-directive Counselling – Carl Rogers)."}, {"id": "CDP22_04S2_23", "paper": "P2022_04S2", "origNo": "23", "q": "ஒருவருடைய பிரச்சனையினுடைய ஒரு தீர்விற்குரிய கடும் உழைப்புடன் தொடர்புபடுத்தும் ஒருவரின் நடத்தையினுடைய ஆய்வை ______ என்ற பதத்தில் உளவியல் பாடத்தில் அழைப்போம்", "options": ["தனியாள் ஆய்வு", "தனிநபர் வரலாறு", "நீள்நிலை", "குறுக்கு வெட்டு"], "ans": [0], "exp": "தனியாள் ஆய்வு (Case Study)."}, {"id": "CDP22_04S2_24", "paper": "P2022_04S2", "origNo": "24", "q": "எக்டோமார்பிக் வகை மக்கள் எந்த வகை மெய்நிலைக் கூறை சார்ந்தவர்கள்?", "options": ["விசிரோடானிக்", "சொமட்டோடானிக்", "செரிபுரோடானிக்", "கிரிப்டோடானிக்"], "ans": [2], "exp": "செரிபுரோடானிக் (Cerebrotonic – Sheldon's typology)."}, {"id": "CDP22_04S2_25", "paper": "P2022_04S2", "origNo": "25", "q": "நுண்ணறிவு மற்றும் மொழி வளர்ச்சிக்கு இடையேயான தொடர்பு என்பது ______.", "options": ["நேர்மறை", "எதிர்மறை", "பூஜ்யம்", "நிறை நேர்மறை"], "ans": [0], "exp": "நேர்மறை (Positive correlation)."}, {"id": "CDP22_04S2_26", "paper": "P2022_04S2", "origNo": "26", "q": "கருத்து தொகுப்புகளுக்கு இடையேயான தொடர்பை உணர்த்த கீழ்கண்ட எந்த உத்தி மாணவர்களுக்கு உதவுகிறது?", "options": ["கருத்து வரைபடமாக்கம்", "மன வரைபடமாக்கம்", "காரணம் கண்டறிதல்", "அகவொளி"], "ans": [0], "exp": "கருத்து வரைபடமாக்கம் (Concept mapping)."}, {"id": "CDP22_04S2_27", "paper": "P2022_04S2", "origNo": "27", "q": "எப்பின்ஹாஸின் கூற்றுப்படி கற்றலுக்குப் பிறகு ஒருவரின் ______ கற்றல் பகுதியானது 8 மணி நேரத்திற்குப் பிறகு மறந்து விடுகிறது.", "options": ["1/2", "2/5", "4/5", "2/3"], "ans": [3], "exp": "2/3 பங்கு (சுமார் 64%–66% மறந்துவிடும்)."}, {"id": "CDP22_04S2_28", "paper": "P2022_04S2", "origNo": "28", "q": "கீழ்க்கண்டவற்றுள் எந்த வகை சோதனை ஆர்மி ஆல்பா சோதனை என்றழைக்கப்படுகிறது?", "options": ["சொற்சார் தனியாள் நுண்ணறிவுச் சோதனை", "சொற்சாரா தனியாள் நுண்ணறிவுச் சோதனை", "சொற்சார் குழு நுண்ணறிவுச் சோதனை", "சொற்சாரா குழு நுண்ணறிவுச் சோதனை"], "ans": [2], "exp": "சொற்சார் குழு நுண்ணறிவுச் சோதனை (Verbal group intelligence test)."}, {"id": "CDP22_04S2_29", "paper": "P2022_04S2", "origNo": "29", "q": "'நேர்மை' என்ற பண்பை அளக்க உதவும் சிறந்த மற்றும் பொருத்தமான முறை:", "options": ["உற்றுநோக்கல்", "தனிநபர் ஆய்வு", "மருத்துவ ஆய்வு", "நேர்முக ஆய்வு"], "ans": [0], "exp": "உற்றுநோக்கல் (Observation)."}, {"id": "CDP22_04S2_30", "paper": "P2022_04S2", "origNo": "30", "q": "கணிதத் தேர்வில் தோல்வியுற்ற ஒரு மாணவர் அன்று தேர்வறையில் மின்சாரம் தடைப்பட்டு, இருட்டாக இருந்ததால், தான் தேர்வை சரிவர எழுதி, தேர்ச்சி பெற முடியவில்லை என்று கூறுவது ______ தற்காப்பு நடத்தை என அழைக்கலாம்.", "options": ["அகநோக்குடைமை", "பகற்கனவு", "காரணம் கற்பித்தல்", "புறத்தெறிதல்"], "ans": [2], "exp": "காரணம் கற்பித்தல் (Rationalisation)."}, {"id": "CDP22_05S1_01", "paper": "P2022_05S1", "origNo": "1", "q": "இரு மாறிகளுக்கிடையேயான உறவு மற்றும் தொடர்புகளைப் பற்றி படிப்பது உளவியலின் ______ ஆகும்.", "options": ["சோதனை முறை", "சுழற்சியியல் வேறுபாட்டு முறை", "தனியாள் ஆய்வுகள்", "உற்றுநோக்கல் முறை"], "ans": [1], "exp": "சுழற்சியியல் வேறுபாட்டு முறை (Differential methods)."}, {"id": "CDP22_05S1_02", "paper": "P2022_05S1", "origNo": "2", "q": "உடல் அமைப்பின் மூலம் பண்புகளை கண்டறிதலை பற்றிய படிப்பு ______ ஆகும்.", "options": ["சிரிமுகத்தனன்", "உயிரியக்கச் செயல்பாடுகளின் தோற்ற வளர்ச்சி வரலாறு", "உறுப்பமைதி இயல்", "உடல் நூல்"], "ans": [2], "exp": "உறுப்பமைதி இயல் (Physiognomy)."}, {"id": "CDP22_05S1_03", "paper": "P2022_05S1", "origNo": "3", "q": "கல்வி என்பது குழந்தையின் உளவியல் தேவைகள் மற்றும் சமூக இயல்பினை ஏற்றுக்கொள்கிறது என்று ______ வலியுறுத்துகிறார்.", "options": ["பெஸ்டாலஜி", "ஹெர்பார்ட்", "புரோபல்", "பிரான்சிஸ் கால்டன்"], "ans": [0], "exp": "பெஸ்டாலஜி (Pestalozzi)."}, {"id": "CDP22_05S1_04", "paper": "P2022_05S1", "origNo": "4", "q": "அறிவுப்பல் வளரும் பருவமானது ______ வருடங்களுக்கு இடையில் நடைபெறும்.", "options": ["2 முதல் 4", "17 முதல் 25", "5 முதல் 10", "10 முதல் 15"], "ans": [1], "exp": "17 முதல் 25 ஆண்டுகள்."}, {"id": "CDP22_05S1_05", "paper": "P2022_05S1", "origNo": "5", "q": "ஒரு குறிப்பிட்ட காலத்தில் கற்றலின் முன்னேற்றம் குறிப்பிடும் வரைப்படத்தாள் விளக்கம் யாது?", "options": ["சிக்கலுக்கு தீர்வு வளைகோடு", "கற்றல் வளைகோடு", "பை வரைப்படம்", "குவி வளைகோடு"], "ans": [1], "exp": "கற்றல் வளைகோடு (Learning curve)."}, {"id": "CDP22_05S1_06", "paper": "P2022_05S1", "origNo": "6", "q": "பல்வேறு சோதனைகளின் பயன்பாடு மற்றும் மனித திறனை மேம்படுத்தும் உத்திகளை கொண்டுள்ள மன உளவியலுக்கான கட்டமைப்பு ______:", "options": ["மன உளவியற் அளவீடு", "நலம்", "விளையாட்டு", "ஆய்வுகள்"], "ans": [0], "exp": "மன உளவியற் அளவீடு (Psychometrics)."}, {"id": "CDP22_05S1_07", "paper": "P2022_05S1", "origNo": "7", "q": "செயல்படுநிலை, உருவக நிலை மற்றும் குறியீட்டு போன்ற நிலைகளையுடையது மனித மூளையானது ஆகும் என்ற கருத்தை உருவாக்கியவர்:", "options": ["பியாஜே", "பாவ்லோவ்", "ப்ரூனர்", "தார்ன்டைக்"], "ans": [2], "exp": "ஜெரோம் ப்ரூனர் (Jerome Bruner – Enactive, Iconic, Symbolic)."}, {"id": "CDP22_05S1_08", "paper": "P2022_05S1", "origNo": "8", "q": "பழமை ஆக்கநிலையுறுத்தத்தைப் பற்றிய பின்வரும் வாக்கியங்களில் எவை சரியானவை?\n(i) நிலையுறுத்தப்பட்ட தூண்டல் மிக வலிமையாக இருக்கும்போது அங்கு நிலையுறுத்தம் இல்லாமலிருக்கலாம்\n(ii) பிற்போக்கு நிலையுறுத்தம் என்பது பெரும்பாலும் வெற்றியடைவதில்லை. இங்கு நிலையுறுத்தப்படாத தூண்டல் நிலையுறுத்தப்பட்ட தூண்டலுக்கு முன் அளிக்கப்படுகின்றது\n(iii) நிலையுறுத்தப்பட்ட தூண்டலைத் தொடர்ந்து நிலையுறுத்தப்படாத தூண்டல் இருக்கும்போது இது வலுவூட்டமின்மையைக் குறிக்கிறது", "options": ["(i) மட்டும்", "(i) மற்றும் (ii) மட்டும்", "(i) மற்றும் (iii) மட்டும்", "(ii) மற்றும் (iii) மட்டும்"], "ans": [1], "exp": "(i) மற்றும் (ii) மட்டும் சரி; (iii) தவறு (CS-ஐத் தொடர்ந்து UCS வந்தால் அது வலுவூட்டலாகும்)."}, {"id": "CDP22_05S1_09", "paper": "P2022_05S1", "origNo": "9", "q": "விமர்சனம், வியந்து பாராட்டுதல், மற்றவைகள் எந்த வகை ஊக்கியின் முதன்மை காரணிகளாகும்?", "options": ["உள் ஊக்கிகள்", "அறிவுசார் ஊக்கிகள்", "சமுதாய ஊக்கிகள்", "வெளி ஊக்கிகள்"], "ans": [3], "exp": "வெளி ஊக்கிகள் (External Motivation)."}, {"id": "CDP22_05S1_10", "paper": "P2022_05S1", "origNo": "10", "q": "______ ஆனது சிலச் சூழ்நிலைகளில் குழந்தைகள் பொருள்சார் இல்லாமை குறைபாட்டினை உணர்த்தும் மனவெழுச்சி நிலையாகும்.", "options": ["தெரிமுக ஆதரவு", "மீள் உறுதிப்பாடு", "சங்கடமான நிலை", "பொறாமை"], "ans": [3], "exp": "பொறாமை (Jealousy)."}, {"id": "CDP22_05S1_11", "paper": "P2022_05S1", "origNo": "11", "q": "\"குமரப்பருவமானது மன அழுத்தம் மற்றும் நெருக்கடி தரும்\" என சுட்டிக் காட்டியவர்:", "options": ["டோல்மென்ஸ்", "ஐசெங்", "ஸ்ட்ராங்", "ஸ்டென்லிஹால்"], "ans": [3], "exp": "ஸ்டான்லி ஹால் (G. Stanley Hall – Period of storm and strain)."}, {"id": "CDP22_05S1_12", "paper": "P2022_05S1", "origNo": "12", "q": "ஒரு குழந்தையின் அறிவுசார் திறமை இதனால் மேம்படுகிறது:", "options": ["இயற்கை", "கல்வி", "பிறப்பு", "முதிர்ச்சி மற்றும் அனுபவங்கள்"], "ans": [3], "exp": "முதிர்ச்சி மற்றும் அனுபவங்கள் (Maturity and Experiences)."}, {"id": "CDP22_05S1_13", "paper": "P2022_05S1", "origNo": "13", "q": "குழந்தைகளின் மனவெழுச்சி மேம்பாடு சமநிலையில் இருக்க தேவையான ஏற்பாடு எது?", "options": ["கலைத்திட்ட செயல்பாடுகள்", "உள்ளரங்கு விளையாட்டு செயல்பாடுகள்", "பாட இணைச் செயல்பாடுகள்", "வெளியரங்கு செயல்பாடுகள்"], "ans": [2], "exp": "பாட இணைச் செயல்பாடுகள் (Co-curricular Activities)."}, {"id": "CDP22_05S1_14", "paper": "P2022_05S1", "origNo": "14", "q": "______ என்பது நேரடியான சரி செய்தல் முறையாகும்.", "options": ["அடையாளம்", "அடிபணிதல்", "பின்னடைவு", "இழப்பீடு"], "ans": [3], "exp": "இழப்பீடு (Compensation)."}, {"id": "CDP22_05S1_15", "paper": "P2022_05S1", "origNo": "15", "q": "குறிப்பிட்ட நிகழ்வின் அடிப்படையில் முடிவுகளை எடுக்கும் திறன் ______ காரணியாகும்.", "options": ["பகுப்பாய்வு ஆராய்த்தறிதல்", "பிரச்சனைக்கு தீர்வுகாணும் திறன்", "புலன்காட்சி", "தொகுப்பாய்வு ஆராய்ந்தறிதல்"], "ans": [3], "exp": "தொகுப்பாய்வு ஆராய்ந்தறிதல் (Inductive reasoning)."}, {"id": "CDP22_05S1_16", "paper": "P2022_05S1", "origNo": "16", "q": "ஆசைகள், பதற்றங்கள் மற்றும் அவாக்கள் இவற்றை ஒரு மனிதனிடமிருந்து கண்டறிய பயன்படும் முறை ______ ஆகும்.", "options": ["அகநோக்கல்", "உளவியல் பகுப்பாய்வு", "நிகழ்த்துதல்", "சூழல்"], "ans": [1], "exp": "உளவியல் பகுப்பாய்வு (Psychoanalytical method)."}, {"id": "CDP22_05S1_17", "paper": "P2022_05S1", "origNo": "17", "q": "ஒரு நபரின் நுண்ணறிவு வளர்ச்சியானது பெரும மதிப்பை அடையும் வயது இடைவெளி:", "options": ["20 - 25 வயதுக்குள்", "30 - 40 வயதுக்குள்", "16 - 20 வயதுக்குள்", "50 - 60 வயதுக்குள்"], "ans": [2], "exp": "16 - 20 வயதுக்குள்."}, {"id": "CDP22_05S1_18", "paper": "P2022_05S1", "origNo": "18", "q": "போட்டித் தேர்வுகளில் வருகின்ற எண் வரிசை பூர்த்தி செய்யும் கணக்குகள் இதன் கீழ் வரும்:", "options": ["தொகுத்தறி காரணமறிதல்", "பகுத்தறி காரணமறிதல்", "ஆக்கநிலையுறுத்தப்பட்ட காரணமறிதல்", "வகைப்படுத்தப்பட்ட காரணமறிதல்"], "ans": [0], "exp": "தொகுத்தறி காரணமறிதல் (Inductive reasoning)."}, {"id": "CDP22_05S1_19", "paper": "P2022_05S1", "origNo": "19", "q": "எரிக்சனின் சமூக வளர்ச்சி கோட்பாட்டின்படி அடையாளம் காணுதல் மற்றும் பங்கு குழப்பம் நிலை ______ ஏற்படும்.", "options": ["6-12 ஆண்டுகள்", "12-20 ஆண்டுகள்", "20-45 ஆண்டுகள்", "45-65 ஆண்டுகள்"], "ans": [1], "exp": "12-20 ஆண்டுகள் (Identity vs Role confusion – Erikson)."}, {"id": "CDP22_05S1_20", "paper": "P2022_05S1", "origNo": "20", "q": "பொதுமைப்படுத்துதல் கோட்பாடு என்பது ______ கோட்பாட்டுடன் ஒத்துள்ளது.", "options": ["நிலைமாற்றம்", "அமைப்பொத்த கூறுகள்", "கூட்டுச் சார்பு", "வேறுபாட்டு"], "ans": [0], "exp": "நிலைமாற்றம் (Transposition – Judd's theory of generalization)."}, {"id": "CDP22_05S1_21", "paper": "P2022_05S1", "origNo": "21", "q": "அறிவுசார் கற்றலானது ______ மூலம் அடையப்படும்.", "options": ["உடல் செயற்பாங்குகள்", "சமூக செயற்பாங்குகள்", "மன செயற்பாங்குகள்", "மனவெழுச்சி செயற்பாங்குகள்"], "ans": [2], "exp": "மன செயற்பாங்குகள் (Mental Processes)."}, {"id": "CDP22_05S1_22", "paper": "P2022_05S1", "origNo": "22", "q": "ஏதேச்ச அதிகார தலைமைத்துவத்திற்கு ______ என்ற மறுபெயர் உண்டு.", "options": ["ஜனநாயகம்", "லெஸ்ஸி-பேர்", "அதிகாரத்துவம்", "சமூக அளவீடு"], "ans": [2], "exp": "அதிகாரத்துவம் (Authoritarian)."}, {"id": "CDP22_05S1_23", "paper": "P2022_05S1", "origNo": "23", "q": "மரபுக்கு மற்றொரு பெயர் ______.", "options": ["இயற்கை", "செயற்கை", "முன்னேற்றம்", "வளர்ச்சி"], "ans": [0], "exp": "இயற்கை (Nature)."}, {"id": "CDP22_05S1_24", "paper": "P2022_05S1", "origNo": "24", "q": "______ யை வடிவமைப்பதில் உளவியல்சார் கொள்கைகள் பயன்படுகின்றன.", "options": ["பத்திரிக்கை", "புத்தகம்", "கலைத்திட்டம்", "இதழ்"], "ans": [2], "exp": "கலைத்திட்டம் (Curriculum)."}, {"id": "CDP22_05S1_25", "paper": "P2022_05S1", "origNo": "25", "q": "ஆறு மற்றும் ஏழு வயது குழந்தைகளிடம் கீழ்கண்ட கவன குறைபாடு இருக்கிறது:", "options": ["ஆக்க குறைபாடு", "இயக்க குறைபாடு", "பயன்பாட்டு குறைபாடு", "திறன் உத்தி பயன்பாடு"], "ans": [0], "exp": "ஆக்க குறைபாடு (Production deficiency)."}, {"id": "CDP22_05S1_26", "paper": "P2022_05S1", "origNo": "26", "q": "நிலையுறுத்தப்பட்ட துலங்கல் மற்றும் நிலையுறுத்தப்படாத துலங்கல் இரண்டும் வெவ்வேறாக இருப்பது:", "options": ["பழமை ஆக்க நிலையுறுத்தல்", "கருவிசார் ஆக்க நிலையுறுத்தல்", "முயன்றி தவறிக் கற்றல்", "அகக்காட்சி வழிக் கற்றல்"], "ans": [0], "exp": "பழமை ஆக்க நிலையுறுத்தல் (Classical Conditioning)."}, {"id": "CDP22_05S1_27", "paper": "P2022_05S1", "origNo": "27", "q": "டிஸ்ஸோனன்ஸ் - ரிடக்சன் (Dissonance - reduction) விதி என்பது இதற்கு ஒரு உதாரணம்:", "options": ["ஆர்வக் கட்டமைப்பு", "நினைவுக் கட்டமைப்பு", "மனப்பான்மை கட்டமைப்பு", "நாட்டக் கட்டமைப்பு"], "ans": [2], "exp": "மனப்பான்மை கட்டமைப்பு (Attitude formation – Leon Festinger)."}, {"id": "CDP22_05S1_28", "paper": "P2022_05S1", "origNo": "28", "q": "குழந்தைகளின் வளர்ச்சி காலத்திலுள்ள சிலவகை வளர்ச்சிசார் செயல்களை வெளிப்படுத்த எதிர்நோக்கக் கூடிய கால வீச்சு குறிப்பிடப்படுவது ______.", "options": ["பொற்காலம்", "சிக்கல் வயது", "வாழ்வின் காலம்", "சிக்கல் வயது மற்றும் வாழ்வின் காலம் இரண்டும்"], "ans": [1], "exp": "சிக்கல் வயது (Critical ages)."}, {"id": "CDP22_05S1_29", "paper": "P2022_05S1", "origNo": "29", "q": "வெளித்தூண்டலுடன் உளத்தின் முதல் வினை:", "options": ["கவனம்", "ஆர்வம்", "உணர்ச்சி", "கண்டுணர்வு"], "ans": [2], "exp": "உணர்ச்சி / புலனுணர்வு (Sensation)."}, {"id": "CDP22_05S1_30", "paper": "P2022_05S1", "origNo": "30", "q": "குழந்தைகளின் நெறிபிறழ்வு பற்றிய ஆய்வு தொடங்கப்பட்ட ஆண்டு ______.", "options": ["1960", "1940", "1950", "1990"], "ans": [0], "exp": "1960 (Kempe et al. 'Battered-child syndrome' ஆய்வு 1960களின் தொடக்கத்தில் கவனம் பெற்றது)."}, {"id": "CDP22_06S1_01", "paper": "P2022_06S1", "origNo": "1", "q": "தனிச்செறிவுடைய தனிப்பட்ட பழக்கம் மற்றும் செல்வாக்கு என்பது.", "options": ["மனத்திறன், செயல்திறம், விருப்ப வேலை", "செயற்கைத் தனிப்பாங்கு பற்றிய பண்புரு", "ஒருவரது மனப்பான்மை", "பொதுவான தொழில்துறையில் நிகழ்கின்ற இசைவிப்பு"], "ans": [0], "exp": "மனத்திறன், செயல்திறம், விருப்ப வேலை (Talents, Skills, hobbies)."}, {"id": "CDP22_06S1_02", "paper": "P2022_06S1", "origNo": "2", "q": "உட்புற மற்றும் வெளிப்புற உடல் மாற்றங்கள் ஏற்படுவது ______ வளர்ச்சி என அழைக்கப்படுகிறது.", "options": ["அறிவு", "மனவெழுச்சி", "உடல்", "சமூக"], "ans": [2], "exp": "உடல் வளர்ச்சி (Physical development)."}, {"id": "CDP22_06S1_03", "paper": "P2022_06S1", "origNo": "3", "q": "ஊக்குவித்தலின் முக்கிய உத்தி என்று அழைக்கப்படுவது:", "options": ["கவனம் மற்றும் விருப்பம்", "விருப்பம் மற்றும் வழிகாட்டல்", "கற்றல் மற்றும் கவனம்", "ஊக்கம் மற்றும் கவனம்"], "ans": [0], "exp": "கவனம் மற்றும் விருப்பம் (Attention and Interest)."}, {"id": "CDP22_06S1_04", "paper": "P2022_06S1", "origNo": "4", "q": "\"கல்வி உளவியல் என்பது கற்பித்தல்-கற்றலுக்கான தொடர்பை வழங்கும் ஒரு வகை உளவியல்\" எனக் கூறியவர்:", "options": ["குரோவ் மற்றும் குரோவ்", "ஸ்கின்னர்", "பீல்", "மார்கியூஸ்"], "ans": [1], "exp": "பி.எஃப். ஸ்கின்னர் (B.F. Skinner)."}, {"id": "CDP22_06S1_05", "paper": "P2022_06S1", "origNo": "5", "q": "ஒரு புலனறிவு வழு ஆனது எந்தவொரு உண்மையான தூண்டல் புலனுணர்வு அடிப்படையற்றது எனில் அது ______.", "options": ["திரிபுக்காட்சி", "புலன் உணர்வு", "இல் பொருள் காட்சி", "சாயலாதல்"], "ans": [2], "exp": "இல் பொருள் காட்சி (Hallucination – உண்மையான தூண்டல் இல்லாத தவறான புலனுணர்வு)."}, {"id": "CDP22_06S1_06", "paper": "P2022_06S1", "origNo": "6", "q": "இரு காரணி கோட்பாட்டை முன்மொழிந்தவர்:", "options": ["E.L. தார்ண்டைக்", "கில்ஃபோர்ட்", "ஸ்பியர்மன்", "தஸ்டன்"], "ans": [2], "exp": "சார்லஸ் ஸ்பியர்மன் (Two-factor theory – g & s factors)."}, {"id": "CDP22_06S1_07", "paper": "P2022_06S1", "origNo": "7", "q": "\"சாதிக்கும் சமுதாயம் (The achieving society)\" என்ற நூலை எழுதியவர் யார்?", "options": ["டேவிட் ஆஸ்பல்", "ஆபிரஹாம் மாஸ்லோ", "டேவிட் மெக் கெல்லன்ட்", "பி.எஃப். ஸ்கின்னர்"], "ans": [2], "exp": "டேவிட் மெக் கெல்லன்ட் (David McClelland)."}, {"id": "CDP22_06S1_08", "paper": "P2022_06S1", "origNo": "8", "q": "உற்று நோக்கல் கற்றலில் உள்ள நான்கு படிநிலைகளை கண்டறிந்தவர்:", "options": ["மில்லர்", "டலார்ட்", "உட்ஓர்த்", "பன்டூரா"], "ans": [3], "exp": "ஆல்பர்ட் பன்டூரா (Albert Bandura – Attention, Retention, Reproduction, Motivation)."}, {"id": "CDP22_06S1_09", "paper": "P2022_06S1", "origNo": "9", "q": "பற்றாக் குறையான வேலைகள், வீட்டு வசதி அல்லது வளத்திற்காக குழுக்களுக்குள் ஏற்படும் ______ அடிக்கடி விரோதங்கள் எழுகின்றன.", "options": ["ஒத்துழைப்பால்", "போட்டியால்", "போராட்டத்தால்", "ஒப்பீட்டால்"], "ans": [1], "exp": "போட்டியால் (Compete)."}, {"id": "CDP22_06S1_10", "paper": "P2022_06S1", "origNo": "10", "q": "______ நிலை மேம்பாட்டில் தனிநபர் ஒரு வாக்கியத்தில் ஒரு சொல்லானது எவ்வகையாக செயல்படும் என்பதனை பகுத்தாயும் திறன்பெறுகிறார்.", "options": ["பின் குழந்தைப்பருவம்", "இளமைப்பருவம்", "குமரப்பருவம்", "முதிர்ந்த"], "ans": [2], "exp": "குமரப்பருவம் (Adolescence)."}, {"id": "CDP22_06S1_11", "paper": "P2022_06S1", "origNo": "11", "q": "நடத்தை வல்லுநர்கள் தவிர்த்த காரணி ______.", "options": ["சூழ்நிலை", "மரபு", "நடத்தை", "ஆளுமை"], "ans": [1], "exp": "மரபு (Heredity)."}, {"id": "CDP22_06S1_12", "paper": "P2022_06S1", "origNo": "12", "q": "ஃப்ராய்டு என்பவரின் கூற்றுப்படி ஒரு குழந்தையின் ஒழுக்க மேம்பாடு இந்த வயதில் முடிவடைகிறது:", "options": ["4", "6", "8", "10"], "ans": [1], "exp": "6 வயது (Superego வளர்ச்சி Phallic நிலையில் ~5–6 வயதில் உருவாகிறது)."}, {"id": "CDP22_06S1_13", "paper": "P2022_06S1", "origNo": "13", "q": "பயம், கோபம் மற்றும் பொறாமை போன்ற மனவெழுச்சிகள் ______ வகையைச் சார்ந்தது.", "options": ["நேர்மறை மனவெழுச்சி", "எதிர்மறை மனவெழுச்சி", "நடுநிலை மனவெழுச்சி", "பொய்யான மனவெழுச்சி"], "ans": [1], "exp": "எதிர்மறை மனவெழுச்சி (Negative emotions)."}, {"id": "CDP22_06S1_14", "paper": "P2022_06S1", "origNo": "14", "q": "மோசமான பொழுதுபோக்கு ஊடகம் ______ நெறிபிறழ் நடத்தை குற்றத்திற்கு காரணம் ஆகும்.", "options": ["குடும்பம்", "தனிப்பட்ட", "சூழல்", "பள்ளி தொடர்பான"], "ans": [2], "exp": "சூழல் (Environmental cause)."}, {"id": "CDP22_06S1_15", "paper": "P2022_06S1", "origNo": "15", "q": "தேர்வுக்கு உட்படுபவர் ______ மூலம் முயற்சி செய்து படப்புதிருக்கு தீர்வு காண்பர்.", "options": ["படங்களை நிறைவு செய்தல்", "பொருள்களை திரட்டுதல்", "படங்களை வரிசைப்படுத்துதல்", "எண் குறியீடு"], "ans": [1], "exp": "பொருள்களை திரட்டுதல் (Object assembly)."}, {"id": "CDP22_06S1_16", "paper": "P2022_06S1", "origNo": "16", "q": "மனித உடலானது ______ வகை திரவங்களைக் கொண்டது என ஹிப்போகிரேட்ஸ் வரையறுக்கிறார்.", "options": ["4", "5", "9", "11"], "ans": [0], "exp": "4 வகை திரவங்கள் (Four humours: Blood, Phlegm, Yellow bile, Black bile)."}, {"id": "CDP22_06S1_17", "paper": "P2022_06S1", "origNo": "17", "q": "பியாஜே எளிதான நிகழ்ச்சிகளை ______ எனவும் கடினமானவற்றைச் செயல்பாடுகள் என்றும் அழைக்கிறார்.", "options": ["பொருத்துதல்", "தன்வயப்படுத்துதல்", "ஸ்கிமா", "சமநிலைப்படுத்துதல்"], "ans": [2], "exp": "ஸ்கிமா (Schema)."}, {"id": "CDP22_06S1_18", "paper": "P2022_06S1", "origNo": "18", "q": "கோபத்தை ஆக்ரோஷமான நடவடிக்கைகளில் வெளிப்படுத்தும்போது ______ சுரப்பியின் சுரப்பு அதிகரிக்கும்.", "options": ["அட்ரீனல்", "தைராய்டு", "கோனாட்ஸ்", "பான்கிரியாஸ்"], "ans": [0], "exp": "அட்ரீனல் சுரப்பி (Adrenal gland – Adrenaline)."}, {"id": "CDP22_06S1_19", "paper": "P2022_06S1", "origNo": "19", "q": "______ என்பது கற்றலின் உச்சநிலை ஆகும்.", "options": ["ஆக்குதல்", "காரணப்படுத்துதல்", "மதிப்பிடுதல்", "தர்க்கம்"], "ans": [0], "exp": "ஆக்குதல் (Creating – Revised Bloom's Taxonomy உச்சநிலை)."}, {"id": "CDP22_06S1_20", "paper": "P2022_06S1", "origNo": "20", "q": "தனிநபருடைய சூழலுக்கான உறவில் தனிநபருடைய செயல்களை அறிவியல்பூர்வமாக படிப்பதே உளவியல் ஆகும் எனக் கூறியவர்:", "options": ["என்.எல்.முன்", "க்ரோவ் மற்றும் க்ரோவ்", "உட்வெர்த் மற்றும் மார்க்யூஸ்", "பி.எஃப். ஸ்கின்னர்"], "ans": [2], "exp": "உட்வெர்த் மற்றும் மார்க்யூஸ் (Woodworth and Marquis)."}, {"id": "CDP22_06S1_21", "paper": "P2022_06S1", "origNo": "21", "q": "முன்கூட்டித் திட்டமிடல் இல்லாமலேயே எந்த வகைக் குழுவினர் ஒன்று சேர்வார்கள்?", "options": ["முறையான குழு", "தடையில்லா குழு", "முறைசார் குழு", "முறைசாரா குழு"], "ans": [1], "exp": "தடையில்லா குழு (Spontaneous group)."}, {"id": "CDP22_06S1_22", "paper": "P2022_06S1", "origNo": "22", "q": "வளர்ச்சிக்கு தூண்டுதலாக இருப்பது ______.", "options": ["மரபு மற்றும் முதிர்ச்சி", "முதிர்ச்சி", "முதிர்ச்சி மற்றும் கற்றல்", "கற்றல்"], "ans": [2], "exp": "முதிர்ச்சி மற்றும் கற்றல் (Maturity and Learning)."}, {"id": "CDP22_06S1_23", "paper": "P2022_06S1", "origNo": "23", "q": "30 முதல் 50 வரையிலான மாணவர்களுடைய ஒரு வகுப்பை ஆசிரியர் சந்திக்கும் போது மிகப் பெரிய வேறுபாட்டு வீச்சில் இருப்பது?", "options": ["பாலினம்", "வயது", "உடல்", "தனியாள்"], "ans": [3], "exp": "தனியாள் வேறுபாடு (Individual differences)."}, {"id": "CDP22_06S1_24", "paper": "P2022_06S1", "origNo": "24", "q": "கீழ்கண்டவற்றில் எது தூண்டல் தேர்வை தீர்மானிக்கிறது?", "options": ["விருப்பம் மற்றும் மனப்பான்மை", "மனப்பான்மை மற்றும் ஈர்ப்பு", "விருப்பம் மற்றும் ஈர்ப்பு", "முக்கியத்துவம் மற்றும் ஈர்ப்பு"], "ans": [0], "exp": "விருப்பம் மற்றும் மனப்பான்மை (Interest and Attitude)."}, {"id": "CDP22_06S1_25", "paper": "P2022_06S1", "origNo": "25", "q": "பயன்பாட்டு விதி மற்றும் பயன்படா விதியை ஒருங்கிணைக்க கிடைக்கும் விதி:", "options": ["பயிற்சி விதி", "ஆயத்த விதி", "மனப்பான்மை விதி", "விளைவு விதி"], "ans": [0], "exp": "பயிற்சி விதி (Law of exercise = Law of use + Law of disuse)."}, {"id": "CDP22_06S1_26", "paper": "P2022_06S1", "origNo": "26", "q": "ஆசிரியர்களுக்கு, ஆசிரியர் தகுதித் தேர்வு நடத்துவது இந்த தேர்வுக்கான உதாரணம்:", "options": ["அளவுகோல் சார்ந்த", "நெறிமுறை சார்ந்த", "தரம் சார்ந்த", "சமநிலை சார்ந்த"], "ans": [0], "exp": "அளவுகோல் சார்ந்த தேர்வு (Criterion referenced test – நிர்ணயிக்கப்பட்ட தேர்ச்சி மதிப்பெண் அடிப்படையில்)."}, {"id": "CDP22_06S1_27", "paper": "P2022_06S1", "origNo": "27", "q": "வகுப்பறைகளில் உள்ள மாணவர்களைக் காட்டிலும் மாணவிகள் அதிக பொறாமையுடன் இருக்கின்றனர், ஏனெனில்:", "options": ["பாலினப் பாகுபாடு", "முன்னுரிமை அணுகுமுறை", "சாதகமற்ற ஒப்பீடுகள்", "சார்புத் தன்மை"], "ans": [0], "exp": "பாலினப் பாகுபாடு (Gender bias)."}, {"id": "CDP22_06S1_28", "paper": "P2022_06S1", "origNo": "28", "q": "ஒருவரின் சிக்கல் களைதல் நடத்தை எதை பொருத்தது?", "options": ["விழிப்புணர்வு", "மனப்பான்மை", "நாட்டம்", "மன நிலை"], "ans": [3], "exp": "மன நிலை (Mental set)."}, {"id": "CDP22_06S1_29", "paper": "P2022_06S1", "origNo": "29", "q": "வகுப்பறையில் நெறிபிறழ்வை தடுக்க, ஆசிரியர்கள்:", "options": ["அந்த மாணவரிடம் அன்பாக இருத்தல்", "எல்லா மாணவர்களிடமும் நேர்மறை மனப்பான்மையை வளர்த்தல்", "அசாதாரண குழந்தைக்கு பரிசளித்தல்", "ஒவ்வொருவரிடமும் கடினமாக நடந்து கொள்ளுதல்"], "ans": [1], "exp": "எல்லா மாணவர்களிடமும் நேர்மறை மனப்பான்மையை வளர்த்தல் (Develop positive attitudes among all students)."}, {"id": "CDP22_06S1_30", "paper": "P2022_06S1", "origNo": "30", "q": "'சிடுமுகம்' ஆளுமை உடையவர்கள்:", "options": ["மனவெழுச்சியில் பலவீனம் ஆனால் உடலளவில் பலம் உடையவர்கள்", "உடலளவில் பலம் மற்றும் மனவெழுச்சியிலும் நிலையானவர்கள்", "மனவெழுச்சி மற்றும் உடல் ரீதியாகவும் பலவீனமானவர்கள்", "மனவெழுச்சியில் பலமும் உடலளவில் பலவீனம் உள்ளவர்கள்."], "ans": [0], "exp": "மனவெழுச்சியில் பலவீனம் ஆனால் உடலளவில் பலம் உடையவர்கள் (Choleric: Emotionally weak but bodily strong)."}, {"id": "CDP25_01", "paper": "P2025", "origNo": "1", "q": "பின்வரும் அறிவாற்றல் விளையாட்டு வகைகளை அவற்றின் படிநிலை வளர்ச்சியின் அடிப்படையில் வரிசைப்படுத்துக.\n(a) கற்பனை விளையாட்டு (Make-believe play)\n(b) கட்டமைத்தல் விளையாட்டு (Constructive play)\n(c) விதிகளைக் கொண்ட விளையாட்டு (Games with rules)\n(d) செயல்பாட்டு விளையாட்டு (Functional play)", "options": ["(c), (d), (a), (b)", "(d), (b), (a), (c)", "(b), (c), (a), (d)", "(a), (d), (b), (c)"], "ans": [1], "exp": "(B) — செயல்பாட்டு → கட்டமைத்தல் → கற்பனை → விதிகளைக் கொண்ட விளையாட்டு."}, {"id": "CDP25_02", "paper": "P2025", "origNo": "2", "q": "முன் குழந்தைப் பருவத்திலிருந்து குமரப்பருவம் வரும்போது இணையுறை மற்றும் மயிரினேட்டுகள் மூளைத் தண்டின் எந்தப் பகுதி கவனத்தையும் உணர்வையும் ஏற்படுத்துகிறது?", "options": ["செரிபெல்லியம் (Cerebellum)", "சிறுவலைய உருவாக்கம் (Reticular formation)", "ஹிப்போகேம்பஸ் (Hippocampus)", "கார்பஸ் கிலோசம் (Corpus callosum)"], "ans": [1], "exp": "(B) சிறுவலைய உருவாக்கம் (Reticular formation)."}, {"id": "CDP25_03", "paper": "P2025", "origNo": "3", "q": "ஆளுமை அளவீட்டு செயல்முறையின் துல்லியத்திற்கு பின்வருவனவற்றில் எது அவசியம்?\n(a) அளவிடப்பட வேண்டிய ஆளுமையின் தன்மை\n(b) பயன்படுத்த வேண்டிய கருவிகள்\n(c) அளவீட்டுக்கு உட்படும் நபர்\n(d) அளவீட்டைச் செய்பவர்", "options": ["(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்", "(b), (c) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்"], "ans": [1], "exp": "(B) (a), (b) மற்றும் (d) மட்டும்."}, {"id": "CDP25_04", "paper": "P2025", "origNo": "4", "q": "பின்வரும் செயல்பாடுகளில் எது முழு நிலை இயக்க மேம்பாட்டை (Gross Motor development) எளிதாக்குகிறது?\n(a) தவழ்தல் (crawling)\n(b) அடைதல் (reaching)\n(c) நிற்றல் (standing)\n(d) நடத்தல் (walking)", "options": ["(b), (c) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்"], "ans": [1], "exp": "(B) (a), (c) மற்றும் (d) மட்டும்."}, {"id": "CDP25_05", "paper": "P2025", "origNo": "5", "q": "கூற்று I: ஆரம்ப மாதங்களில், குழந்தைகளுக்கு உணர்ச்சி நிலைகளை ஒழுங்குப்படுத்துவதற்கான குறைந்த திறன் மட்டுமே உள்ளது.\nகூற்று II: மூளையின் முன் பக்கத்தின் அதீத வளர்ச்சியானது குழந்தையின் சகிப்புத் தன்மையை அதிகரிக்கிறது.", "options": ["கூற்று I மற்றும் கூற்று II சரியானவை.", "கூற்று I மற்றும் கூற்று II தவறானவை.", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது.", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது."], "ans": [0], "exp": "(A) கூற்று I மற்றும் கூற்று II சரியானவை."}, {"id": "CDP25_06", "paper": "P2025", "origNo": "6", "q": "ஓர் ஆசிரியர் கற்பித்தலின் போது கையாளக்கூடிய பிரச்சினைகளைக் குறிப்பது ________ ஆகும்.", "options": ["விமர்சன மேலாண்மை", "வகுப்பறை சூழல் நிர்ணயம்", "வகுப்பறை மேலாண்மை", "வகுப்பறை நிர்வாகம்"], "ans": [2], "exp": "(C) வகுப்பறை மேலாண்மை (Classroom management)."}, {"id": "CDP25_07", "paper": "P2025", "origNo": "7", "q": "பட்டியல்-I இல் உள்ள குழந்தை வளர்ச்சி கோட்பாடுகளின் ஆசிரியர்களை பட்டியல்-II இல் உள்ள கோட்பாடுகளுடன் பொருத்துக:\n(a) ஜீன் பியாஜே — (i) சமூக கலாச்சார அணுகுமுறை\n(b) எரிக் எரிக்சன் — (ii) சூழல் அமைப்புகள் கோட்பாடு\n(c) லெவ் வைகாட்ஸ்கி — (iii) உளசமூக நிலைகள்\n(d) யூரிப்ரான்ஃபென்பிரென்னர் — (iv) அறிவுநிலை வளர்ச்சி", "options": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)"], "ans": [3], "exp": "(D) பியாஜே (அறிவுநிலை), எரிக்சன் (உளசமூக), வைகாட்ஸ்கி (சமூக கலாச்சார), பிரான்பென்பிரென்னர் (சூழல் அமைப்புகள்)."}, {"id": "CDP25_08", "paper": "P2025", "origNo": "8", "q": "பின்வருவனவற்றில் எது சொல்சார்ந்த நுண்ணறிவு சோதனை அல்ல?\n(a) பொது தகவல் சோதனை\n(b) புரிந்துகொள்ளுதல்\n(c) இலக்க இடைவெளி (Digit span)\n(d) இலக்க குறியீடு (Digit symbol)", "options": ["(a) மற்றும் (b) மட்டும்", "(b) மற்றும் (c) மட்டும்", "(c) மட்டும்", "(d) மட்டும்"], "ans": [3], "exp": "(D) (d) மட்டும் (இலக்க குறியீடு — செயல்முறைச் சோதனை)."}, {"id": "CDP25_09", "paper": "P2025", "origNo": "9", "q": "மனப்பாடம் செய்யும் செயல்முறைகளை வரிசைப்படுத்துக.\n(a) அடையாளம் காணல் (Recognition)\n(b) கற்றல் (Learning)\n(c) நினைவு கூறல் (Recall)\n(d) தக்கவைத்தல் (Retention)", "options": ["(d), (b), (c), (a)", "(c), (a), (b), (d)", "(b), (d), (a), (c)", "(a), (b), (d), (c)"], "ans": [2], "exp": "(C) (b), (d), (a), (c)."}, {"id": "CDP25_10", "paper": "P2025", "origNo": "10", "q": "அனுமானம் (A): வளர்ச்சி பற்றிய ஆய்வு மூன்று பரந்த களங்களாகப் பிரிக்கப்பட்டுள்ளது: உடல்சார், அறிவுசார் மற்றும் மனவெழுச்சிசார் மற்றும் சமூகம்சார்.\nகாரணம் (R): மனித நிலைத்தன்மை மற்றும் மாற்றம் என்ற கருத்து பரந்த மற்றும் பல்துறைகளைக் கொண்டது. இது முறையாக படிக்கப்படவேண்டும்.", "options": ["'A' மற்றும் 'R' இரண்டும் சரி, மேலும் 'R' என்பது 'A'-ன் சரியான விளக்கம்.", "'A' மற்றும் 'R' இரண்டும் சரி, ஆனால் 'R' என்பது 'A'-க்கு சரியான விளக்கம் அல்ல.", "'A' என்பது சரி ஆனால் 'R' என்பது தவறு.", "'A' என்பது தவறு ஆனால் 'R' என்பது சரி."], "ans": [1], "exp": "(B) 'A' மற்றும் 'R' இரண்டும் சரி, ஆனால் 'R' என்பது 'A'-க்கு சரியான விளக்கம் அல்ல."}, {"id": "CDP25_11", "paper": "P2025", "origNo": "11", "q": "மாஸ்லோவின் தேவை படிநிலை அடுக்கினை வரிசைப்படுத்துக:\n(a) அன்பு மற்றும் உடைமைத் தேவைகள்\n(b) தன்மதிப்புத் தேவைகள்\n(c) உடல்சார் தேவைகள்\n(d) தன்னிறைவு\n(e) பாதுகாப்பு தேவைகள்", "options": ["(a), (c), (e), (b), (d)", "(a), (b), (c), (d), (e)", "(c), (e), (a), (b), (d)", "(c), (b), (e), (a), (d)"], "ans": [2], "exp": "(C) உடல்சார் → பாதுகாப்பு → அன்பு/உடைமை → தன்மதிப்பு → தன்னிறைவு."}, {"id": "CDP25_12", "paper": "P2025", "origNo": "12", "q": "கூற்று I: கோல்பெர்க் தார்மீக வளர்ச்சியை ஆறு நிலைகளைக் கொண்ட மூன்று நிலைகளாக ஒழுங்கமைக்கப்பட்ட படிப்படியான செயல்முறையாகக் கருதினார்.\nகூற்று II: கோல்பெர்க்கின் கூற்றுப்படி, தார்மீக வளர்ச்சியின் மூன்று நிலைகள், செயல்பாட்டுக்கு முந்தைய நிலை, செயல்பாட்டுக்கு பிந்தைய நிலை மற்றும் வழக்கமுறைமை நிலை.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது"], "ans": [2], "exp": "(C) கூற்று I சரி, கூற்று II தவறு (Pre-conventional, Conventional, Post-conventional என்பதே சரி)."}, {"id": "CDP25_13", "paper": "P2025", "origNo": "13", "q": "பின்வருவனவற்றில் எவை மின் கற்றலின் (e-learning) அம்சங்களாகும்?\n(a) உடனடி வளர்நிலை மதிப்பீடு\n(b) போதுமான பல்லூடக திறன்கள்\n(c) நிகழ் நேரக் கற்றல்\n(d) கருத்தியல் கருத்துக்களை அறிமுகப்படுத்துதல்", "options": ["(a), (b) மற்றும் (c) மட்டும்", "(b), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்"], "ans": [0], "exp": "(A) (a), (b) மற்றும் (c) மட்டும்."}, {"id": "CDP25_14", "paper": "P2025", "origNo": "14", "q": "கற்றல் மற்றும் மனப்பாடம் (மனனம்) செய்வதன் முறையான அணுகுமுறையை அடைய கீழுள்ளவற்றை வரிசைப்படுத்துக (PQ4R/SQ3R).\n(a) வினா (Question)\n(b) மனனம் மற்றும் நினைவு கூறல் (Recite and recall)\n(c) வாசித்தல் (Read)\n(d) மதிப்பாய்தல் (Review)\n(e) பிரதிபலித்தல் (Reflect)\n(f) ஆய்வு (Survey)", "options": ["(f), (a), (c), (e), (b), (d)", "(c), (a), (b), (e), (d), (f)", "(f), (e), (b), (a), (c), (d)", "(d), (c), (e), (f), (a), (b)"], "ans": [0], "exp": "(A) ஆய்வு → வினா → வாசித்தல் → பிரதிபலித்தல் → மனனம்/நினைவுகூறல் → மதிப்பாய்தல்."}, {"id": "CDP25_15", "paper": "P2025", "origNo": "15", "q": "எலும்புகளில் உள்ள மகப்பேறுக்கு முற்பட்ட சிறப்பு வளர்ச்சி மையங்களைக் குறிக்கும் சொல்லுக்கு பெயரிடுக.", "options": ["எபிஜெனிடிக் (epigenetics)", "எபிஸ்டெல் எலும்புகள் (epistal skeletons)", "எபிபைசஸ் (epiphyses)", "எலும்பு முனைகள் (bonal zones)"], "ans": [2], "exp": "(C) எபிபைசஸ் (epiphyses)."}, {"id": "CDP25_16", "paper": "P2025", "origNo": "16", "q": "ப்ரான்பென்பிரென்னர் தனது மாதிரியின் காலப் பரிமாணத்தைக் குறிக்கப் பயன்படுத்திய சொல்லைக் குறிப்பிடுக.", "options": ["எண்டோ அமைப்பு (Endosystem)", "சூழல் அமைப்பு (Ecosystem)", "க்ரோனோ அமைப்பு (Chronosystem)", "சிர்கார்டியன் அமைப்பு (Circadian system)"], "ans": [2], "exp": "(C) க்ரோனோ அமைப்பு (Chronosystem)."}, {"id": "CDP25_17", "paper": "P2025", "origNo": "17", "q": "மீண்டும் மீண்டும் தூண்டலினால் படிப்படியாக குறைக்கப்பட்ட துலங்கல் செயல்பாட்டின் பெயரைக் குறிப்பிடுக.", "options": ["மீட்சி (Recovery)", "பொதுவாக்கல் (Generalizability)", "பழக்கப்படுத்தல் (Habituation)", "மரபுரிமை (Heritability)"], "ans": [2], "exp": "(C) பழக்கப்படுத்தல் (Habituation)."}, {"id": "CDP25_18", "paper": "P2025", "origNo": "18", "q": "முன்பள்ளி பருவத்தில் ஏற்படும் சமவயதினருடனான சமூகப்படுத்தத்தின் வளர்ச்சியை படிநிலை வரிசையாக்கம் செய்க.\n(a) இணையொத்த விளையாட்டு (parallel play)\n(b) கூட்டுறவு விளையாட்டு (cooperative play)\n(c) சமூகமல்லாத நடவடிக்கை (non-social activity)\n(d) இயைபுடைய விளையாட்டு (associative play)", "options": ["(d), (b), (a), (c)", "(b), (a), (c), (d)", "(c), (a), (d), (b)", "(a), (d), (b), (c)"], "ans": [2], "exp": "(C) சமூகமல்லாத → இணையொத்த → இயைபுடைய → கூட்டுறவு விளையாட்டு."}, {"id": "CDP25_19", "paper": "P2025", "origNo": "19", "q": "கீழே கொடுக்கப்பட்டவற்றில் எது ஆழமான புலன் காட்சியின் (depth perception) வரையறை அல்ல?\n(a) உலகை மூன்று பரிணாமங்களில் ஆராயும் திறன்.\n(b) முழுமை அடையாத புள்ளிவிவரங்களை முடிக்கும் போக்கு.\n(c) பொருள்களையோ அல்லது உருவங்களையோ பின்னணியில் இருப்பதாக உணரும் போக்கு.\n(d) சமகாலத்தில் நடக்கும் இரண்டு செயல்களைத் தொடர்புடையதாகக் கருதும் போக்கு.", "options": ["(a), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(b), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்"], "ans": [2], "exp": "(C) (b), (c) மற்றும் (d) மட்டும்."}, {"id": "CDP25_20", "paper": "P2025", "origNo": "20", "q": "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக:\n(a) ஆக்கநிலையுறுத்தல் (Classical conditioning) — (i) ஸ்கின்னர்\n(b) தொடர்பியல் (Connectionism) — (ii) காரல் ரோஜர்ஸ்\n(c) செயல்படு ஆக்க நிலையுறுத்தல் (Operant conditioning) — (iii) பாவ்லோ\n(d) அனுபவக் கற்றல் (Experiential learning) — (iv) தார்ண்டைக்", "options": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)"], "ans": [2], "exp": "(C) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)."}, {"id": "CDP25_21", "paper": "P2025", "origNo": "21", "q": "கூற்று I: ஒரு இரண்டாம் பட்டியல் சொற்கள், சூத்திரங்கள் அல்லது சமன்பாடுகள் முதல் பட்டியலைத் தக்க வைத்தலைப் பாதிக்கலாம்.\nகூற்று II: நாம் நினைவில் தக்கவைத்துள்ள பழைய கற்றல், நாம் பின்னர் கற்றுக் கொள்ளுதல் பற்றிய நினைவை சீர்குலைக்க முன்னோக்கி செயல்படுகின்றது.", "options": ["கூற்று I சரியானது ஆனால் கூற்று II சரியானதல்ல", "கூற்று I சரியானதல்ல ஆனால் கூற்று II சரியானது", "கூற்றுகள் I மற்றும் II ம் சரியானவை", "கூற்றுகள் I மற்றும் II ம் சரியானதல்ல"], "ans": [2], "exp": "(C) கூற்றுகள் I மற்றும் II ம் சரியானவை (பின்னோக்கு மற்றும் முன்னோக்குத் தடைகள்)."}, {"id": "CDP25_22", "paper": "P2025", "origNo": "22", "q": "கூற்று I: சிக்மென்ட் ஃபிராய்டின் கூற்றுப்படி நெறிமுறை 3 முதல் 6 வயது வரை வெளிப்படுகிறது.\nகூற்று II: 3 முதல் 6 வயது வரையிலான காலக்கட்டத்தில் எடிபஸ் மற்றும் எலக்ட்ரா மோதல்கள் ஏற்படுகின்றன.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை.", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை.", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது.", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது."], "ans": [0], "exp": "(A) கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை."}, {"id": "CDP25_23", "paper": "P2025", "origNo": "23", "q": "ஸ்டெர்ன்பெர்க்கால் அடையாளம் காணப்பட்ட தகவல் செயல்முறைகளின் படிகளை ஒழுங்குபடுத்துக.\n(a) அனுமானித்தல் (Inferring)\n(b) பயன்படுத்துதல் (Application)\n(c) பதிவாக்கம் (Encoding)\n(d) வரைவிளக்கம் செய்தல் (Mapping)", "options": ["(a), (b), (c), (d)", "(c), (a), (d), (b)", "(b), (d), (a), (c)", "(a), (c), (b), (d)"], "ans": [1], "exp": "(B) (c) பதிவாக்கம் → (a) அனுமானித்தல் → (d) வரைவிளக்கம் → (b) பயன்படுத்துதல்."}, {"id": "CDP25_24", "paper": "P2025", "origNo": "24", "q": "பின்வருவனவற்றில் எவை நுண்ணறிவு பற்றிய தவறான கருத்துக்கள்?\n(a) நுண்ணறிவென்பது அறிதல்சார்பு தொடர்புடையது.\n(b) நுண்ணறிவு என்பது நினைவகம் தொடர்புடையது.\n(c) குறிப்பிட்ட வயதிற்குப் பிறகு நுண்ணறிவின் செங்குத்து வளர்ச்சி நின்றுவிடுகிறது.\n(d) நுண்ணறிவானது அசாதாரண நடத்தைக்கு எதிரான உத்தரவாதம்.", "options": ["(b), (c) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்"], "ans": [1], "exp": "(B) (a), (c) மற்றும் (d) மட்டும்."}, {"id": "CDP25_25", "paper": "P2025", "origNo": "25", "q": "அனுமானம் (A): குழந்தை வளர்ப்பில் பெற்றோரின் அதிகாரப் பாணி (authoritative parenting style) மிகவும் வெற்றி பெற்ற பாணியாக கருதப்படுகிறது.\nகாரணம் (R): அதிகாரப் பாணி குழந்தை வளர்ப்பில் உயர் ஏற்புடைமை ஈடுபாடு, ஏற்புடைய கட்டுப்பாடு, தேவையான சுதந்திரமளித்தல் ஆகியவற்றை உள்ளடக்கியதாகும்.", "options": ["(A)-ம் (R)-ம் ஆகிய இரண்டுமே சரி. மேலும் (R) என்பது (A)-வின் சரியான விளக்கமே.", "(A) மற்றும் (R) ஆகிய இரண்டும் சரியே. ஆனால் (R) என்பது (A)-இன் சரியான விளக்கம் அல்ல.", "(A) என்பது சரி. ஆனால், (R) என்பது சரியல்ல.", "(A) என்பது சரியல்ல. ஆனால், (R) என்பது சரியே."], "ans": [0], "exp": "(A) இரண்டும் சரி, (R) என்பது (A)-வின் சரியான விளக்கம்."}, {"id": "CDP25_26", "paper": "P2025", "origNo": "26", "q": "ஆளுமையின் ஐந்து பெரிய காரணிகளுக்கு (OCEAN) மீத்திறன் பண்புகளை அவற்றின் குறுகிய பண்புகளுடன் வரிசைப்படுத்துக.\n(a) சமூகமயமான அல்லது ஒதுக்கிப் போகிற\n(b) கவனமாக அல்லது கவனக் குறைவான\n(c) நம்பிக்கை அல்லது சந்தேகம்\n(d) பாதுகாப்பான அல்லது பாதுகாப்பற்ற\n(e) பல்வேறு வகையான அல்லது வழக்கமான ஆர்வம்", "options": ["(e), (d), (c), (b), (a)", "(e), (b), (a), (c), (d)", "(c), (a), (e), (d), (b)", "(b), (d), (a), (c), (e)"], "ans": [1], "exp": "(B) O-(e), C-(b), E-(a), A-(c), N-(d)."}, {"id": "CDP25_27", "paper": "P2025", "origNo": "27", "q": "பின்வருவனவற்றில் ஆளுமை பற்றிய தவறான கருத்துக்கள் எவை?\n(a) தனிநபரின் உடல் அமைப்பு\n(b) அவர்கள் நடக்கும் விதம் மற்றும் பேசும் விதம்\n(c) அதிகமாகவோ அல்லது குறைவாகவோ நிலையான மற்றும் நீடித்த தன்மை\n(d) அவர்கள் ஆடை அணியும் விதம்", "options": ["(b), (c) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்"], "ans": [3], "exp": "(D) (a), (b) மற்றும் (d) மட்டும்."}, {"id": "CDP25_28", "paper": "P2025", "origNo": "28", "q": "கீழே கொடுக்கப்பட்டுள்ளவற்றில் எது நினைவூட்டல் சாதனம் (mnemonic device) அல்ல?\n(a) இட முறை (method of loci)\n(b) SQ3R நுட்பம்\n(c) ஆப்புச் சொல் முறை (peg-word method)\n(d) கதைச் சங்கிலி முறை (narrative-chaining method)", "options": ["(a) மட்டும்", "(b) மட்டும்", "(c) மட்டும்", "(d) மட்டும்"], "ans": [1], "exp": "(B) (b) மட்டும் (SQ3R என்பது வாசிப்பு நுட்பம்)."}, {"id": "CDP25_29", "paper": "P2025", "origNo": "29", "q": "காலவரிசைப்படி பின்வரும் நுண்ணறிவுக் கோட்பாடுகளை ஒழுங்கமைக்கவும்.\n(a) கார்ட்னரின் பல்நோக்கு நுண்ணறிவு கோட்பாடு\n(b) கில்போர்டின் நுண்ணறிவுக் கட்டமைப்புக் கோட்பாடு\n(c) ஸ்பியர்மென்னின் இருகாரணிக் கோட்பாடு\n(d) தர்ஸ்டோனின் பல்காரணிக் கோட்பாடு", "options": ["(c), (d), (b), (a)", "(a), (c), (b), (d)", "(b), (a), (d), (c)", "(d), (c), (b), (a)"], "ans": [0], "exp": "(A) ஸ்பியர்மென் → தர்ஸ்டோன் → கில்போர்ட் → கார்ட்னர்."}, {"id": "CDP25_30", "paper": "P2025", "origNo": "30", "q": "பட்டியல்-I இல் உள்ள அடையாள நிலைகளை பட்டியல்-II இல் உள்ள விளக்கத்துடன் பொருத்துக:\n(a) அடையாள அடைவூக்கம் — (i) ஆய்வுக் காலத்தைத் தொடர்ந்து மதிப்புகள், நம்பிக்கைகள், குறிக்கோள்களுக்கான அர்பணிப்பு\n(b) அடையாள நிறுத்தம் — (ii) அர்பணிப்பை எட்டாமல் ஆய்வு\n(c) அடையாளத்தை மறைத்தல் — (iii) ஆய்வு மற்றும் அர்பணிப்பு இரண்டின் பற்றாக்குறையால் வகைப்படுத்தப்படும் ஒரு ஆபத்தான நிலை\n(d) அடையாள பரவல் — (iv) ஆய்வின் பற்றாக்குறையில் அர்பணிப்பு", "options": ["(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)"], "ans": [2], "exp": "(C) (a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)."}, {"id": "CDP26_01", "paper": "P2026", "origNo": "1", "q": "கூற்று I: தொடர்ச்சியற்ற கண்ணோட்டத்தை ஏற்றுக் கொள்ளும் கோட்பாடுகள், வளர்ச்சி நிலைகளில் நடைபெறுவதாகக் கருதுகின்றன.\nகூற்று II: குறிப்பிட்ட காலத்தில் நிகழும் சிந்தித்தல், உணர்தல் மற்றும் நடத்தை தரம்சார்ந்த மாற்ற நிலைகளின் குணங்களாகும்.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரி.", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரி ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரி"], "ans": [0], "exp": "(A) கூற்று I மற்றும் கூற்று II இரண்டும் சரி."}, {"id": "CDP26_02", "paper": "P2026", "origNo": "2", "q": "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக (எதிர்வினை & செயல்பாடுகள்):\n(a) கண் சிமிட்டல் — (i) உணவளிக்க அனுமதிக்கிறது\n(b) வேரூன்றல் — (ii) குழந்தை தாயிடம் ஒட்டிக் கொள்ள உதவுகிறது\n(c) உறிஞ்சல் — (iii) குழந்தைகளுக்கு முலைக்காம்பு கண்டுபிடிக்க உதவுகிறது\n(d) மொரோ — (iv) குழந்தைகளை வலுவான தூண்டுதலில் இருந்து பாதுகாக்கிறது", "options": ["(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)"], "ans": [1], "exp": "(B) (a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)."}, {"id": "CDP26_03", "paper": "P2026", "origNo": "3", "q": "பியாஜெட்டின் உணர்ச்சி இயக்க நிலைகளின் துணை நிலைகளை காலவரிசையில் ஒழுங்கமைக்க:\n(a) இரண்டாம் நிலை சுழற்சி எதிர்வினைகளின் ஒருங்கிணைப்பு\n(b) முதன்மை சுழற்சி எதிர்வினைகள்\n(c) பிரதிபலிப்பு வடிவமைப்பு\n(d) இரண்டாம் சுழற்சி எதிர்வினைகள்", "options": ["(a), (b), (c), (d)", "(b), (a), (c), (d)", "(c), (b), (d), (a)", "(d), (a), (c), (b)"], "ans": [2], "exp": "(C) (c), (b), (d), (a)."}, {"id": "CDP26_04", "paper": "P2026", "origNo": "4", "q": "அனுமானம் (A): ஜீன் பியாஜெட் குழந்தைகள் தங்கள் சொந்த செயல்பாட்டின் மூலம் தங்கள் உலகத்தைப் பற்றிய அனைத்து அறிவையும் கண்டுபிடிப்பதாகவோ அல்லது உருவாக்குவதாகவோ கருதினார்.\nகாரணம் (R): ஜீன் பியாஜெட்டின் அறிவாற்றல் வளர்ச்சிக் கோட்பாடு, அறிவாற்றல் வளர்ச்சிக்கான ஒரு பூர்வீக (nativist) அணுகுமுறையாக விவரிக்கப்படுகிறது.", "options": ["(A) மற்றும் (R) இரண்டும் சரியானவை மற்றும் (R) ஆனது (A) விற்கான சரியான விளக்கமாகும்.", "(A) மற்றும் (R) இரண்டும் சரியானவை ஆனால் (R) ஆனது (A) விற்கான சரியான விளக்கமில்லை.", "(A) சரியானது ஆனால் (R) தவறானது.", "(A) தவறானது ஆனால் (R) சரியானது."], "ans": [2], "exp": "(C) (A) சரியானது ஆனால் (R) தவறானது."}, {"id": "CDP26_05", "paper": "P2026", "origNo": "5", "q": "கூற்று I: பியாஜெட்டின் கூற்றுப்படி, செயல்பாட்டுக்கு முந்தைய சிந்தனையின் மிக அடிப்படையான குறைபாடு சுயநலம் (egocentrism) ஆகும்.\nகூற்று II: தன் முனைப்பு சுயநலம் என்பது மற்றவர்களின் குறியீட்டு கண்ணோட்டங்களை ஒருவரின் சொந்தக் கண்ணோட்டத்திலிருந்து வேறுபடுத்திப் பார்க்கும் திறன் ஆகும்.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது"], "ans": [2], "exp": "(C) கூற்று I சரியானது ஆனால் கூற்று II தவறானது."}, {"id": "CDP26_06", "paper": "P2026", "origNo": "6", "q": "கூற்று I: சூழலியல் அமைப்புக் கோட்பாட்டின்படி, உள்ளார்ந்த நிலை என்பது குழந்தையின் உள்ளார்ந்த சூழலில் செயல்பாடுகள் மற்றும் தொடர்பு முறைகளைக் கொண்டுள்ளது.\nகூற்று II: இந்த நிலையில் குழந்தை வளர்ச்சியைப் புரிந்து கொள்ள, அனைத்து உறவுகளும் ஒருதலைப்பட்சமானவை என்பதை நாம் மனதில் கொள்ளவேண்டும் என்று பிரான்பென்பிரென்னர் வலியுறுத்துகிறார்.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது"], "ans": [1], "exp": "(B) கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை."}, {"id": "CDP26_07", "paper": "P2026", "origNo": "7", "q": "சுற்றுச்சூழல் அமைப்புகள் கோட்பாட்டின் மூலம் முன்மொழிப்பட்ட நிலைகளுக்கு ஏற்ப தனிநபர் சூழல்களை ஒழுங்குபடுத்துக.\n(a) வீடு, பள்ளி மற்றும் அருகாமை\n(b) கலாச்சார விழுமங்கள், விதிகள் மற்றும் வளமூலங்கள்\n(c) தனிநபர் மற்றும் அவனுடைய உடன்சூழல்\n(d) மதநிறுவனங்கள், பெற்றோர் பணியிடம்", "options": ["(a), (c), (d), (b)", "(d), (c), (a), (b)", "(c), (a), (d), (b)", "(b), (c), (d), (a)"], "ans": [2], "exp": "(C) (c), (a), (d), (b)."}, {"id": "CDP26_08", "paper": "P2026", "origNo": "8", "q": "கூற்று I: கீழ்நிலை மனத் தூண்டுதல்களுக்கும் மேனிலை மனதின் கோரிக்கைகளுக்கும் இடையில் ஈகோவின் மத்தியஸ்தப் பங்கை எரிக் எரிக்சன் நிராகரிக்கிறார்.\nகூற்று II: ஒவ்வொரு கட்டத்திலும் ஈகோ வளர்ச்சிக்கு நேர்மறையான பங்களிப்பை அளிக்கிறது; இது தனி நபரை சமூகத்தின் சுறுசுறுப்பான பங்களிப்பு செய்யும் உறுப்பினராக ஆக்குகிறது என்பதை எரிக் எரிக்சன் ஏற்றுக் கொள்கிறார்.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது"], "ans": [3], "exp": "(D) கூற்று I தவறானது ஆனால் கூற்று II சரியானது."}, {"id": "CDP26_09", "paper": "P2026", "origNo": "9", "q": "பட்டியல்-I இல் கொடுக்கப்பட்டுள்ள சுற்றுச்சூழல் அமைப்புகளை பட்டியல்-II இல் உள்ள அவற்றின் தொடர்புடைய சூழல்களுடன் பொருத்துக:\n(a) மீசோ அமைப்பு — (i) குழந்தையின் உடனடிச் சூழல்\n(b) எக்ஸோ அமைப்பு — (ii) கலாச்சார மதிப்புகள் மற்றும் பழக்கவழக்கங்கள்\n(c) நுண் அமைப்பு — (iii) நுண் அமைப்புகளுக்கு இடையேயான இணைப்புகள்\n(d) பேரளவு அமைப்பு — (iv) முறையான நிறுவன அமைப்புகள்", "options": ["(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"], "ans": [1], "exp": "(B) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)."}, {"id": "CDP26_10", "paper": "P2026", "origNo": "10", "q": "அனுமானம் (A): கவனம் என்பது ஒரு செயல், செயல்முறை அல்லது செயல்பாடாக நன்கு புரிந்து கொள்ளப்படுகிறது.\nகாரணம் (R): கவனம் என்பது விரும்பிய முடிவுகளை அடைவதற்காக ஒரு தலைப்பு, பொருள், நிகழ்வின் மீதான கவனகுவிப்பு செய்தல், கவனிக்கும் செயல் ஆகியவற்றை உள்ளடக்கியது.", "options": ["(A) மற்றும் (R) இரண்டும் உண்மை மற்றும் (R) என்பது (A) ன் சரியான விளக்கம்.", "(A) மற்றும் (R) இரண்டும் உண்மை ஆனால் (R) என்பது (A) ன் சரியான விளக்கம் அல்ல.", "(A) என்பது சரி ஆனால் (R) என்பது தவறு.", "(A) என்பது தவறு ஆனால் (R) என்பது சரி."], "ans": [0], "exp": "(A) இரண்டும் உண்மை மற்றும் (R) என்பது (A)-ன் சரியான விளக்கம்."}, {"id": "CDP26_11", "paper": "P2026", "origNo": "11", "q": "கீழே கொடுக்கப்பட்டவற்றில் எவை கவனத்தின் உள் தீர்மானங்கள் (internal determinants) ஆகும்?\n(a) உள்ளுணர்வு (Instincts)\n(b) புதுமை (Novelty)\n(c) நோக்கங்கள் (Motives)\n(d) உடல் நிலை (Physical state)", "options": ["(b), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்"], "ans": [3], "exp": "(D) (a), (c) மற்றும் (d) மட்டும்."}, {"id": "CDP26_12", "paper": "P2026", "origNo": "12", "q": "கூற்று I: பழக்கம் படுத்துதல் (Habituation) என்பது மூளை, மாறிவரும் தகவல்களைக் கையாளும் விதம் ஆகும்.\nகூற்று II: மாறாத தூண்டுதலுக்கு உணர்திறன் ஏற்பி செல்கள் குறைவான எதிர்வினையாற்றுகின்றன.", "options": ["கூற்று I மற்றும் கூற்று II ம் சரி", "கூற்று I மற்றும் கூற்று II ம் தவறு", "கூற்று I சரி ஆனால் கூற்று II சரியானதல்ல", "கூற்று I சரியானதல்ல ஆனால் கூற்று II சரி"], "ans": [3], "exp": "(D) கூற்று I சரியானதல்ல ஆனால் கூற்று II சரி."}, {"id": "CDP26_13", "paper": "P2026", "origNo": "13", "q": "அனுமானம் (A): ஒரு நபர் உண்மையல்லாத ஒன்றை பார்க்கின்றார் அல்லது கேட்கிறார்.\nகாரணம் (R): ஒரு மாயை (illusion) என்பது யதார்த்தத்துடன் ஒத்துப் போகாத ஒரு புலன்காட்சி ஆகும்.", "options": ["(A) மற்றும் (R) இரண்டும் சரி மற்றும் (R), (A) ன் சரியான விளக்கம் ஆகும்.", "(A) மற்றும் (R) இரண்டும் சரி ஆனால் (R), (A) ன் சரியான விளக்கம் அல்ல.", "(A) சரி ஆனால் (R) தவறு.", "(A) தவறு ஆனால் (R) சரி."], "ans": [1], "exp": "(B) இரண்டும் சரி ஆனால் (R), (A)-ன் சரியான விளக்கம் அல்ல."}, {"id": "CDP26_14", "paper": "P2026", "origNo": "14", "q": "அனுமானம் (A): பல்வேறு துறைகளில் உள்ள அறிவுசார்ந்த கண்டுபிடிப்புகள் மற்றும் புத்தாக்கம் ஆகியன முயற்சி-பிறழ்ச்சி செயலின் விளைவுகளே ஆகும்.\nகாரணம் (R): விலங்குகள் முயற்சி-பிறழ்ச்சி வழிமுறையையே பின்பற்றுகின்றன.", "options": ["(A), (R) ஆகிய இரண்டும் சரியானவை மற்றும் (R) என்பது (A) க்கான சரியான விளக்கம் ஆகும்.", "(A), (R) ஆகிய இரண்டும் சரியானவையே ஆனால் (R) என்பது (A) க்கான சரியான விளக்கம் அல்ல.", "(A) என்பது சரி ஆனால் (R) என்பது தவறு.", "(A) என்பது தவறு ஆனால் (R) என்பது சரி."], "ans": [1], "exp": "(B) இரண்டும் சரியானவையே ஆனால் (R) என்பது (A)-க்கான சரியான விளக்கம் அல்ல."}, {"id": "CDP26_15", "paper": "P2026", "origNo": "15", "q": "கீழ்காண்பனவற்றில் எவையெவை தார்ண்டைக் கூறும் விதிகளுள் அடங்கும்?\n(a) மனப்பான்மை விதி (Law of attitude)\n(b) ஒத்த தன்மை விதி (Law of similarity)\n(c) உருவக விதி (Law of analogy)\n(d) இணைப்பு மாறும் விதி (Law of associative shifting)", "options": ["(b), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்", "(a), (b) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்"], "ans": [3], "exp": "(D) (a), (c) மற்றும் (d) மட்டும்."}, {"id": "CDP26_16", "paper": "P2026", "origNo": "16", "q": "கூற்று I: திரவ நுண்ணறிவு (Fluid intelligence) என்பது நாம் வாழ்நாள் அனுபவத்தில் சேமித்து வைக்கும் திரட்டப்பட்ட அறிவைக் குறிக்கிறது.\nகூற்று II: திரவ நுண்ணறிவு வயதுக்கு ஏற்ப மெதுவாகக் குறைவது போல் தெரிகிறது.", "options": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரியானவை", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறானவை", "கூற்று I சரியானது ஆனால் கூற்று II தவறானது", "கூற்று I தவறானது ஆனால் கூற்று II சரியானது"], "ans": [3], "exp": "(D) கூற்று I தவறானது ஆனால் கூற்று II சரியானது."}, {"id": "CDP26_17", "paper": "P2026", "origNo": "17", "q": "பட்டியல்-I நினை பட்டியல்-II உடன் பொருத்துக:\n(a) இருகாரணிக் கோட்பாடு — (i) L.L. தர்ஸ்டோன்\n(b) குழுக்காரணிக் கோட்பாடு — (ii) E.L. தார்ண்டைக்\n(c) பல்காரணிக் கோட்பாடு — (iii) ஸ்டெர்ன்பெர்க்\n(d) முக்காரணிக் கோட்பாடு — (iv) ஸ்பியர்மென்", "options": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"], "ans": [2], "exp": "(C) (a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)."}, {"id": "CDP26_18", "paper": "P2026", "origNo": "18", "q": "பட்டியல்-I நினை பட்டியல்-II உடன் பொருத்துக:\n(a) படைப்பாற்றலை வளர்ப்பது — (i) நான்கு நிலைகள்\n(b) வாலாவின் படைப்பாற்றல் செயல்முறை — (ii) முதன்மை மற்றும் இரண்டாம் நிலை செயல்முறை\n(c) அரியெட்டிஸ் படைப்பாற்றல் கோட்பாடு — (iii) சாகச இயல்பு கொண்ட\n(d) படைப்பாற்றலின் பண்புகள் — (iv) அறிவுப்பகர்தல் (Brain Storming)", "options": ["(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)"], "ans": [1], "exp": "(B) (a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)."}, {"id": "CDP26_19", "paper": "P2026", "origNo": "19", "q": "அனுமானம் (A): தம்மைப் புரிந்து கொள்வதில் ஒரு முக்கிய பகுதி, நமது ஆளுமைப் பண்புகள் என்ன என்பதைப் பற்றிய உணர்வை வளர்த்துக் கொள்வதாகும்.\nகாரணம் (R): ஆளுமை என்பது ஒரு நபர் பல்வேறு சூழ்நிலைகளில் வெளிக்காட்டும் நடத்தை முறைகள் அல்லது அந்த நடத்தை முறைகளுக்கு வழிவகுக்கும் நபரின் உளவியல் பண்புகள் ஆகியவற்றை உள்ளடக்கியது.", "options": ["(A) மற்றும் (R) இரண்டும் சரியானவை மற்றும் (R) ஆனது (A) விற்கான சரியான விளக்கம் ஆகும்.", "(A) மற்றும் (R) இரண்டும் சரியானவை ஆனால் (R) ஆனது (A) விற்கான சரியான விளக்கம் அல்ல.", "(A) சரியானது ஆனால் (R) தவறானது.", "(A) தவறானது ஆனால் (R) சரியானது."], "ans": [0], "exp": "(A) இரண்டும் சரியானவை மற்றும் (R) ஆனது (A)-விற்கான சரியான விளக்கம்."}, {"id": "CDP26_20", "paper": "P2026", "origNo": "20", "q": "பட்டியல்-I நினை பட்டியல்-II உடன் பொருத்துக:\n(a) இரத்தம் (Blood) — (i) மனவெழுச்சி குறைந்த (Phlegmatic)\n(b) மஞ்சள்பித்தம் (Yellow bile) — (ii) மனச்சோர்வு (Melancholic)\n(c) கபம் (Phlegm) — (iii) நேர்மறை நம்பிக்கை மிகுந்த (Sanguine)\n(d) கரும் பித்தம் (Black bile) — (iv) முன்கோபம் கொண்ட (Choleric)", "options": ["(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)", "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"], "ans": [3], "exp": "(D) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)."}, {"id": "CDP26_21", "paper": "P2026", "origNo": "21", "q": "ஆளுமை வளர்ச்சியில் அமைந்த பின்வரும் உளப்-பாலியல் நிலைகளை ஒழுங்குபடுத்துக.\n(a) உள்ளார்ந்த வளர்ச்சி நிலை (Latency stage)\n(b) பாலிக் நிலை (Phallic stage)\n(c) பிறப்புறுப்பு நிலை (Genital stage)\n(d) வாய்சார்பு நிலை (Oral stage)\n(e) குத நிலை (Anal stage)", "options": ["(b), (a), (c), (e), (d)", "(c), (e), (a), (b), (d)", "(d), (e), (b), (a), (c)", "(d), (b), (e), (c), (a)"], "ans": [2], "exp": "(C) வாய்சார்பு → குத → பாலிக் → உள்ளார்ந்த → பிறப்புறுப்பு நிலை."}, {"id": "CDP26_22", "paper": "P2026", "origNo": "22", "q": "அனுமானம் (A): உள்ளடக்குதல் என்பது ஒரு அடிப்படை மனித உரிமை, அது ஒரு சிறப்புரிமை அல்ல.\nகாரணம் (R): பன்முகத் தன்மை கொண்ட கற்றல் சூழலை அனைவருக்கும் பயனளிக்கக்கூடிய வகையில் நிவர்த்தி செய்வதே உள்ளடக்குதலின் அடிப்படைத் தத்துவமாகும்.", "options": ["(A) மற்றும் (R) இரண்டுமே சரி, (R), (A)-யின் சரியான விளக்கமாகும்.", "(A) மற்றும் (R) இரண்டுமே சரி ஆனால் (R), (A)-யின் சரியான விளக்கம் இல்லை.", "(A) சரி ஆனால் (R) சரியல்ல.", "(A) சரியல்ல ஆனால் (R) சரி."], "ans": [0], "exp": "(A) இரண்டுமே சரி, (R), (A)-யின் சரியான விளக்கமாகும்."}, {"id": "CDP26_23", "paper": "P2026", "origNo": "23", "q": "மணவிலக்கம் பெற்ற பெற்றோர்கள் பிறிதொரு துணையுடன் உடன் உறவு முறையிலோ மறுமண முறையிலோ வாழத் தலைப்படும் போது, அவர்களின் குழந்தைகள் பின்வரும் எந்த குடும்பப் பாணிகளை ஏற்றுக்கொள்ள வேண்டி இருக்கும்?\n(a) கலப்புக் குடும்பம் (blended family)\n(b) நவீனக் குடும்பம் (modern family)\n(c) விரிவுக் குடும்பம் (extended family)\n(d) மறுகட்டமைப்புக் குடும்பம் (reconstituted family)", "options": ["(a), (b) மற்றும் (c) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்", "(a) மற்றும் (d) மட்டும்", "(b) மற்றும் (c) மட்டும்"], "ans": [2], "exp": "(C) (a) மற்றும் (d) மட்டும்."}, {"id": "CDP26_24", "paper": "P2026", "origNo": "24", "q": "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக:\n(a) குறிப்பிட்ட கற்றல் குறைபாடு — (i) தொடர்புகள் மற்றும் சமூக நடத்தைகளில் வரம்புகள்\n(b) ஆட்டிசம் — (ii) உடல் அசைவையும் தசை இயக்கங்களையும் பாதிக்கும் நாள்பட்ட நிலை\n(c) பெருமூளை வாதம் — (iii) ஒருவருடைய செயல், நடத்தை மற்றும் பணிகளைச் செய்தலானது அவரது வளர்ச்சிக்கு பொருத்தமாக ஒழுங்குப்படுத்த முடியாத கோளாறு\n(d) கவனக் குறைவு மிகை இயக்கக் கோளாறு (ADHD) — (iv) தனிநபருக்கு உள்ளார்ந்த கற்றல் மற்றும் அறிவு சார்ந்த கோளாறு", "options": ["(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)"], "ans": [2], "exp": "(C) (a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)."}, {"id": "CDP26_25", "paper": "P2026", "origNo": "25", "q": "பட்டியல்-I ஐ பட்டியல்-II உடன் சரியாக பொருத்துக:\n(a) கற்பவர் சார்ந்த காரணி — (i) கற்றல் அனுபவம்\n(b) ஆசிரியர் சார்ந்த காரணி — (ii) கற்றல் சூழல் மற்றும் வளம்\n(c) பாடம் சார்ந்த காரணி — (iii) அடைவு ஊக்கம்\n(d) செயல்பாடு சார்ந்த காரணி — (iv) ஆளுமைக் கூறுகள் மற்றும் நடத்தை", "options": ["(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"], "ans": [3], "exp": "(D) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)."}, {"id": "CDP26_26", "paper": "P2026", "origNo": "26", "q": "கொடுக்கப்பட்டுள்ளவற்றில் பள்ளி சமுதாய உறவை மேம்படுத்துவது எது?", "options": ["ஆசிரியர்கள் கூட்டங்கள்", "பள்ளி மேலாண்மை குழுக்கள்", "மாணவர் நல குழுக்கள்", "பெற்றோர் ஆசிரியர் அமைப்புகள்"], "ans": [1, 2, 3], "exp": "பள்ளி மேலாண்மை குழுக்கள் (SMC), மாணவர் நல குழுக்கள் மற்றும் பெற்றோர் ஆசிரியர் அமைப்புகள் (PTA) ஆகிய மூன்றும் பள்ளி–சமுதாய உறவை நேரடியாக மேம்படுத்துகின்றன (ஆசிரியர்கள் கூட்டங்கள் பள்ளிக்குள் மட்டுமே நடைபெறுபவை)."}, {"id": "CDP26_27", "paper": "P2026", "origNo": "27", "q": "உறுதிப்படுத்துதல் (A): கற்பித்தல் இயந்திரம் முக்கியமான ஒரு தொழில்நுட்ப கருவி, அதன் மூலம் எளிமையாக தொடர்ந்து வலுவூட்டுவதால் விரும்பத்தக்க நடத்தை மாற்றத்தை ஏற்படுத்தலாம்.\nகாரணம் (R): தொடர்ச்சியான வலுவூட்டுதல் மூலம் நடத்தையை வடிவமைக்க முடியும், அதை மனித ஆசிரியர் மூலம் ஏற்படுத்தலாம்.", "options": ["(A), (R) ஆகிய இரண்டுமே சரியானவை. அதோடு (R) என்பது (A)-க்கு பொருத்தமான விளக்கம் ஆகும்.", "(A), (R) ஆகிய இரண்டுமே சரியானவை. அதோடு (R) என்பது (A)-க்கான பொருத்தமான விளக்கம் இல்லை.", "(A) என்பது சரி, ஆனால் (R) என்பது தவறு.", "(A) என்பது தவறு ஆனால் (R) என்பது சரி."], "ans": [2], "exp": "(C) (A) என்பது சரி, ஆனால் (R) என்பது தவறு."}, {"id": "CDP26_28", "paper": "P2026", "origNo": "28", "q": "“ஒரு ஆசிரியர் தொடர்ந்து அவராகவே கற்காவிட்டால், அவரால் உண்மையாக கற்பிக்க முடியாது. ஒரு விளக்கு தொடர்ந்து ஒளிராவிட்டால் வேறு ஒரு விளக்கை ஒளிர வைக்க முடியாது” என்று கூறியவர் யார்?", "options": ["சுவாமி விவேகானந்தர்", "மகாத்மா காந்திஜி", "இரவீந்திரநாத் தாகூர்", "Dr. இராதா கிருஷ்ணன்"], "ans": [2], "exp": "(C) இரவீந்திரநாத் தாகூர்."}, {"id": "CDP26_29", "paper": "P2026", "origNo": "29", "q": "பின்வரும் கொள்கைகள் மற்றும் சட்டங்களை காலவரிசைப்படி ஒழுங்குபடுத்துக.\n(a) குழந்தைகள் இலவச மற்றும் கட்டாயக் கல்வி உரிமைச் சட்டம் (RTE 2009)\n(b) தேசியக் கல்விக் கொள்கை (NPE 1986)\n(c) தேசிய அறிவு ஆணையம் (NKC 2005)\n(d) தேசிய ஆசிரியர்கள் ஆணையம் (NCT 1983–85)", "options": ["(b), (d), (c), (a)", "(d), (c), (a), (b)", "(d), (b), (c), (a)", "(b), (a), (c), (d)"], "ans": [2], "exp": "சரியான காலவரிசை: தேசிய ஆசிரியர்கள் ஆணையம் (1983–85) → தேசியக் கல்விக் கொள்கை (1986) → தேசிய அறிவு ஆணையம் (2005) → கல்வி உரிமைச் சட்டம் (2009). அதாவது (d), (b), (c), (a)."}, {"id": "CDP26_30", "paper": "P2026", "origNo": "30", "q": "கல்வி பயன்பாட்டிற்கான தொழில்நுட்பத்தைத் தேர்ந்தெடுப்பதற்கான கொள்கைகளில் பின்வருவன எவை?\n(a) பொருத்தத்தன்மை (Appropriateness)\n(b) நம்பகத்தன்மை (Authenticity)\n(c) தகவல் (Information)\n(d) ஆர்வம் (Interest)", "options": ["(a), (b) மற்றும் (d) மட்டும்", "(a), (c) மற்றும் (d) மட்டும்", "(b), (c) மற்றும் (d) மட்டும்", "(a), (b) மற்றும் (c) மட்டும்"], "ans": [0], "exp": "கல்வித் தொழில்நுட்பத் தேர்வின் முக்கியக் கொள்கைகள்: பொருத்தத்தன்மை (Appropriateness), நம்பகத்தன்மை (Authenticity) மற்றும் மாணவர் ஆர்வம் (Interest) — அதாவது (a), (b) மற்றும் (d) மட்டும்."}];
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_KEY = "tntet_cdp_app_v1";
+
+const paperMap = {};
+PAPERS.forEach(p => paperMap[p.id] = p);
+
+let state = loadState();
+let quizMode = "practice"; // 'practice' | 'exam'
+let session = null; // { title, items, answers, idx, submitted, timerSec, timerId, sourcePaperId }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function kpClass(type) {
+  if (type === "official") return "kp-official";
+  if (type === "tentative") return "kp-tentative";
+  if (type === "pdf") return "kp-pdf";
+  return "kp-ref";
+}
+
+function setMode(m) {
+  quizMode = m;
+  document.getElementById("modePracticeBtn").classList.toggle("active", m === "practice");
+  document.getElementById("modeExamBtn").classList.toggle("active", m === "exam");
+}
+
+function switchView(v) {
+  ["home","quiz","result","study","syl"].forEach(name => {
+    const el = document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1));
+    if (el) el.classList.toggle("active", name === v);
+  });
+  document.getElementById("navHome").classList.toggle("active", v === "home");
+  document.getElementById("navQuiz").classList.toggle("active", v === "quiz" || v === "result");
+  document.getElementById("navStudy").classList.toggle("active", v === "study");
+  document.getElementById("navSyl").classList.toggle("active", v === "syl");
+  if (v === "home") renderHome();
+  if (v === "study") renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  document.getElementById("statDone").textContent = state.totalAttempted;
+  const acc = state.totalAttempted ? Math.round((state.totalCorrect / state.totalAttempted) * 100) : 0;
+  document.getElementById("statAcc").textContent = acc + "%";
+  document.getElementById("statBm").textContent = state.bookmarks.length;
+  document.getElementById("bmCardSub").textContent = `புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (${state.bookmarks.length})`;
+  document.getElementById("mistakeCardSub").textContent = `முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (${state.mistakes.length})`;
+
+  const list = document.getElementById("paperList");
+  list.innerHTML = PAPERS.map(p => {
+    const best = state.paperBest[p.id];
+    const badgeText = best !== undefined ? `${best}/${p.count}` : "தொடங்கு →";
+    const yearShort = p.id.startsWith("P2022") ? "2022" : p.short;
+    return `<button class="paper-card" onclick="startPaperQuiz('${p.id}')">
+      <div class="paper-icon">${escapeHtml(yearShort)}</div>
+      <div class="paper-info">
+        <div class="paper-title">${escapeHtml(p.short)} – ${p.count} வினாக்கள்</div>
+        <div class="paper-meta">
+          ${p.keyLabel ? `<span class="key-pill ${kpClass(p.keyType)}">${escapeHtml(p.keyLabel)}</span>` : ""}
+        </div>
+      </div>
+      <div class="paper-score">${badgeText}</div>
+    </button>`;
+  }).join("");
+}
+
+function resetAllProgress() {
+  if (!confirm("அனைத்து மதிப்பெண், புக்மார்க் மற்றும் தவறான வினாப் பதிவுகளையும் அழிக்கவா?")) return;
+  state = { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+  saveState();
+  renderHome();
+}
+
+function clearTimer() {
+  if (session && session.timerId) {
+    clearInterval(session.timerId);
+    session.timerId = null;
+  }
+}
+
+function startQuiz(title, items, opts = {}) {
+  clearTimer();
+  if (!items.length) {
+    alert("இந்தப் பிரிவில் தற்போது வினாக்கள் இல்லை.");
+    return;
+  }
+  session = {
+    title,
+    items,
+    answers: {},
+    idx: 0,
+    submitted: false,
+    timerSec: opts.timed ? items.length * 60 : 0,
+    timerId: null,
+    sourcePaperId: opts.paperId || null,
+    mode: opts.forceMode || quizMode
+  };
+  const timerPill = document.getElementById("timerPill");
+  if (session.timerSec > 0) {
+    timerPill.style.display = "inline-block";
+    updateTimerText();
+    session.timerId = setInterval(() => {
+      session.timerSec--;
+      updateTimerText();
+      if (session.timerSec <= 0) {
+        clearTimer();
+        submitQuiz();
+      }
+    }, 1000);
+  } else {
+    timerPill.style.display = "none";
+  }
+  document.getElementById("palettePanel").classList.remove("open");
+  switchView("quiz");
+  renderCurrentQ();
+}
+
+function updateTimerText() {
+  const m = Math.floor(session.timerSec / 60);
+  const s = session.timerSec % 60;
+  document.getElementById("timerPill").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function startPaperQuiz(paperId) {
+  const meta = paperMap[paperId];
+  const items = QUESTIONS.filter(q => q.paper === paperId);
+  startQuiz(`${meta.short} – CDP`, items, { paperId, timed: quizMode === "exam" });
+}
+
+function startMockQuiz() {
+  const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 30);
+  startQuiz("மாதிரித் தேர்வு (30)", shuffled, { timed: true });
+}
+
+function startBookmarkQuiz() {
+  const items = QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+  startQuiz("சேமித்த வினாக்கள்", items, { forceMode: "practice" });
+}
+
+function startMistakeQuiz() {
+  const items = QUESTIONS.filter(q => state.mistakes.includes(q.id));
+  startQuiz("தவறானவை மீள் பயிற்சி", items, { forceMode: "practice" });
+}
+
+function startAllQuiz() {
+  startQuiz("முழுத் தொகுப்பு (300)", [...QUESTIONS], { timed: false });
+}
+
+function resumeOrStartQuiz() {
+  if (session && !session.submitted) {
+    switchView("quiz");
+    renderCurrentQ();
+  } else {
+    startMockQuiz();
+  }
+}
+
+function exitQuiz() {
+  clearTimer();
+  switchView("home");
+}
+
+function togglePalette() {
+  const p = document.getElementById("palettePanel");
+  p.classList.toggle("open");
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palGrid");
+  if (!session) return;
+  const answeredCount = Object.keys(session.answers).length;
+  document.getElementById("palAnsCount").textContent = `${answeredCount}/${session.items.length} பதிலளித்தவை`;
+  grid.innerHTML = session.items.map((q, i) => {
+    let cls = "pal-dot";
+    if (i === session.idx) cls += " cur";
+    const ans = session.answers[q.id];
+    if (ans !== undefined) {
+      if (session.mode === "practice" || session.submitted) {
+        cls += q.ans.includes(ans) ? " ok" : " bad";
+      } else {
+        cls += " ans";
+      }
+    }
+    if (state.bookmarks.includes(q.id)) cls += " bm";
+    return `<button class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function jumpQ(i) {
+  session.idx = i;
+  renderCurrentQ();
+}
+
+function moveQ(delta) {
+  const next = session.idx + delta;
+  if (next >= 0 && next < session.items.length) {
+    session.idx = next;
+    renderCurrentQ();
+  }
+}
+
+function toggleBookmark() {
+  const q = session.items[session.idx];
+  const i = state.bookmarks.indexOf(q.id);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(q.id);
+  saveState();
+  renderCurrentQ();
+}
+
+function selectAnswer(idx) {
+  const q = session.items[session.idx];
+  if (session.mode === "practice" && session.answers[q.id] !== undefined) return;
+  session.answers[q.id] = idx;
+  renderCurrentQ();
+}
+
+function renderCurrentQ() {
+  if (!session) return;
+  const q = session.items[session.idx];
+  const meta = paperMap[q.paper];
+  const chosen = session.answers[q.id];
+  const revealed = session.mode === "practice" && chosen !== undefined;
+  const isBm = state.bookmarks.includes(q.id);
+  const isSpecial = q.ans.length === 0 || q.ans.length > 1;
+
+  document.getElementById("quizTitle").textContent = session.title;
+  document.getElementById("progText").textContent = `வினா ${session.idx + 1} / ${session.items.length}`;
+  document.getElementById("progFill").style.width = `${((session.idx + 1) / session.items.length) * 100}%`;
+  const bmBtn = document.getElementById("bmBtn");
+  bmBtn.textContent = isBm ? "★" : "☆";
+  bmBtn.classList.toggle("bookmarked", isBm);
+
+  document.getElementById("prevBtn").disabled = session.idx === 0;
+  document.getElementById("nextBtn").disabled = session.idx === session.items.length - 1;
+
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (revealed) {
+      if (q.ans.includes(idx)) cls += " correct";
+      else if (chosen === idx) cls += " wrong";
+    } else if (chosen === idx) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" onclick="selectAnswer(${idx})">
+      <span class="opt-key">${LETTERS[idx]}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  }).join("");
+
+  const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+  const expHtml = revealed
+    ? `<div class="exp-box ${isSpecial ? "special" : ""}"><strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}</div>`
+    : "";
+
+  document.getElementById("quizCard").innerHTML = `
+    <div class="qc-meta">
+      <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+      ${meta.keyLabel ? `<span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>` : ""}
+    </div>
+    <div class="q-text">${escapeHtml(q.q)}</div>
+    <div class="opt-list">${optsHtml}</div>
+    ${expHtml}
+  `;
+  if (document.getElementById("palettePanel").classList.contains("open")) renderPalette();
+}
+
+function submitQuiz() {
+  clearTimer();
+  if (!session) return;
+  session.submitted = true;
+  let ok = 0, bad = 0, skip = 0;
+
+  session.items.forEach(q => {
+    const chosen = session.answers[q.id];
+    if (chosen === undefined) {
+      skip++;
+    } else if (q.ans.includes(chosen)) {
+      ok++;
+      state.totalAttempted++;
+      state.totalCorrect++;
+      const mi = state.mistakes.indexOf(q.id);
+      if (mi >= 0) state.mistakes.splice(mi, 1);
+    } else {
+      bad++;
+      state.totalAttempted++;
+      if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+    }
+  });
+
+  if (session.sourcePaperId) {
+    const prev = state.paperBest[session.sourcePaperId] || 0;
+    if (ok > prev) state.paperBest[session.sourcePaperId] = ok;
+  }
+  saveState();
+
+  const total = session.items.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  document.getElementById("scoreRing").style.setProperty("--deg", `${pct * 3.6}deg`);
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resFrac").textContent = `${ok} / ${total}`;
+  document.getElementById("resOk").textContent = ok;
+  document.getElementById("resBad").textContent = bad;
+  document.getElementById("resSkip").textContent = skip;
+  document.getElementById("resSub").textContent = session.title;
+  document.getElementById("resHeading").textContent = pct >= 80 ? "அருமை! மிகச் சிறந்த மதிப்பெண்!" : (pct >= 50 ? "நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்க." : "மீள் பயிற்சி செய்து மதிப்பெண்ணை உயர்த்தலாம்.");
+
+  renderReview(false);
+  switchView("result");
+}
+
+function renderReview(onlyMistakes) {
+  const wrap = document.getElementById("reviewWrap");
+  const list = session.items.filter(q => {
+    if (!onlyMistakes) return true;
+    const chosen = session.answers[q.id];
+    return chosen !== undefined && !q.ans.includes(chosen);
+  });
+  if (!list.length) {
+    wrap.innerHTML = '<div class="empty">தவறான வினாக்கள் இல்லை! 🎉</div>';
+    return;
+  }
+  wrap.innerHTML = list.map((q, i) => {
+    const meta = paperMap[q.paper];
+    const chosen = session.answers[q.id];
+    const isOk = chosen !== undefined && q.ans.includes(chosen);
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    const statusTxt = chosen === undefined ? "விடப்பட்டது" : (isOk ? "✓ சரி" : `✗ தவறு (உங்கள் விடை: ${(LETTERS[chosen])})`);
+    const statusClr = chosen === undefined ? "var(--muted)" : (isOk ? "var(--ok)" : "var(--bad)");
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <strong style="font-size:0.78rem;color:${statusClr}">${statusTxt}</strong>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${escapeHtml(q.q)}</div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>சரியான விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function reviewMistakesOnly() {
+  renderReview(true);
+}
+
+function retryQuiz() {
+  if (!session) return;
+  startQuiz(session.title, session.items, { paperId: session.sourcePaperId, timed: session.mode === "exam" });
+}
+
+function initStudy() {
+  const sel = document.getElementById("studyPaper");
+  sel.innerHTML = '<option value="ALL">அனைத்துத் தாள்களும் (300)</option>' +
+    PAPERS.map(p => `<option value="${p.id}">${escapeHtml(p.short)} (${p.count})</option>`).join("");
+}
+
+function renderStudy() {
+  const pf = document.getElementById("studyPaper").value;
+  const qtxt = document.getElementById("studySearch").value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    if (pf !== "ALL" && q.paper !== pf) return false;
+    if (!qtxt) return true;
+    return q.q.toLowerCase().includes(qtxt)
+      || q.options.some(o => o.toLowerCase().includes(qtxt))
+      || (q.exp && q.exp.toLowerCase().includes(qtxt));
+  });
+  document.getElementById("studyCount").textContent = filtered.length;
+  const wrap = document.getElementById("studyList");
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="empty">தேடலுக்குப் பொருந்தும் வினாக்கள் இல்லை.</div>';
+    return;
+  }
+  wrap.innerHTML = filtered.map(q => {
+    const meta = paperMap[q.paper];
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        ${meta.keyLabel ? `<span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>` : ""}
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${escapeHtml(q.q)}</div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        ${q.options.map((o, i) => `<span style="display:inline-block;margin-right:10px;${q.ans.includes(i) ? "color:var(--ok);font-weight:700;" : ""}">(${LETTERS[i]}) ${escapeHtml(o)}</span>`).join("")}
+      </div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+initStudy();
+renderHome();
+</script>
+</body>
+</html>

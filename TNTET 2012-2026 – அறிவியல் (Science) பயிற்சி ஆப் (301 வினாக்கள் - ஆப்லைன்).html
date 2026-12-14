@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f274c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNTET அறிவியல் ஆப்">
+<title>TNTET 2012–2026 – அறிவியல் (Science) பயிற்சி ஆப் (ஆப்லைன்)</title>
+<style>
+  :root {
+    --primary: #0f274c;
+    --primary-mid: #1e4682;
+    --accent: #d4af37;
+    --accent-dark: #9f7306;
+    --bg: #eef2f8;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #5a6577;
+    --border: #dce3ee;
+    --ok: #16793b;
+    --ok-bg: #e6f6ec;
+    --bad: #c0261b;
+    --bad-bg: #feeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fff5da;
+    --shadow: 0 4px 16px rgba(15,39,76,0.08);
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+  /* App Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+  }
+  .topbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .app-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .app-logo svg { width: 100%; height: 100%; display: block; }
+  .app-title-wrap { flex: 1; min-width: 0; }
+  .app-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-sub {
+    margin: 1px 0 0;
+    font-size: 0.72rem;
+    opacity: 0.88;
+  }
+  .offline-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(212,175,55,0.2);
+    border: 1px solid rgba(212,175,55,0.6);
+    color: #ffe89e;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 16px;
+  }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .section-head {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 14px 2px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-card {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 12px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .quick-card:active { transform: scale(0.98); }
+  .quick-card h3 { margin: 0; font-size: 0.94rem; }
+  .quick-card p { margin: 4px 0 0; font-size: 0.74rem; opacity: 0.92; }
+  .qc-blue { background: linear-gradient(135deg, #163d77, #2760b2); }
+  .qc-gold { background: linear-gradient(135deg, #8a6303, #c49212); }
+  .qc-red { background: linear-gradient(135deg, #8e1d15, #c93b31); }
+  .qc-teal { background: linear-gradient(135deg, #0f5f57, #1d8a7e); }
+
+  .mode-bar {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .mode-opt {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-opt.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15,39,76,0.04);
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .paper-card:active { transform: scale(0.99); }
+  .paper-card:hover { border-color: var(--primary-mid); }
+  .paper-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eaf1fc;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .paper-info { flex: 1; min-width: 0; }
+  .paper-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 0; }
+  .paper-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .key-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .kp-official { background: var(--ok-bg); color: var(--ok); }
+  .kp-tentative { background: var(--warn-bg); color: var(--warn); }
+  .kp-pdf { background: #e6eefc; color: #1d4ed8; }
+  .kp-ref { background: #f3e9fc; color: #6b21a8; }
+  .paper-score {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0f4fa;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Quiz Screen */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .qh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #f6f8fc;
+    color: var(--primary);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn.bookmarked {
+    background: #fff3c4;
+    border-color: #d4af37;
+    color: #7c5600;
+  }
+  .qh-title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .timer-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #feeceb;
+    color: var(--bad);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .prog-track {
+    height: 7px;
+    background: #e5ebf5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .qh-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .qc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eaf1fc;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: pre-line;
+    margin: 0 0 14px;
+    color: #131c2b;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fafcff;
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: var(--primary-mid); background: #f2f6fd; }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e6edf8;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary-mid);
+    background: #eaf1fc;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary-mid); color: #fff; }
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #0c4421;
+    font-weight: 600;
+  }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
+
+  .exp-box {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok);
+    font-size: 0.86rem;
+    color: #114724;
+  }
+  .exp-box.special {
+    background: var(--warn-bg);
+    border-left-color: var(--accent-dark);
+    color: #5b3e00;
+  }
+
+  .quiz-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+  .btn-gold { background: var(--accent-dark); color: #fff; }
+  .btn-danger { background: var(--bad); color: #fff; }
+
+  /* Question Palette Drawer */
+  .palette-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .palette-panel.open { display: block; }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pal-dot {
+    border: 1px solid var(--border);
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 7px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pal-dot.cur { outline: 2px solid var(--primary); }
+  .pal-dot.ans { background: #dce8fc; color: var(--primary); border-color: #93b4eb; }
+  .pal-dot.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .pal-dot.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  .pal-dot.bm::after { content: " ★"; color: #c49212; }
+
+  /* Result Screen */
+  .result-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .score-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: conic-gradient(var(--accent) 0deg, var(--accent) var(--deg, 0deg), rgba(255,255,255,0.2) var(--deg, 0deg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner strong { font-size: 1.55rem; line-height: 1.1; }
+  .score-ring-inner span { font-size: 0.7rem; opacity: 0.86; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .res-pill {
+    background: rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+  .res-pill strong { display: block; font-size: 1.15rem; }
+
+  /* Study / Search View */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-bar select, .filter-bar input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  /* Syllabus View */
+  .syl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .syl-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--primary); }
+  .syl-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+  .syl-card li { margin-bottom: 4px; }
+  .syl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  .syl-table th, .syl-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .syl-table th { background: var(--primary); color: #fff; }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(15,39,76,0.08);
+    display: flex;
+    justify-content: center;
+    z-index: 60;
+  }
+  .bottom-nav-inner {
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn .ico { font-size: 1.25rem; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+  .nav-btn.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 42px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+  }
+
+  .note-mini {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--accent-dark);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 0.76rem;
+    color: #5b3e00;
+    margin: 12px 0;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 14px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { grid-template-columns: 1fr; }
+    .pal-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="app-logo" title="தமிழ்நாடு ஆசிரியர் முன்னேற்றச் சங்கம்"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" class="w-full h-full" role="img" aria-label="தமிழ்நாடு ஆசிரியர் முன்னேற்றக் கழகம் லோகோ">
+  <defs>
+    <radialGradient id="blueRingGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2b84d2"/>
+      <stop offset="55%" stop-color="#155da0"/>
+      <stop offset="100%" stop-color="#0b3c6e"/>
+    </radialGradient>
+    <radialGradient id="greenInnerGrad" cx="45%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#3ca45c"/>
+      <stop offset="60%" stop-color="#1c7a40"/>
+      <stop offset="100%" stop-color="#0f5429"/>
+    </radialGradient>
+    <linearGradient id="goldBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc7a"/>
+      <stop offset="50%" stop-color="#c9962b"/>
+      <stop offset="100%" stop-color="#f2cf66"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffe45e"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="ribbonRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c81e1e"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#6b0f1a"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Text Paths -->
+    <path id="topArcPath" d="M 55 156 A 125 125 0 0 1 305 156"/>
+    <path id="bottomArcPath" d="M 52 162 A 128 128 0 0 0 308 162"/>
+    <path id="ribbonTextPath" d="M 88 292 Q 180 330 272 292"/>
+  </defs>
+
+  <!-- Outer Gold Rim -->
+  <circle cx="180" cy="156" r="144" fill="url(#goldBorderGrad)"/>
+  <!-- Blue Ring -->
+  <circle cx="180" cy="156" r="138" fill="url(#blueRingGrad)"/>
+  <!-- Inner Gold Ring -->
+  <circle cx="180" cy="156" r="108" fill="url(#goldBorderGrad)"/>
+  <!-- Inner Green Circle -->
+  <circle cx="180" cy="156" r="103" fill="url(#greenInnerGrad)"/>
+
+  <!-- Subtle Gloss Highlight -->
+  <ellipse cx="148" cy="108" rx="64" ry="44" transform="rotate(-22 148 108)" fill="url(#glossGrad)"/>
+
+  <!-- Sun Rays -->
+  <g fill="url(#sunGrad)" opacity="0.95">
+    <polygon points="180,170 112,86 124,80"/>
+    <polygon points="180,170 144,64 156,61"/>
+    <polygon points="180,170 204,61 216,64"/>
+    <polygon points="180,170 236,80 248,86"/>
+    <polygon points="180,170 264,109 272,120"/>
+    <polygon points="180,170 276,144 278,158"/>
+    <polygon points="180,170 82,158 84,144"/>
+    <polygon points="180,170 88,120 96,109"/>
+  </g>
+
+  <!-- Half Sun -->
+  <path d="M 134 172 A 46 46 0 0 1 226 172 Z" fill="url(#sunGrad)"/>
+
+  <!-- Open Book -->
+  <g>
+    <!-- Gold backing -->
+    <path d="M 102 190 L 122 169 Q 155 166 180 175 Q 205 166 238 169 L 258 190 Q 214 185 180 194 Q 146 185 102 190 Z" fill="#d4af37"/>
+    <!-- Left page -->
+    <path d="M 108 186 L 126 171 Q 154 169 178 177 L 178 190 Q 148 182 108 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+    <!-- Right page -->
+    <path d="M 252 186 L 234 171 Q 206 169 182 177 L 182 190 Q 212 182 252 186 Z" fill="#ffffff" stroke="#b48a2c" stroke-width="1"/>
+  </g>
+
+  <!-- Flame & Torch -->
+  <g>
+    <!-- Flame outer -->
+    <path d="M 180 60 C 194 74, 198 88, 190 99 C 186 105, 174 105, 170 99 C 162 88, 166 74, 180 60 Z" fill="url(#flameGrad)" stroke="#d97706" stroke-width="1"/>
+    <!-- Flame inner -->
+    <path d="M 180 73 C 187 82, 188 90, 184 96 C 182 99, 178 99, 176 96 C 172 90, 173 82, 180 73 Z" fill="#fffdf0"/>
+    <!-- Torch bowl -->
+    <path d="M 162 98 L 198 98 L 192 108 L 168 108 Z" fill="#fefce8" stroke="#926b25" stroke-width="1.5"/>
+    <rect x="169" y="108" width="22" height="5" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Hand & Arm -->
+    <path d="M 171 174 L 170 144 C 166 139, 165 130, 168 124 L 168 113 L 191 113 C 195 117, 196 124, 194 130 C 197 137, 195 144, 189 148 L 190 174 Z" fill="#ffffff" stroke="#7c5a20" stroke-width="1.5"/>
+    <!-- Torch handle visible inside fist -->
+    <rect x="174" y="143" width="12" height="19" rx="2" fill="#f3e5ab" stroke="#926b25" stroke-width="1.2"/>
+    <!-- Fingers crease -->
+    <path d="M 169 120 L 185 120 M 168 127 L 185 127 M 169 134 L 184 134" stroke="#7c5a20" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Thumb -->
+    <path d="M 183 119 C 190 119, 192 126, 187 132" fill="none" stroke="#7c5a20" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Icons in Pale Gold -->
+  <g fill="#ebd78a" stroke="#0f5429" stroke-width="0.6">
+    <!-- Computer Monitor -->
+    <rect x="132" y="200" width="32" height="22" rx="2"/>
+    <rect x="135" y="203" width="26" height="16" rx="1" fill="#186f38"/>
+    <rect x="145" y="222" width="6" height="5"/>
+    <rect x="139" y="227" width="18" height="2.5" rx="1"/>
+    <rect x="133" y="231" width="30" height="5" rx="1"/>
+    <!-- Vertical Pen -->
+    <rect x="177.5" y="199" width="5" height="28" rx="1"/>
+    <polygon points="177.5,227 182.5,227 180,236"/>
+    <!-- Human Brain Head Profile -->
+    <path d="M 200 225 L 196 223 L 199 216 C 198 206, 206 198, 217 199 C 227 200, 232 208, 230 218 C 228 224, 224 228, 222 232 L 222 238 L 207 238 L 207 231 C 203 230, 201 228, 200 225 Z"/>
+    <circle cx="215" cy="212" r="8" fill="#186f38"/>
+    <circle cx="212" cy="210" r="2.2" fill="#ebd78a"/>
+    <circle cx="218" cy="211" r="2.6" fill="#ebd78a"/>
+    <circle cx="215" cy="216" r="2" fill="#ebd78a"/>
+  </g>
+
+  <!-- Stars -->
+  <polygon points="56,149 58.6,156.5 66.5,156.5 60.1,161.2 62.5,168.8 56,164.1 49.5,168.8 51.9,161.2 45.5,156.5 53.4,156.5" fill="#ffffff"/>
+  <polygon points="304,149 306.6,156.5 314.5,156.5 308.1,161.2 310.5,168.8 304,164.1 297.5,168.8 299.9,161.2 293.5,156.5 301.4,156.5" fill="#ffffff"/>
+
+  <!-- Ring Texts -->
+  <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="16" font-weight="800" letter-spacing="0.2">
+    <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">தமிழ்நாடு ஆசிரியர் முன்னேற்றக்கழகம்</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.6">
+    <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">TAMILNADU AASIRIYAR MUNNETRA KAZHAGAM</textPath>
+  </text>
+
+  <!-- Curved Red Motto Ribbon -->
+  <g>
+    <!-- Left & Right Folded Ribbon Tails -->
+    <path d="M 74 282 L 32 308 L 54 313 L 40 330 L 82 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 286 282 L 328 308 L 306 313 L 320 330 L 278 312 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Dark folds -->
+    <polygon points="72,299 88,308 82,315 66,307" fill="#4c0519"/>
+    <polygon points="288,299 272,308 278,315 294,307" fill="#4c0519"/>
+    <!-- Main Front Ribbon Banner -->
+    <path d="M 68 271 Q 180 315 292 271 L 284 307 Q 180 350 76 307 Z" fill="url(#ribbonRedGrad)" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+    <text fill="#ffffff" font-family="'Noto Sans Tamil', sans-serif" font-size="20" font-weight="800">
+      <textPath href="#ribbonTextPath" startOffset="50%" text-anchor="middle">அறிவு! உரிமை! அறம்!</textPath>
+    </text>
+  </g>
+</svg></div>
+    <div class="app-title-wrap">
+      <h1 class="app-title">TNTET அறிவியல் (Science) பயிற்சி ஆப்</h1>
+      <p class="app-sub">2012–2026 • 10 தாள்கள் • 301 வினாக்கள் • பாடத்திட்டம்</p>
+    </div>
+    <span class="offline-dot">● ஆப்லைன்</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- HOME VIEW -->
+  <section id="viewHome" class="view active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">301</div>
+        <div class="stat-lbl">மொத்த வினாக்கள்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDone">0</div>
+        <div class="stat-lbl">முயற்சித்தவை</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statAcc">0%</div>
+        <div class="stat-lbl">துல்லியம்</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBm">0</div>
+        <div class="stat-lbl">சேமித்தவை (★)</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>பயிற்சி முறையைத் தேர்வு செய்க</span></div>
+    <div class="mode-bar">
+      <button class="mode-opt active" id="modePracticeBtn" onclick="setMode('practice')">⚡ பயிற்சி முறை (உடனடி விடை)</button>
+      <button class="mode-opt" id="modeExamBtn" onclick="setMode('exam')">⏱ தேர்வு முறை (இறுதியில் விடை)</button>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card qc-blue" onclick="startMockQuiz()">
+        <h3>🎯 மாதிரித் தேர்வு (30)</h3>
+        <p>அனைத்து ஆண்டுகளிலும் இருந்து 30 சீரற்ற வினாக்கள் (30 நிமிடம்)</p>
+      </button>
+      <button class="quick-card qc-gold" onclick="startBookmarkQuiz()">
+        <h3>⭐ சேமித்த வினாக்கள்</h3>
+        <p id="bmCardSub">புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (0)</p>
+      </button>
+      <button class="quick-card qc-red" onclick="startMistakeQuiz()">
+        <h3>🔄 தவறானவை மீள் பயிற்சி</h3>
+        <p id="mistakeCardSub">முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (0)</p>
+      </button>
+      <button class="quick-card qc-teal" onclick="startAllQuiz()">
+        <h3>🔬 முழுத் தொகுப்பு (301)</h3>
+        <p>அனைத்து 301 அறிவியல் வினாக்களையும் வரிசையாகப் பயிற்சி செய்க</p>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <span>தாள் வாரியான தேர்வு (10 தாள்கள்)</span>
+      <button class="icon-btn" onclick="resetAllProgress()" style="font-size:0.7rem;padding:4px 8px;">முன்னேற்றம் அழி</button>
+    </div>
+    <div id="paperList" class="paper-list"></div>
+
+    
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="view">
+    <div class="quiz-header">
+      <div class="qh-top">
+        <button class="icon-btn" onclick="exitQuiz()">← முகப்பு</button>
+        <div class="qh-title" id="quizTitle">தேர்வு</div>
+        <span class="timer-pill" id="timerPill" style="display:none;">30:00</span>
+        <button class="icon-btn" id="bmBtn" onclick="toggleBookmark()">☆</button>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="qh-sub">
+        <span id="progText">வினா 1 / 30</span>
+        <button class="icon-btn" onclick="togglePalette()" style="padding:2px 8px;font-size:0.72rem;">வினா அட்டவணை ▾</button>
+      </div>
+    </div>
+
+    <div id="palettePanel" class="palette-panel">
+      <div style="font-size:0.76rem;color:var(--muted);display:flex;justify-content:space-between;">
+        <span>எந்த வினாவிற்கும் நேராகச் செல்ல எண்னைத் தட்டுக</span>
+        <span id="palAnsCount"></span>
+      </div>
+      <div id="palGrid" class="pal-grid"></div>
+    </div>
+
+    <div id="quizCard" class="quiz-card"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-outline" id="prevBtn" onclick="moveQ(-1)">← முந்தையது</button>
+      <button class="btn btn-gold" onclick="submitQuiz()">சமர்ப்பி ✓</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="moveQ(1)">அடுத்தது →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="view">
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <strong id="resPct">0%</strong>
+          <span id="resFrac">0 / 30</span>
+        </div>
+      </div>
+      <h2 style="margin:0;font-size:1.2rem;" id="resHeading">தேர்வு முடிவு</h2>
+      <p style="margin:4px 0 0;font-size:0.84rem;opacity:0.9;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="res-pill"><strong id="resOk">0</strong>சரியானவை</div>
+        <div class="res-pill"><strong id="resBad">0</strong>தவறானவை</div>
+        <div class="res-pill"><strong id="resSkip">0</strong>விடாதவை</div>
+      </div>
+    </div>
+
+    <div class="quiz-actions" style="margin-bottom:14px;">
+      <button class="btn btn-outline" onclick="switchView('home')">🏠 முகப்பு</button>
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 மீண்டும்</button>
+      <button class="btn btn-gold" onclick="reviewMistakesOnly()">தவறுகளைப் பார்</button>
+    </div>
+
+    <div id="reviewWrap"></div>
+  </section>
+
+  <!-- STUDY / SEARCH VIEW -->
+  <section id="viewStudy" class="view">
+    <div class="filter-bar">
+      <select id="studyPaper" onchange="renderStudy()"></select>
+      <input type="search" id="studySearch" placeholder="வினா / விளக்கம் தேடுக..." oninput="renderStudy()">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:0.82rem;color:var(--muted);">
+      <span>காட்டப்படும் வினாக்கள்: <strong id="studyCount">301</strong></span>
+      <button class="icon-btn" onclick="window.print()">🖨 அச்சிடு / PDF</button>
+    </div>
+    <div id="studyList"></div>
+  </section>
+
+  <!-- SYLLABUS VIEW -->
+  <section id="viewSyl" class="view">
+    <div class="syl-card">
+      <h3>TNTET தாள்-II (கணிதம் & அறிவியல்) தேர்வு அமைப்பு</h3>
+      <table class="syl-table">
+        <thead><tr><th>பகுதி</th><th>பாடம்</th><th>மதிப்பெண்கள்</th></tr></thead>
+        <tbody>
+          <tr><td>பகுதி I</td><td>குழந்தை மேம்பாடும் கற்பித்தலும் (உளவியல்)</td><td>30</td></tr>
+          <tr><td>பகுதி II</td><td>மொழி – I (தமிழ்)</td><td>30</td></tr>
+          <tr><td>பகுதி III</td><td>மொழி – II (ஆங்கிலம்)</td><td>30</td></tr>
+          <tr><td>பகுதி IV</td><td>கணிதம் (30) + அறிவியல் (30)</td><td>60</td></tr>
+          <tr><th colspan="2">மொத்தம்</th><th>150</th></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="syl-card">
+      <h3>1. குழந்தை மேம்பாடும் கற்பித்தலும் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>11–14 வயது குழந்தைகளின் வளர்ச்சி மற்றும் மேம்பாடு</li>
+        <li>கற்றல் கோட்பாடுகள்: பியாஜே, வைகாட்ஸ்கி, கோல்பர்க், புரூனர்</li>
+        <li>நுண்ணறிவு, ஆளுமை, ஊக்கம், தனியாள் வேறுபாடு</li>
+        <li>உள்ளடக்கிய கல்வி (Inclusive Education), CCE, NCF 2005, RTE 2009</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>2. கணிதம் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>எண்ணியல், இயற்கணிதம், வாழ்வியல் கணிதம்</li>
+        <li>அளவியல், வடிவியல் & செய்முறை வடிவியல், பிதாகரஸ் தேற்றம்</li>
+        <li>தகவல் செயலாக்கம் & புள்ளியியல், நிகழ்தகவு</li>
+        <li>கணிதம் கற்பித்தல் முறை (Pedagogy of Mathematics)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>3. அறிவியல் (30 வினாக்கள்)</h3>
+      <ul>
+        <li>இயற்பியல்: அளவீட்டியல், விசை, இயக்கம், அழுத்தம், வெப்பம், ஒளி, ஒலி, மின்னோட்டவியல், காந்தவியல், விண்வெளி</li>
+        <li>வேதியியல்: பருப்பொருட்கள், அணு அமைப்பு, காற்று, நீர், அமில-கார-உப்பு, கார்பன் சேர்மங்கள், பலபடிகள்</li>
+        <li>உயிரியல்: செல், திசுக்கள், மனித உடலியல், ஊட்டச்சத்து, நுண்ணுயிரிகள், சுற்றுச்சூழல்</li>
+        <li>அறிவியல் கற்பித்தல் முறை (Pedagogy of Science)</li>
+      </ul>
+    </div>
+    <div class="syl-card">
+      <h3>4. மொழி – I (தமிழ்) & மொழி – II (ஆங்கிலம்)</h3>
+      <ul>
+        <li>தமிழ் (30): 6–10ஆம் வகுப்பு இலக்கணம் (எழுத்து, சொல், பொருள், யாப்பு, அணி), செய்யுள், உரைநடை, பத்தி வினா, கற்பித்தல் முறை</li>
+        <li>ஆங்கிலம் (30): Parts of Speech, Tenses, Voices, Degrees of Comparison, Direct/Indirect Speech, Vocabulary, Comprehension, Pedagogy</li>
+      </ul>
+      <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">குறிப்பு: 6–8ஆம் வகுப்பு சமச்சீர் கல்விப் பாடநூல்களை அடிப்படையாகக் கொண்டது; வினாத்தரம் 12ஆம் வகுப்பு அளவு வரை தொடர்புடையது.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" id="navHome" onclick="switchView('home')"><span class="ico">🏠</span><span>முகப்பு</span></button>
+    <button class="nav-btn" id="navQuiz" onclick="resumeOrStartQuiz()"><span class="ico">📝</span><span>தேர்வு</span></button>
+    <button class="nav-btn" id="navStudy" onclick="switchView('study')"><span class="ico">📖</span><span>வினாக்கள்</span></button>
+    <button class="nav-btn" id="navSyl" onclick="switchView('syl')"><span class="ico">📚</span><span>பாடத்திட்டம்</span></button>
+  </div>
+</nav>
+
+<script>
+const PAPERS = [{"id": "P2012", "label": "TNTET 2012 – தாள்-II அறிவியல்", "short": "2012", "keyType": "pdf", "keyLabel": "", "count": 32}, {"id": "P2013", "label": "TNTET 2013 – தாள்-II அறிவியல்", "short": "2013", "keyType": "pdf", "keyLabel": "", "count": 29}, {"id": "P2019", "label": "TNTET 2019 – தாள்-II அறிவியல்", "short": "2019", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2022_03S2", "label": "TNTET 2022 CBT – 03 பிப் 2023 (Shift-2)", "short": "2022 (03S2)", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2022_04S1", "label": "TNTET 2022 CBT – 04 பிப் 2023 (Shift-1)", "short": "2022 (04S1)", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2022_04S2", "label": "TNTET 2022 CBT – 04 பிப் 2023 (Shift-2)", "short": "2022 (04S2)", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2022_05S1", "label": "TNTET 2022 CBT – 05 பிப் 2023 (Shift-1)", "short": "2022 (05S1)", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2022_06S1", "label": "TNTET 2022 CBT – 06 பிப் 2023 (Shift-1)", "short": "2022 (06S1)", "keyType": "std", "keyLabel": "", "count": 30}, {"id": "P2025", "label": "TNTET 2025 – Series A அறிவியல்", "short": "2025", "keyType": "official", "keyLabel": "", "count": 30}, {"id": "P2026", "label": "Special TNTET 2026 – Series M அறிவியல்", "short": "2026", "keyType": "tentative", "keyLabel": "", "count": 30}];
+const QUESTIONS = [{"id": "SCI12_119", "paper": "P2012", "origNo": "119", "q": "Y என்ற ஒளிபுகு பொருளோடு சேர்த்து வைக்கப்பட்ட X என்ற மற்றொரு ஒளிபுகு பொருள் மீது ஒரு ஒளிக்கதிர் படுகிறது. அக்கதிர் Yன் வழியாக வெளிவராததற்கான காரணம்", "options": ["X என்பது அடர்குறை ஊடகம் மற்றும் ∠i < C", "X என்பது அடர்மிகு ஊடகம் மற்றும் ∠i > C", "Y என்பது அடர்மிகு ஊடகம் மற்றும் ∠i > C", "Y என்பது அடர்குறை ஊடகம் மற்றும் ∠i < C"], "ans": [1], "exp": "b) X என்பது அடர்மிகு ஊடகம் மற்றும் ∠i > C (முழு அக எதிரொளிப்பு)."}, {"id": "SCI12_120", "paper": "P2012", "origNo": "120", "q": "வெப்பச்சலனம் ஏற்படும்போது அதன் இயற்பியல் பண்பில் ஏற்படும் மாற்றம்", "options": ["மூலக்கூறுகளுக்கு இடையேயுள்ள ஈர்ப்பு விசை", "அயனியாக்கம்", "அடர்த்தி", "கரைதிறன்"], "ans": [2], "exp": "வெப்பச்சலனம் (Convection) என்பது திரவம் அல்லது வாயுவை வெப்பப்படுத்தும்போது ஏற்படும் வெப்ப விரிவு மற்றும் அடர்த்தி மாற்றத்தினால் (குறைந்த அடர்த்தியுடைய வெப்பமான துகள்கள் மேலே செல்வதால்) நிகழ்கிறது."}, {"id": "SCI12_121", "paper": "P2012", "origNo": "121", "q": "இந்த இனப்பெருக்க முறையில் எட்டு தலைமுறைகளில் புரோட்டோசோவாவின் இனத்தொகைப் பெருக்கம் 256 ஆக உள்ளது. இந்த இனப்பெருக்கத்தின் பெயர்", "options": ["இருசமப்பிளவு", "பலமுறை பிளவு", "முதல் நிலை பிளவு", "இரண்டாம் நிலை பிளவு"], "ans": [0], "exp": "a) இருசமப்பிளவு (2⁸ = 256)."}, {"id": "SCI12_122", "paper": "P2012", "origNo": "122", "q": "பொதுவாகவும் பரவலாகவும் காணப்படும் எந்த சிற்றினத்தின் மூலம் 48 மணி நேரத்தில் விட்டு விட்டு மலேரியா காய்ச்சல் ஏற்படும்?", "options": ["பி. ஓவேல்", "பி. பால்சிபாரம்", "பி. வைவாக்ஸ்", "பி. மலேரியா"], "ans": [1], "exp": "b) பி. பால்சிபாரம்."}, {"id": "SCI12_123", "paper": "P2012", "origNo": "123", "q": "கீழே கொடுக்கப்பட்டுள்ள சிம்பென்சியின் பல்வேறு செல்களின் பெயர்களும் அவற்றிலுள்ள குரோமோசோம்களின் எண்ணிக்கையும் தரப்பட்டுள்ளன. சரியாக பொருந்தியுள்ளவை தேர்க:\nI. கருமுட்டை : 48\nII. தாய் விந்து செல் : 24\nIII. விந்தணு : 24\nIV. அண்டச்செல் : 48", "options": ["I, IV", "I, III", "I, II", "II, IV"], "ans": [1], "exp": "b) I, III (கருமுட்டை 2n=48, விந்தணு n=24)."}, {"id": "SCI12_124", "paper": "P2012", "origNo": "124", "q": "செயற்கை மழையை ஏற்படுத்த மேகத்தின் மீது தூவப்படுவது", "options": ["திரவ O₂", "திட H₂", "திரவ CO", "திட CO₂"], "ans": [3], "exp": "d) திட CO₂ (உலர் பனிக்கட்டி)."}, {"id": "SCI12_125", "paper": "P2012", "origNo": "125", "q": "25 வயதுள்ள ஒரு நபர், விபத்தில் வலது காலை இழந்தார். ஆகஸ்ட் வீஸ்மென் கூற்றுப்படி, திருமணத்திற்குப் பிறகு பிறக்கும் அவரின் குழந்தைகள் ______.", "options": ["உடல் ஊனமுற்றதாக இருக்கும்", "இயல்பானவையாக இருக்கும்", "மனவளர்ச்சி குன்றியதாக இருக்கும்", "50% இயல்பானவையாக இருக்கும்"], "ans": [1], "exp": "b) இயல்பானவையாக இருக்கும் (வளர்ப்புப் பண்புகள் மரபுவழி கடத்தப்படமாட்டா)."}, {"id": "SCI12_126", "paper": "P2012", "origNo": "126", "q": "ஒளிச்சார்பசைவ மற்றும் புவிச்சார்பசைவ காணப்படும் தாவரப்பகுதிகள் முறையே", "options": ["வேர்கள், தண்டு", "தண்டு, வேர்", "பழங்கள், இலைகள்", "வேர்கள், பழங்கள்"], "ans": [1], "exp": "b) தண்டு, வேர்."}, {"id": "SCI12_127", "paper": "P2012", "origNo": "127", "q": "அல்லோகேமி மூலம் நல்ல பயிர் பெருக்கத்திற்கு விவசாயி தாவரத்தின் எந்த பகுதியை நீக்கம் செய்வார்?", "options": ["ஒரு பால் மலரிலுள்ள மகரந்தத்தாள்", "இருபால் மலரிலுள்ள சூலகம்", "இருபால் மலரிலுள்ள மகரந்தத்தாள் அல்லது சூலகம்", "இருபால் மலரிலுள்ள மகரந்தத்தாள் மற்றும் சூலகம்"], "ans": [2], "exp": "c) இருபால் மலரிலுள்ள மகரந்தத்தாள் அல்லது சூலகம்."}, {"id": "SCI12_128", "paper": "P2012", "origNo": "128", "q": "ஒற்றைமய குரோமோசோம்கள் எண்ணிக்கையின் அடிப்படையில் இறங்கு வரிசையின்படி கீழ்க்கண்ட தாவரங்களை (தோட்டப்பட்டாணி, நெல், கரும்பு மற்றும் கோதுமை) வரிசைப்படுத்து", "options": ["கோதுமை, நெல், தோட்டப்பட்டாணி, கரும்பு", "கரும்பு, கோதுமை நெல், தோட்டப்பட்டாணி", "தோட்டப்பட்டாணி, நெல், கோதுமை, கரும்பு", "நெல், கோதுமை, தோட்டப்பட்டாணி, கரும்பு"], "ans": [1], "exp": "ஒற்றைமய (n) குரோமோசோம் எண்ணிக்கையின் இறங்கு வரிசை: கரும்பு (n = 40) > கோதுமை (n = 21) > நெல் (n = 12) > தோட்டப்பட்டாணி (n = 7)."}, {"id": "SCI12_129", "paper": "P2012", "origNo": "129", "q": "எத்தனாலிக் நொதித்தலின் பொழுது வெளிப்படும் ஆற்றல் நாணயம், FADH₂ மற்றும் NADH₂ ஆகியவற்றின் மூலக்கூறு எண்ணிக்கை முறையே", "options": ["0, 2, 1", "2, 2, 2", "2, 2, 6", "2, 0, 2"], "ans": [3], "exp": "d) 2, 0, 2."}, {"id": "SCI12_130", "paper": "P2012", "origNo": "130", "q": "கீழ்க்கண்ட இணையில் விதையைப் பொறுத்த தவறான இணையைக் கண்டுபிடி:\nI. ஆட்டோகேரி – காற்றின் மூலம்\nII. அனிமோகேரி – சுயமாக\nIII. ஹைட்ரோகேரி – நீரின் மூலம்\nIV. சூகோரி – விலங்கின் மூலம்", "options": ["I, III", "II, I", "II, III", "IV, I"], "ans": [1], "exp": "b) II, I (ஆட்டோகேரி = சுயமாக, அனிமோகேரி = காற்றின் மூலம்)."}, {"id": "SCI12_131", "paper": "P2012", "origNo": "131", "q": "குளோரோஃபில்லில் அடங்கியுள்ள தனிமம்", "options": ["As", "Be", "Cs", "Mg"], "ans": [3], "exp": "d) Mg (மெக்னீசியம்)."}, {"id": "SCI12_132", "paper": "P2012", "origNo": "132", "q": "பழங்கள் மற்றும் காய்கறிகளின் திட்ட நிறம், வாசனை மற்றும் ருசிக்கு காரணம்", "options": ["பீனாலிக் சேர்மம்", "மெலானின்", "அமினோ அமிலங்கள்", "கொழுப்பு அமிலங்கள்"], "ans": [0], "exp": "a) பீனாலிக் சேர்மம்."}, {"id": "SCI12_133", "paper": "P2012", "origNo": "133", "q": "MPS போன்ற அமில நீக்கி மருந்துகளில் உள்ளது", "options": ["Ca(OH)₂", "NaOH", "Mg(OH)₂", "KOH மற்றும் NaOH"], "ans": [2], "exp": "c) Mg(OH)₂."}, {"id": "SCI12_134", "paper": "P2012", "origNo": "134", "q": "சில்வர் புரோமைடு சிதைவடைந்து Ag மற்றும் Br₂ தரும் வினை வழி", "options": ["காந்தமாக்கல்", "சூரிய ஒளி முன்னிலையில்", "இருட்டில் குளிர வைத்தல்", "ஈரப்பதக் காற்றின் முன்னிலையில்"], "ans": [1], "exp": "b) சூரிய ஒளி முன்னிலையில்."}, {"id": "SCI12_135", "paper": "P2012", "origNo": "135", "q": "நாஃப்தலின் உருண்டைகள் தயாரித்தலில் பயன்படும் நிலக்கரி விளைபொருள்", "options": ["நிலக்கரி வாயு", "வாயு கார்பன்", "நிலக்கரித் தார்", "திரவ அம்மோனியா"], "ans": [2], "exp": "c) நிலக்கரித் தார்."}, {"id": "SCI12_136", "paper": "P2012", "origNo": "136", "q": "நமது முதுகெலும்புத் தொடரில் 26/33 எண்ணிக்கை உள்ளபோது, எண்ணிக்கையில் அதிகமாகவும் குறைவாகவும் உள்ள முள்ளெலும்புகள் முறையே", "options": ["மார்பு, லம்பார் (வயிறு)", "மார்பு, வால்", "கழுத்து, இடுப்பு", "இடுப்பு, வால்"], "ans": [1], "exp": "b) மார்பு (12), வால் (1/4)."}, {"id": "SCI12_137", "paper": "P2012", "origNo": "137", "q": "கீழ்கண்டவற்றுள் எது குளோனிங்-க்கிற்குத் தொடர்பில்லாதது?", "options": ["பாலிலா இனப்பெருக்கம் மூலம் உயிரி உருவாக்கப்படுதல்", "ஒரே பெற்றோரிடமிருந்து பெறப்படும் உயிரி", "ஓர் இயற்கையான குளோன், டாக்டர் ஐயான் வில்முட் அவர்களால் உருவாக்கப்பட்டது", "குளோன் என்பது வாழும் பெற்றோர்களின் நகலாகும்"], "ans": [2], "exp": "டாக்டர் ஐயான் வில்முட் அவர்களால் உருவாக்கப்பட்ட டாலி செம்மறி ஆடு ஒரு செயற்கையான (Artificial) குளோன் ஆகும்; இயற்கையான குளோன் அல்ல."}, {"id": "SCI12_138", "paper": "P2012", "origNo": "138", "q": "கீழ்க்கண்ட எதன் அடிப்படையில் எதிர் சவ்வூடு பரவல், சவ்வூடு பரவலிலிருந்து வேறுபடுகிறது?\nI. அழுத்தம் பயன்படுத்தப்படுகிறது\nII. ஆற்றல் தேவை\nIII. அதிக அடர்த்தியிலிருந்து குறைவான அடர்த்திக்கு நீர் பரவுதல்\nIV. அரை கடத்திச் சவ்வு அவசியத் தேவை", "options": ["I, II", "I, IV", "III, IV", "I, III"], "ans": [3], "exp": "d) I, III."}, {"id": "SCI12_139", "paper": "P2012", "origNo": "139", "q": "ஒன்பதாம் வகுப்பு பயிலும் ஒரு மாணவருக்கு கீழ்க்காணும் கருவிகளும், பொருட்களும் வழங்கப்பட்டுள்ளது. ரப்பர் குழாய், கிளப்புகள், ஒரு துளையுள்ள ரப்பர் அடைப்பான், Y-வடிவக் கண்ணாடி குழல், பலூன்கள், ரப்பர் விரிப்பு, அகல வாயுடைய கண்ணாடி பாட்டில் மற்றும் நூல் இவற்றைப் பயன்படுத்தி, செயல்படும் எந்த வகை மாதிரியை உருவாக்க முடியும்?", "options": ["ஸ்டெத்தோஸ்கோப்", "சிறுநீரகங்கள்", "நுரையீரல்", "குருதிச் சுழற்சி"], "ans": [2], "exp": "Y-வடிவக் கண்ணாடி குழாய் (மூச்சுக்குழாய் மற்றும் மூச்சுக்கிளைக் குழாய்கள்), பலூன்கள் (நுரையீரல்), ரப்பர் விரிப்பு (உதரவிதானம்) ஆகியவை நுரையீரல் சுவாசச் செயல்மாதிரியை உருவாக்கப் பயன்படுகின்றன."}, {"id": "SCI12_140", "paper": "P2012", "origNo": "140", "q": "“அன்றாட வாழ்வின் ஒரு பகுதியைதான் செயல்திட்டமாக பள்ளிகளில் கற்பிக்கப்படுகிறது” - இந்த வரையறையை வகுத்தவர்", "options": ["பேராசிரியர் பேலார்டு", "டாக்டர் கில்பேட்ரிக்", "ஸ்டீவன்சன்", "H.E. ஆம்ஸ்ட்ராக்"], "ans": [0], "exp": "“அன்றாட வாழ்வின் ஒரு பகுதியே செயல்திட்டமாகப் பள்ளிகளில் கற்பிக்கப்படுகிறது” (A project is a bit of real life that has been imparted into the school) என்பது பேராசிரியர் பேலார்டின் (Prof. Ballard) வரையறை. H.E. ஆம்ஸ்ட்ராக் கண்டறிதல் (Heuristic) முறையை உருவாக்கியவர்."}, {"id": "SCI12_141", "paper": "P2012", "origNo": "141", "q": "கீழ்க்கண்டவற்றில் ஆக்குத்திசுவைப்பற்றிய கூற்றுப்படி எது தவறானது என்பதைக் கண்டுபிடி", "options": ["இது எல்லா உயிரிகளிலும் காணப்படுகிறது", "தாவரத்தின் வளர்ச்சிக்கு காரணமாக உள்ளது", "குறிப்பிட்ட தாவரப் பகுதியில் மட்டுமே காணப்படுகிறது", "செல்கள் தொடர்ந்து பகுப்படைதல் மூலம் உருவாகிய ஒரே மாதிரியான முதிர்ச்சியடையாத செல்கள்"], "ans": [0], "exp": "a) இது எல்லா உயிரிகளிலும் காணப்படுகிறது (ஆக்குத்திசு தாவரங்களில் மட்டுமே உள்ளது)."}, {"id": "SCI12_142", "paper": "P2012", "origNo": "142", "q": "தாவர நுண்பெருக்கத்தின்பொழுது (மைக்ரோ புரபகேசன்) ஆய்வக வல்லுநர் வளர்ப்பு ஊடகத்தில் சைட்டோகைனினை சேர்க்க மறந்து சில நாட்கள் கழித்து உற்று நோக்கும் பொழுது", "options": ["திசுத்திரளில் தண்டுத் தொகுப்பு காணப்படுதல்", "திசுத்திரளில் வேர்த்தொகுப்பு காணப்படுதல்", "திசுத்திரளில் தாமதமான உறுப்புகளாக்கம்", "திசுத்திரளில் புறவளர்ச்சி காணப்படுதல்"], "ans": [2], "exp": "c) திசுத்திரளில் தாமதமான உறுப்புகளாக்கம்."}, {"id": "SCI12_143", "paper": "P2012", "origNo": "143", "q": "அல்பினோ என்பது", "options": ["கறுப்பு இனத்தவர்", "வெள்ளை இனத்தவர்", "முற்றிலுமாக மெலனின் நிறமி காணப்படாதவர்", "அதிகப்படியான மெலனின் நிறமி உள்ளவர்கள்"], "ans": [2], "exp": "c) முற்றிலுமாக மெலனின் நிறமி காணப்படாதவர்."}, {"id": "SCI12_144", "paper": "P2012", "origNo": "144", "q": "தாவர வகைப்பாட்டியல் பற்றி தெரிந்து கொண்டபின் புறத்தோற்றத்தின் அடிப்படையில் தாவரங்களை ஒரு மாணவரால் வகைப்பாடு செய்ய முடிகிறது. இது ______ குறிக்கோள் நிறைவேறுவதை உணர்த்துகிறது", "options": ["புரிந்து கொள்ளுதல்", "அறிவு", "திறனறிதல்", "சுருக்கி அறிதல்"], "ans": [0], "exp": "தாவர வகைப்பாட்டியலைக் கற்ற பின்னர் புறத்தோற்றப் பண்புகளின் அடிப்படையில் தாவரங்களை வகைப்படுத்துதல் புரிந்து கொள்ளுதல் (Comprehension) நிலைக் குறிக்கோளாகும்."}, {"id": "SCI12_145", "paper": "P2012", "origNo": "145", "q": "பாடத்திட்டம் எழுதும் பொழுது கீழ்க்கண்டவற்றில் எது முதல் படி இல்லை?", "options": ["அறிமுகப்படுத்துதல்", "முன் அறிவைச் சோதித்தல்", "ஊக்கப்படுத்துதல்", "தயார்படுத்துதல்"], "ans": [3], "exp": "d) தயார்படுத்துதல் (Initiation)."}, {"id": "SCI12_146", "paper": "P2012", "origNo": "146", "q": "நைட்ரஜன் உருவாக்கும் ஆக்சைடுகளின் எண்ணிக்கை", "options": ["4", "3", "6", "5"], "ans": [3], "exp": "d) 5 (N₂O, NO, N₂O₃, NO₂/N₂O₄, N₂O₅)."}, {"id": "SCI12_147", "paper": "P2012", "origNo": "147", "q": "சுட்ட சுண்ணாம்பு – நீர்த்த சுண்ணாம்பு ஆகியவற்றிற்கு இடையே உள்ள வேறுபாடு", "options": ["இவற்றுள் ஒன்றில் கார்பனேட்டு உறுப்பு உள்ளது", "இவற்றுள் ஒன்றில் ஹைட்ரஜன் அடங்கி உள்ளது", "இவற்றுள் ஒன்றில் நான்கு தனிமங்களும் மற்றொன்றில் மூன்று தனிமங்களும் உள்ளது", "இவற்றுள் ஒன்றில் -HCO₃ உறுப்பும் மற்றொன்றில் -CO₃ உறுப்பும் உள்ளது"], "ans": [1], "exp": "b) இவற்றுள் ஒன்றில் ஹைட்ரஜன் அடங்கி உள்ளது (CaO vs Ca(OH)₂)."}, {"id": "SCI12_148", "paper": "P2012", "origNo": "148", "q": "ஓர் எரிதல் வினை முற்றுப் பெறவில்லையெனில்", "options": ["எரியும் பொருள் மீதமடைதல்", "எரியும் பொருள் நீல நிறச்சுடருடன் எரிந்து சாம்பலை வெளிப்படுத்துதல்", "எரியும் பொருள் கார்பன் மோனாக்சைடை உருவாக்குதல்", "சிவப்பு நிறச் சுடருடன் எரிந்து கார்பன்-டை-ஆக்சைடு உருவாக்குதல்"], "ans": [2], "exp": "c) எரியும் பொருள் கார்பன் மோனாக்சைடை உருவாக்குதல்."}, {"id": "SCI12_149", "paper": "P2012", "origNo": "149", "q": "“இந்த பயிற்றுமுறை நமது மாணவர்களை ஓரளவு கண்டுபிடிப்புகளுக்கான மனநிலையை உருவாக்கப் பயன்படும்” – இம்முறை", "options": ["திட்டமுறை", "ஆய்வக முறை", "நுட்பத்தேடல்முறை", "பிரச்சனைக்குத் தீர்வு காணல் முறை"], "ans": [2], "exp": "c) நுட்பத்தேடல்முறை (Heuristic method)."}, {"id": "SCI12_150", "paper": "P2012", "origNo": "150", "q": "மனித நடத்தையோடு தொடர்புடைய உள ஆற்றல் புலத்தின் விளைவு", "options": ["பொதுமைப்படுத்துதல்", "ஒழுங்குபடுத்துதல்", "பண்பாக்குதல்", "இயல்பாக்குதல்"], "ans": [0], "exp": "a) பொதுமைப்படுத்துதல்."}, {"id": "SCI13_92", "paper": "P2013", "origNo": "92", "q": "கல் செல்கள் இதனடியில் வகைப்படுத்தப்பட்டுள்ளன:", "options": ["பாரன்கைமா", "ஸ்கிளிரென்கைமா", "கோலன்கைமா", "ஆக்குத்திசுக்கள்"], "ans": [1], "exp": "(b) ஸ்கிளிரென்கைமா (Sclerenchyma)."}, {"id": "SCI13_94", "paper": "P2013", "origNo": "94", "q": "கீழ்க்கண்ட கூற்றுகளை ஆராய்ந்து சரியான விடையைத் தேர்ந்தெடுக்க.\nகூற்று 1: அனைத்து புரோகேரியோடிக் மற்றும் யூகேரியோடிக் தாவர செல்களிலும் லைசோசோம்கள் உள்ளன.\nகூற்று 2: சில கீழ்நிலைத் தாவர செல்களில் மட்டுமே சென்ட்ரோசோம்கள் காணப்படுகின்றன.", "options": ["1 தவறு 2 சரி", "1 சரி 2 தவறு", "இரண்டும் சரி", "இரண்டும் தவறு"], "ans": [0], "exp": "(a) 1 தவறு 2 சரி."}, {"id": "SCI13_95", "paper": "P2013", "origNo": "95", "q": "கீழ்க்கண்ட உலோகங்களில் எது அதிக மின் கடத்து திறன் கொண்டது?", "options": ["தாமிரம்", "அலுமினியம்", "இரும்பு", "வெள்ளி"], "ans": [3], "exp": "(d) வெள்ளி (Silver)."}, {"id": "SCI13_97", "paper": "P2013", "origNo": "97", "q": "கீழ்க்கண்டவற்றில் எது உடற்குழி அற்ற உயிரினம்?", "options": ["அஸ்காரிஸ்", "நத்தை", "மண்புழு", "பிளனேரியா"], "ans": [3], "exp": "(d) பிளனேரியா (Planaria – Acoelomate)."}, {"id": "SCI13_99", "paper": "P2013", "origNo": "99", "q": "குறிப்பிட்ட பருமனுடைய வாயு ஒன்றின் அழுத்தமானது 600 K வெப்பநிலையில் 0.4 atm எனில் 273 K வெப்பநிலையில் அதன் அழுத்தமானது:", "options": ["18.2 atm", "1.82 atm", "0.182 atm", "182 atm"], "ans": [2], "exp": "(c) 0.182 atm (P₂ = 0.4 × 273 / 600 = 0.182 atm)."}, {"id": "SCI13_100", "paper": "P2013", "origNo": "100", "q": "பெர்னீஷியஸ் இரத்தசோகை நோயைக் குணப்படுத்த rDNA தொழில்நுட்பத்தின் மூலம் பெறப்பட்ட வைட்டமின்:", "options": ["B₁₂", "B₂", "B₆", "C"], "ans": [0], "exp": "(a) வைட்டமின் B₁₂."}, {"id": "SCI13_102", "paper": "P2013", "origNo": "102", "q": "தசை சோர்வு இதன் அதிகரிப்பால் ஏற்படுகிறது:", "options": ["கிளைக்கோஜன்", "அசிட்டைல்கோலைன்", "ஆக்ஸிஜன்", "லாக்டிக் அமிலம்"], "ans": [3], "exp": "(d) லாக்டிக் அமிலம் (Lactic acid)."}, {"id": "SCI13_105", "paper": "P2013", "origNo": "105", "q": "கீழ்க்கண்டவற்றில் உணவு பாதுகாப்பானாகப் பயன்படுவது:", "options": ["சோடியம் பென்சோயேட், சாலிசிலிக் அமிலம்", "பார்மிக் அமிலம், அசிட்டிக் அமிலம்", "சின்னமிக் அமிலம், லாக்டிக் அமிலம்", "ஆக்ஸாலிக் அமிலம், சாலிசிலிக் அமிலம்"], "ans": [0], "exp": "(a) சோடியம் பென்சோயேட், சாலிசிலிக் அமிலம்."}, {"id": "SCI13_106", "paper": "P2013", "origNo": "106", "q": "தாவரங்களில் காணப்படும் உறக்க அசைவுகளுக்கு மறுபெயர்:", "options": ["நிக்டினாஸ்டி", "சீஸ்மோனாஸ்டி", "தெர்மோனாஸ்டி", "ஃபோட்டோனாஸ்டி"], "ans": [0], "exp": "(a) நிக்டினாஸ்டி (Nyctinasty)."}, {"id": "SCI13_113", "paper": "P2013", "origNo": "113", "q": "தேன் கூட்டு பிசின் ______ன் கூறாகும்.", "options": ["தேனீ நஞ்சு", "தேனீ ரொட்டி", "தேனீ பால்", "புரோபோலிஸ்"], "ans": [3], "exp": "(d) புரோபோலிஸ் (Propolis)."}, {"id": "SCI13_114", "paper": "P2013", "origNo": "114", "q": "சூழ்நிலையியல் கோபுரத்தை முதல்முதலாக விவரித்தவர்:", "options": ["இ.பி.ஓடம்", "கெ.சி.மிஸ்ரா", "ஏ.ஜி.டான்சிலி", "சார்லஸ் எல்டன்"], "ans": [3], "exp": "(d) சார்லஸ் எல்டன் (Charles Elton)."}, {"id": "SCI13_118", "paper": "P2013", "origNo": "118", "q": "'n' ஒளிவிலகல் எண்ணும் 't' தடிமனும் உடைய ஒரு கண்ணாடித் தட்டினுள், ஒளியானது காற்றிலிருந்து ஊடுருவிச் செல்கிறது. காற்றில் ஒளியின் திசைவேகம் 'c' எனில் ஒளியானது கண்ணாடித் தட்டினைக் கடக்க எடுத்துக்கொள்ளும் காலம் யாது?", "options": ["t / (nc)", "tnc", "nt / c", "tc / n"], "ans": [2], "exp": "(c) nt / c (v = c/n என்பதால் t_காலம் = தடிமன் / v = nt/c)."}, {"id": "SCI13_119", "paper": "P2013", "origNo": "119", "q": "கலோரி மதிப்பீடு (Kcal/kg) அதிகரிக்கும் அடிப்படையில் எரிபொருள்களின் சரியான வரிசை:", "options": ["ஹைட்ராஜன் < மீத்தேன் < பெட்ரோல் < நிலக்கரி", "நிலக்கரி < மீத்தேன் < பெட்ரோல் < ஹைட்ராஜன்", "ஹைட்ராஜன் < நிலக்கரி < பெட்ரோல் < மீத்தேன்", "நிலக்கரி < பெட்ரோல் < மீத்தேன் < ஹைட்ராஜன்"], "ans": [3], "exp": "(d) நிலக்கரி < பெட்ரோல் < மீத்தேன் < ஹைட்ராஜன்."}, {"id": "SCI13_121", "paper": "P2013", "origNo": "121", "q": "பகுதி ஒட்டுண்ணித் தாவரத்திற்கு ஒரு எடுத்துக்காட்டு ______ ஆகும்.", "options": ["மானோட்ரோபா", "கஸ்குட்டா", "விஸ்கம்", "வாண்டா"], "ans": [2], "exp": "(c) விஸ்கம் (Viscum)."}, {"id": "SCI13_122", "paper": "P2013", "origNo": "122", "q": "டசார் பட்டு இந்த இன பூச்சிகளின் புழுக்களின் சுரப்புகளிலிருந்து பெறப்படுகிறது:", "options": ["பாம்பிகஸ் மோரி", "அந்திரேயியா மைலிட்டா", "அட்டாக்கஸ் ரிசினி", "அந்திரேயியா அசாமா"], "ans": [1], "exp": "(b) அந்திரேயியா மைலிட்டா (Antheraea mylitta)."}, {"id": "SCI13_124", "paper": "P2013", "origNo": "124", "q": "மூளையைச் சுற்றி காணப்படும் மூளைச்சவ்வுகளின் சரியான வரிசை:", "options": ["டியூராமேட்டர், அரக்கனாய்டு சவ்வு, பயாமேட்டர்", "அரக்கனாய்டு சவ்வு, பயாமேட்டர், டியூராமேட்டர்", "டியூராமேட்டர், பயாமேட்டர், அரக்கனாய்டு சவ்வு", "அரக்கனாய்டு சவ்வு, டியூராமேட்டர், பயாமேட்டர்"], "ans": [0], "exp": "(a) டியூராமேட்டர், அரக்கனாய்டு சவ்வு, பயாமேட்டர்."}, {"id": "SCI13_125", "paper": "P2013", "origNo": "125", "q": "கீழ்க்காணும் அயனிகளின் அயனி ஆரங்களை இறங்கு வரிசையில் வரிசைப்படுத்தவும்:", "options": ["O²⁻, F⁻, Na⁺, Mg²⁺", "Mg²⁺, Na⁺, F⁻, O²⁻", "F⁻, O²⁻, Na⁺, Mg²⁺", "Mg²⁺, Na⁺, O²⁻, F⁻"], "ans": [0], "exp": "O²⁻, F⁻, Na⁺, Mg²⁺ ஆகியவை ஒத்த எலக்ட்ரான் (10 e⁻) அயனிகள். அணு எண் (அணுக்கரு மின்னூட்டம்) குறைய எலக்ட்ரான்கள் மீதான ஈர்ப்பு குறைந்து அயனி ஆரம் அதிகரிக்கும்; எனவே இறங்கு வரிசை: O²⁻ > F⁻ > Na⁺ > Mg²⁺."}, {"id": "SCI13_126", "paper": "P2013", "origNo": "126", "q": "பாய்மங்களின் அழுத்தத்தை அளவிடப் பயன்படும் அலகு:", "options": ["கி.கி.மீ⁻¹செ⁻²", "நியூட்டன் மீ⁻²", "பாஸ்கல்", "மேற்கண்ட அனைத்தும்"], "ans": [3], "exp": "(d) மேற்கண்ட அனைத்தும்."}, {"id": "SCI13_130", "paper": "P2013", "origNo": "130", "q": "குன்றல் பிரிவு I-ன் புரோபேஸ் I-யில் நடைபெறும் சரியான தொடர் வரிசை எது?\na. டிப்ளோடின்  b. பாக்கிடின்  c. லெப்டோடின்  d. சைகோடின்  e. டயாகைனசிஸ்", "options": ["a b c d e", "c d b a e", "d c d a e", "e c d b a"], "ans": [1], "exp": "(B) c, d, b, a, e (லெப்டோடின் → சைகோடின் → பாக்கிடின் → டிப்ளோடின் → டயாகைனசிஸ்)."}, {"id": "SCI13_131", "paper": "P2013", "origNo": "131", "q": "மைக்கோரைசா கூட்டுயிரி வாழ்க்கையானது உயர்தாவர வேர்களுக்கும் மற்றும் ______க்கும் உரிய தொடர்பைக் குறிக்கிறது.", "options": ["வைரஸ்", "பாக்டீரியா", "பூஞ்சைகள்", "நீல பசும் பாசிகள்"], "ans": [2], "exp": "(c) பூஞ்சைகள் (Fungi)."}, {"id": "SCI13_133", "paper": "P2013", "origNo": "133", "q": "50 செ.மீ. விட்டமுடைய சக்கரம் கொண்ட ஸ்கூட்டர் ஒன்று 4 m s⁻¹ வேகத்தில் இயங்குகிறது எனில், சக்கரத்தின் கோண திசைவேகத்தைக் கணக்கிடுக.", "options": ["20 rad s⁻¹", "200 rad s⁻¹", "12.5 rad s⁻¹", "16 rad s⁻¹"], "ans": [3], "exp": "விட்டம் d = 50 செ.மீ ⇒ ஆரம் r = 25 செ.மீ = 0.25 மீ; நேர்க்கோட்டுத் திசைவேகம் v = 4 m s⁻¹. கோணத் திசைவேகம் ω = v / r = 4 / 0.25 = 16 rad s⁻¹."}, {"id": "SCI13_134", "paper": "P2013", "origNo": "134", "q": "சமநீளம் கொண்ட ஒரே உலோகத்தாலான இரு கடத்திகளின் மின்தடைகள் முறையே 5 ஓம்கள் மற்றும் 10 ஓம்கள். அக்கடத்திகளின் ஆரங்களின் விகிதம்:", "options": ["1 : √2", "√2 : 1", "2 : 1", "1 : 2"], "ans": [1], "exp": "(b) √2 : 1 (R ∝ 1/r²)."}, {"id": "SCI13_135", "paper": "P2013", "origNo": "135", "q": "'குரங்கின் புதிர்' என்று அறியப்படும் தாவரம் எந்த பிரிவைச் சார்ந்தது?", "options": ["ஆஞ்சியோஸ்பெர்ம்கள்", "ஜிம்னோஸ்பெர்ம்கள்", "டெரிடோஃபைட்டுகள்", "பிரையோஃபைட்டுகள்"], "ans": [1], "exp": "(b) ஜிம்னோஸ்பெர்ம்கள் (Monkey puzzle – Araucaria)."}, {"id": "SCI13_136", "paper": "P2013", "origNo": "136", "q": "பல மின் தடையாக்கிகளின் மின் தடைகள் வெவ்வேறு மதிப்புகள் கொண்டுள்ளன. அவற்றை பக்க இணைப்பில் இணைக்கும் போது, தொகுபயன் மின் தடையின் மதிப்பானது:", "options": ["பெரிய மின்தடை மதிப்பை விட பெரியது", "சிறிய மின்தடை மதிப்பை விட பெரியது", "அனைத்து மின்தடைகளின் சராசரி மதிப்பு", "சிறிய மின்தடை மதிப்பை விட சிறியது"], "ans": [3], "exp": "(d) சிறிய மின்தடை மதிப்பை விட சிறியது."}, {"id": "SCI13_138", "paper": "P2013", "origNo": "138", "q": "போரின் அணுமாதிரியைப் பொறுத்து தவறான சொற்றொடரைக் காண்க:", "options": ["ஒரு குறிப்பிட்ட பாதையில் எலக்ட்ரானின் ஆற்றல் மாறாது", "mvr = nh/2π", "அணுக்கருவைச் சுற்றி எலக்ட்ரான்கள் வருவது சில குறிப்பிட்ட வட்டப்பாதையில் (ஆர்பிட்கள்) மட்டும் தான்", "ஒரு நிலையிலிருந்து மற்றொரு நிலைக்கு எலக்ட்ரான் குதிக்கும் போது, அது ஆற்றலை உறிஞ்சவோ உமிழவோ செய்யாது"], "ans": [3], "exp": "(d) ஆற்றலை உறிஞ்சவோ உமிழவோ செய்யாது என்பது தவறு."}, {"id": "SCI13_141", "paper": "P2013", "origNo": "141", "q": "பொருத்துக (தனிமம் – அணு எண்):\na. டிப்னியம் – 1. 108\nb. நீல்ஸ்போரியம் – 2. 106\nc. ஹாஸியம் – 3. 109\nd. சீபோர்கியம் – 4. 107\ne. மெட்டிரினியம் – 5. 105", "options": ["a-1, b-3, c-4, d-5, e-2", "a-2, b-4, c-5, d-1, e-3", "a-4, b-5, c-3, d-1, e-2", "a-5, b-4, c-1, d-2, e-3"], "ans": [3], "exp": "(D) 5 4 1 2 3."}, {"id": "SCI13_144", "paper": "P2013", "origNo": "144", "q": "முப்பட்டகத்தின் கோணம் 'A', திசைமாற்றக்கோணம் 'd', படுகோணம் 'i' மற்றும் மீள்கோணம் 'e' உள்ள ஒரு முப்பட்டகம் சிறுமத் திசைமாற்றக்கோண நிலையில் இருக்கும் பொழுது, பின்வருவனவற்றுள் எந்தக் கூற்று சரியானது?", "options": ["i > e", "i < e", "i = e", "i = e = d"], "ans": [2], "exp": "(c) i = e."}, {"id": "SCI13_145", "paper": "P2013", "origNo": "145", "q": "எது தவறாக பொருந்துகிறது?", "options": ["பாலியின் தவிர்ப்பு தத்துவம் – எல்லா குவாண்டம் எண்களும் ஒத்திருப்பதில்லை", "ஹுண்ட்ஸ் விதி – இணையாதல் – உச்சகாந்த பெருக்குதிறன்", "ஆஃபா தத்துவம் – 1s, 2s, 2ps, 3s, 3p, sd கட்டுதல்", "மிகை நிலைப்புத்தன்மை – p³, p⁶, d⁵, d¹⁰ – Cr [Ar]3d⁵4s¹"], "ans": [2], "exp": "(c) ஆஃபா தத்துவம் – 1s, 2s, 2p, 3s, 3p, 4s, 3d என்பதே சரியான வரிசை."}, {"id": "SCI13_148", "paper": "P2013", "origNo": "148", "q": "ரெட்டிங் எனப்படும் செயலிற்கு பயன்படும் பாக்டீரியா:", "options": ["பேசில்லஸ்", "கிளாஸ்டிரிடியம்", "நைட்ரோ பாக்டர்", "ஈஸ்டு"], "ans": [1], "exp": "(b) கிளாஸ்டிரிடியம் (Clostridium)."}, {"id": "SCI19_095", "paper": "P2019", "origNo": "95", "q": "ஏன் பாக்டீரியாவினுள் உறக்கநிலை சுழற்சியின் பொழுது வைரஸ்கள் பெருக்கமடைவதில்லை :", "options": ["ரெஸ்ட்ரிக்சன் நொதிகள் இருப்பதால்", "வைரஸ்களில் ஒடுக்கி புரதங்கள் இருப்பதால்", "வைரஸ் ஜீனோம்கள் பெருக்கமடைவதற்கு", "பிளாஸ்மிட் DNA வைரஸின் DNA-வை செயலிழக்கச் செய்வதால்"], "ans": [1], "exp": "ஒடுக்கி புரதங்கள் (Repressor proteins) வைரஸ் பெருக்கத்தைத் தடுக்கின்றன."}, {"id": "SCI19_097", "paper": "P2019", "origNo": "97", "q": "கீழ்க்கண்டவற்றுள் எது மைக்கோரைசா பற்றிய தவறான கூற்றாகும் :", "options": ["அவை தாவர வேர்களுக்கு கனிம மற்றும் நீரை வழங்குகிறது.", "சில தாவரங்களில் வளர்ச்சியை ஊக்குவிக்கிறது.", "அவை உயிர் உரங்களாக செயல்படுகின்றன.", "மண்சீர்திருத்தத்தில் பங்கு பெறுகின்றன."], "ans": [3], "exp": "(D) மண்சீர்திருத்தம் (பொதுவாக உயிர் உரமாகவே/வேர்-பூஞ்சை கூட்டுவாழ்க்கையாகவே கருதப்படுகிறது)."}, {"id": "SCI19_099", "paper": "P2019", "origNo": "99", "q": "52 கி. ஹீலியம் கொண்டிருக்கும் மோல்களின் எண்ணிக்கை (He-ன் மோலார் நிறை = 4 g)", "options": ["13", "10", "5", "7"], "ans": [0], "exp": "மோல்களின் எண்ணிக்கை = 52 / 4 = 13."}, {"id": "SCI19_100", "paper": "P2019", "origNo": "100", "q": "பொருளொன்று கட்டிடத்தின் உச்சியிலிருந்து கீழே விழுகிறது. அப்பொருள் 3 வினாடியில் தரையை அடைந்தால் கட்டிடத்தின் உயரமென்ன ? (காற்றுத்தடையைப் புறக்கணிக்க) (g = 9.8 ms⁻²)", "options": ["40.1 m", "44.1 m", "46.4 m", "43.4 m"], "ans": [1], "exp": "h = ½gt² = ½ × 9.8 × 3² = 44.1 m."}, {"id": "SCI19_102", "paper": "P2019", "origNo": "102", "q": "கீழ்க்கண்ட செல் நுண்ணுறுப்புகளில் மாறுபட்ட அமைப்புடையதைக் கண்டறிக :", "options": ["கிளையாக்சிசோம்கள்", "நுண் உடல்கள்", "ஸ்பீரோசோம்கள்", "சென்ட்ரியோல்கள்"], "ans": [3], "exp": "சென்ட்ரியோல்கள் சவ்வற்ற நுண்ணுறுப்புகள்; மற்றவை ஒற்றைச் சவ்வுடைய நுண்ணுறுப்புகள்."}, {"id": "SCI19_104", "paper": "P2019", "origNo": "104", "q": "கீழே கொடுக்கப்பட்டுள்ள வாக்கியங்களில் (A - D) தவறான கூற்றை தேர்ந்தெடு.", "options": ["நிணநீர் குறைந்த அளவு புரதத்தை கொண்டுள்ளது.", "பெரிய நிணநீர் குழாய்கள் தமனிகளில் சென்று திறக்கின்றன.", "நிணநீர் உட்கிரகிக்கப்பட்ட கொழுப்பு பொருட்களை கொண்டது", "நிணநீர் ஒரு திசு திரவம்"], "ans": [1], "exp": "பெரிய நிணநீர் குழாய்கள் சிரைகளில் (subclavian vein) திறக்கின்றன; தமனிகளில் அல்ல."}, {"id": "SCI19_106", "paper": "P2019", "origNo": "106", "q": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)\nஇச்சமன்பாட்டின்படி 50 செ.மீ³ மீத்தேன் எரிவதற்கு தேவைப்படும் ஆக்சிஜனின் பருமன் :", "options": ["25 செ.மீ³", "50 செ.மீ³", "75 செ.மீ³", "100 செ.மீ³"], "ans": [3], "exp": "1 பருமன் மீத்தேனுக்கு 2 பருமன் ஆக்சிஜன் தேவை; எனவே 50 × 2 = 100 செ.மீ³."}, {"id": "SCI19_107", "paper": "P2019", "origNo": "107", "q": "இலைத்துளைகளில் உள்ள காப்பு செல்களால் ஒளிச்சேர்க்கை செய்ய இயலாது, காரணம் :", "options": ["RUBISCO மற்றும் NADP டீஹைட்ரோஜினேஸ் இல்லை", "RUBISCO மற்றும் NAD டீஹைட்ரோஜினேஸ் உண்டு", "RUBP மற்றும் FAD இல்லை", "PEP மற்றும் ADP இல்லை"], "ans": [0], "exp": "RUBISCO மற்றும் NADP டீஹைட்ரோஜினேஸ் இல்லை."}, {"id": "SCI19_108", "paper": "P2019", "origNo": "108", "q": "கீழ்க்கண்டவற்றில் எந்த குவாண்டம் எண்களின் இணை சாத்தியமானது ?", "options": ["n = 0, l = 1, m = 2", "n = 1, l = 0, m = 0", "n = 0, l = 0, m = 1", "n = 1, l = 1, m = 0"], "ans": [1], "exp": "n ≥ 1 மற்றும் l ≤ n−1 என்பதால் n = 1, l = 0, m = 0 மட்டுமே சாத்தியம்."}, {"id": "SCI19_114", "paper": "P2019", "origNo": "114", "q": "உண்மை கருத்து : பழக்கடையில் பல்வேறு விதமான பழங்கள் காணப்படுகின்றன. ஆனால் பழ ஈக்கள் சில பழங்களால் மட்டும் கவரப்படுகிறது.\nகாரணம் : இயற்கையாக கனிந்த கனிகளை நோக்கி பழ ஈக்கள் ஈர்க்கப்படும்.", "options": ["உண்மைக் கருத்து மற்றும் காரணம் இரண்டும் சரி. காரணம் உண்மைக் கருத்தை விளக்குகிறது.", "உண்மைக் கருத்து சரி ஆனால் காரணம் சரியான விளக்கம் அல்ல.", "உண்மைக் கருத்து மற்றும் காரணம் இரண்டும் தவறு.", "கருத்தும் காரணமும் சரி ஆனால் உண்மை கருத்தை காரணம் சரியாக விளக்கவில்லை"], "ans": [0], "exp": "கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கமாகும்."}, {"id": "SCI19_116", "paper": "P2019", "origNo": "116", "q": "கூற்று 1 : முயல் எல்லா திசைகளிலும் உள்ள பொருட்களையும் தலையை திருப்பாமல் பார்க்கும் திறன் கொண்டது.\nகூற்று 2 : எலி ஒரே நேரத்தில் இடதுகண் மூலம் ஒரு பொருளையும், வலதுகண் மூலம் மற்றொரு பொருளையும் பார்க்க இயலும்.", "options": ["இரண்டும் சரி", "இரண்டும் தவறு", "1 சரி, 2 தவறு", "1 தவறு, 2 சரி"], "ans": [0], "exp": "இரண்டும் சரி (ஒற்றைக்கண் பார்வை)."}, {"id": "SCI19_117", "paper": "P2019", "origNo": "117", "q": "பொருத்துக :\n(a) திண்ம நுரைப்பு – (i) கிரீம்\n(b) பால்மம் – (ii) கார்க்\n(c) நுரைப்பு – (iii) பாலாடைக்கட்டி\n(d) களி – (iv) காற்று நுரை", "options": ["(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)", "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)", "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)"], "ans": [1], "exp": "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)."}, {"id": "SCI19_118", "paper": "P2019", "origNo": "118", "q": "H₄P₂O₇-ல் உள்ள ஈதல் சகப்பிணைப்புகளின் எண்ணிக்கை :", "options": ["1", "2", "3", "4"], "ans": [1], "exp": "பைரோபாஸ்பாரிக் அமிலத்தில் 2 ஈதல் சகப்பிணைப்புகள் (P=O) உள்ளன."}, {"id": "SCI19_121", "paper": "P2019", "origNo": "121", "q": "ஒவ்வொரு ரெஸ்ட்ரிக்ஷன் நொதியும் DNA மூலக்கூறை இந்த இடத்தில் துண்டிக்கிறது :", "options": ["ஜீன்களின் முனைகளில்", "மீத்தைல் பகுதியில்", "குறித்த குறிப்பிட்ட நியூக்ளியோடைடு வரிசையில்", "DNA-வின் மையத்தில்"], "ans": [2], "exp": "குறிப்பிட்ட நியூக்ளியோடைடு வரிசையில் (Recognition site)."}, {"id": "SCI19_122", "paper": "P2019", "origNo": "122", "q": "கீழ்க்கண்ட அறிகுறிகளில் எது கருநீர்க்காய்ச்சல் நோயின் அறிகுறி அல்ல ?", "options": ["கடும் இரத்த சோகை", "இரத்த சிவப்பணுக்களின் சிதைவு", "பாலிசைத்தீமியா", "மண்ணீரல் வீக்கம்"], "ans": [2], "exp": "பாலிசைத்தீமியா (அதிக இரத்த சிவப்பணுக்கள்) அல்ல; இந்நோயில் கடும் இரத்த சோகை ஏற்படும்."}, {"id": "SCI19_123", "paper": "P2019", "origNo": "123", "q": "சரியான ஒன்றைத் தேர்ந்தெடு (நெஃப்ரான் பாதை) :", "options": ["குளாமருலஸ் → அண்மை சுருண்ட குழல் → ஹென்லே வளைவு → சேகரிக்கும் குழல்", "குளாமருலஸ் → ஹென்லே வளைவு → அண்மை சுருண்ட குழல் → சேகரிக்கும் குழல்", "சேகரிக்கும் குழல் → ஹென்லே வளைவு → குளாமருலஸ் → அண்மை சுருண்ட குழல்", "குளாமருலஸ் → அண்மை சுருண்ட குழல் → சேகரிக்கும் குழல் → ஹென்லே வளைவு"], "ans": [0], "exp": "குளாமருலஸ் → PCT → ஹென்லே வளைவு → சேகரிக்கும் குழல்."}, {"id": "SCI19_125", "paper": "P2019", "origNo": "125", "q": "நீருடன் உலோகங்களின் சரியான வினைத்திறன் வரிசை ______.", "options": ["Mg > Ca > Na", "Na > Ca > Mg", "Ca > Mg > Na", "Na > Mg > Ca"], "ans": [1], "exp": "Na > Ca > Mg."}, {"id": "SCI19_127", "paper": "P2019", "origNo": "127", "q": "அறை வெப்பநிலை 20°C-ஆக இருக்கும் போது ஒரு தட்டில் நிரப்பப்பட்டுள்ள சூடான உணவு 92°C-லிருந்து 88°C வரை 2 நிமிடத்தில் குளிர்வடைகிறது எனில் 71°C-லிருந்து 69°C குளிர்வடைய எவ்வளவு நேரம் எடுத்துக்கொள்ளும் ?", "options": ["48 வினாடி", "84 வினாடி", "24 வினாடி", "42 வினாடி"], "ans": [1], "exp": "நியூட்டன் குளிர்வு விதி: 4/2 = k(90−20) ⇒ k = 1/35; 2/t = (1/35)(70−20) ⇒ t = 1.4 நிமிடம் = 84 வினாடி."}, {"id": "SCI19_128", "paper": "P2019", "origNo": "128", "q": "சமமதிப்பு மின் தடை (R) உடைய n மின் தடைகள் தொடரிணைப்பு மற்றும் பக்க இணைப்பில் இணைக்கப்படுகிறது. அவற்றின் தொகுபயன் மின்தடைகளின் விகிதம் :", "options": ["n/R", "n² : 1", "1 : n²", "R/n"], "ans": [1], "exp": "Rₛ = nR, Rₚ = R/n ⇒ Rₛ : Rₚ = n² : 1."}, {"id": "SCI19_129", "paper": "P2019", "origNo": "129", "q": "பொருத்துக :\n(a) மணல் மற்றும் கற்பூரம் – (i) காய்ச்சி வடித்தல்\n(b) அசிட்டோன் மற்றும் நீர் – (ii) வண்ணப்பிரிகை முறை\n(c) நிறமிகள் – (iii) பிரிபுனல்\n(d) உப்பு மற்றும் நீர் – (iv) பின்னக் காய்ச்சி வடித்தல்\n(e) நீர் மற்றும் மண்ணெண்ணெய் – (v) பதங்கமாதல்", "options": ["(a)-(v), (b)-(iv), (c)-(ii), (d)-(i), (e)-(iii)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i), (e)-(v)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(v), (e)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii), (e)-(v)"], "ans": [0], "exp": "(a)-(v), (b)-(iv), (c)-(ii), (d)-(i), (e)-(iii)."}, {"id": "SCI19_131", "paper": "P2019", "origNo": "131", "q": "கீழ்க்கண்ட கூற்றுகளில் தவறான கூற்று எது ?\n(a) மழைக்காலங்களில் ஒலி வேகமாக செல்லும்.\n(b) ஈரப்பதம் மிக்க காற்றில் நீராவியின் அளவு குறைந்தால் அதன் அடர்த்தி குறையும்.\n(c) உலர்ந்த காற்றில் நீராவியின் அளவு அதிகமானால் அதன் அடர்த்தி அதிகரிக்கும்.\n(d) ஈரப்பதம் மிக்க காற்றில் நீராவியின் அளவு அதிகமானால் அதன் அடர்த்தி குறையும்.", "options": ["(a) மற்றும் (b)", "(b) மற்றும் (c)", "(c) மற்றும் (d)", "(a) மற்றும் (d)"], "ans": [1], "exp": "(b) மற்றும் (c) தவறானவை."}, {"id": "SCI19_134", "paper": "P2019", "origNo": "134", "q": "எது சரியாக பொருந்துகிறது : எலக்ட்ரான் கடத்து சங்கிலி – மைட்டோகாண்ட்ரியா", "options": ["மைட்டோகாண்ட்ரியா - (F₁ துகள்) உட்சவ்வு", "மைட்டோகாண்ட்ரியா - மேட்ரிக்ஸ்", "மைட்டோகாண்ட்ரியா - சிஸ்டெர்னே", "மைட்டோகாண்ட்ரியா - ஸ்டிரோமா"], "ans": [0], "exp": "உட்சவ்வு (F₁ துகள் / ஆக்ஸிசோம்)."}, {"id": "SCI19_136", "paper": "P2019", "origNo": "136", "q": "தாவரத்தின் வேர் :\n(i) நேர் ஒளிச்சார்பசைவு ஆனால் எதிர் புவி ஈர்ப்பு சார்பசைவு\n(ii) நேர் புவிஈர்ப்பு சார்பசைவு ஆனால் எதிர் ஒளிச்சார்பசைவு\n(iii) எதிர் ஒளிச்சார்பசைவு ஆனால் நேர் நீர் சார்பசைவு\n(iv) எதிர் நீர் சார்பசைவு ஆனால் நேர் ஒளிச்சார்பசைவு", "options": ["(i) மற்றும் (ii)-ம் சரி", "(ii) மற்றும் (iii)-ம் சரி", "(iii) மற்றும் (iv) தவறு", "(i) மற்றும் (iv) சரி"], "ans": [1], "exp": "(ii) மற்றும் (iii) சரி."}, {"id": "SCI19_137", "paper": "P2019", "origNo": "137", "q": "10 மீ ஆரம் மற்றும் நிலை உராய்வுக் குணகம் 0.64 கொண்ட சரிசமமான வட்டவடிவச் சாலை ஒன்றை கருதுக. அச்சாலையில் மூன்று கார்கள் A, B மற்றும் C முறையே 5 ms⁻¹, 14 ms⁻¹ மற்றும் 7 ms⁻¹ வேகத்தில் செல்கின்றன. இவற்றுள் எந்தக்கார் வட்டவடிவச் சாலையில் செல்லும்போது சறுக்கி விழும் ? (g = 10 ms⁻²)", "options": ["கார் A", "கார் B", "கார் C", "இவற்றுள் எதுவும் இல்லை"], "ans": [1], "exp": "v_max = √(μrg) = √(0.64 × 10 × 10) = 8 ms⁻¹. கார் B (14 ms⁻¹ > 8 ms⁻¹) சறுக்கி விழும்."}, {"id": "SCI19_140", "paper": "P2019", "origNo": "140", "q": "தண்ணீர் மற்றும் காற்றில் முழு அக எதிரொலிப்பு ஏற்படுவதற்கான நிபந்தனைகள் :\n(a) ஒளியானது தண்ணீரிலிருந்து காற்றுக்கு செல்ல வேண்டும்\n(b) ஒளியானது காற்றிலிருந்து தண்ணீருக்கு செல்ல வேண்டும்\n(c) தண்ணீரில் படுகோணத்தின் மதிப்பு மாறுநிலை கோணத்தை விட அதிகமாக இருக்க வேண்டும்\n(d) தண்ணீரில் படுகோணத்தின் மதிப்பு மாறுநிலை கோணத்தை விட குறைவாக இருக்க வேண்டும்", "options": ["(a) மற்றும் (c)", "(b) மற்றும் (d)", "(a) மற்றும் (d)", "(b) மற்றும் (c)"], "ans": [0], "exp": "(a) மற்றும் (c)."}, {"id": "SCI19_142", "paper": "P2019", "origNo": "142", "q": "a, b, c, d மற்றும் e என்ற குறியிடப்பட்ட ஐந்து பந்துகள் வெவ்வேறு நூல்களால் தொங்கவிடப்பட்டுள்ளன. (b, c) மற்றும் (d, e) ஆகிய ஜோடிகள் நிலை மின்னியல் விரட்டு விசையை உணர்கின்றன. ஆனால் (a, b) மற்றும் (c, e) ஆகிய ஜோடிகள் நிலை மின்னியல் கவர்ச்சி விசையை உணர்கின்றன. பந்து 'd' நேர்மின்னூட்டம் பெற்றிருந்தால், பந்து 'a' பெற்றிருக்க வேண்டிய மின்னூட்டம் :", "options": ["எதிர் மின்னூட்டம்", "நேர் மின்னூட்டம்", "மின்னூட்டமின்மை", "மேற்கண்ட அனைத்தும் சாத்தியம்"], "ans": [1], "exp": "d(+), e(+) ⇒ c(−), b(−); (a, b) கவர்ச்சி விசை உணர்வதால் a நேர்மின்னூட்டம் (மின்னூட்டமின்மையும் இயற்பியல்படி சாத்தியம்)."}, {"id": "SCI19_144", "paper": "P2019", "origNo": "144", "q": "மின்னல் வெட்டும்போது உருவாகும் வாயுக்கள் ______.\n(i) NO₂  (ii) O₂  (iii) O₃  (iv) NO", "options": ["(i) மட்டும்", "(i) மற்றும் (ii)", "(i) மற்றும் (iii)", "(i) மற்றும் (iv)"], "ans": [3], "exp": "NO₂ (i) மற்றும் NO (iv)."}, {"id": "SCI19_145", "paper": "P2019", "origNo": "145", "q": "பிளேக் நோயினால் பாதிக்கப்படும் உறுப்புகளின் சரியான இணையைத் தேர்ந்தெடு :", "options": ["வயிறு - சிறுகுடல்", "நிணநீர் சுரப்பிகள் - நுரையீரல்", "கணையம் - கல்லீரல்", "இதயம் - சிறுநீரகம்"], "ans": [1], "exp": "நிணநீர் சுரப்பிகள் மற்றும் நுரையீரல்."}, {"id": "SCI19_146", "paper": "P2019", "origNo": "146", "q": "கீழ்க்கண்ட ஒன்றில் பொருந்தாத ஒன்றைத் தேர்ந்தெடுக்கவும் :", "options": ["பாக்டீரிய இயலின் தந்தை – ஆண்டன்வான் லூவன்ஹீக்", "நவீன வகைப்பாட்டியலின் தந்தை – டி கண்டோல்", "மருத்துவத்தின் தந்தை – ஹிப்போகிரெட்டஸ்", "பாரம்பரிய வகைப்பாட்டியலின் தந்தை – அரிஸ்டாட்டில்"], "ans": [1], "exp": "நவீன வகைப்பாட்டியலின் தந்தை கரோலஸ் லின்னேயஸ் ஆவார் (டி கண்டோல் அல்ல)."}, {"id": "SCI19_147", "paper": "P2019", "origNo": "147", "q": "கூற்று 1 : சிஸ்டமிக் சுற்றோட்டம் என்பது இதயத்திற்கும் நுரையீரலுக்கும் இடையே இரத்தத்தை எடுத்துச் செல்லும் மூடியவகை இரத்த குழாய்களை கொண்டது.\nகூற்று 2 : நுரையீரல் சுற்றோட்டம் என்பது இதயத்திற்கும் உடலின் பிற உறுப்பு மண்டலங்களுக்கும் இரத்தத்தை எடுத்துச் செல்லும் குழாய் ஆகும்.", "options": ["கூற்று 1 சரி ஆனால் கூற்று 2 தவறு", "கூற்று 2 சரி ஆனால் கூற்று 1 தவறு", "கூற்று 1 மற்றும் 2 தவறு", "கூற்று 1 மற்றும் 2 சரி"], "ans": [2], "exp": "இரண்டு கூற்றுகளும் தலைகீழாகக் கொடுக்கப்பட்டுள்ளன; எனவே இரண்டும் தவறு."}, {"id": "SCI22_03S2_121", "paper": "P2022_03S2", "origNo": "121", "q": "மின்கலத்தின் ஸ்விட்சை அழுத்தியவுடன் மின்விளக்கு ஒளிர்வதற்கு காரணம்:", "options": ["எலக்ட்ரான்களின் இழுப்பு திசைவேகம் மிக அதிகம்.", "எலக்ட்ரான்களின் இழுப்பு திசைவேகம் ஒளியின் திசைவேகத்திற்கு சமம்.", "மின்கலத்திலிருந்து ஆற்றலானது மின்விளக்கிற்கு ஒளியின் திசைவேகத்தில் மின்புலத்தின் மூலம் பரவுகிறது.", "மின்கலத்திலிருந்து ஆற்றலானது மின்விளக்கிற்கு ஒளியின் திசைவேகத்தை விட அதிகமான திசைவேகத்தில் செல்கிறது."], "ans": [2], "exp": "ஆற்றல் மின்புலத்தின் மூலம் ஒளியின் திசைவேகத்தில் பரவுகிறது."}, {"id": "SCI22_03S2_122", "paper": "P2022_03S2", "origNo": "122", "q": "திருகு அளவி ஒன்றில் புரிக்கோல் 0.5 mm களில் குறிப்பிடப்பட்டுள்ளன. தலைக்கோல் 100 எண்ணிக்கை கொண்ட குறியீடுகளை கொண்டிருப்பின் அதன் மீச்சிற்றளவு:", "options": ["0.05 mm", "0.005 mm", "0.5 mm", "0.0005 mm"], "ans": [1], "exp": "மீச்சிற்றளவு = புரிக்கோல் / தலைக்கோல் பிரிவுகள் = 0.5 / 100 = 0.005 mm."}, {"id": "SCI22_03S2_123", "paper": "P2022_03S2", "origNo": "123", "q": "20°C வெப்பநிலையில் செல்லும் 22 MHz அதிர்வெண் கொண்ட ஒலியின் அலைநீளம்:", "options": ["15.64 × 10⁻⁶ m", "15.64 × 10⁻³ m", "15.64 × 10⁻⁴ m", "15.64 × 10⁻⁹ m"], "ans": [0], "exp": "v = 344 m/s; λ = v/f = 344 / (22×10⁶) ≈ 15.64 × 10⁻⁶ m."}, {"id": "SCI22_03S2_124", "paper": "P2022_03S2", "origNo": "124", "q": "நீர்ச் சிலந்தி நீர்ப்பரப்பின்மீது எளிதாக நகர்ந்து செல்ல காரணம்:", "options": ["பரப்பு இழுவிசை", "அழுத்தம்", "விசை", "பாகுநிலை"], "ans": [0], "exp": "பரப்பு இழுவிசை (Surface tension)."}, {"id": "SCI22_03S2_125", "paper": "P2022_03S2", "origNo": "125", "q": "ஒரு இலட்சிய மின்மாற்றியானது முதன்மைச்சுருள் மற்றும் துணைச்சுருள்கள் முறையே 460 மற்றும் 40,000 சுற்றுகளைக் கொண்டுள்ளது. மின்மாற்றியானது 230 V AC மூலத்துடன் இணைக்கப்பட்டால், துணைச்சுருளுடன் 10⁴ Ω மின்தடை பளு இணைக்கப்பட்டால், பளுவிற்கு வழங்கப்பட்ட திறன்:", "options": ["20 kW", "25 kW", "30 kW", "40 kW"], "ans": [3], "exp": "Vs = 230 × (40000/460) = 20000 V; P = Vs²/R = (2×10⁴)² / 10⁴ = 40 kW."}, {"id": "SCI22_03S2_126", "paper": "P2022_03S2", "origNo": "126", "q": "வெப்பநிலையின் அலகு மற்றும் அளவீட்டு முறையின் சரியான கூற்றை தேர்வு செய்க:", "options": ["(C−0)/100 = (K−32)/180 = (F−273)/100", "(K−0)/100 = (C−32)/180 = (F−273)/100", "(F−0)/100 = (K−32)/180 = (C−273)/100", "(C−0)/100 = (F−32)/180 = (K−273)/100"], "ans": [3], "exp": "(C−0)/100 = (F−32)/180 = (K−273)/100."}, {"id": "SCI22_03S2_127", "paper": "P2022_03S2", "origNo": "127", "q": "β⁻ சிதைவின் போது நிறை எண்ணில் எந்த வித மாறுபாடும் இல்லாமல் அணு எண்ணில் ஒன்று அதிகரிக்கும் எனில் பின்வரும் சமன்பாட்டை நிரப்புக: ₆C¹⁴ → ₇N¹⁴ + ______ + ν̄", "options": ["₋₁e⁰", "₊₁e⁰", "₁n⁰", "ν"], "ans": [0], "exp": "₋₁e⁰ (பீட்டா துகள் / எலக்ட்ரான்)."}, {"id": "SCI22_03S2_128", "paper": "P2022_03S2", "origNo": "128", "q": "கீழ்கண்டவற்றில் எது பக்க சங்கிலி தொடர் சேர்மம்?", "options": ["குளோரோ பென்சீன்", "1,2-டைகுளோரோ பென்சீன்", "1,3-டைகுளோரோ பென்சீன்", "பென்சைல் குளோரைடு"], "ans": [3], "exp": "பென்சைல் குளோரைடு (Benzyl chloride)."}, {"id": "SCI22_03S2_129", "paper": "P2022_03S2", "origNo": "129", "q": "எலக்ட்ரான் கவர் தன்மையை கணக்கிடும் பாலிங் அளவீடு முறையில், இரு அணுக்களுக்கு இடையே உள்ள எலக்ட்ரான் தன்மை வித்தியாசம் 1.7 எனில் பிணைப்பின் தன்மை:", "options": ["60% அயனித் தன்மையும் 40% சகப்பிணைப்புத் தன்மையும்", "40% அயனித் தன்மையும் 60% சகப்பிணைப்புத் தன்மையும்", "50% அயனித் தன்மையும் 50% சகப்பிணைப்புத் தன்மையும்", "80% அயனித் தன்மையும் 20% சகப்பிணைப்புத் தன்மையும்"], "ans": [2], "exp": "50% அயனித் தன்மையும் 50% சகப்பிணைப்புத் தன்மையும்."}, {"id": "SCI22_03S2_130", "paper": "P2022_03S2", "origNo": "130", "q": "தூய நீர் லிட்மஸ் தாளுடன் வினைபுரிந்து ______ மாற்றத்தை தருகிறது.", "options": ["நீலம், சிவப்பாக மாறும்", "சிவப்பு, நீலமாக மாறும்", "எந்த மாற்றமும் இல்லை", "நீர் ஆவியாகிறது"], "ans": [2], "exp": "எந்த மாற்றமும் இல்லை (தூய நீர் நடுநிலையானது, pH = 7)."}, {"id": "SCI22_03S2_131", "paper": "P2022_03S2", "origNo": "131", "q": "CuSO₄·5H₂O ல் எத்தனை நீர் மூலக்கூறுகள் ஈதல் சகப்பிணைப்பின் மூலம் இணைக்கப்பட்டுள்ளன?", "options": ["ஐந்து நீர் மூலக்கூறுகள்", "நான்கு நீர் மூலக்கூறுகள்", "மூன்று நீர் மூலக்கூறுகள்", "இரண்டு நீர் மூலக்கூறுகள்"], "ans": [1], "exp": "நான்கு நீர் மூலக்கூறுகள் ([Cu(H₂O)₄]SO₄·H₂O)."}, {"id": "SCI22_03S2_132", "paper": "P2022_03S2", "origNo": "132", "q": "கீழ்க்கண்டவற்றுள் எது எளிய வாலை வடித்தல் முறையின் மூலம் தூய்மைப்படுத்தப்படுகிறது?", "options": ["அனிலின் மற்றும் டர்பன்டைன்", "நைட்ரோபென்சீன் மற்றும் பென்சீன்", "எத்தில் ஆல்கஹால் மற்றும் அனிலின்", "அனிலின் மற்றும் கிளிசரால்"], "ans": [1], "exp": "நைட்ரோபென்சீன் மற்றும் பென்சீன் (கொதிநிலை வேறுபாடு அதிகம்)."}, {"id": "SCI22_03S2_133", "paper": "P2022_03S2", "origNo": "133", "q": "0.025 கிராம் சர்க்கரை 0.475 கிராம் நீரில் கரைக்கப்பட்டுள்ள கரைசலில் உள்ள கரைபொருளின் நிறை சதவீதத்தை கணக்கிடுக:", "options": ["25%", "2.5%", "5%", "4.75%"], "ans": [2], "exp": "0.025 / (0.025 + 0.475) × 100 = 0.025 / 0.5 × 100 = 5%."}, {"id": "SCI22_03S2_134", "paper": "P2022_03S2", "origNo": "134", "q": "எந்த வகை ரெசின் தெர்மோகோலை பள்ளியிலுள்ள குழந்தைகள் தங்கள் செயல் திட்டத்திற்கு பயன்படுத்தக் கூடாது?", "options": ["4 PS", "5 PS", "6 PS", "7 PS"], "ans": [2], "exp": "6 PS (பாலிஸ்டைரீன் – ரெசின் கோடு #6)."}, {"id": "SCI22_03S2_135", "paper": "P2022_03S2", "origNo": "135", "q": "எத்தகைய சுவையூட்டிகள் உணவு வகைகளின் சுவையை மேம்படுத்துகின்றன?", "options": ["மோனோ சோடியம் குளூட்டமேட்", "சாக்கரீன்", "குர்குமின்", "கரோட்டின்"], "ans": [0], "exp": "மோனோ சோடியம் குளூட்டமேட் (MSG)."}, {"id": "SCI22_03S2_136", "paper": "P2022_03S2", "origNo": "136", "q": "கீழே கொடுக்கப்பட்டுள்ளதில் சரியான இணை எவை?\n(a) ஏதுவாக்கி இயங்குமுறை – கேலோடிராபிஸ்\n(b) நெம்புகோல் இயங்குமுறை – சால்வியா\n(c) பொறி இயங்குமுறை – ஆரம்\n(d) விழுகுழி இயங்குமுறை – அரிஸ்டலோக்கியா", "options": ["(a), (b), (c)", "(b), (c), (d)", "(c) மட்டும்", "(a) மற்றும் (b)"], "ans": [3], "exp": "(a) மற்றும் (b) சரியானவை (ஆரம் விழுகுழி இயங்குமுறை, அரிஸ்டலோக்கியா பொறி இயங்குமுறை)."}, {"id": "SCI22_03S2_137", "paper": "P2022_03S2", "origNo": "137", "q": "பொருத்துக (பயிர் – நோய் எதிர்க்கும் இரகம்):\n(a) கோதுமை – (i) பூசா பனிப்பந்து K-1\n(b) காலிஃபிளவர் – (ii) பூசா கவுரவ்\n(c) கடுகு – (iii) பூசா A4\n(d) வெண்டை – (iv) ஹிம்கிரி", "options": ["(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"], "ans": [1], "exp": "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)."}, {"id": "SCI22_03S2_138", "paper": "P2022_03S2", "origNo": "138", "q": "உண்ணக்கூடிய விதைகளுக்காக வளர்க்கப்படும் எல்லாத் தானிய வகைகளுமே ______ குடும்பத்தை சார்ந்ததாகும்.", "options": ["அரிகேசி", "போயேசி", "லெகூமினேசி", "சொலனேசி"], "ans": [1], "exp": "போயேசி (Poaceae)."}, {"id": "SCI22_03S2_139", "paper": "P2022_03S2", "origNo": "139", "q": "உட்குழிந்தமைந்த இலைத் துளைகள் காணப்படுபவைகள்:", "options": ["நீர்வாழ்த்தாவரங்கள்", "இடைநிலைத் தாவரங்கள்", "வறண்ட நிலத்தாவரங்கள்", "உவர் சதுப்பு நிலத்தாவரங்கள்"], "ans": [2], "exp": "வறண்ட நிலத்தாவரங்கள் (Xerophytes)."}, {"id": "SCI22_03S2_140", "paper": "P2022_03S2", "origNo": "140", "q": "மிதவை உயிரிகள் (Phytoplanktons) இவற்றிற்கு உதாரணம் ஆகும்:", "options": ["நுகர்வோர்கள்", "சிதைப்பவைகள்", "உற்பத்தியாளர்கள்", "ஊண் உண்ணிகள்"], "ans": [2], "exp": "உற்பத்தியாளர்கள் (Producers)."}, {"id": "SCI22_03S2_141", "paper": "P2022_03S2", "origNo": "141", "q": "கொடுக்கப்பட்டுள்ள கூற்றுகளை கருத்தில் கொள்க:\n(a) ஆண் முன்முதிர்வு மலர்களில் மகரந்ததாள்கள் முன் முதிர்ச்சியடையும்.\n(b) பெண் முன்முதிர்வு மலர்களில் மகரந்ததாள்கள் முன் முதிர்ச்சியடையும்.\n(c) இருபால் மலர்களில் ஹெர்கோகேமி காணப்படுகிறது.\n(d) லைத்ரம் இரு சூலகத்தண்டு நீளமுடையது.", "options": ["(a) மற்றும் (c) சரியானவை", "(b) மற்றும் (d) சரியானவை", "(b) மற்றும் (c) சரியானவை", "(a) மற்றும் (d) சரியானவை"], "ans": [0], "exp": "(a) மற்றும் (c) சரியானவை (லைத்ரம் மும்மடி சூலகத்தண்டு நீளம் கொண்டது)."}, {"id": "SCI22_03S2_142", "paper": "P2022_03S2", "origNo": "142", "q": "மலரின் இன்றியமையாத பாகங்கள்:", "options": ["புல்லி வட்டம் மற்றும் அல்லி வட்டம்", "புல்லி வட்டம் மற்றும் மகரந்ததாள் வட்டம்", "அல்லி வட்டம் மற்றும் சூலக வட்டம்", "மகரந்ததாள் வட்டம் மற்றும் சூலக வட்டம்"], "ans": [3], "exp": "மகரந்ததாள் வட்டம் மற்றும் சூலக வட்டம் (Androecium and Gynoecium)."}, {"id": "SCI22_03S2_143", "paper": "P2022_03S2", "origNo": "143", "q": "கழிவு நீக்க உறுப்புகளாக மால்பீஜியன் குழல்கள் அல்லது பச்சை சுரப்பிகளை கொண்டுள்ள விலங்குகள் அடங்கிய தொகுதி:", "options": ["வளை தசைப்புழுக்கள்", "மெல்லுடலிகள்", "தட்டைப்புழுக்கள்", "கணுக்காலிகள்"], "ans": [3], "exp": "கணுக்காலிகள் (Arthropoda)."}, {"id": "SCI22_03S2_144", "paper": "P2022_03S2", "origNo": "144", "q": "குழந்தை பிறப்பின்போது 'நிர்ப்பந்த அனிச்சைச் செயலை' (Let down reflex) ஏற்படுத்தும் ஹார்மோன்:", "options": ["ஆக்ஸிடோசின்", "வாசோபிரஸ்ஸின்", "புரோலாக்டின்", "லூட்டினைசிங் ஹார்மோன்"], "ans": [0], "exp": "ஆக்ஸிடோசின் (Oxytocin)."}, {"id": "SCI22_03S2_145", "paper": "P2022_03S2", "origNo": "145", "q": "அனைத்து பெண்களும் அண்டங்களுடன் பிறக்கின்றனர். ஆனால் சிலருக்கு செயல்படும் கருப்பை இருக்காது. இந்நிலை எவ்வாறு அழைக்கப்படுகிறது?", "options": ["அண்டகக்கட்டிகள்", "மேயர் ரோகிடான்ஸ்கி நோய்க் குறைபாடு", "மறை விந்தகம்", "பிராக்ஸ்டர்-ஹிக்ஸ் சுருக்கங்கள்"], "ans": [1], "exp": "மேயர் ரோகிடான்ஸ்கி நோய்க் குறைபாடு (Mayer-Rokitansky syndrome)."}, {"id": "SCI22_03S2_146", "paper": "P2022_03S2", "origNo": "146", "q": "ஒரு குழந்தை டவுன் நோய்க்குறியீட்டால் பாதிக்கப்பட்டுள்ளது. அக்குழந்தையின் 21-வது குரோமோசோமின் நிலை என்ன?", "options": ["21 + 1", "21 − 2", "21 − 1", "21 + 2"], "ans": [0], "exp": "21 + 1 (Trisomy 21)."}, {"id": "SCI22_03S2_147", "paper": "P2022_03S2", "origNo": "147", "q": "சரியான இணையைத் தேர்ந்தெடுக்கவும்:", "options": ["கணவாய் மீன்கள் – மெல்லுடலிகள்", "முல்லட் – முட்தோலிகள்", "ஆக்டோபஸ் – முட்தோலிகள்", "சாலமாண்டர் – ஊர்வன"], "ans": [0], "exp": "கணவாய் மீன்கள் – மெல்லுடலிகள் (Cuttle Fish – Mollusca)."}, {"id": "SCI22_03S2_148", "paper": "P2022_03S2", "origNo": "148", "q": "கொடுக்கப்பட்டுள்ள திசுக்கள் மற்றும் அவற்றின் பணிகளில் சரியான இணையைத் தேர்ந்தெடுக்கவும்:", "options": ["தூண் எபிதீலியம் – சுரத்தல் மற்றும் உறிஞ்சுதல்", "சுரக்கும் எபிதீலியம் – காயங்கள் மற்றும் நோய்க் கிருமிகள் உட்புகுதலிலிருந்து உடலை பாதுகாக்கிறது", "குறுயிழை எபிதீலியம் – எபிதீலியத்தின் புறப் பரப்பில் வேதிப் பொருட்களை சுரக்கின்றன", "தட்டை எபிதீலியம் – துகள்களை அல்லது கோழைகளை ஒரு குறிப்பிட்ட திசையில் எபிதீலியத்தின் மீது நகர்த்துவது"], "ans": [0], "exp": "தூண் எபிதீலியம் – சுரத்தல் மற்றும் உறிஞ்சுதல் (Columnar epithelium)."}, {"id": "SCI22_03S2_149", "paper": "P2022_03S2", "origNo": "149", "q": "லாங்கர்ஹானின் திட்டுகளில் உள்ள டெல்டா செல்களால் சுரக்கப்படும் ஹார்மோன் எது?", "options": ["குளுக்ககான்", "இன்சுலின்", "கிளைகோஜன்", "சொமட்டோஸ்டேடின்"], "ans": [3], "exp": "சொமட்டோஸ்டேடின் (Somatostatin)."}, {"id": "SCI22_03S2_150", "paper": "P2022_03S2", "origNo": "150", "q": "இரத்தஓட்டம் நடைபெறும் சரியான வரிசை எது?", "options": ["ஏட்ரியம் → வெண்ட்ரிகிள் → தமனி → சிறை", "வெண்ட்ரிகிள் → ஏட்ரியம் → சிறை → தமனி", "வெண்ட்ரிகிள் → சிறை → ஏட்ரியம் → தமனி", "ஏட்ரியம் → வெண்ட்ரிகிள் → சிறை → தமனி"], "ans": [0], "exp": "ஏட்ரியம் → வெண்ட்ரிகிள் → தமனி → சிறை."}, {"id": "SCI22_04S1_121", "paper": "P2022_04S1", "origNo": "121", "q": "அணைக்கட்டுகளில் மேல்புறத்தை விட அடிப்புறம் வலிமையானதாகவும், அகலமானதாகவும் அமைக்கப்பட்டிருப்பது ஏன்?", "options": ["குறைவான அழுத்தத்தை தாங்கிக் கொள்ள", "அதிகமான அழுத்தத்தை தாங்கிக் கொள்ள", "அழுத்தம் அதிகரிக்கவும் இல்லை குறையவும் இல்லை", "எப்பொழுதும் அழுத்தம் மாறாது"], "ans": [1], "exp": "ஆழம் அதிகரிக்க நீரின் அழுத்தம் அதிகரிக்கும் (P = hρg)."}, {"id": "SCI22_04S1_122", "paper": "P2022_04S1", "origNo": "122", "q": "ஒரு கோளின் வளிமண்டலத்தில் ஒலியின் திசைவேகம் 400 மீவி⁻¹ எனில் எதிரொலி கேட்க ஒலி மூலத்திற்கும் எதிரொலிக்கும் பரப்பிற்கும் இடையே தேவையான குறைந்தபட்ச தொலைவு:", "options": ["17 மீ", "20 மீ", "25 மீ", "50 மீ"], "ans": [1], "exp": "d = v × t / 2 = 400 × 0.1 / 2 = 20 மீ."}, {"id": "SCI22_04S1_123", "paper": "P2022_04S1", "origNo": "123", "q": "L நீளம் கொண்ட கடத்தியின் மின்தடை R ஆகும். இதன் நீளம் nL ஆக மாற்றப்படும்போது புதிய மின்தடை:", "options": ["nR", "(n/2)R", "n²R", "n³R"], "ans": [2], "exp": "பருமன் மாறாமல் நீளம் n மடங்காகும்போது A = A/n, எனவே R' = n²R."}, {"id": "SCI22_04S1_124", "paper": "P2022_04S1", "origNo": "124", "q": "125 cm குவியதூரம் கொண்ட கண்ணாடியால் செய்யப்பட்ட லென்சின் திறனைக் காண்க:", "options": ["0.67 D", "0.8 D", "0.72 D", "0.78 D"], "ans": [1], "exp": "P = 100 / f(cm) = 100 / 125 = 0.8 D."}, {"id": "SCI22_04S1_125", "paper": "P2022_04S1", "origNo": "125", "q": "வெப்பநிலை மாறா நிகழ்வில் வாயுவால் செய்யப்பட்ட வேலைக்கான வாய்ப்பாடு:", "options": ["W = μRT ln(Vf/Vi)", "W = μRT ln(Vi/Vf)", "W = (1/μRT) ln(Vf/Vi)", "W = (1/μRT) ln(Vi/Vf)"], "ans": [0], "exp": "W = μRT ln(Vf/Vi)."}, {"id": "SCI22_04S1_126", "paper": "P2022_04S1", "origNo": "126", "q": "8 கி.கி மற்றும் 2 கி.கி நிறையுடைய இரு பொருள்கள் வழுவழுப்பாக உள்ள பரப்பில் ஒன்றோடு ஒன்று தொடர்பு கொண்டுள்ளன. அவை 15 N அளவிலான கிடைமட்ட விசை கொண்டு நகர்த்தப்படுகின்றன எனில், 2 கி.கி நிறையுடைய பொருள் அடையும் விசையை கணக்கிடுக:", "options": ["4 N", "3 N", "2 N", "5 N"], "ans": [1], "exp": "a = 15/(8+2) = 1.5 m/s²; F₂ = 2 × 1.5 = 3 N."}, {"id": "SCI22_04S1_127", "paper": "P2022_04S1", "origNo": "127", "q": "வடிவியல் நீளம் 18 cm கொண்ட சீரான சட்ட காந்தம் ஒன்றின் காந்த நீளம் என்ன?", "options": ["5 cm", "10 cm", "15 cm", "20 cm"], "ans": [2], "exp": "காந்த நீளம் = (5/6) × வடிவியல் நீளம் = (5/6) × 18 = 15 cm."}, {"id": "SCI22_04S1_128", "paper": "P2022_04S1", "origNo": "128", "q": "Be(OH)₂, Ba(OH)₂ மற்றும் H₂O ஆகியவற்றின் தன்மைகள் முறையே:", "options": ["நடுநிலை, ஈரியல்பு தன்மை, நடுநிலை", "ஈரியல்பு, காரத்தன்மை, ஈரியல்பு", "ஈரியல்பு தன்மை, காரத்தன்மை, ஈரியல்பு தன்மை", "காரத்தன்மை, காரத்தன்மை, நடுநிலை"], "ans": [1], "exp": "ஈரியல்பு (Be(OH)₂), காரத்தன்மை (Ba(OH)₂), ஈரியல்பு/நடுநிலை (H₂O)."}, {"id": "SCI22_04S1_129", "paper": "P2022_04S1", "origNo": "129", "q": "எரியும் பனிக்கட்டி என்பது:", "options": ["நீர் மற்றும் ஈத்தேனின் உறைகலவை", "மீத்தேன் மற்றும் ஈத்தேனின் உறைகலவை", "நீர் மற்றும் மீத்தேனின் உறைகலவை", "மீத்தேன் மற்றும் புரப்பேனின் உறைகலவை"], "ans": [2], "exp": "நீர் மற்றும் மீத்தேனின் உறைகலவை (Methane clathrate)."}, {"id": "SCI22_04S1_130", "paper": "P2022_04S1", "origNo": "130", "q": "2 g NaOH 500 மிலி நீரில் கரைக்கப்பட்ட கரைசலின் நார்மாலிட்டி ______.", "options": ["0.1 N", "0.5 N", "0.05 N", "0.2 N"], "ans": [0], "exp": "(2/40) / 0.5 L = 0.05 / 0.5 = 0.1 N."}, {"id": "SCI22_04S1_131", "paper": "P2022_04S1", "origNo": "131", "q": "காரங்கள் அம்மோனியம் உப்புடன் வினைபுரிந்து கொடுப்பவை:", "options": ["உலோக உப்பு", "அம்மோனியா வாயு", "நீர்", "உலோக உப்பு, அம்மோனியா வாயு மற்றும் நீர்"], "ans": [3], "exp": "உலோக உப்பு, அம்மோனியா வாயு மற்றும் நீர்."}, {"id": "SCI22_04S1_132", "paper": "P2022_04S1", "origNo": "132", "q": "பென்சீன் + Pt/H₂ → ? இவ்வினையின் விளைப்பொருளை கண்டுபிடிக்கவும்.", "options": ["வளைய ஹெக்சேன்", "வளைய பென்டேன்", "வளைய ஹெக்சனால்", "பென்சோகுயினோன்"], "ans": [0], "exp": "வளைய ஹெக்சேன் (Cyclohexane)."}, {"id": "SCI22_04S1_133", "paper": "P2022_04S1", "origNo": "133", "q": "எலக்ட்ரானின் அலைத்தன்மையானது டேவிசன் மற்றும் ஜெர்மரால் சோதனை செய்யப்பட்டு உறுதிப்படுத்தப்பட்ட படிகம் எது?", "options": ["Na", "Ni", "Zn", "Nb"], "ans": [1], "exp": "Ni (நிக்கல் படிகம்)."}, {"id": "SCI22_04S1_134", "paper": "P2022_04S1", "origNo": "134", "q": "C₂H₅OH —(O / K₂Cr₂O₇/H⁺)→ A + H₂O. இவ்வினையில் 'A' என்ற விளைபொருள் என்ன?", "options": ["மெத்தனாயிக் அமிலம்", "எத்தனாயிக் அமிலம்", "புரப்பனாயிக் அமிலம்", "பியூட்டனாயிக் அமிலம்"], "ans": [1], "exp": "எத்தனாயிக் அமிலம் (Ethanoic acid – CH₃COOH)."}, {"id": "SCI22_04S1_135", "paper": "P2022_04S1", "origNo": "135", "q": "'A' என்ற உலோகம் வரிசை எண்: 4 தொகுதி எண் 11 கொண்டது. உலோகம் 'A' ஆனது ஈரக் காற்றுடன் வினைபுரிந்து பச்சை நிற படலத்தை உருவாக்குகிறது எனில் 'A' என்ற உலோகம்:", "options": ["Ag", "Cu", "Cr", "Zn"], "ans": [1], "exp": "Cu (தாமிரம்)."}, {"id": "SCI22_04S1_136", "paper": "P2022_04S1", "origNo": "136", "q": "DNA வின் இரண்டு இழைகளை தனியாக பிரிக்கும் நொதியின் பெயர்:", "options": ["டோபோஐசோமெரேஸ்", "ஹேலிக்கேஸ்", "லைகேஸ்", "செல்லுலேஸ்"], "ans": [1], "exp": "ஹேலிக்கேஸ் (Helicase)."}, {"id": "SCI22_04S1_137", "paper": "P2022_04S1", "origNo": "137", "q": "பொருத்துக:\n(a) நைட்ரோபேக்டர் – (i) வைட்டமின்கள்\n(b) B. பாலிமிக்ஸா – (ii) அசிட்டிக் அமிலம்\n(c) அசடோபேக்டர் அசிட்டி – (iii) பாலிமிக்ஸின்\n(d) E. கோலை – (iv) நைட்ரஜன் நிலை நிறுத்தல்", "options": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)", "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)"], "ans": [2], "exp": "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)."}, {"id": "SCI22_04S1_138", "paper": "P2022_04S1", "origNo": "138", "q": "குறைந்த வெப்பநிலை மாறுபாடுகளை மட்டும் பொருத்துக் கொள்ளும் உயிரினங்கள்:", "options": ["ஒளிநாட்ட தாவரங்கள்", "நிழல் நாட்டத் தாவரங்கள்", "யூரிதெர்மல்", "ஸ்டெனோதெர்மல்"], "ans": [3], "exp": "ஸ்டெனோதெர்மல் (Stenothermal)."}, {"id": "SCI22_04S1_139", "paper": "P2022_04S1", "origNo": "139", "q": "கரும்பு தாவரத்தில் கணுவிடைப்பகுதி நீட்சியைத் தூண்ட கீழ்க்கண்டவற்றுள் எந்த ஹார்மோனைப் பயன்படுத்த வேண்டும்?", "options": ["எத்திலின்", "சைட்டோகைனின்", "ஜிப்ரலின்", "ஆக்சின்"], "ans": [2], "exp": "ஜிப்ரலின் (Gibberellin)."}, {"id": "SCI22_04S1_140", "paper": "P2022_04S1", "origNo": "140", "q": "உருவாக்க கருவுறாவித்து (Generative apospory) காணப்படுவது:", "options": ["சிட்ரஸ்", "மாஞ்சிஃபெரா", "ஏர்வா", "ஹிராசியம்"], "ans": [3], "exp": "ஹிராசியம் (Hieracium) / குறிப்பு: பன்மடி இனப்பெருக்க வகைகளில் Hieracium குறிப்பிடப்படுகிறது."}, {"id": "SCI22_04S1_141", "paper": "P2022_04S1", "origNo": "141", "q": "கீழ்க்கண்டவற்றில் எது ஆர்க்கி பாக்டீரியம் இல்லை?", "options": ["மெத்தனோ பாக்டீரியம்", "ஹாலோ பாக்டீரியம்", "தெர்மோ பிளாஸ்மா", "அசட்டோ பாக்டர்"], "ans": [3], "exp": "அசட்டோ பாக்டர் (Acetobacter)."}, {"id": "SCI22_04S1_142", "paper": "P2022_04S1", "origNo": "142", "q": "டி.என்.ஏ விரல் ரேகைத் தொழில் நுட்பத்தில் \"VNTRs\" என்பது:", "options": ["மரபுப் பண்பு மாற்றப்பட்ட உயிரிகளை உருவாக்குவதற்கான அயல் ஜீன்", "rDNA-வை உருவாக்குவதற்கான கடத்தி", "அடையாளம் காண்பதற்கான மூலக்கூறு குறியீடு", "குளோனிங் செய்வதற்கான rDNA"], "ans": [2], "exp": "அடையாளம் காண்பதற்கான மூலக்கூறு குறியீடு (Molecular markers for identification)."}, {"id": "SCI22_04S1_143", "paper": "P2022_04S1", "origNo": "143", "q": "ஒருவர் இரத்த பரிசோதனை செய்தபோது இரத்தத்தட்டு செல்கள் எண்ணிக்கை குறைவாக இருப்பது கண்டறியப்பட்டது. இவர் எந்த தொற்றால் பாதிப்படைந்துள்ளார்?", "options": ["DEN - 1,2 வைரஸ்", "H1N1 வைரஸ்", "HIV வைரஸ்", "ராபிஸ் வைரஸ்"], "ans": [0], "exp": "DEN - 1,2 வைரஸ் (டெங்கு வைரஸ்)."}, {"id": "SCI22_04S1_144", "paper": "P2022_04S1", "origNo": "144", "q": "எந்த நோய் மனவளர்ச்சிக் குறைபாடு, தாமதமான வளர்ச்சி, நடத்தை சார்ந்த பிரச்சனைகள், பலவீனமான தசை அமைப்பு, பார்வை குறைபாடு மற்றும் கேட்டல் குறைபாடு போன்றவற்றோடு தொடர்புடையது?", "options": ["மோனோசோமி (2n − 1)", "டிரைசோமி (2n + 1)", "நல்லிசோமி (2n − 2)", "நான்மய நிலை (4n)"], "ans": [1], "exp": "டிரைசோமி (2n + 1 – எ.கா. டவுன் நோய்க்குறி)."}, {"id": "SCI22_04S1_145", "paper": "P2022_04S1", "origNo": "145", "q": "அடிப்படை வளர்சிதை மாற்ற வீதம் மற்றும் உடல் வெப்ப உற்பத்தியை ஒழுங்குபடுத்தும் ஹார்மோன்:", "options": ["தைராக்ஸின்", "மெலடோனின்", "வாசோப்ரஸ்ஸின்", "FSH"], "ans": [0], "exp": "தைராக்ஸின் (Thyroxine)."}, {"id": "SCI22_04S1_146", "paper": "P2022_04S1", "origNo": "146", "q": "எரித்ரோபிளாஸ்டோசிஸ் எனும் திசுப் பொருந்தாநிலை இந்த தம்பதியினரிடையே பிறக்கும் குழந்தைக்கு ஏற்படுகிறது:", "options": ["Rh⁻ᵛᵉ தாய், Rh⁺ᵛᵉ தந்தை", "Rh⁻ᵛᵉ தாய், Rh⁻ᵛᵉ தந்தை", "Rh⁺ᵛᵉ தாய், Rh⁻ᵛᵉ தந்தை", "Rh⁺ᵛᵉ தாய், Rh⁺ᵛᵉ தந்தை"], "ans": [0], "exp": "Rh⁻ᵛᵉ தாய், Rh⁺ᵛᵉ தந்தை."}, {"id": "SCI22_04S1_147", "paper": "P2022_04S1", "origNo": "147", "q": "கிரையோபிரிசர்வேசன் தொழில் நுட்பத்திற்கு எந்த வேதிப்பொருள் பயன்படுத்தப்படுகிறது?", "options": ["நைட்ரஜன்", "நீர்ம நைட்ரஜன்", "ஐஸ்", "பார்மலின்"], "ans": [1], "exp": "நீர்ம நைட்ரஜன் (Liquid Nitrogen, −196°C)."}, {"id": "SCI22_04S1_148", "paper": "P2022_04S1", "origNo": "148", "q": "தசைகளின் செயல்பாடுகள் குறைவது அல்லது முற்றிலும் முடங்கிப் போகும் நிலை:", "options": ["தசைச் சோர்வு", "தசைச் செயலிழப்பு", "தசைப்பிடிப்பு", "தசைச்சிதைவு நோய்"], "ans": [1], "exp": "தசைச் செயலிழப்பு (Atrophy)."}, {"id": "SCI22_04S1_149", "paper": "P2022_04S1", "origNo": "149", "q": "கருப்பை வாய் புற்று நோய்க்கான தடுப்பூசி பெண் குழந்தைகளில் போடப்படும் வயது:", "options": ["9 - 10 வயதில்", "9 - 11 வயதில்", "9 - 12 வயதில்", "9 - 13 வயதில்"], "ans": [3], "exp": "9 - 13 வயதில் (HPV vaccine)."}, {"id": "SCI22_04S1_150", "paper": "P2022_04S1", "origNo": "150", "q": "வலது ஏட்ரியோ வெண்ட்ரிக்குலார் வால்வில், வால்வின் இதழ் முனைகள் எந்த தசை நீட்சிகளால் பொருத்தப்பட்டுள்ளது?", "options": ["பாப்பில்லரி தசைகள்", "இதயத் தசைகள்", "கார்டே டென்டினே", "வரித்தசைகள்"], "ans": [2], "exp": "கார்டே டென்டினே (Chordae tendinae)."}, {"id": "SCI22_04S2_121", "paper": "P2022_04S2", "origNo": "121", "q": "அணுக்கரு பிளவு தொடர்வினையில் மாறு நிலை நிறை எனப்படுவது :", "options": ["931 mev அளவிற்கு ஆற்றலை அளிக்கக்கூடிய குறைந்தபட்ச நிறை கொண்ட எரிபொருள்", "தொடர்வினையைத் தொடர்ந்து நிலைநிறுத்த தேவையான குறைந்தபட்ச நிறை கொண்ட எரிபொருள்", "10⁶ °C அளவிற்கான வெப்பநிலையை அளிக்கவல்ல குறைந்தபட்ச நிறை கொண்ட எரிபொருள்", "கட்டுப்பாடான தொடர்வினையை தொடர்வதற்கான அதிகபட்ச நிறை கொண்ட எரிபொருள்"], "ans": [1], "exp": "தொடர்வினையைத் தொடர்ந்து நிலைநிறுத்த தேவையான குறைந்தபட்ச நிறை (Critical mass)."}, {"id": "SCI22_04S2_122", "paper": "P2022_04S2", "origNo": "122", "q": "கீழே கொடுக்கப்பட்டவைகளில் ஆற்றலை ஒரு வடிவத்திலிருந்து மற்றொரு வடிவத்திற்கு மாற்றாதது எது ?", "options": ["மின்மாற்றி", "AC டைனமோ", "DC மோட்டார்", "ஒலி பெருக்கி"], "ans": [0], "exp": "மின்மாற்றி (Transformer) மின்னாற்றலை மின்னாற்றலாகவே (மின்னழுத்தத்தை) மாற்றுகிறது."}, {"id": "SCI22_04S2_123", "paper": "P2022_04S2", "origNo": "123", "q": "ஒரு பொருளின் நீள் விரிவெண், பரப்பு பெருக்க எண் மற்றும் பரும விரிவெண் இவற்றிற்கு இடையேயுள்ள தகவு :", "options": ["1 : 2 : 3", "3 : 2 : 1", "2 : 3 : 1", "1 : 3 : 2"], "ans": [0], "exp": "α : β : γ = 1 : 2 : 3."}, {"id": "SCI22_04S2_124", "paper": "P2022_04S2", "origNo": "124", "q": "படுகோணத்தின் மதிப்பு 30°. படுகதிருக்கும் எதிரொளிப்பு கதிருக்கும் இடையே உள்ள கோணம் :", "options": ["30°", "15°", "20°", "60°"], "ans": [3], "exp": "i = r = 30°, எனவே i + r = 60°."}, {"id": "SCI22_04S2_125", "paper": "P2022_04S2", "origNo": "125", "q": "நீர்மத்தில் உள்ள காற்று குமிழியினுள் மிகையழுத்தத்திற்கும் சோப்பு குமிழியினுள் மிகையழுத்தத்திற்குமான தகவு :", "options": ["1 : 4", "1 : 2", "4 : 1", "2 : 1"], "ans": [1], "exp": "காற்று குமிழி (2T/R) : சோப்பு குமிழி (4T/R) = 1 : 2."}, {"id": "SCI22_04S2_126", "paper": "P2022_04S2", "origNo": "126", "q": "இந்தியாவில் வீடுகளின் பயன்பாட்டிற்கு 220 V மின்னழுத்த வேறுபாட்டில் மின்சாரம் அளிக்கப்படுகிறது. இது அமெரிக்காவில் 110 V அளவு என அளிக்கப்படுகிறது. இந்தியாவில் பயன்படுத்தப்படும் 60 W மின்விளக்கின் மின்தடை R எனில் அமெரிக்காவில் பயன்படுத்தப்படும் 60 W மின்விளக்கின் மின்தடை :", "options": ["R", "2R", "R/4", "R/2"], "ans": [2], "exp": "R = V²/P என்பதால் V பாதியானால் மின்தடை R/4 ஆகும்."}, {"id": "SCI22_04S2_127", "paper": "P2022_04S2", "origNo": "127", "q": "A, B, C, D என்ற நான்கு பொருள்களின் ஒளிவிலகல் எண்கள் முறையே 1.21, 1.32, 1.42, 2.7 இவற்றில் ஒளியின் திசைவேகம் பெருமமாக உள்ள பொருள் எது ?", "options": ["D", "C", "B", "A"], "ans": [3], "exp": "v = c/n என்பதால் ஒளிவிலகல் எண் குறைவாக உள்ள A-ல் ஒளியின் திசைவேகம் பெருமம்."}, {"id": "SCI22_04S2_128", "paper": "P2022_04S2", "origNo": "128", "q": "காற்றேற்றம் செய்யப்பட்ட குளிர்பானங்களில் கீழ்க்காணும் தத்துவம் பயன்படுகிறது :", "options": ["அழுத்த அதிகரிப்பு வாயுவின் கரைதிறனை அதிகரிக்கும்.", "பருமன் குறைப்பு வாயுவின் கரைதிறனை அதிகரிக்கும்.", "அழுத்த குறைப்பு வாயுவின் கரைதிறனை அதிகரிக்கும்.", "வெப்பநிலை குறைப்பு வாயுவின் கரைதிறனை அதிகரிக்கும்."], "ans": [0], "exp": "ஹென்றி விதிப்படி அழுத்தம் அதிகரிக்க வாயுவின் கரைதிறன் அதிகரிக்கும்."}, {"id": "SCI22_04S2_129", "paper": "P2022_04S2", "origNo": "129", "q": "பெர்ரிக் ஆக்சைடில் இரும்பின் இணைதிறன் ______.", "options": ["2", "4", "3", "5"], "ans": [2], "exp": "பெர்ரிக் ஆக்சைடு (Fe₂O₃) என்பதில் இரும்பின் இணைதிறன் 3."}, {"id": "SCI22_04S2_130", "paper": "P2022_04S2", "origNo": "130", "q": "X என்ற நேர்மின்அயனியின் இணைதிறன் 2 மற்றும் Y என்ற எதிர்மின் அயனியின் இணைதிறன் 1 எனில் அச்சேர்மத்தின் வேதி வாய்ப்பாடு :", "options": ["XY₂", "X₂Y", "XY", "XY₃"], "ans": [0], "exp": "இணைதிறன்களை மாற்றி எழுத XY₂ கிடைக்கும்."}, {"id": "SCI22_04S2_131", "paper": "P2022_04S2", "origNo": "131", "q": "நன்றாக அறியப்பட்ட ஃபுல்லரின் மூலக்கூறு வாய்ப்பாடு :", "options": ["Ce₇₀", "C₄₀", "C₆₀", "Cl₆₀"], "ans": [2], "exp": "பக்மின்ஸ்டர் ஃபுல்லரின் (C₆₀)."}, {"id": "SCI22_04S2_132", "paper": "P2022_04S2", "origNo": "132", "q": "ஒரு கரைசலின் pOH மதிப்பு 9.5 எனில், அதன் pH மதிப்பு என்ன ?", "options": ["5.5", "4.5", "3.5", "6.5"], "ans": [1], "exp": "pH = 14 − pOH = 14 − 9.5 = 4.5."}, {"id": "SCI22_04S2_133", "paper": "P2022_04S2", "origNo": "133", "q": "கீழ்கண்டவற்றுள் எந்த மயக்க மருந்து ஆக்சிஜனுடன் வினைபுரிந்து நச்சுத் தன்மையுடைய கார்போனைல் குளோரைடை உருவாக்குகிறது ?", "options": ["நைட்ரஸ் ஆக்சைடு", "ஈதர்", "குளோரோஃபார்ம்", "புரப்பைல் ஹாலைடு"], "ans": [2], "exp": "குளோரோஃபார்ம் (CHCl₃) ஆக்சிஜனுடன் வினைபுரிந்து நச்சுத்தன்மையுடைய பாஸ்ஜீனை (COCl₂) தரும்."}, {"id": "SCI22_04S2_134", "paper": "P2022_04S2", "origNo": "134", "q": "வேதிச் சேர்மத்தை நீரில் கரைக்கும் போது ஹைட்ரஜன் அயனிகளை (H⁺) வெளியிடுகின்றன இதற்கு அமிலங்கள் என்றும், சில வேதிப் பொருட்களை நீரில் கரைக்கும் போது ஹைட்ராக்சைடு (OH⁻) அயனிகளைத் தரவல்லது காரங்கள் என்றும் கூறினார். இக்கொள்கையை முன் வைத்தவர் :", "options": ["லௌரி - ப்ரான்ஸ்டட் கொள்கை", "அரீனியஸ் கொள்கை", "லூயி கொள்கை", "ஆஸ்வால்ட் கொள்கை"], "ans": [1], "exp": "அரீனியஸ் கொள்கை (Arrhenius concept)."}, {"id": "SCI22_04S2_135", "paper": "P2022_04S2", "origNo": "135", "q": "கீழ்காணும் வினைகளில் எதில் நீர் ஒரு விளைப்பொருள் அல்ல ?", "options": ["நீர்த்த அமிலங்களுடன் உலோகங்களின் வினை", "ஹைட்ரஜனை கொண்டு உலோக ஆக்சைடுகளை ஒடுக்குதல்", "ஹைட்ரஜன் காற்றில் எரிதல்", "ஹைட்ரோகார்பன் காற்றில் எரிதல்"], "ans": [0], "exp": "நீர்த்த அமிலங்களுடன் உலோகங்கள் வினைபுரியும்போது உப்பு மற்றும் ஹைட்ரஜன் வாயு (H₂) உருவாகும்; நீர் உருவாகாது."}, {"id": "SCI22_04S2_136", "paper": "P2022_04S2", "origNo": "136", "q": "ஒரு சூலின் இரண்டு சூல் உறை இணையாமல் அமைந்த இடைவெளியின் பெயர் :", "options": ["சூலடி", "முளை வேர்", "முளை தண்டு", "சூல் துளை"], "ans": [3], "exp": "சூல் துளை (Micropyle)."}, {"id": "SCI22_04S2_137", "paper": "P2022_04S2", "origNo": "137", "q": "போதுமான அளவு ஈரப்பதமுள்ள இடங்களில் தொடங்கும் வழிமுறை வளர்ச்சி :", "options": ["நீர்நிலை வழிமுறை வளர்ச்சி", "இடைநிலை வழிமுறை வளர்ச்சி", "வரள்நில வழிமுறை வளர்ச்சி", "உவர் வழிமுறை வளர்ச்சி"], "ans": [1], "exp": "இடைநிலை வழிமுறை வளர்ச்சி (Mesosere)."}, {"id": "SCI22_04S2_138", "paper": "P2022_04S2", "origNo": "138", "q": "க்ரை' புரதம் எந்த பாக்டீரியத்திலிருந்து பிரித்தெடுக்கப்படுகிறது ?", "options": ["ரைசோபியம்", "அசடோபேக்டர்", "பேசில்லஸ் துரிஞ்சியன்சிஸ்", "லேக்டோ பேசில்லஸ்"], "ans": [2], "exp": "பேசில்லஸ் துரிஞ்சியன்சிஸ் (Bacillus thuringiensis - Bt)."}, {"id": "SCI22_04S2_139", "paper": "P2022_04S2", "origNo": "139", "q": "வாலிஸ் நேரியாவில் எந்த வகையான மகரந்தச் சேர்க்கை நடைபெறுகிறது ?", "options": ["காற்று மகரந்தச் சேர்க்கை", "விலங்கு மகரந்தச் சேர்க்கை", "நீர் மகரந்தச் சேர்க்கை", "எறும்பு மகரந்தச் சேர்க்கை"], "ans": [2], "exp": "நீர் மகரந்தச் சேர்க்கை (Hydrophilly)."}, {"id": "SCI22_04S2_140", "paper": "P2022_04S2", "origNo": "140", "q": "ஒரே பருமனுடைய ஒட்டுத்தண்டு மற்றும் வேர் கட்டையை சாய்வாக வெட்டி ஒட்டுத்தண்டை வேர்க்கட்டையுடன் டேப் பயன்படுத்தி ஒட்டுவது :", "options": ["நுனி ஒட்டுதல்", "அணுகு ஒட்டுதல்", "மொட்டு ஒட்டுதல்", "நா ஒட்டுதல்"], "ans": [3], "exp": "நா ஒட்டுதல் (Tongue grafting)."}, {"id": "SCI22_04S2_141", "paper": "P2022_04S2", "origNo": "141", "q": "எலுமிச்சை திட்டு நோய் ______ பாக்டீரியாவால் உண்டாகிறது.", "options": ["சாந்தோமோனாஸ் ஒரைசே", "எர்வினியா அமைலோவோரா", "ஸ்ட்ரெப்டோமைசிஸ் ஸ்கேபிஸ்", "சாந்தோமோனாஸ் சிட்ரி"], "ans": [3], "exp": "சாந்தோமோனாஸ் சிட்ரி (Xanthomonas citri)."}, {"id": "SCI22_04S2_142", "paper": "P2022_04S2", "origNo": "142", "q": "(a) உடல்செல் ஜீன் சிகிச்சை என்பது இனச் செல்களில் குறைபாடுடைய ஜீன்களை இடம் மாற்றப்படுதல்.\n(b) இனச் செல் ஜீன் சிகிச்சை என்பது இனப்பெருக்க செல்களில் சரியான ஜீன்கள் இடம் மாற்றப்படுதல்.\n(c) இனச்செல் ஜீன் சிகிச்சை என்பது விந்து மற்றும் அண்ட செல்களில் குறைபாடுடைய ஜீன்கள் இடம் மாற்றப்படுதல்.", "options": ["(a), (b) மற்றும் (c) தவறு", "(b) மற்றும் (c) சரி", "(a), (b) சரி ஆனால் (c) தவறு", "(a), (b) தவறு ஆனால் (c) சரி"], "ans": [1], "exp": "(b) மற்றும் (c) சரி (ஆங்கில வினாக்கூற்றுப்படி Germ line gene therapy)."}, {"id": "SCI22_04S2_143", "paper": "P2022_04S2", "origNo": "143", "q": "மூன்று நோய்த்தடுப்பு என்னும் ஒரு கூட்டு தடுப்பு மருந்து கீழ்காணும் மூன்று நோய்களைத் தடுக்கிறது :", "options": ["டிப்தீரியா, பெர்டூசிஸ், டெட்டனஸ்", "பொன்னுக்கு வீங்கி, தட்டம்மை, ருபெல்லா", "டெட்டனஸ், டிப்தீரியா, காசநோய்", "தட்டம்மை, போலியோ, டெட்டனஸ்"], "ans": [0], "exp": "DPT – டிப்தீரியா, பெர்டூசிஸ், டெட்டனஸ்."}, {"id": "SCI22_04S2_144", "paper": "P2022_04S2", "origNo": "144", "q": "கீழ்கண்ட சுரப்பிகளில் எது நாளமில்லா சுரப்பியாகவும், நிணநீர் உறுப்பாகவும் செயல்படுகிறது ?", "options": ["பாராதைராய்டு சுரப்பி", "தைராய்டு சுரப்பி", "தைமஸ் சுரப்பி", "கணையம்"], "ans": [2], "exp": "தைமஸ் சுரப்பி (Thymus gland)."}, {"id": "SCI22_04S2_145", "paper": "P2022_04S2", "origNo": "145", "q": "தவளையின் நரம்பு மண்டலத்தில் காணப்படும் மூளை மற்றும் தண்டுவட நரம்புகளின் எண்ணிக்கை :", "options": ["12 இணை மற்றும் 31 இணை", "10 இணை மற்றும் 12 இணை", "10 இணை மற்றும் 10 இணை", "31 இணை மற்றும் 12 இணை"], "ans": [2], "exp": "தவளையில் 10 இணை மூளை நரம்புகளும் 10 இணை தண்டுவட நரம்புகளும் உள்ளன."}, {"id": "SCI22_04S2_146", "paper": "P2022_04S2", "origNo": "146", "q": "கவிதாவின் அம்மா மதிய உணவு சமைப்பதற்காக கடல் நண்டினை கழுவிக்கொண்டு இருக்கிறார். கவிதா தன் அம்மாவிடம் நண்டின் இரத்தத்தை காண்பிக்கும்படி கேட்கிறாள். அது பார்ப்பதற்கு வெளிர் நீல நிறத்தில் இருக்கிறது. நண்டின் இரத்தத்தில் உள்ள நிறமியை கண்டுபிடிக்கவும் :", "options": ["ஹீமோகுளோபின்", "ஹீமோசயானின்", "ஹீமோலிம்ப்", "ஹீமோஎரித்ரின்"], "ans": [1], "exp": "ஹீமோசயானின் (Haemocyanin) தாமிரம் கொண்ட வெளிர் நீல நிறமி."}, {"id": "SCI22_04S2_147", "paper": "P2022_04S2", "origNo": "147", "q": "இயல்புக்கு மாறான பொருட்களால் இரத்த நாளங்களில் தோன்றும் அடைப்பு :", "options": ["குருதிநாளப் பையாக்கம்", "இரத்த சுருள் நாளங்கள்", "எம்போலிசம்", "அதிரோஸ்கிலரோசிஸ்"], "ans": [2], "exp": "எம்போலிசம் (Embolism)."}, {"id": "SCI22_04S2_148", "paper": "P2022_04S2", "origNo": "148", "q": "பாக்டீரியாக்களை சிதைக்கும் நொதியான ஐசோசைம் (Lysozyme) காணப்படும் பகுதி :", "options": ["முன்சிறுகுடல்", "நடுக்குடல்", "உமிழ்நீர்", "இரைப்பை"], "ans": [2], "exp": "உமிழ்நீர் (Saliva)."}, {"id": "SCI22_04S2_149", "paper": "P2022_04S2", "origNo": "149", "q": "தைராய்டு சுரப்பியின் சிறந்த செயல்பாடுகளுக்கான தினசரி அயோடினின் அளவு :", "options": ["120 gm", "120 µg", "120 mg", "120 dg"], "ans": [1], "exp": "தினசரி 120 µg (மைக்ரோகிராம்)."}, {"id": "SCI22_04S2_150", "paper": "P2022_04S2", "origNo": "150", "q": "பின்வருவனவற்றில் எந்த உடலுறுப்பில் இரத்த தந்துகிகள் காணப்படவில்லை ?", "options": ["எலும்புகள்", "பற்கள்", "நாக்கு", "குருத்தெலும்பு"], "ans": [3], "exp": "குருத்தெலும்பு (Cartilages)."}, {"id": "SCI22_05S1_121", "paper": "P2022_05S1", "origNo": "121", "q": "வெப்ப இயக்கவியல் அமைப்பின் PV வரைபடத்தில் A(1,2), B(2,2), C(2,4), D(1,4) ஆகிய முனைகளைக் கொண்ட செவ்வகச் சுற்று காட்டப்பட்டுள்ளது (P மதிப்பு Pa-ல், V மதிப்பு m³-ல்). ஒரு சுற்று நிகழ்விற்கான மொத்த வேலை :", "options": ["−2 J", "2 J", "4 J", "−4 J"], "ans": [1], "exp": "செவ்வகத்தின் பரப்பளவு = ΔP × ΔV = (4−2) × (2−1) = 2 J (எதிர்-கடிகார திசையில் −2 J)."}, {"id": "SCI22_05S1_122", "paper": "P2022_05S1", "origNo": "122", "q": "முழு அக எதிரொளிப்பு நிகழ்வில்:\n(A) ஒளியானது அடர்வு குறை ஊடகத்தில் இருந்து அடர்வுமிகு ஊடகத்திற்கு வரவேண்டும்.\n(B) படுகோணத்தின் மதிப்பானது மாறுநிலைக் கோணத்தைவிட அதிகமாக இருக்க வேண்டும்.", "options": ["(A) சரி, (B) தவறு", "(A) தவறு, (B) சரி", "(A), (B) இரண்டும் சரி", "(A), (B) இரண்டும் தவறு"], "ans": [1], "exp": "ஒளி அடர்வுமிகு ஊடகத்திலிருந்து அடர்வுகுறை ஊடகத்திற்குச் செல்ல வேண்டும்; எனவே (A) தவறு, (B) சரி."}, {"id": "SCI22_05S1_123", "paper": "P2022_05S1", "origNo": "123", "q": "சோடா நீரில் காற்று குமிழிகள் மேல்நோக்கி வருவதன் காரணம் :", "options": ["காற்று குமிழின் அடர்த்தி சோடா நீரின் அடர்த்தியை விட குறைவு", "காற்று குமிழின் அடர்த்தி சோடா நீரின் அடர்த்தியை விட அதிகம்", "காற்று குமிழின் அடர்த்தி காற்றின் அடர்த்தியை விட அதிகம்", "காற்று குமிழின் அடர்த்தி காற்றின் அடர்த்தியை விட குறைவு"], "ans": [0], "exp": "காற்று குமிழியின் அடர்த்தி சோடா நீரின் அடர்த்தியை விட குறைவு."}, {"id": "SCI22_05S1_124", "paper": "P2022_05S1", "origNo": "124", "q": "ஒரு பேருந்தானது கிழக்குத் திசையில் 10 கி.மீ தூரம் பயணம் செய்கிறது. பின்னர், U-திரும்பி அதே பாதையில் 7 கி.மீ தூரம் பயணம் செய்கிறது. இப்பயணத்தினை நிறைவு செய்ய அது 2 மணி நேரம் எடுத்து கொள்கிறது எனில் அதன் சராசரி திசைவேகத்தினைக் காண்க :", "options": ["3 கி.மீ/ மணி", "2.5 கி.மீ/ மணி", "3.5 கி.மீ/ மணி", "1.5 கி.மீ/ மணி"], "ans": [3], "exp": "இடப்பெயர்ச்சி = 10 − 7 = 3 கி.மீ; சராசரி திசைவேகம் = 3 / 2 = 1.5 கி.மீ/மணி."}, {"id": "SCI22_05S1_125", "paper": "P2022_05S1", "origNo": "125", "q": "ஒரு இரும்பு குண்டுக்கு அதனுடைய வெப்பநிலையை 30°C உயர்த்திக் கொள்ள 6000 J வெப்ப ஆற்றல் கொடுக்கப்படுகிறது. அந்த இரும்பு குண்டு வெப்ப ஏற்புதிறன் எவ்வளவு ?", "options": ["40 JK⁻¹", "400 JK⁻¹", "20 JK⁻¹", "200 JK⁻¹"], "ans": [3], "exp": "C = Q / ΔT = 6000 / 30 = 200 JK⁻¹."}, {"id": "SCI22_05S1_126", "paper": "P2022_05S1", "origNo": "126", "q": "ஓர் ஊடகத்தில் ஒளியின் திசைவேகம் 2 × 10⁸ மீ/வி. காற்றை பொருத்து அந்த ஊடகத்தின் ஒளிவிலகல் எண்ணைக் காண்க : (காற்றில் ஒளியின் திசைவேகம் 3 × 10⁸ மீ/வி)", "options": ["2.0", "1.5", "2.5", "1"], "ans": [1], "exp": "n = c / v = (3 × 10⁸) / (2 × 10⁸) = 1.5."}, {"id": "SCI22_05S1_127", "paper": "P2022_05S1", "origNo": "127", "q": "பின்வருவனவற்றுள் எந்த கதிரியக்க ஐசோடோப்பு வானூர்திகளில் எடுத்துச் செல்லப்படும் சுமைகளில் வெடிபொருள்கள் உள்ளனவா என்பதனைக் கண்டறிய பயன்படுகிறது ?", "options": ["அமர்சியம் – 241 (Am²⁴¹)", "யுரேனியம் 235 (U²³⁵)", "தோரியம் 232 (Th²³²)", "கலிபோர்னியம் – 252 (Cf²⁵²)"], "ans": [3], "exp": "கலிபோர்னியம் – 252 (Cf²⁵²)."}, {"id": "SCI22_05S1_128", "paper": "P2022_05S1", "origNo": "128", "q": "தனிம வரிசை அட்டவணையில் 2 வது தொகுதியில் அத்தனிமம் உள்ளது. அதன் சேர்மம் சிமெண்ட் தயாரிப்பில் பயன்படுகிறது. அத்தனிமம் :", "options": ["Mg", "Ca", "Ba", "Sr"], "ans": [1], "exp": "கால்சியம் (Ca)."}, {"id": "SCI22_05S1_129", "paper": "P2022_05S1", "origNo": "129", "q": "பொருத்துக :\n(a) குளோரேட் அயனி – (i) ClO₂⁻\n(b) பெர்குளோரேட் அயனி – (ii) ClO⁻\n(c) குளோரைட் அயனி – (iii) ClO₄⁻\n(d) ஹைப்போகுளோரைட் அயனி – (iv) ClO₃⁻", "options": ["(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)"], "ans": [0], "exp": "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)."}, {"id": "SCI22_05S1_130", "paper": "P2022_05S1", "origNo": "130", "q": "CO₂ மூலக்கூறில் உள்ள சிக்மா பிணைப்புகளின் எண்ணிக்கை ______.", "options": ["2", "3", "1", "4"], "ans": [0], "exp": "O=C=O அமைப்பில் 2 சிக்மா (σ) பிணைப்புகளும் 2 பை (π) பிணைப்புகளும் உள்ளன."}, {"id": "SCI22_05S1_131", "paper": "P2022_05S1", "origNo": "131", "q": "எது பலபடித்தான கலவைக்கு சான்று ?", "options": ["N₂ + 3H₂ → 2NH₃", "2NO + O₂ → 2NO₂", "CaCO₃ → CaO + CO₂", "Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺"], "ans": [2], "exp": "CaCO₃(s) → CaO(s) + CO₂(g) திட-வாயு பலபடித்தான வினை."}, {"id": "SCI22_05S1_132", "paper": "P2022_05S1", "origNo": "132", "q": "ஒரு சேர்மம் பகுப்பாய்வில் பின்வரும் சதவீத இயைபைக் கொண்டுள்ளது. C = 54.55%, H = 9.09%, O = 36.36%. அச்சேர்மத்தின் எளிய விகித வாய்ப்பாட்டினைக் கண்டறிக :", "options": ["C₂H₅O", "C₂H₄O", "C₃H₅O", "C₃H₄O"], "ans": [1], "exp": "C: 54.55/12=4.55, H: 9.09/1=9.09, O: 36.36/16=2.27 → விகிதம் 2:4:1 = C₂H₄O."}, {"id": "SCI22_05S1_133", "paper": "P2022_05S1", "origNo": "133", "q": "பாஸ்பரஸ், குளோரின், சிலிகன், ஆர்கான் மற்றும் பெரிலியம் இவைகளின் இணைத் திறன்களை வரிசைப்படுத்துக :", "options": ["1, 2, 3, 4, 0", "4, 1, 2, 0, 3", "4, 3, 1, 0, 2", "3, 1, 4, 0, 2"], "ans": [3], "exp": "P=3, Cl=1, Si=4, Ar=0, Be=2."}, {"id": "SCI22_05S1_134", "paper": "P2022_05S1", "origNo": "134", "q": "இரும்பை அடர் HNO₃-ல் நனைக்கும்போது வேதி மந்தத் தன்மை பெறுகிறது ஏனெனில் :", "options": ["புறபரப்பில் FeCl₃ படலம் உருவாதலால்", "புறபரப்பில் FeSO₄ படலம் உருவாதலால்", "புறபரப்பில் Fe₃O₄ படலம் உருவாதலால்", "புறபரப்பில் FeCl₂ படலம் உருவாதலால்"], "ans": [2], "exp": "புறபரப்பில் Fe₃O₄ ஆக்சைடு படலம் உருவாகிறது."}, {"id": "SCI22_05S1_135", "paper": "P2022_05S1", "origNo": "135", "q": "கிராபைட்டை பொருத்து சரியில்லாத கூற்று எது ?", "options": ["மூன்று சகபிணைப்புகளை கொண்டது", "கடினமானது மற்றும் ஒளிபுகும் தன்மை கொண்டது", "அறுகோண அலகுகள் கொண்டது", "வெப்பம் மற்றும் மின்சாரத்தை கடத்தும் தன்மை கொண்டது"], "ans": [1], "exp": "கிராபைட் மென்மையானது மற்றும் ஒளிபுகாத் தன்மை கொண்டது (வைரமே கடினமானது மற்றும் ஒளிபுகும் தன்மை கொண்டது)."}, {"id": "SCI22_05S1_136", "paper": "P2022_05S1", "origNo": "136", "q": "மலர்கள் மகரந்தச் சேர்க்கைக்காக திறக்காமலும் அல்லது இனப்பெருக்க உறுப்புகளை வெளிக்காட்டாமலும் மூடிய நிலையில் மலரில் மகரந்தச் சேர்க்கை நடைபெறும் முறை ______.", "options": ["ஹோமோகேமி", "கேய்ட்டினோகேமி", "சீனோகேமி", "கிளிஸ்டோகேமி"], "ans": [3], "exp": "கிளிஸ்டோகேமி (Cleistogamy)."}, {"id": "SCI22_05S1_137", "paper": "P2022_05S1", "origNo": "137", "q": "கீழே கொடுக்கப்பட்டுள்ளவற்றில் எது வளர்ச்சி அடக்கியின் பண்பு அல்ல ?", "options": ["கன்னாபிஸ் பெண் தாவரத்தில் ஆண் மலர்களைத் தோற்றுவிக்கிறது", "தண்டுத்தொகுப்பின் வளர்ச்சியைக் குறைத்து வேர்களின் வளர்ச்சியை அதிகரிக்கின்றது", "வளர்வடக்கிகள் மா, பைன் ஆப்பிள் தாவரங்களில் மலர்தலை தடைசெய்வதில்லை", "வளர்வடக்கிகள் பக்கமொட்டின் வளர்ச்சியை தடை செய்கிறது."], "ans": [0], "exp": "கன்னாபிஸ் பெண் தாவரத்தில் ஆண் மலர்களைத் தோற்றுவிப்பது ஜிப்ரலினின் பண்பாகும்."}, {"id": "SCI22_05S1_138", "paper": "P2022_05S1", "origNo": "138", "q": "கீழே கொடுக்கப்பட்டுள்ளவற்றில் சரியான இணை எது ?\n(a) அடிப்பிணைப்பு – (i) நிலம்போ\n(b) முதுகுப்பிணைப்பு – (ii) டாட்டூரா\n(c) வெர்சடைல் – (iii) ஹைபிஸ்கஸ்\n(d) முழுப்பிணைப்பு – (iv) புல்", "options": ["(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"], "ans": [0], "exp": "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)."}, {"id": "SCI22_05S1_139", "paper": "P2022_05S1", "origNo": "139", "q": "கூற்று : உயிரி-கொன்றுண்ணிகள் பெருகுவதனால் பூச்சிகளின் எண்ணிக்கை பெருகாமல் உதவுகிறது.\nகாரணம் : கிரைசோபா சிற்றினம் மற்றும் மெனோசிலஸ் ஆகியவையை பயன்படுத்தி பூச்சிகளை அழிக்கலாம்.", "options": ["கூற்று சரி, காரணம் தவறு", "கூற்றும், காரணமும் சரியே", "கூற்று தவறு, காரணம் சரி", "கூற்று மற்றும் காரணம் இரண்டும் தவறு."], "ans": [1], "exp": "கூற்றும் காரணமும் சரியே."}, {"id": "SCI22_05S1_140", "paper": "P2022_05S1", "origNo": "140", "q": "மரங்களில் கசியும் பிசினால் முழுத்தாவரம் இம்முறையில் பதப்படுத்தப்படுகிறது :", "options": ["கல்லாதல்", "அச்சு மற்றும் வார்ப்பு", "பதப்படுத்தல் (ஆம்பர்)", "அழுத்திய சின்னங்கள்"], "ans": [2], "exp": "பதப்படுத்தல் (ஆம்பர் / Amber)."}, {"id": "SCI22_05S1_141", "paper": "P2022_05S1", "origNo": "141", "q": "கூற்று I : அட்டை, நத்தைகள் மூலம் நடைபெறும் மகரந்த சேர்க்கை நத்தை மகரந்த சேர்க்கை.\nகூற்று II : நீர்நத்தை லெம்னா தாவரத்தின் மேல் ஊர்ந்து செல்லும் போது மகரந்த சேர்க்கை நடைபெறும்.", "options": ["கூற்று I சரி கூற்று II தவறு", "கூற்று I சரி கூற்று II சரி", "கூற்று I தவறு கூற்று II சரி", "கூற்று I தவறு கூற்று II தவறு"], "ans": [1], "exp": "கூற்று I மற்றும் II இரண்டும் சரி (Malacophily)."}, {"id": "SCI22_05S1_142", "paper": "P2022_05S1", "origNo": "142", "q": "தேயிலை தோட்டங்களில் நுனி துண்டிக்கப்படும்போது தாவரத்தின் அடர்ந்த அமைப்பிற்கு காரணம் :", "options": ["நுனி மொட்டு", "பக்கமொட்டு", "வேர் மொட்டு", "இலை மொட்டு"], "ans": [1], "exp": "பக்கமொட்டு (Lateral bud) வளர்ச்சி தூண்டப்படுவதால் புதர்போல் அடர்த்தியாகிறது."}, {"id": "SCI22_05S1_143", "paper": "P2022_05S1", "origNo": "143", "q": "ஆயிரக்கணக்கான கோழிகள் இறந்து அதை குழிதோண்டி மண்ணுக்கடியில் புதைப்பதை வினோத் செய்தியில் பார்க்கிறான். அதன் மூலம் அந்நிகழ்விற்கு ______ நோய் காரணமாக இருக்கும் என்று முடிவு செய்கிறான்.", "options": ["ஸ்வைன் ஃப்ளு", "சிக்குன்குனியா", "ஏவியன் இன்ஃபுளுயன்சா", "டெங்கு"], "ans": [2], "exp": "ஏவியன் இன்ஃபுளுயன்சா (பறவைக் காய்ச்சல்)."}, {"id": "SCI22_05S1_144", "paper": "P2022_05S1", "origNo": "144", "q": "சரியான வரிசையை கண்டறிக :", "options": ["லெப்டோட்டின் → பாக்கிடீன் → டையாகைனசிஸ் → சைக்கோட்டீன் → டிப்ளோட்டீன்", "லெப்டோட்டின் → சைக்கோட்டீன் → டிப்ளோட்டீன் → டையாகைனசிஸ் → பாக்கிடீன்", "லெப்டோட்டின் → சைக்கோட்டீன் → பாக்கிடீன் → டிப்ளோட்டீன் → டையாகைனசிஸ்", "சைக்கோட்டீன் → லெப்டோட்டின் → டிப்ளோட்டீன் → பாக்கிடீன் → டையாகைனசிஸ்"], "ans": [2], "exp": "குன்றல் பகுப்பு முதற்கட்டம் I: லெப்டோட்டின் → சைக்கோட்டீன் → பாக்கிடீன் → டிப்ளோட்டீன் → டையாகைனசிஸ்."}, {"id": "SCI22_05S1_145", "paper": "P2022_05S1", "origNo": "145", "q": "கூற்று (A) : எண்ணற்ற மைட்டோகாண்ட்ரியாக்களைக் கொண்ட அடிப்போஸ் திசுவானது பழுப்பு அடிப்போஸ் திசு என்றழைக்கப்படுகிறது.\nகாரணம் (R) : குழந்தைகளின் உடலில் நடுக்கத்தை ஏற்படுத்தாமல் வெப்பம் உற்பத்தி செயலில் ஈடுபடுகிறது.", "options": ["(A) மற்றும் (R) உண்மை, (R) என்பது (A) யின் சரியான விளக்கம்.", "(A) மற்றும் (R) உண்மை, (R) என்பது (A) யின் சரியான விளக்கம் இல்லை.", "(A) உண்மை, (R) பொய்", "(A) மற்றும் (R) இரண்டுமே பொய்."], "ans": [0], "exp": "(A) மற்றும் (R) உண்மை, (R) என்பது (A) யின் சரியான விளக்கம்."}, {"id": "SCI22_05S1_146", "paper": "P2022_05S1", "origNo": "146", "q": "நியூரானில் உள்ள சைட்டான் ______ என்று அழைக்கப்படும்.", "options": ["பெரிகேரியான்", "ஆக்சான்", "ஆக்சோலெம்மா", "ஸ்வான்செல்"], "ans": [0], "exp": "பெரிகேரியான் (Perikaryon)."}, {"id": "SCI22_05S1_147", "paper": "P2022_05S1", "origNo": "147", "q": "கீழ்கண்ட வாக்கியங்களிலிருந்து இதயத்தின் மின்தூண்டல் படி நிலைகளை வரிசைப்படுத்துக :", "options": ["SA கணு → AV கணு → ஹிஸ்ஸின் கற்றை → பர்கின்ஜி இழைகள்", "AV கணு → SA கணு → பர்கின்ஜி இழைகள் → ஹிஸ்ஸின் கற்றை", "பர்கின்ஜி இழைகள் → ஹிஸ்ஸின் கற்றை → AVகணு → SA கணு", "ஹிஸ்ஸின் கற்றை → AV கணு → பர்கின்ஜி இழைகள் → SA கணு"], "ans": [0], "exp": "SA கணு → AV கணு → ஹிஸ்ஸின் கற்றை → பர்கின்ஜி இழைகள்."}, {"id": "SCI22_05S1_148", "paper": "P2022_05S1", "origNo": "148", "q": "______ எனும் தசை நாரினால் இடுப்புச்சுவர்ப் பகுதி மற்றும் கருப்பையுடன் அண்டகம் இணைக்கப்பட்டுள்ளது.", "options": ["மீசார்க்கியம்", "மீசோவேரியம்", "டியூனிகா அல்புஜீனியா", "நுண் நீட்சிகள்"], "ans": [1], "exp": "மீசோவேரியம் (Mesovarium)."}, {"id": "SCI22_05S1_149", "paper": "P2022_05S1", "origNo": "149", "q": "ஒரு சென்ட்ரியோலஸ் எத்தனை மைக்ரோடியூப்கள் உள்ளன ?", "options": ["37", "47", "27", "57"], "ans": [2], "exp": "9 மும்மை (9 × 3 = 27) நுண்குழல்கள் உள்ளன."}, {"id": "SCI22_05S1_150", "paper": "P2022_05S1", "origNo": "150", "q": "சிறுநீரக செயல்பாட்டை கட்டுப்படுத்த உதவும் ஹார்மோன் :", "options": ["வாசோபிரசின்", "ஆஞ்சியோ டென்சின் I", "வாசோபிரசின் மற்றும் ஆஞ்சியோ டென்சின் II", "வாசோபிரசின் மற்றும் ஆஞ்சியோடென்சின் I"], "ans": [2], "exp": "வாசோபிரசின் (ADH) மற்றும் ஆஞ்சியோடென்சின் II."}, {"id": "SCI22_06S1_121", "paper": "P2022_06S1", "origNo": "121", "q": "அணுக்கரு உலைகளில் தணிப்பான்கள் என்பவை கீழ்கண்ட எந்த ஒரு செயல்பாட்டிற்காக பயன்படுத்தப்படுகிறது ?", "options": ["அதிகமான நியூட்ரான்களை உட்கவரும்", "நியூட்ரான்களின் இயக்க ஆற்றலை அதிகரிக்கிறது", "நியூட்ரான்களின் இயக்க ஆற்றலை குறைக்கிறது", "நியூட்ரான்களின் எண்ணிக்கையை அதிகரிக்கின்றது"], "ans": [2], "exp": "தணிப்பான்கள் (Moderators) வேகமாகச் செல்லும் நியூட்ரான்களின் இயக்க ஆற்றலை குறைக்கின்றன."}, {"id": "SCI22_06S1_122", "paper": "P2022_06S1", "origNo": "122", "q": "½ kg நிறையுள்ள நீரின் வெப்பநிலையை 1K உயர்த்த தேவையான வெப்ப ஆற்றலின் அளவு என்ன ?", "options": ["4200 J", "1000 J", "8400 J", "2100 J"], "ans": [3], "exp": "Q = m c ΔT = 0.5 × 4200 × 1 = 2100 J."}, {"id": "SCI22_06S1_123", "paper": "P2022_06S1", "origNo": "123", "q": "மூன்று 3 ஓம் மின்தடைகள் முதலில் தொடரிணைப்பிலும் பின்னர் பக்க இணைப்பிலும் இணைக்கப்படுகின்றன. அவற்றின் தொகுபயன் தொடரிணைப்பு, பக்க இணைப்பு மின்தடைகளுக்கு (Rₛ : Rₚ) இடையேயான விகிதம் :", "options": ["3 : 1", "6 : 1", "9 : 1", "1 : 9"], "ans": [2], "exp": "Rₛ = 9 Ω, Rₚ = 1 Ω → Rₛ : Rₚ = 9 : 1."}, {"id": "SCI22_06S1_124", "paper": "P2022_06S1", "origNo": "124", "q": "ஹைட்ரஜன் அணுவின் 5 வது சுற்றுபாதையின் ஆரம் 13.25 Å எனில் அச்சுற்றுபாதையில் உள்ள எலக்ட்ரானின் அலைநீளம் :", "options": ["16.64 Å", "166.4 Å", "29.80 Å", "298.5 Å"], "ans": [0], "exp": "2πr = nλ → λ = 2π(13.25)/5 ≈ 16.64 Å."}, {"id": "SCI22_06S1_125", "paper": "P2022_06S1", "origNo": "125", "q": "விழி ஏற்பமைவுத் திறன் குறைபாட்டினை சரி செய்வது :", "options": ["குவி லென்ஸ்", "குழி லென்ஸ்", "இரு குவிய லென்ஸ்கள்", "குழி ஆடி"], "ans": [2], "exp": "இரு குவிய லென்ஸ்கள் (Bifocal lens)."}, {"id": "SCI22_06S1_126", "paper": "P2022_06S1", "origNo": "126", "q": "வெற்றிடத்தின் விடுதிறன் மதிப்பு :", "options": ["ε₀ = 1 / (4π × 9 × 10⁹ Nm²C⁻²)", "ε₀ = 1 / (4π × 9 × 10⁻⁹ Nm²C⁻²)", "ε₀ = 1 / (4π × 9 × 10⁹ Nm⁻²C²)", "ε₀ = 1 / (4π × 9 × 10⁻⁹ Nm⁻²C²)"], "ans": [0], "exp": "k = 1/(4πε₀) = 9×10⁹ Nm²C⁻², எனவே ε₀ = 1/(4π × 9×10⁹ Nm²C⁻²)."}, {"id": "SCI22_06S1_127", "paper": "P2022_06S1", "origNo": "127", "q": "பொருள் ஒன்று கட்டிடத்தின் உச்சியிலிருந்து கீழே விழுகிறது. அப்பொருள் 4 வினாடியில் தரையை அடைந்தால் கட்டிடத்தின் உயரம் என்ன ? (காற்றுத் தடையை புறக்கணிக்க) (g = 9.8 ms⁻²)", "options": ["77.3 m", "78.4 m", "80.5 m", "79.2 m"], "ans": [1], "exp": "h = ½gt² = ½ × 9.8 × 4² = 78.4 m."}, {"id": "SCI22_06S1_128", "paper": "P2022_06S1", "origNo": "128", "q": "NH₄OH + HNO₃ → NH₄NO₃ + H₂O\nமேற்கண்ட வினை எவ்வகை வினையை சார்ந்தது ?", "options": ["வீழ்படிவாக்கல்", "எரிதல் வினை", "நடுநிலையாக்கல் வினை", "சிதைவு வினை"], "ans": [2], "exp": "அமிலமும் காரமும் இணைந்து உப்பும் நீரும் தரும் நடுநிலையாக்கல் வினை."}, {"id": "SCI22_06S1_129", "paper": "P2022_06S1", "origNo": "129", "q": "ஒரு தனிமம் 2, 6 என்ற எலக்ட்ரான் அமைப்பு கொண்ட வாயு ஆகும். அத்தனிமத்தின் குழு / குடும்பம் :", "options": ["உப்பீனிகள்", "மந்த வாயுக்கள்", "சால்கோஜன்", "நைட்ரஜன்"], "ans": [2], "exp": "2, 6 = ஆக்சிஜன் (தொகுதி 16 – சால்கோஜன்கள்)."}, {"id": "SCI22_06S1_130", "paper": "P2022_06S1", "origNo": "130", "q": "கீழ்க்கண்ட எந்த காரணி சோடியம் அசிட்டேட்டை மீத்தேனாக மாற்றுகிறது ?", "options": ["அடர் H₂SO₄", "KMnO₄/OH⁻", "NaOH/CaO", "நீர்த்த H₂SO₄"], "ans": [2], "exp": "NaOH/CaO (சோடா சுண்ணாம்பு) கொண்டு கார்பாக்சில் நீக்கம்."}, {"id": "SCI22_06S1_131", "paper": "P2022_06S1", "origNo": "131", "q": "கட்டிடம் கட்டுவதில் அதிகம் பயன்படும் உலோகமானது ஈரக் காற்றுடன் வினைபுரிந்து பழுப்பு நிற நீரேறிய ஆக்சைடைத் தருகிறது. அந்த ஆக்சைடின் வேதிப் பெயர் :", "options": ["பெரஸ் ஆக்சைடு", "பெரஸ் டை ஆக்சைடு", "பெர்ரிக் ஆக்சைடு", "பெர்ரிக் டை ஆக்சைடு"], "ans": [2], "exp": "நீரேறிய பெர்ரிக் ஆக்சைடு (Fe₂O₃·xH₂O – துரு)."}, {"id": "SCI22_06S1_132", "paper": "P2022_06S1", "origNo": "132", "q": "போரான் தொகுதி தனிமங்களின் பொதுவான வாய்ப்பாடு :", "options": ["ns²np⁰", "ns²np¹", "ns²np²", "ns²np³"], "ans": [1], "exp": "தொகுதி 13 (போரான் தொகுதி) = ns²np¹."}, {"id": "SCI22_06S1_133", "paper": "P2022_06S1", "origNo": "133", "q": "அமிலம் அல்லது காரம் சேர்ப்பதினால் ஏற்படும் pH மாற்றத்தை தடுக்க உதவும் கரைசல் :", "options": ["அமிலக் கரைசல்", "தாங்கல் கரைசல்", "கார கரைசல்", "உப்புக் கரைசல்"], "ans": [1], "exp": "தாங்கல் கரைசல் (Buffer solution)."}, {"id": "SCI22_06S1_134", "paper": "P2022_06S1", "origNo": "134", "q": "BCC அலகுக் கூட்டில் உள்ள மொத்த அணுக்களின் எண்ணிக்கை ______.", "options": ["1", "2", "3", "4"], "ans": [1], "exp": "பொருள் மையக் கனசதுரம் (BCC) = (8×⅛) + 1 = 2."}, {"id": "SCI22_06S1_135", "paper": "P2022_06S1", "origNo": "135", "q": "சிட்ரைட் பின்வருவனவற்றுள் எத்தகைய தாது வகையை சார்ந்தது ?", "options": ["சல்பைடு தாது", "ஹேலைடு தாது", "ஆக்சைடு தாது", "கார்பனேட் தாது"], "ans": [3], "exp": "சிட்ரைட் (FeCO₃) இரும்பின் கார்பனேட் தாது."}, {"id": "SCI22_06S1_136", "paper": "P2022_06S1", "origNo": "136", "q": "காற்றின் மூலம் மகரந்த சேர்க்கை நடைபெறும் பண்பு காணப்படுவது :", "options": ["பாசிகள்", "பூஞ்சைகள்", "பிரையோ ஃபைட்டுகள்", "ஜிம்னோஸ்பெர்ம்கள்"], "ans": [3], "exp": "ஜிம்னோஸ்பெர்ம்கள் (Gymnosperms)."}, {"id": "SCI22_06S1_137", "paper": "P2022_06S1", "origNo": "137", "q": "நீர் வடிதல் எவ்வகை சிறப்பு செல்களால் நிகழ்ந்தேறுகிறது ?", "options": ["இலைத்துளை", "ஹைடதோடுகள்", "ஹைலம்", "மைக்ரோபைல்"], "ans": [1], "exp": "ஹைடதோடுகள் (Hydathodes)."}, {"id": "SCI22_06S1_138", "paper": "P2022_06S1", "origNo": "138", "q": "கருவுறுதலின் போது மகரந்தக்குழாய் இதன் வழியாக சூலினை சென்றடைகிறது :", "options": ["சூலடி", "சூலுறை", "சூல்துளை", "இரண்டாம் நிலை உட்கரு"], "ans": [2], "exp": "சூல்துளை (Micropyle)."}, {"id": "SCI22_06S1_139", "paper": "P2022_06S1", "origNo": "139", "q": "தவறான கூற்று / கூற்றுகளை கண்டறியவும் :\n(a) கிளைடோரியாவில் மகரந்தத்தாள்களின் மகரந்தகம்பிகள் இணைந்து மூன்று கற்றைகளாகக் காணப்படும்.\n(b) மகரந்தத்தாள்களுடன் சூல்முடி இணைந்து உருவாவது கைனோஸ்டீஜியம் ஆகும்.\n(c) மகரந்தத்தூள்கள் ஒன்றாக இணைந்து ஒரே தொகுப்பாக ஹைபிஸ்கஸில் காணப்படும்.\n(d) அஸ்பராகஸில் மகரந்தத்தாள்கள் அல்லி இதழ்களுடன் ஒட்டிக் காணப்படும்.", "options": ["கூற்று (b), (c) மற்றும் (d)", "கூற்று (a), (c) மற்றும் (d)", "கூற்று (c) மட்டும்", "கூற்று (b) மட்டும்"], "ans": [1], "exp": "கூற்று (a), (c), (d) தவறானவை; (b) கைனோஸ்டீஜியம் மட்டுமே சரி."}, {"id": "SCI22_06S1_140", "paper": "P2022_06S1", "origNo": "140", "q": "ஒரு தாவர செல்லை ஹைப்பர்டானிக் கரைசலில் வைக்கும்போது நீர் எவ்வாறு கடத்தப்படுகிறது ?", "options": ["செல்லிலிருந்து நீர் வெளியேறுகிறது", "வெளியே இருந்து செல்லுக்கு நீர் செல்கிறது", "செல்லின் வெளியே மற்றும் உள்ளே நீர் செல்கிறது", "நீர் மூலக்கூறுகள் நகர்வதில்லை"], "ans": [0], "exp": "ஹைப்பர்டானிக் கரைசலில் சவ்வூடுபரவல் மூலம் செல்லிலிருந்து நீர் வெளியேறும்."}, {"id": "SCI22_06S1_141", "paper": "P2022_06S1", "origNo": "141", "q": "ஒரு இயல்பான செல்லை ஹைப்பர்டானிக் கரைசலில் வைக்கும்போது அச்செல்லில் நடைபெறும் விளைவு :", "options": ["பிளாஸ்மா சிதைவு", "பிளாஸ்மா சிதைவு மீட்சி", "உட்சவ்வூடு பரவல்", "சவ்வூடு பரவல்"], "ans": [0], "exp": "பிளாஸ்மா சிதைவு (Plasmolysis)."}, {"id": "SCI22_06S1_142", "paper": "P2022_06S1", "origNo": "142", "q": "ஆந்த்ரோகுயினோன் ______ல் காணப்படுகிறது.", "options": ["துளசி", "கற்றாழை", "நிலவேம்பு", "நன்னாரி"], "ans": [1], "exp": "கற்றாழை (Aloe vera)."}, {"id": "SCI22_06S1_143", "paper": "P2022_06S1", "origNo": "143", "q": "சாதாரண சளிக்கு தடுப்பு மருந்து தயாரிப்பது கடினமானது ஏன் ?", "options": ["இதன் RNA ஜீனோம் தொடர்ந்து திடீர் மாற்றமடைவதால்", "இதன் DNA ஜீனோம் தொடர்ந்து திடீர் மாற்றமடைவதால்", "உலகின் பல்வேறு பகுதிகளில் காணப்படும் தொடர் காலநிலை மாற்றத்தால்", "இதற்கு ஜீனோம் இல்லாததால்"], "ans": [0], "exp": "இதன் RNA ஜீனோம் தொடர்ந்து திடீர் மாற்றமடைவதால்."}, {"id": "SCI22_06S1_144", "paper": "P2022_06S1", "origNo": "144", "q": "உயிரைப் போக்கும் இரத்தசோகை இவ்வைட்டமின் குறைபாட்டால் ஏற்படுகிறது :", "options": ["B₁", "B₆", "B₃", "B₁₂"], "ans": [3], "exp": "வைட்டமின் B₁₂ (சயனோகோபாலமின்)."}, {"id": "SCI22_06S1_145", "paper": "P2022_06S1", "origNo": "145", "q": "மனிதனின் பல் அமைப்பில் வெட்டும் பற்கள், கோரைப்பற்கள், முன்கடவாய் பற்கள் மற்றும் பின் கடவாய்ப் பற்களின் வரிசை அமைப்பு மற்றும் எண்ணிக்கை :", "options": ["1, 2, 3, 2 / 1, 2, 3, 2 = 16 × 2 = 32", "2, 2, 1, 3 / 2, 2, 1, 3 = 16 × 2 = 32", "2, 1, 3, 2 / 2, 1, 3, 2 = 16 × 2 = 32", "2, 1, 2, 3 / 2, 1, 2, 3 = 16 × 2 = 32"], "ans": [3], "exp": "2, 1, 2, 3 / 2, 1, 2, 3 = 32."}, {"id": "SCI22_06S1_146", "paper": "P2022_06S1", "origNo": "146", "q": "காபி கொட்டை மற்றும் டீ இலை பதப்படுத்தும் போது அதிகமான நறுமணத்தை அளிப்பது :", "options": ["சாக்ரோமைசஸ் செர்விசியே", "ஆஸ்பர்ஜில்லஸ் நைசர்", "பேசில்லஸ் மெகாடீரியம்", "லாக்டோ பேசில்லஸ்"], "ans": [2], "exp": "பேசில்லஸ் மெகாடீரியம் (Bacillus megaterium)."}, {"id": "SCI22_06S1_147", "paper": "P2022_06S1", "origNo": "147", "q": "விழித்திரையின் தசை நார்கள் செயல்புரிய உதவுவது :", "options": ["தண்டுவட நரம்பு", "கபால நரம்பு", "பரிவு நரம்பு", "எதிர் பரிவு நரம்பு"], "ans": [3], "exp": "எதிர் பரிவு நரம்பு (Parasympathetic nerve — கருவிழி சுருங்குதல்); பரிவு நரம்பு விரிதலுக்கு உதவுகிறது."}, {"id": "SCI22_06S1_148", "paper": "P2022_06S1", "origNo": "148", "q": "இது உள்நாட்டுத் தேனீ வகை அல்ல :", "options": ["ஏபிஸ் டார்சேட்டா", "ஏபிஸ் புளோரியா", "ஏபிஸ் இண்டிகா", "ஏபிஸ் மெல்லிஃபெரா"], "ans": [3], "exp": "ஏபிஸ் மெல்லிஃபெரா (இத்தாலியத் தேனீ)."}, {"id": "SCI22_06S1_149", "paper": "P2022_06S1", "origNo": "149", "q": "மனிதனில் நிகழும் முக்கிய இனப்பெருக்க நிகழ்வுகளின் சரியான வரிசையை எழுதுக :", "options": ["இனச்செல் உருவாக்கம் → பிளவுப்பெருகல் → கருவுறுதல் → உறுப்பாக்கம் → மகப்பேறு", "இனச்செல் உருவாக்கம் → கருவுறுதல் → பிளவுப்பெருகல் → உறுப்பாக்கம் → மகப்பேறு", "கருவுறுதல் → பிளவுப்பெருகல் → இனச்செல் உருவாக்கம் → உறுப்பாக்கம் → மகப்பேறு", "கருவுறுதல் → பிளவுப்பெருகல் → உறுப்பாக்கம் → இனச்செல் உருவாக்கம் → மகப்பேறு"], "ans": [1], "exp": "இனச்செல் உருவாக்கம் → கருவுறுதல் → பிளவுப்பெருகல் → உறுப்பாக்கம் → மகப்பேறு."}, {"id": "SCI22_06S1_150", "paper": "P2022_06S1", "origNo": "150", "q": "வெளிச்சமில்லாத இரவு நேரங்களில் பினியல் சுரப்பி சுரக்கும் ஹார்மோன் :", "options": ["ஆக்ஸிடோசின்", "மெலட்டோனின்", "மெலனின்", "வாசோபிரஸின்"], "ans": [1], "exp": "மெலட்டோனின் (Melatonin)."}, {"id": "SCI25_92", "paper": "P2025", "origNo": "92", "q": "1 அவுன்ஸ் (ounce) என்பதன் அளவு என்ன?", "options": ["50 ml", "30 ml", "100 ml", "500 ml"], "ans": [1], "exp": "(B) 30 ml."}, {"id": "SCI25_93", "paper": "P2025", "origNo": "93", "q": "சாம்பல் நிற அணில் வன விலங்கு சரணாலயம் அமைந்துள்ள மாவட்டம்:", "options": ["திருநெல்வேலி", "காஞ்சிபுரம்", "விருதுநகர்", "தேனி"], "ans": [2], "exp": "(C) விருதுநகர் (ஸ்ரீவில்லிபுத்தூர்)."}, {"id": "SCI25_95", "paper": "P2025", "origNo": "95", "q": "தவறான கூற்றை தேர்வு செய்க:", "options": ["ஒன்றிற்கும் மேற்பட்ட ஹைபாக்கள் இணைந்து மைசீலியம் எனப்படும் இழைப்பின்னல் உருவாக்குகின்றன.", "ஒன்றிற்கும் மேற்பட்ட மைசீலியங்கள் இணைந்து ஹைபா எனும் பூஞ்சை இழையை உருவாக்குகின்றன.", "பூஞ்சைகளின் உணவுப்பொருள் கிளைக்கோஜனாகவும் எண்ணெயாகவும் சேமிக்கப்படுகின்றன.", "பூஞ்சைகளின் உடலமானது ஹைபாக்கள் என்னும் பூஞ்சை இழைகளால் ஆனது."], "ans": [1], "exp": "(B) — ஹைபாக்களே இணைந்து மைசீலியத்தை உருவாக்குகின்றன."}, {"id": "SCI25_96", "paper": "P2025", "origNo": "96", "q": "DDT என்பது ______.", "options": ["டைப்ளூரோ டைபினைல் ட்ரை ப்ளூரோ ஈத்தேன்", "டைபினைல் டைகுளோரோ ட்ரை குளோரோ ஈத்தேன்", "டைபினைல் டைப்ளூரோ ட்ரை ப்ளூரோ ஈத்தேன்", "டைகுளோரோ டைபினைல் ட்ரை குளோரோ ஈத்தேன்"], "ans": [3], "exp": "(D) Dichloro Diphenyl Trichloro ethane."}, {"id": "SCI25_97", "paper": "P2025", "origNo": "97", "q": "சுபரின் என்ற பொருளால் ஆன தடித்த காஸ்பேரியன் பட்டைகள் உள்ள அகத்தோல் காணப்படுவது:", "options": ["ஒருவித்திலை தாவரவேர் மற்றும் ஒருவித்திலை தாவரத்தண்டு", "இருவித்திலை தாவரவேர் மற்றும் இருவித்திலை தாவரத்தண்டு", "ஒருவித்திலை தாவரவேர் மற்றும் இருவித்திலை தாவரவேர்", "ஒருவித்திலை தாவரத்தண்டு மற்றும் இருவித்திலை தாவரத்தண்டு"], "ans": [2], "exp": "(C) ஒருவித்திலை தாவரவேர் மற்றும் இருவித்திலை தாவரவேர்."}, {"id": "SCI25_100", "paper": "P2025", "origNo": "100", "q": "மனித உடலில் நான்காவதாக அதிக அளவில் காணப்படும் தனிமம்:", "options": ["நைட்ரஜன்", "சோடியம்", "பொட்டாசியம்", "இரும்பு"], "ans": [0], "exp": "(A) நைட்ரஜன் (O, C, H, N)."}, {"id": "SCI25_104", "paper": "P2025", "origNo": "104", "q": "கீழ்கண்ட கரைசல்களில் எக்கரைசல் நீல லிட்மஸ் தாளை சிவப்பு நிறமாக மாற்றாது?", "options": ["எலுமிச்சை சாறு", "வினிகர்", "சுண்ணாம்பு நீர்", "ஆரஞ்சு சாறு"], "ans": [2], "exp": "(C) சுண்ணாம்பு நீர் (காரத் தன்மை கொண்டது)."}, {"id": "SCI25_105", "paper": "P2025", "origNo": "105", "q": "மின்கடத்து எண்ணின் அலகு:", "options": ["ஓம்⁻¹ மீட்டர்⁻¹", "ஓம் மீட்டர்", "ஓம்⁻¹ மீட்டர்", "ஓம் மீட்டர்⁻¹"], "ans": [0], "exp": "(A) ஓம்⁻¹ மீட்டர்⁻¹ (ohm⁻¹ metre⁻¹)."}, {"id": "SCI25_107", "paper": "P2025", "origNo": "107", "q": "விலங்குகளில் வாய் மற்றும் கால் குளம்பு நோயை உண்டாக்கும் நுண்ணுயிரி:", "options": ["பேசில்லஸ் ஆந்த்ராசிஸ்", "மைக்கோவைரஸ்", "ஆப்தோவைரஸ்", "சயனோஃபாஜ்கள்"], "ans": [2], "exp": "(C) ஆப்தோவைரஸ் (Aphthovirus)."}, {"id": "SCI25_108", "paper": "P2025", "origNo": "108", "q": "நரம்பு மண்டலம் மற்றும் நாளமில்லாச் சுரப்பி தொகுப்பை இணைப்பது:", "options": ["பிட்யூட்டரி", "ஹைபோதலாமஸ்", "தைராய்டு", "அட்ரினல்"], "ans": [1], "exp": "(B) ஹைபோதலாமஸ் (Hypothalamus)."}, {"id": "SCI25_112", "paper": "P2025", "origNo": "112", "q": "காற்று நுண்ணறைகள் அகலப்படுதல் ______ எனப்படுகிறது.", "options": ["எம்ஃபசீமா", "நிமோனியா", "காசநோய்", "சிலிக்கோசிஸ்"], "ans": [0], "exp": "(A) எம்ஃபசீமா (Emphysema)."}, {"id": "SCI25_114", "paper": "P2025", "origNo": "114", "q": "மெல்லுடலிகளில் காணப்படும் கழிவுநீக்க உறுப்பு ______.", "options": ["நெஃப்ரீடியம்", "சுடர் செல்கள்", "செவுள்கள்", "சுவாசக்குழல்கள்"], "ans": [0], "exp": "(A) நெஃப்ரீடியம் (Nephridia)."}, {"id": "SCI25_115", "paper": "P2025", "origNo": "115", "q": "லென்சிற்கும் விழிவெண்படலத்துக்கும் இடையே நிரம்பியுள்ள திரவம்:", "options": ["விட்ரியஸ் திரவம்", "அக்குவஸ் திரவம்", "சினோவியல் திரவம்", "உமிழ்நீர்"], "ans": [1], "exp": "(B) அக்குவஸ் திரவம் (Aqueous Humour)."}, {"id": "SCI25_117", "paper": "P2025", "origNo": "117", "q": "செல் நுண்ணுறுப்புகளுடன் அதன் பணிகளை இணைக்க:\n(a) மைட்டோகாண்டிரியா – (i) சுரத்தல்\n(b) பசுங்கணிகம் – (ii) தற்கொலைப்பை\n(c) கோல்கை உடலம் – (iii) ஒளிச்சேர்க்கை\n(d) லைசோசோம் – (iv) சுவாசித்தல்", "options": ["(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"], "ans": [0], "exp": "(A) (a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)."}, {"id": "SCI25_118", "paper": "P2025", "origNo": "118", "q": "உடலில் கால்சியம் அளவு குறைவினால் ஏற்படுவது:", "options": ["இரத்த சோகை", "டெட்டனி", "கௌட்", "தசைச் செயலிழப்பு"], "ans": [1], "exp": "(B) டெட்டனி (Tetany)."}, {"id": "SCI25_119", "paper": "P2025", "origNo": "119", "q": "கீழ்கண்டவற்றுள் பசுந்தாள் உரமாக பயன்படுவது எது?", "options": ["குரோட்டலேரியா ஜன்சியா", "ரைசோபியம்", "அசோஸ்பைரில்லம்", "அசோட்டோபாக்டர்"], "ans": [0], "exp": "(A) குரோட்டலேரியா ஜன்சியா (சணப்பை)."}, {"id": "SCI25_121", "paper": "P2025", "origNo": "121", "q": "பொருத்துக (அமிலம்/காரம் – pH):\n(a) மனிதனின் உமிழ்நீர் – (i) 5.6\n(b) காஃபி – (ii) 7.0\n(c) இரத்த பிளாஸ்மா – (iii) 6–8\n(d) தூய நீர் – (iv) 7.4", "options": ["(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)", "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)", "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"], "ans": [2], "exp": "(C) (a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)."}, {"id": "SCI25_122", "paper": "P2025", "origNo": "122", "q": "நவீன தனிம வரிசை அட்டவணையில் எல்லா தனிமங்களும் ______ அதிகரிக்கும் அடிப்படையில் அமைக்கப்பட்டுள்ளன.", "options": ["அணு எடை", "அணு எண்", "மூலக்கூறு எடை", "சமான எடை"], "ans": [1], "exp": "(B) அணு எண் (Atomic number)."}, {"id": "SCI25_128", "paper": "P2025", "origNo": "128", "q": "குறுக்கலைகள் இதில் மட்டுமே உருவாகும்:", "options": ["திடப்பொருட்கள் மற்றும் திரவங்கள்", "திடப்பொருட்கள் மற்றும் வாயுக்கள்", "திரவங்கள் மற்றும் வாயுக்கள்", "திடப்பொருட்களில் மட்டும்"], "ans": [3], "exp": "(D) திடப்பொருட்களில் மட்டும் (Solids only)."}, {"id": "SCI25_130", "paper": "P2025", "origNo": "130", "q": "காந்த விசைக் கோடுகள் எதிலிருந்து தொடங்குகிறது ______.", "options": ["வடமுனை", "தென்முனை", "நடுவில்", "பக்கவாட்டில்"], "ans": [0], "exp": "(A) வடமுனை (North pole)."}, {"id": "SCI25_131", "paper": "P2025", "origNo": "131", "q": "PVC நெகிழியை எரிப்பதன் மூலம் வெளி வரும் வாயு:", "options": ["பிஸ்பினால்", "டையாக்சன்", "எத்திலீன்", "ஸ்டைரின்"], "ans": [1], "exp": "(B) டையாக்சன் (Dioxan / Dioxin)."}, {"id": "SCI25_134", "paper": "P2025", "origNo": "134", "q": "ஒரு பொருள் மிதத்தல் தொடர்பானதில் எது சரியான கூற்று இல்லை?", "options": ["பொருளானது குறைந்த பருமன் மற்றும் அதிக அடர்த்தியையும் கொண்டிருக்கும்", "திரவத்தின் கீழ்ப்பகுதியில் உள்ள அழுத்தம் மேல்பகுதியில் உள்ளதை விட அதிகமாக இருக்கும்", "பொருளானது அதிக பருமன் மற்றும் குறைந்த அடர்த்தியைக் கொண்டிருக்கும்", "பொருளானது அது இடப்பெயர்ச்சி செய்த திரவத்தின் எடையைவிட குறைவான எடையைக் கொண்டிருக்கும்"], "ans": [0], "exp": "(A) குறைந்த பருமன் மற்றும் அதிக அடர்த்தி கொண்ட பொருள் மூழ்கிவிடும்."}, {"id": "SCI25_135", "paper": "P2025", "origNo": "135", "q": "______ என்பது பிரித்தெடுக்கும் முறையாகவும் தூய்மையாக்கும் முறையாகவும் திகழ்கிறது.", "options": ["படிகமாக்கல்", "உறைதல்", "உருகுதல்", "ஆவியாதல்"], "ans": [0], "exp": "(A) படிகமாக்கல் (Crystallization)."}, {"id": "SCI25_136", "paper": "P2025", "origNo": "136", "q": "இரண்டு பொருள்களைத் தேய்க்கும் போது எவை இடமாற்றம் அடைவதால் மின்னேற்றம் ஏற்படுகிறது?", "options": ["நியூட்ரான்கள்", "புரோட்டான்கள்", "எலக்ட்ரான்கள்", "புரோட்டான்களும் எலக்ட்ரான்களும்"], "ans": [2], "exp": "(C) எலக்ட்ரான்கள்."}, {"id": "SCI25_137", "paper": "P2025", "origNo": "137", "q": "மஞ்சள் காமாலை பரவும் விதம்:", "options": ["நேரடியாக தொடுதல் மற்றும் கை குலுக்குதல்", "மாசடைந்த நீர் மற்றும் இரத்த பரிமாற்றம்", "நாய் கடித்தல்", "பாதிக்கப்பட்டவரின் ஆடைகளை உடுத்துதல்"], "ans": [1], "exp": "(B) மாசடைந்த நீர் மற்றும் இரத்த பரிமாற்றம்."}, {"id": "SCI25_141", "paper": "P2025", "origNo": "141", "q": "ஏகில் மார்மிலோஸ் இக்குடும்பத்தை சேர்ந்தது:", "options": ["ரூட்டேசி", "யூஃபோர்பியேசி", "சொலனேசி", "லில்லியேசி"], "ans": [0], "exp": "(A) ரூட்டேசி (Rutaceae – வில்வம்)."}, {"id": "SCI25_142", "paper": "P2025", "origNo": "142", "q": "இவற்றில் எவ்வகை இயக்கு பொருள்களை எரியூட்ட தனியான அமைப்பு தேவையில்லை?", "options": ["திட இயக்கு பொருள்கள்", "திரவ இயக்கு பொருள்கள்", "கிரையோஜெனிக் இயக்கு பொருள்கள்", "திரவ ஹைட்ரஜன்"], "ans": [1], "exp": "(B) திரவ இயக்கு பொருள்கள் (Hypergolic liquid propellants)."}, {"id": "SCI25_144", "paper": "P2025", "origNo": "144", "q": "வினிகர் சேர்மத்தில் காணப்படும் ஆக்கக் கூறுகளாக உள்ள தனிமங்கள்:", "options": ["கார்பன், நைட்ரஜன், ஆக்ஸிஜன்", "கார்பன், ஹைட்ரஜன், சல்பர் (கந்தகம்)", "கார்பன், ஹைட்ரஜன், ஆக்ஸிஜன்", "கார்பன், ஹைட்ரஜன், நைட்ரஜன்"], "ans": [2], "exp": "(C) கார்பன், ஹைட்ரஜன், ஆக்ஸிஜன் (CH₃COOH)."}, {"id": "SCI25_145", "paper": "P2025", "origNo": "145", "q": "பூசணியில் அயல் மகரந்தச் சேர்க்கை இவற்றின் உதவியால் நடைபெறுகின்றன:", "options": ["பூச்சிகள்", "நீர்", "பறவைகள்", "காற்று"], "ans": [0], "exp": "(A) பூச்சிகள் (Insects)."}, {"id": "SCI25_149", "paper": "P2025", "origNo": "149", "q": "ரேபிஸ் என்பது ______ ஆல் ஏற்படும் நோய்.", "options": ["பாக்டீரியாவால்", "வைரஸால்", "பூஞ்சை", "புரோட்டோசோவா"], "ans": [1], "exp": "(B) வைரஸால் (Viral disease)."}, {"id": "SCI26_121", "paper": "P2026", "origNo": "121", "q": "திடநிலையில் உள்ள பனிக்கட்டி தன்வெப்ப ஏற்பு திறன்:", "options": ["4200 Jkg⁻¹K⁻¹", "2100 Jkg⁻¹K⁻¹", "460 Jkg⁻¹K⁻¹", "1000 Jkg⁻¹K⁻¹"], "ans": [1], "exp": "(B) 2100 Jkg⁻¹K⁻¹."}, {"id": "SCI26_122", "paper": "P2026", "origNo": "122", "q": "கீழ்க்கண்ட பொருட்களில் எதற்கு பரும வெப்ப விரிவு குணகத்தின் மதிப்பு அதிகம்:", "options": ["அலுமினியம்", "நீர்", "பாதரசம்", "பித்தளை"], "ans": [1], "exp": "(B) நீர்."}, {"id": "SCI26_123", "paper": "P2026", "origNo": "123", "q": "துணைக்கோளின் ஆற்றல் மதிப்பு:", "options": ["சுழி மதிப்பு", "நேர்க்குறி மதிப்பு", "எதிர்க்குறி மதிப்பு", "ஈரில்லா மதிப்பு"], "ans": [2], "exp": "(C) எதிர்க்குறி மதிப்பு."}, {"id": "SCI26_124", "paper": "P2026", "origNo": "124", "q": "40°C வெப்பநிலை மதிப்பினை பாரன்ஹீட் மதிப்பிற்கு மாற்றுக.", "options": ["100°F", "102°F", "104°F", "101°F"], "ans": [2], "exp": "(C) 104°F (F = (40 × 9/5) + 32 = 104°F)."}, {"id": "SCI26_125", "paper": "P2026", "origNo": "125", "q": "மேகங்களிலிருந்து தரைக்கோ அல்லது தரையில் இருந்து மேகத்துக்கோ மின் துகள்கள் பாய்ந்து மிக அதிக அளவு மின்னழுத்த வேறுபாடு உருவாகும் நிகழ்ச்சி:", "options": ["மழையின் போது", "நகரும் போது", "மின்னலின் போது", "மின்னோட்டத்தின் போது"], "ans": [2], "exp": "(C) மின்னலின் போது."}, {"id": "SCI26_126", "paper": "P2026", "origNo": "126", "q": "ராக்கெட்டில் திரவ எரிபொருளாக கீழ்க்கண்டவற்றுள் எது பயன்படாது?", "options": ["திரவ ஹைட்ரஜன்", "மெத்தில் ஆல்கஹால்", "ஹைட்ரஜின்", "எத்தில் ஆல்கஹால்"], "ans": [1], "exp": "(B) மெத்தில் ஆல்கஹால்."}, {"id": "SCI26_127", "paper": "P2026", "origNo": "127", "q": "அதிர்வெண் 50 Hz எனில், அலைவு காலம் என்ன?", "options": ["2 s", "20 s", "0.2 s", "0.02 s"], "ans": [3], "exp": "(D) 0.02 s (T = 1/f = 1/50 = 0.02 s)."}, {"id": "SCI26_128", "paper": "P2026", "origNo": "128", "q": "பாரீஸ் சாந்துவின் வேதிவாய்ப்பாடு:", "options": ["CaSO₄", "CaSO₄ · ½H₂O", "CaSO₄ · 2H₂O", "MgSO₄ · ½H₂O"], "ans": [1], "exp": "(B) CaSO₄ · ½H₂O."}, {"id": "SCI26_129", "paper": "P2026", "origNo": "129", "q": "போபால் விஷ வாயுத் துயரத்திற்குக் காரணமானது:", "options": ["மெத்தில் ஐசோ சயனேட்", "மெத்தில் ஐசோ சயனைடு", "மெத்தில் சயனைடு", "எத்தில் ஐசோ சயனைடு"], "ans": [0], "exp": "(A) மெத்தில் ஐசோ சயனேட் (Methyl Isocyanate)."}, {"id": "SCI26_130", "paper": "P2026", "origNo": "130", "q": "இரசக்கலவை என்பது ஒரு உலோகமும் ______ம் கலந்த கலவையாகும்.", "options": ["சில்வர்", "மெர்க்குரி", "காப்பர்", "துத்தநாகம்"], "ans": [1], "exp": "(B) மெர்க்குரி (பாதரசம்)."}, {"id": "SCI26_131", "paper": "P2026", "origNo": "131", "q": "₁₉K³⁹ -ல் உள்ள புரோட்டான், நியூட்ரான் மற்றும் எலக்ட்ரான்களின் எண்ணிக்கை:", "options": ["19, 20, 19", "20, 19, 20", "19, 19, 20", "20, 18, 19"], "ans": [0], "exp": "(A) 19, 20, 19 (நியூட்ரான் = 39 − 19 = 20)."}, {"id": "SCI26_132", "paper": "P2026", "origNo": "132", "q": "BHC என்பது கீழ்க்கண்டவற்றுள் எந்த ஒன்று?", "options": ["நுண்ணுயிர்க்கொல்லி", "பூச்சிக்கொல்லி", "பூஞ்சைக்கொல்லி", "களைக்கொல்லி"], "ans": [1], "exp": "(B) பூச்சிக்கொல்லி (Insecticide)."}, {"id": "SCI26_133", "paper": "P2026", "origNo": "133", "q": "கிரேக்க மொழியில் ஆக்ஸிஜன் என்பதன் பொருள்:", "options": ["கார உருவாக்கி", "அமில உருவாக்கி", "நீர் உருவாக்கி", "உப்பு உருவாக்கி"], "ans": [1], "exp": "(B) அமில உருவாக்கி (Acid producer)."}, {"id": "SCI26_134", "paper": "P2026", "origNo": "134", "q": "பொருத்துக (தனிமம் – இணைதிறன்):\n(a) சோடியம் – (i) 3\n(b) மெக்னீசியம் – (ii) 4\n(c) அலுமினியம் – (iii) 1\n(d) கார்பன் – (iv) 2", "options": ["(a)-(ii), (b)-(iii), (c)-(i), (d)-(iv)", "(a)-(i), (b)-(iv), (c)-(iii), (d)-(ii)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)"], "ans": [2], "exp": "(C) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)."}, {"id": "SCI26_135", "paper": "P2026", "origNo": "135", "q": "கீழ்க்கண்டவற்றில் எது தொல்லுயிர் ஆஞ்சியோஸ்பெர்ம்களுக்கு எடுத்துக்காட்டு:", "options": ["நயடைட்டா", "குக்சோனியா", "மெடுல்லோசா", "ஃபார்குவா"], "ans": [3], "exp": "(D) ஃபார்குவா (Furcula)."}, {"id": "SCI26_136", "paper": "P2026", "origNo": "136", "q": "ஒரு செல் துகள்களுக்கு அனிமல்கியூல்ஸ் என்று பெயரிட்டவர் யார்?", "options": ["ஆண்டோன் ஃபான் லியூவன்ஹாக்", "இராபர்ட் பிரௌன்", "இராபர்ட் ஹூக்", "ரூடால்ப் விர்சௌ"], "ans": [0], "exp": "(A) ஆண்டோன் ஃபான் லியூவன்ஹாக்."}, {"id": "SCI26_137", "paper": "P2026", "origNo": "137", "q": "நீரியம் தாவரத்தில் எந்த வகை இலை அடுக்கமைவு காணப்படுகிறது?", "options": ["மாற்றிலை அடுக்கமைவு", "எதிரிலை அடுக்கமைவு", "மூவிலை அடுக்கமைவு", "வட்ட இலை அடுக்கமைவு"], "ans": [2], "exp": "(C) மூவிலை அடுக்கமைவு (Ternate Phyllotaxy)."}, {"id": "SCI26_138", "paper": "P2026", "origNo": "138", "q": "செல் நுண்ணுறுப்புகளுடன் அதன் பணிகளை இணைக்க:\n(a) மைட்டோகாண்டிரியா – (i) சுரத்தல்\n(b) பசுங்கணிகம் – (ii) தற்கொலைப்பை\n(c) கோல்கை உடலம் – (iii) ஒளிச்சேர்க்கை\n(d) லைசோசோம் – (iv) சுவாசித்தல்", "options": ["(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)", "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"], "ans": [0], "exp": "(A) (a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)."}, {"id": "SCI26_139", "paper": "P2026", "origNo": "139", "q": "தவறான இணையைத் தேர்ந்தெடுக்கவும்:", "options": ["நீட்டம் – டிரக்கீடுகள்", "சைகஸ் – பவழ வேர்கள்", "பிக்னோசைலிக் – பைனஸ்", "ஆம்பர் – பைனிட்டிஸ் சக்ஸினிஃபெரா"], "ans": [0], "exp": "(A) நீட்டம் – டிரக்கீடுகள்."}, {"id": "SCI26_140", "paper": "P2026", "origNo": "140", "q": "கருவுறுதலுக்குப் பின் சூலின் எந்த பகுதி பெரிஸ்பெர்ம் ஆக மாற்றமடையும்?", "options": ["சூல்துளை", "சூலக உள்ளுறை", "சூல்திசு", "எதிரடிச் செல்கள்"], "ans": [2], "exp": "(C) சூல்திசு (Nucellus)."}, {"id": "SCI26_141", "paper": "P2026", "origNo": "141", "q": "ஜூன் மாதம் முதல் செப்டம்பர் மாதம் வரை வளர்க்கப்படும் பயிர்கள் ______.", "options": ["ரபி பயிர்கள்", "காரிப் பயிர்கள்", "சயாடு பயிர்கள்", "நார் பயிர்கள்"], "ans": [1], "exp": "(B) காரிப் பயிர்கள் (Kharif Crops)."}, {"id": "SCI26_142", "paper": "P2026", "origNo": "142", "q": "செல் கொள்கைக்கு தொடர்பு அற்றது எது?\n1. அனைத்து உயிரினங்களும் செல்களால் ஆனவை.\n2. அனைத்து வளர்சிதை மாற்ற வினைகளும் செல்லுக்கு வெளியே நடைபெறுகிறது.\n3. ஏற்கனவே உள்ள செல்களிலிருந்து புதிய செல்கள் தோன்றுகின்றன.\n4. செல் மரபியல் தகவல்களை கொண்டிருக்காது.", "options": ["1 மற்றும் 3", "2 மற்றும் 4", "2 மற்றும் 3", "3 மற்றும் 4"], "ans": [1], "exp": "(B) 2 மற்றும் 4."}, {"id": "SCI26_143", "paper": "P2026", "origNo": "143", "q": "எந்த இணை சரியாகப் பொருத்தப்பட்டுள்ளது?", "options": ["தட்டைபுழுக்கள் – அஸ்காரிஸ்", "உருளைப் புழுக்கள் – யானைக்கால் புழு", "வளைதசை புழுக்கள் – சிலந்தி", "கணுக்காலிகள் – மண்புழு"], "ans": [1], "exp": "(B) உருளைப் புழுக்கள் – யானைக்கால் புழு (Aschelminthes – Filarial worm)."}, {"id": "SCI26_144", "paper": "P2026", "origNo": "144", "q": "மனித இரத்தத்தில் உள்ள லிம்போசைட்டுகளை எளிய முறையில் வளர்ப்பது குறித்து முதன் முதலில் விளக்கியவர்கள்:", "options": ["மேரி லையன்", "ஜியோ மற்றும் லிவான்", "ஃபிஷர் மற்றும் ரேஸ்", "பெர்னஸ்டின்"], "ans": [1], "exp": "(B) ஜியோ மற்றும் லிவான் (Tjio and Levan)."}, {"id": "SCI26_145", "paper": "P2026", "origNo": "145", "q": "மையோகுளோபின் கீழ்கண்டவற்றுள் எவற்றை சேமித்துவைக்க உதவுகிறது:", "options": ["Ca⁺⁺", "CO₂", "O₂", "ட்ரோபோனின்"], "ans": [2], "exp": "(C) O₂ (ஆக்ஸிஜன்)."}, {"id": "SCI26_146", "paper": "P2026", "origNo": "146", "q": "மெலிந்த உடல், மடிப்புகளுடன் கூடிய தோல் இது ______ நோயின் அறிகுறி.", "options": ["மராஸ்மஸ்", "ரிக்கட்", "குள்ளத்தன்மை", "காலரா"], "ans": [0], "exp": "(A) மராஸ்மஸ் (Marasmus)."}, {"id": "SCI26_147", "paper": "P2026", "origNo": "147", "q": "தமனி குறித்த சரியான கூற்றுகளை தேர்ந்தெடு:\n(i) வழங்கும் குழாய்கள்\n(ii) உடலின் மேற்பகுதியில் அமைந்துள்ளது\n(iii) குறைந்த அழுத்தத்துடன் கூடிய இரத்த ஓட்டம்\n(iv) தமனியின் சுவர்கள் வலிமையான, தடித்த, மீளும் தன்மை உடையவை\n(v) நுரையீரல் தமனியை தவிர மற்ற அனைத்து தமனிகளும் ஆக்ஸிஜன் மிகுந்த இரத்தத்தினை எடுத்து செல்கின்றன\n(vi) உள்ளீடு வால்வுகள் உண்டு", "options": ["(i), (ii), (iii), (iv) மற்றும் (v) சரியானவை", "(ii) மற்றும் (v) சரியானவை", "(i), (iv) மற்றும் (v) சரியானவை", "(i), (ii), (v) மற்றும் (vi) சரியானவை"], "ans": [2], "exp": "(C) (i), (iv) மற்றும் (v) சரியானவை."}, {"id": "SCI26_148", "paper": "P2026", "origNo": "148", "q": "புரோதுரோம்பின் எனப்படும் புரதம் இதன் மூலம் துரோம்பினாக மாறுகிறது:", "options": ["வைட்டமின் - D", "வைட்டமின் - E", "வைட்டமின் - K", "வைட்டமின் - C"], "ans": [2], "exp": "(C) வைட்டமின் - K."}, {"id": "SCI26_149", "paper": "P2026", "origNo": "149", "q": "கிட்டப்பார்வை இவ்வாறு அழைக்கப்படுகிறது:", "options": ["ஹைப்பர்மெட்ரோப்பியா", "மையோப்பியா", "அஸ்டிக்மாடிசம்", "பிரஸ்பையோபியா"], "ans": [1], "exp": "(B) மையோப்பியா (Myopia)."}, {"id": "SCI26_150", "paper": "P2026", "origNo": "150", "q": "சிறுகுடலில் குடல் அலை இயக்கம் மற்றும் சுரப்புகளை தடை செய்யும் நரம்பு மண்டலம்:", "options": ["புற நரம்பு மண்டலம்", "தானியங்கு நரம்பு மண்டலம்", "பரிவு நரம்பு மண்டலம்", "இணை பரிவு நரம்பு மண்டலம்"], "ans": [2], "exp": "(C) பரிவு நரம்பு மண்டலம் (Sympathetic Nervous System)."}];
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_KEY = "tntet_sci_app_v1";
+
+const paperMap = {};
+PAPERS.forEach(p => paperMap[p.id] = p);
+
+let state = loadState();
+let quizMode = "practice"; // 'practice' | 'exam'
+let session = null; // { title, items, answers, idx, submitted, timerSec, timerId, sourcePaperId }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function kpClass(type) {
+  if (type === "official") return "kp-official";
+  if (type === "tentative") return "kp-tentative";
+  if (type === "pdf") return "kp-pdf";
+  return "kp-ref";
+}
+
+function setMode(m) {
+  quizMode = m;
+  document.getElementById("modePracticeBtn").classList.toggle("active", m === "practice");
+  document.getElementById("modeExamBtn").classList.toggle("active", m === "exam");
+}
+
+function switchView(v) {
+  ["home","quiz","result","study","syl"].forEach(name => {
+    const el = document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1));
+    if (el) el.classList.toggle("active", name === v);
+  });
+  document.getElementById("navHome").classList.toggle("active", v === "home");
+  document.getElementById("navQuiz").classList.toggle("active", v === "quiz" || v === "result");
+  document.getElementById("navStudy").classList.toggle("active", v === "study");
+  document.getElementById("navSyl").classList.toggle("active", v === "syl");
+  if (v === "home") renderHome();
+  if (v === "study") renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  document.getElementById("statDone").textContent = state.totalAttempted;
+  const acc = state.totalAttempted ? Math.round((state.totalCorrect / state.totalAttempted) * 100) : 0;
+  document.getElementById("statAcc").textContent = acc + "%";
+  document.getElementById("statBm").textContent = state.bookmarks.length;
+  document.getElementById("bmCardSub").textContent = `புக்மார்க் செய்த வினாக்களைப் பயிற்சி செய்க (${state.bookmarks.length})`;
+  document.getElementById("mistakeCardSub").textContent = `முன்பு தவறவிட்ட வினாக்களை மீண்டும் எழுதுக (${state.mistakes.length})`;
+
+  const list = document.getElementById("paperList");
+  list.innerHTML = PAPERS.map(p => {
+    const best = state.paperBest[p.id];
+    const badgeText = best !== undefined ? `${best}/${p.count}` : "தொடங்கு →";
+    const yearShort = p.id.startsWith("P2022") ? "2022" : p.short;
+    return `<button class="paper-card" onclick="startPaperQuiz('${p.id}')">
+      <div class="paper-icon">${escapeHtml(yearShort)}</div>
+      <div class="paper-info">
+        <div class="paper-title">${escapeHtml(p.short)} – ${p.count} வினாக்கள்</div>
+        <div class="paper-meta">
+          <span class="key-pill ${kpClass(p.keyType)}">${escapeHtml(p.keyLabel)}</span>
+        </div>
+      </div>
+      <div class="paper-score">${badgeText}</div>
+    </button>`;
+  }).join("");
+}
+
+function resetAllProgress() {
+  if (!confirm("அனைத்து மதிப்பெண், புக்மார்க் மற்றும் தவறான வினாப் பதிவுகளையும் அழிக்கவா?")) return;
+  state = { bookmarks: [], mistakes: [], paperBest: {}, totalAttempted: 0, totalCorrect: 0 };
+  saveState();
+  renderHome();
+}
+
+function clearTimer() {
+  if (session && session.timerId) {
+    clearInterval(session.timerId);
+    session.timerId = null;
+  }
+}
+
+function startQuiz(title, items, opts = {}) {
+  clearTimer();
+  if (!items.length) {
+    alert("இந்தப் பிரிவில் தற்போது வினாக்கள் இல்லை.");
+    return;
+  }
+  session = {
+    title,
+    items,
+    answers: {},
+    idx: 0,
+    submitted: false,
+    timerSec: opts.timed ? items.length * 60 : 0,
+    timerId: null,
+    sourcePaperId: opts.paperId || null,
+    mode: opts.forceMode || quizMode
+  };
+  const timerPill = document.getElementById("timerPill");
+  if (session.timerSec > 0) {
+    timerPill.style.display = "inline-block";
+    updateTimerText();
+    session.timerId = setInterval(() => {
+      session.timerSec--;
+      updateTimerText();
+      if (session.timerSec <= 0) {
+        clearTimer();
+        submitQuiz();
+      }
+    }, 1000);
+  } else {
+    timerPill.style.display = "none";
+  }
+  document.getElementById("palettePanel").classList.remove("open");
+  switchView("quiz");
+  renderCurrentQ();
+}
+
+function updateTimerText() {
+  const m = Math.floor(session.timerSec / 60);
+  const s = session.timerSec % 60;
+  document.getElementById("timerPill").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function startPaperQuiz(paperId) {
+  const meta = paperMap[paperId];
+  const items = QUESTIONS.filter(q => q.paper === paperId);
+  startQuiz(`${meta.short} – அறிவியல்`, items, { paperId, timed: quizMode === "exam" });
+}
+
+function startMockQuiz() {
+  const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 30);
+  startQuiz("மாதிரித் தேர்வு (30)", shuffled, { timed: true });
+}
+
+function startBookmarkQuiz() {
+  const items = QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+  startQuiz("சேமித்த வினாக்கள்", items, { forceMode: "practice" });
+}
+
+function startMistakeQuiz() {
+  const items = QUESTIONS.filter(q => state.mistakes.includes(q.id));
+  startQuiz("தவறானவை மீள் பயிற்சி", items, { forceMode: "practice" });
+}
+
+function startAllQuiz() {
+  startQuiz("முழுத் தொகுப்பு (301)", [...QUESTIONS], { timed: false });
+}
+
+function resumeOrStartQuiz() {
+  if (session && !session.submitted) {
+    switchView("quiz");
+    renderCurrentQ();
+  } else {
+    startMockQuiz();
+  }
+}
+
+function exitQuiz() {
+  clearTimer();
+  switchView("home");
+}
+
+function togglePalette() {
+  const p = document.getElementById("palettePanel");
+  p.classList.toggle("open");
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palGrid");
+  if (!session) return;
+  const answeredCount = Object.keys(session.answers).length;
+  document.getElementById("palAnsCount").textContent = `${answeredCount}/${session.items.length} பதிலளித்தவை`;
+  grid.innerHTML = session.items.map((q, i) => {
+    let cls = "pal-dot";
+    if (i === session.idx) cls += " cur";
+    const ans = session.answers[q.id];
+    if (ans !== undefined) {
+      if (session.mode === "practice" || session.submitted) {
+        cls += q.ans.includes(ans) ? " ok" : " bad";
+      } else {
+        cls += " ans";
+      }
+    }
+    if (state.bookmarks.includes(q.id)) cls += " bm";
+    return `<button class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function jumpQ(i) {
+  session.idx = i;
+  renderCurrentQ();
+}
+
+function moveQ(delta) {
+  const next = session.idx + delta;
+  if (next >= 0 && next < session.items.length) {
+    session.idx = next;
+    renderCurrentQ();
+  }
+}
+
+function toggleBookmark() {
+  const q = session.items[session.idx];
+  const i = state.bookmarks.indexOf(q.id);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(q.id);
+  saveState();
+  renderCurrentQ();
+}
+
+function selectAnswer(idx) {
+  const q = session.items[session.idx];
+  if (session.mode === "practice" && session.answers[q.id] !== undefined) return;
+  session.answers[q.id] = idx;
+  renderCurrentQ();
+}
+
+function renderCurrentQ() {
+  if (!session) return;
+  const q = session.items[session.idx];
+  const meta = paperMap[q.paper];
+  const chosen = session.answers[q.id];
+  const revealed = session.mode === "practice" && chosen !== undefined;
+  const isBm = state.bookmarks.includes(q.id);
+  const isSpecial = q.ans.length === 0 || q.ans.length > 1;
+
+  document.getElementById("quizTitle").textContent = session.title;
+  document.getElementById("progText").textContent = `வினா ${session.idx + 1} / ${session.items.length}`;
+  document.getElementById("progFill").style.width = `${((session.idx + 1) / session.items.length) * 100}%`;
+  const bmBtn = document.getElementById("bmBtn");
+  bmBtn.textContent = isBm ? "★" : "☆";
+  bmBtn.classList.toggle("bookmarked", isBm);
+
+  document.getElementById("prevBtn").disabled = session.idx === 0;
+  document.getElementById("nextBtn").disabled = session.idx === session.items.length - 1;
+
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (revealed) {
+      if (q.ans.includes(idx)) cls += " correct";
+      else if (chosen === idx) cls += " wrong";
+    } else if (chosen === idx) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" onclick="selectAnswer(${idx})">
+      <span class="opt-key">${LETTERS[idx]}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  }).join("");
+
+  const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+  const expHtml = revealed
+    ? `<div class="exp-box ${isSpecial ? "special" : ""}"><strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}</div>`
+    : "";
+
+  document.getElementById("quizCard").innerHTML = `
+    <div class="qc-meta">
+      <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+      <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+    </div>
+    <div class="q-text">${escapeHtml(q.q)}</div>
+    <div class="opt-list">${optsHtml}</div>
+    ${expHtml}
+  `;
+  if (document.getElementById("palettePanel").classList.contains("open")) renderPalette();
+}
+
+function submitQuiz() {
+  clearTimer();
+  if (!session) return;
+  session.submitted = true;
+  let ok = 0, bad = 0, skip = 0;
+
+  session.items.forEach(q => {
+    const chosen = session.answers[q.id];
+    if (chosen === undefined) {
+      skip++;
+    } else if (q.ans.includes(chosen)) {
+      ok++;
+      state.totalAttempted++;
+      state.totalCorrect++;
+      const mi = state.mistakes.indexOf(q.id);
+      if (mi >= 0) state.mistakes.splice(mi, 1);
+    } else {
+      bad++;
+      state.totalAttempted++;
+      if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+    }
+  });
+
+  if (session.sourcePaperId) {
+    const prev = state.paperBest[session.sourcePaperId] || 0;
+    if (ok > prev) state.paperBest[session.sourcePaperId] = ok;
+  }
+  saveState();
+
+  const total = session.items.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  document.getElementById("scoreRing").style.setProperty("--deg", `${pct * 3.6}deg`);
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resFrac").textContent = `${ok} / ${total}`;
+  document.getElementById("resOk").textContent = ok;
+  document.getElementById("resBad").textContent = bad;
+  document.getElementById("resSkip").textContent = skip;
+  document.getElementById("resSub").textContent = session.title;
+  document.getElementById("resHeading").textContent = pct >= 80 ? "அருமை! மிகச் சிறந்த மதிப்பெண்!" : (pct >= 50 ? "நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்க." : "மீள் பயிற்சி செய்து மதிப்பெண்ணை உயர்த்தலாம்.");
+
+  renderReview(false);
+  switchView("result");
+}
+
+function renderReview(onlyMistakes) {
+  const wrap = document.getElementById("reviewWrap");
+  const list = session.items.filter(q => {
+    if (!onlyMistakes) return true;
+    const chosen = session.answers[q.id];
+    return chosen !== undefined && !q.ans.includes(chosen);
+  });
+  if (!list.length) {
+    wrap.innerHTML = '<div class="empty">தவறான வினாக்கள் இல்லை! 🎉</div>';
+    return;
+  }
+  wrap.innerHTML = list.map((q, i) => {
+    const meta = paperMap[q.paper];
+    const chosen = session.answers[q.id];
+    const isOk = chosen !== undefined && q.ans.includes(chosen);
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    const statusTxt = chosen === undefined ? "விடப்பட்டது" : (isOk ? "✓ சரி" : `✗ தவறு (உங்கள் விடை: ${(LETTERS[chosen])})`);
+    const statusClr = chosen === undefined ? "var(--muted)" : (isOk ? "var(--ok)" : "var(--bad)");
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <strong style="font-size:0.78rem;color:${statusClr}">${statusTxt}</strong>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${escapeHtml(q.q)}</div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>சரியான விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function reviewMistakesOnly() {
+  renderReview(true);
+}
+
+function retryQuiz() {
+  if (!session) return;
+  startQuiz(session.title, session.items, { paperId: session.sourcePaperId, timed: session.mode === "exam" });
+}
+
+function initStudy() {
+  const sel = document.getElementById("studyPaper");
+  sel.innerHTML = '<option value="ALL">அனைத்துத் தாள்களும் (301)</option>' +
+    PAPERS.map(p => `<option value="${p.id}">${escapeHtml(p.short)} (${p.count})</option>`).join("");
+}
+
+function renderStudy() {
+  const pf = document.getElementById("studyPaper").value;
+  const qtxt = document.getElementById("studySearch").value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    if (pf !== "ALL" && q.paper !== pf) return false;
+    if (!qtxt) return true;
+    return q.q.toLowerCase().includes(qtxt)
+      || q.options.some(o => o.toLowerCase().includes(qtxt))
+      || (q.exp && q.exp.toLowerCase().includes(qtxt));
+  });
+  document.getElementById("studyCount").textContent = filtered.length;
+  const wrap = document.getElementById("studyList");
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="empty">தேடலுக்குப் பொருந்தும் வினாக்கள் இல்லை.</div>';
+    return;
+  }
+  wrap.innerHTML = filtered.map(q => {
+    const meta = paperMap[q.paper];
+    const ansStr = q.ans.length ? q.ans.map(a => LETTERS[a]).join(" / ") : "*";
+    return `<div class="study-card">
+      <div class="qc-meta">
+        <span class="q-badge">${escapeHtml(meta.short)} • வினா ${escapeHtml(q.origNo)}</span>
+        <span class="key-pill ${kpClass(meta.keyType)}">${escapeHtml(meta.keyLabel)}</span>
+      </div>
+      <div class="q-text" style="font-size:0.93rem;margin-bottom:8px;">${escapeHtml(q.q)}</div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        ${q.options.map((o, i) => `<span style="display:inline-block;margin-right:10px;${q.ans.includes(i) ? "color:var(--ok);font-weight:700;" : ""}">(${LETTERS[i]}) ${escapeHtml(o)}</span>`).join("")}
+      </div>
+      <div class="exp-box ${q.ans.length !== 1 ? "special" : ""}" style="margin-top:0;">
+        <strong>விடை: (${ansStr})</strong> — ${escapeHtml(q.exp || "")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+initStudy();
+renderHome();
+</script>
+</body>
+</html>
