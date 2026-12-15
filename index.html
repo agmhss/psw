@@ -64,7 +64,7 @@
 .news-content {
   display: inline-block;
   padding-left: 100%;
-  animation: ticker 115s linear infinite; /* Slower speed + no blank gap */
+  animation: ticker 140s linear infinite; /* Slower speed + no blank gap */
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.3px;
@@ -855,26 +855,68 @@
     </div>
   </section>
 
- <!-- News Ticker with Tamil / English Toggle -->
+<style>
+  /* News Ticker */
+  .news-ticker {
+    background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 50%, #1e3a8a 100%);
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    position: relative;
+  }
+  .news-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 95s linear infinite;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+  }
+  .news-ticker:hover .news-content,
+  .news-ticker:active .news-content {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+</style>
+
+<!-- News Ticker with Tamil/English Toggle (Left) + Voice Play/Pause (Right) -->
 <section aria-label="முக்கிய அறிவிப்புகள்">
   <div class="news-ticker w-full border-y-4 border-amber-400 relative z-30 shadow-md flex items-center overflow-hidden">
-    <!-- Compact Language Toggle Pill -->
-    <div class="shrink-0 pl-2 pr-2.5 py-1 bg-inherit z-10 flex items-center border-r border-amber-400/50">
+    <!-- Left: Compact Language Toggle -->
+    <div class="shrink-0 pl-2 pr-2.5 py-0.5 z-10 flex items-center border-r border-amber-400/50">
       <button
         id="news-lang-toggle"
         type="button"
         aria-label="Switch news language between Tamil and English"
-        class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-400 text-slate-900 hover:bg-amber-300 active:scale-95 transition cursor-pointer shadow-sm whitespace-nowrap"
+        class="px-2.5 py-1 text-xs font-bold rounded-full bg-amber-400 text-slate-900 hover:bg-amber-300 active:scale-95 transition cursor-pointer shadow-sm whitespace-nowrap"
       >
         EN
       </button>
     </div>
 
-    <!-- Scrolling Marquee Track -->
+    <!-- Center: Scrolling Marquee Track -->
     <div class="flex-1 overflow-hidden">
       <div id="live-news-content" class="news-content">
         📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🌟 8A வகுப்பு மாணவர் S.குருமூர்த்தி NMMS தேர்வில் வெற்றி பெற்றுப் பள்ளிக்கு பெருமை சேர்த்துள்ளார்! 🎉
       </div>
+    </div>
+
+    <!-- Right: Compact Voice Play/Pause Button -->
+    <div class="shrink-0 pl-2.5 pr-2 py-0.5 z-10 flex items-center border-l border-amber-400/50">
+      <button
+        id="news-voice-toggle"
+        type="button"
+        aria-label="Listen to news"
+        title="செய்திகளைக் கேட்க (Listen)"
+        class="px-2.5 py-1 text-xs font-bold rounded-full bg-white/15 text-amber-300 border border-amber-300/60 hover:bg-amber-400 hover:text-slate-900 active:scale-95 transition cursor-pointer shadow-sm flex items-center gap-1 whitespace-nowrap"
+      >
+        <span id="news-voice-icon">🔊</span>
+        <span id="news-voice-label" class="hidden sm:inline">கேள்</span>
+      </button>
     </div>
   </div>
 </section>
@@ -895,6 +937,7 @@
   let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "ta";
   let cachedNews = { ta: "", en: "" };
   let lastSignature = "";
+  let isSpeaking = false;
 
   function formatTickerText(rawText) {
     const raw = (rawText || "").trim();
@@ -915,12 +958,93 @@
       : `📢 ${header}`;
   }
 
+  // Strip emojis & bullet symbols so the screen reader speaks smoothly
+  function cleanTextForSpeech(text) {
+    return (text || "")
+      .replace(/[\p{Extended_Pictographic}\u2600-\u27BF✦•]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function updateVoiceButtonUI(playing) {
+    isSpeaking = playing;
+    const iconEl = document.getElementById("news-voice-icon");
+    const labelEl = document.getElementById("news-voice-label");
+    const btnEl = document.getElementById("news-voice-toggle");
+    if (!iconEl || !btnEl) return;
+
+    if (playing) {
+      iconEl.textContent = "⏸";
+      if (labelEl) labelEl.textContent = currentLang === "ta" ? "நிறுத்து" : "Pause";
+      btnEl.classList.add("bg-amber-400", "text-slate-900");
+      btnEl.classList.remove("bg-white/15", "text-amber-300");
+    } else {
+      iconEl.textContent = "🔊";
+      if (labelEl) labelEl.textContent = currentLang === "ta" ? "கேள்" : "Listen";
+      btnEl.classList.remove("bg-amber-400", "text-slate-900");
+      btnEl.classList.add("bg-white/15", "text-amber-300");
+    }
+  }
+
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    updateVoiceButtonUI(false);
+  }
+
+  function toggleVoicePlayback() {
+    if (!("speechSynthesis" in window)) {
+      alert("Your browser does not support voice playback.");
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+
+    // If currently speaking -> pause
+    if (synth.speaking && !synth.paused) {
+      synth.pause();
+      updateVoiceButtonUI(false);
+      return;
+    }
+
+    // If paused -> resume
+    if (synth.paused) {
+      synth.resume();
+      updateVoiceButtonUI(true);
+      return;
+    }
+
+    // Otherwise start fresh playback
+    synth.cancel();
+    const tickerEl = document.getElementById("live-news-content");
+    const spokenText = cleanTextForSpeech(tickerEl ? tickerEl.textContent : "");
+    if (!spokenText) return;
+
+    const utterance = new SpeechSynthesisUtterance(spokenText);
+    utterance.lang = currentLang === "ta" ? "ta-IN" : "en-IN";
+    utterance.rate = 0.95; // Slightly calmer pace for clear student listening
+
+    // Pick best matching Tamil or Indian English voice if installed on device
+    const voices = synth.getVoices();
+    const targetPrefix = currentLang === "ta" ? "ta" : "en-IN";
+    const matchedVoice =
+      voices.find(v => v.lang.toLowerCase().startsWith(targetPrefix.toLowerCase())) ||
+      (currentLang === "en" ? voices.find(v => v.lang.toLowerCase().startsWith("en")) : null);
+    if (matchedVoice) utterance.voice = matchedVoice;
+
+    utterance.onstart = () => updateVoiceButtonUI(true);
+    utterance.onend = () => updateVoiceButtonUI(false);
+    utterance.onerror = () => updateVoiceButtonUI(false);
+
+    synth.speak(utterance);
+  }
+
   function renderTicker() {
     const tickerEl = document.getElementById("live-news-content");
     const toggleBtn = document.getElementById("news-lang-toggle");
     if (!tickerEl) return;
 
-    // Update button label to show the language it will switch TO
     if (toggleBtn) {
       toggleBtn.textContent = currentLang === "ta" ? "EN" : "தமிழ்";
       toggleBtn.title = currentLang === "ta" ? "Switch to English News" : "தமிழ் செய்திகளுக்கு மாறவும்";
@@ -931,6 +1055,12 @@
       : (cachedNews.ta || cachedNews.en || FALLBACK_TEXT.ta);
 
     tickerEl.textContent = activeText;
+    updateVoiceButtonUI(isSpeaking);
+
+    // Keep constant reading speed regardless of news length or language
+    const pixelsPerSecond = 55;
+    const duration = Math.max(40, Math.round(tickerEl.scrollWidth / pixelsPerSecond));
+    tickerEl.style.animationDuration = `${duration}s`;
   }
 
   async function loadDailyNewsTicker() {
@@ -967,13 +1097,29 @@
 
   function initTicker() {
     const toggleBtn = document.getElementById("news-lang-toggle");
+    const voiceBtn = document.getElementById("news-voice-toggle");
+
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
+        stopSpeech(); // Stop current language speech before switching
         currentLang = currentLang === "ta" ? "en" : "ta";
         localStorage.setItem(STORAGE_KEY, currentLang);
         renderTicker();
       });
     }
+
+    if (voiceBtn) {
+      voiceBtn.addEventListener("click", toggleVoicePlayback);
+    }
+
+    // Preload voices on Chrome/Android
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    window.addEventListener("beforeunload", stopSpeech);
+
     renderTicker();
     loadDailyNewsTicker();
   }
@@ -986,7 +1132,6 @@
   setInterval(loadDailyNewsTicker, POLL_INTERVAL_MS);
 })();
 </script>
-
   <!-- Hero Slider Section -->
   <section id="home" class="relative h-[400px] md:h-[580px] overflow-hidden bg-slate-900">
     <div class="slide active-slide h-full relative">
