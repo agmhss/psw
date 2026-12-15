@@ -945,7 +945,6 @@
     </div>
   </div>
 </section>
-
 <script>
 (function () {
   const SHEET_ID = "1RRjKuAgfWpIRl1ghQijbgua7zCcN64-daqCztjyXVxU";
@@ -953,7 +952,7 @@
   const QUERY = encodeURIComponent("SELECT A, B, C, D LIMIT 1");
   const POLL_INTERVAL_MS = 60000;
   const STORAGE_KEY = "agmhss_news_lang";
-  const DEFAULT_SCROLL_DURATION = 140; // Set to 140s as requested
+  const DEFAULT_SCROLL_DURATION = 140;
 
   const FALLBACK_TEXT = {
     ta: "📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🎉",
@@ -964,26 +963,20 @@
   let cachedNews = { ta: "", en: "" };
   let lastSignature = "";
   let isSpeaking = false;
+  let isPaused = false;
 
-  // Word-sync tracking state
-  let wordTokens = [];       // [{ span, cleanWord, startChar, endChar }]
-  let fallbackTimer = null;
-  let boundarySupported = false;
+  let wordTokens = []; // [{ span, cleanWord, chunkIndex }]
+  let activeAudio = null;
+  let wordTimer = null;
+  let playbackSessionId = 0;
 
   function formatTickerText(rawText) {
     const raw = (rawText || "").trim();
     if (!raw) return "";
-
-    const lines = raw
-      .split(/\r?\n+/)
-      .map(line => line.trim())
-      .filter(Boolean);
-
-    if (lines.length === 0) return "";
-
+    const lines = raw.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return "";
     const header = lines[0];
     const items = lines.slice(1).map(item => `📰 ${item}`);
-
     return items.length > 0
       ? `📢 ${header}  ✦  ${items.join("   ✦   ")} 🎉`
       : `📢 ${header}`;
@@ -996,13 +989,10 @@
       .trim();
   }
 
-  // Render text into individual word <span> elements and build a speech map
   function buildWordSpans(tickerEl, fullText) {
     tickerEl.innerHTML = "";
     wordTokens = [];
-
     const rawParts = fullText.split(/\s+/).filter(Boolean);
-    let cursor = 0;
 
     rawParts.forEach((part) => {
       const span = document.createElement("span");
@@ -1013,47 +1003,32 @@
 
       const spoken = cleanWordForSpeech(part);
       if (spoken) {
-        wordTokens.push({
-          span,
-          cleanWord: spoken,
-          startChar: cursor,
-          endChar: cursor + spoken.length
-        });
-        cursor += spoken.length + 1; // +1 for space in joined speech string
+        wordTokens.push({ span, cleanWord: spoken });
       }
     });
   }
 
-  // Highlight a specific word index and smoothly center it in the ticker viewport
   function highlightAndCenterWord(index) {
     const viewport = document.getElementById("news-track-viewport");
     const tickerEl = document.getElementById("live-news-content");
     if (!viewport || !tickerEl || wordTokens.length === 0) return;
 
-    const clampedIndex = Math.max(0, Math.min(index, wordTokens.length - 1));
-
+    const clamped = Math.max(0, Math.min(index, wordTokens.length - 1));
     wordTokens.forEach((item, idx) => {
-      if (idx === clampedIndex) {
-        item.span.classList.add("active-word");
-      } else {
-        item.span.classList.remove("active-word");
-      }
+      item.span.classList.toggle("active-word", idx === clamped);
     });
 
-    const activeSpan = wordTokens[clampedIndex].span;
+    const activeSpan = wordTokens[clamped].span;
     const viewportWidth = viewport.clientWidth;
     const wordCenter = activeSpan.offsetLeft + activeSpan.offsetWidth / 2;
-
-    // Position the active word directly in the center of the visible ticker bar
-    const targetTranslateX = Math.round(viewportWidth / 2 - wordCenter);
-    tickerEl.style.transform = `translateX(${targetTranslateX}px)`;
+    tickerEl.style.transform = `translateX(${Math.round(viewportWidth / 2 - wordCenter)}px)`;
   }
 
   function clearHighlightAndRestoreScroll() {
     const tickerEl = document.getElementById("live-news-content");
-    if (fallbackTimer) {
-      clearInterval(fallbackTimer);
-      fallbackTimer = null;
+    if (wordTimer) {
+      clearInterval(wordTimer);
+      wordTimer = null;
     }
     wordTokens.forEach(item => item.span.classList.remove("active-word"));
     if (tickerEl) {
@@ -1061,30 +1036,6 @@
       tickerEl.style.transform = "";
       tickerEl.style.animationDuration = `${DEFAULT_SCROLL_DURATION}s`;
     }
-  }
-
-  // Rank available voices to pick the clearest Tamil or Indian English voice
-  function pickBestVoice(synth, lang) {
-    const voices = synth.getVoices();
-    if (!voices.length) return null;
-
-    if (lang === "ta") {
-      return (
-        voices.find(v => /google.*tamil/i.test(v.name)) ||
-        voices.find(v => /valluvar|pallavi/i.test(v.name)) ||
-        voices.find(v => v.lang.toLowerCase() === "ta-in") ||
-        voices.find(v => v.lang.toLowerCase().startsWith("ta")) ||
-        null
-      );
-    }
-
-    return (
-      voices.find(v => /google.*india/i.test(v.name)) ||
-      voices.find(v => /neerja|prabhat|raveena|heera/i.test(v.name)) ||
-      voices.find(v => v.lang.toLowerCase() === "en-in") ||
-      voices.find(v => v.lang.toLowerCase().startsWith("en")) ||
-      null
-    );
   }
 
   function updateVoiceButtonUI(playing) {
@@ -1108,6 +1059,13 @@
   }
 
   function stopSpeech() {
+    playbackSessionId++;
+    isPaused = false;
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.src = "";
+      activeAudio = null;
+    }
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -1115,106 +1073,172 @@
     updateVoiceButtonUI(false);
   }
 
-  function toggleVoicePlayback() {
-    if (!("speechSynthesis" in window)) {
-      alert("Your browser does not support voice playback.");
-      return;
-    }
+  // Group words into <= 160-character natural phrases for crisp neural TTS audio
+  function buildSpeechChunks(tokens, maxChars = 160) {
+    const chunks = [];
+    let currentWords = [];
+    let currentIndices = [];
+    let currentLen = 0;
 
-    const synth = window.speechSynthesis;
-    const tickerEl = document.getElementById("live-news-content");
+    tokens.forEach((tok, idx) => {
+      const w = tok.cleanWord;
+      const endsSentence = /[.!?।]$/.test(w);
 
-    // Pause if actively speaking
-    if (synth.speaking && !synth.paused) {
-      synth.pause();
-      if (fallbackTimer) {
-        clearInterval(fallbackTimer);
-        fallbackTimer = null;
+      if (currentLen + w.length + 1 > maxChars && currentWords.length > 0) {
+        chunks.push({ text: currentWords.join(" "), wordIndices: currentIndices });
+        currentWords = [];
+        currentIndices = [];
+        currentLen = 0;
       }
-      updateVoiceButtonUI(false);
+
+      currentWords.push(w);
+      currentIndices.push(idx);
+      currentLen += w.length + 1;
+
+      if (endsSentence && currentLen > 60) {
+        chunks.push({ text: currentWords.join(" "), wordIndices: currentIndices });
+        currentWords = [];
+        currentIndices = [];
+        currentLen = 0;
+      }
+    });
+
+    if (currentWords.length > 0) {
+      chunks.push({ text: currentWords.join(" "), wordIndices: currentIndices });
+    }
+    return chunks;
+  }
+
+  // Fallback to native browser speechSynthesis if external TTS stream is blocked
+  function fallbackBrowserSpeech(session) {
+    if (!("speechSynthesis" in window) || session !== playbackSessionId) {
+      stopSpeech();
       return;
     }
-
-    // Resume if paused
-    if (synth.paused) {
-      synth.resume();
-      updateVoiceButtonUI(true);
-      return;
-    }
-
-    // Start fresh playback
-    synth.cancel();
-    if (wordTokens.length === 0) return;
-
+    const synth = window.speechSynthesis;
     const speechText = wordTokens.map(t => t.cleanWord).join(" ");
     const utterance = new SpeechSynthesisUtterance(speechText);
     utterance.lang = currentLang === "ta" ? "ta-IN" : "en-IN";
-    utterance.rate = 0.85;  // Clear Class 4 reading speed
-    utterance.pitch = 1.02; // Slightly warmer tone for Tamil clarity
+    utterance.rate = 0.85;
 
-    const bestVoice = pickBestVoice(synth, currentLang);
-    if (bestVoice) utterance.voice = bestVoice;
+    const voices = synth.getVoices();
+    const match = voices.find(v => v.lang.toLowerCase().startsWith(currentLang === "ta" ? "ta" : "en"));
+    if (match) utterance.voice = match;
 
-    boundarySupported = false;
-    let fallbackIndex = 0;
-
-    // Switch ticker from CSS marquee to JS centered-word sync
-    if (tickerEl) {
-      tickerEl.classList.add("voice-syncing");
-    }
+    let idx = 0;
+    const msPerWord = currentLang === "ta" ? 650 : 480;
     highlightAndCenterWord(0);
 
-    // Exact word boundary sync (works on desktop Chrome/Edge & supported mobile engines)
-    utterance.onboundary = (event) => {
-      if (event.name !== "word") return;
-      boundarySupported = true;
-      if (fallbackTimer) {
-        clearInterval(fallbackTimer);
-        fallbackTimer = null;
-      }
-      const charIdx = event.charIndex;
-      const foundIdx = wordTokens.findIndex(
-        t => charIdx >= t.startChar && charIdx <= t.endChar + 1
-      );
-      if (foundIdx !== -1) {
-        fallbackIndex = foundIdx;
-        highlightAndCenterWord(foundIdx);
-      }
-    };
+    wordTimer = setInterval(() => {
+      if (session !== playbackSessionId || isPaused) return;
+      idx = Math.min(idx + 1, wordTokens.length - 1);
+      highlightAndCenterWord(idx);
+    }, msPerWord);
 
-    // Smooth syllable-weighted fallback timer for mobile browsers where onboundary doesn't fire for Tamil
-    utterance.onstart = () => {
-      updateVoiceButtonUI(true);
-      const startTime = Date.now();
-      // Tamil characters are slightly denser per syllable than English characters
-      const msPerChar = currentLang === "ta" ? 92 : 68;
-
-      fallbackTimer = setInterval(() => {
-        if (boundarySupported || synth.paused) return;
-        const elapsed = Date.now() - startTime;
-        const estimatedChar = elapsed / msPerChar;
-
-        while (
-          fallbackIndex < wordTokens.length - 1 &&
-          wordTokens[fallbackIndex].endChar < estimatedChar
-        ) {
-          fallbackIndex++;
-        }
-        highlightAndCenterWord(fallbackIndex);
-      }, 120);
-    };
-
-    utterance.onend = () => {
-      clearHighlightAndRestoreScroll();
-      updateVoiceButtonUI(false);
-    };
-
-    utterance.onerror = () => {
-      clearHighlightAndRestoreScroll();
-      updateVoiceButtonUI(false);
-    };
-
+    utterance.onend = () => { if (session === playbackSessionId) stopSpeech(); };
+    utterance.onerror = () => { if (session === playbackSessionId) stopSpeech(); };
     synth.speak(utterance);
+  }
+
+  async function toggleVoicePlayback() {
+    const tickerEl = document.getElementById("live-news-content");
+
+    // 1. Pause active playback
+    if (isSpeaking && !isPaused) {
+      isPaused = true;
+      if (activeAudio) activeAudio.pause();
+      if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+      }
+      updateVoiceButtonUI(false);
+      return;
+    }
+
+    // 2. Resume paused playback
+    if (isPaused) {
+      isPaused = false;
+      if (activeAudio) activeAudio.play();
+      if ("speechSynthesis" in window && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      updateVoiceButtonUI(true);
+      return;
+    }
+
+    // 3. Start fresh natural Tamil / Indian-English audio stream
+    stopSpeech();
+    if (wordTokens.length === 0) return;
+
+    const session = ++playbackSessionId;
+    const chunks = buildSpeechChunks(wordTokens, 160);
+    const tl = currentLang === "ta" ? "ta" : "en-IN";
+
+    if (tickerEl) tickerEl.classList.add("voice-syncing");
+    updateVoiceButtonUI(true);
+
+    for (let c = 0; c < chunks.length; c++) {
+      if (session !== playbackSessionId) return;
+      const chunk = chunks[c];
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(chunk.text)}`;
+
+      const playedSuccessfully = await new Promise((resolve) => {
+        const audio = new Audio(ttsUrl);
+        audio.playbackRate = 0.92; // Gentle, crystal-clear Class 4 pace
+        activeAudio = audio;
+
+        audio.onloadedmetadata = () => {
+          if (session !== playbackSessionId) return;
+          // Sync word highlight proportionally across exact audio duration of this phrase
+          const totalDurationMs = (audio.duration / audio.playbackRate) * 1000;
+          const totalChars = chunk.text.length || 1;
+          let charCursor = 0;
+
+          const wordSchedule = chunk.wordIndices.map((globalWordIdx) => {
+            const wLen = wordTokens[globalWordIdx].cleanWord.length + 1;
+            const startMs = (charCursor / totalChars) * totalDurationMs;
+            charCursor += wLen;
+            return { globalWordIdx, startMs };
+          });
+
+          highlightAndCenterWord(wordSchedule[0].globalWordIdx);
+
+          if (wordTimer) clearInterval(wordTimer);
+          wordTimer = setInterval(() => {
+            if (session !== playbackSessionId || isPaused || !activeAudio) return;
+            const elapsedMs = (activeAudio.currentTime / activeAudio.playbackRate) * 1000;
+            let activeIdx = wordSchedule[0].globalWordIdx;
+            for (let i = 0; i < wordSchedule.length; i++) {
+              if (elapsedMs >= wordSchedule[i].startMs) {
+                activeIdx = wordSchedule[i].globalWordIdx;
+              }
+            }
+            highlightAndCenterWord(activeIdx);
+          }, 80);
+        };
+
+        audio.onended = () => {
+          if (wordTimer) clearInterval(wordTimer);
+          resolve(true);
+        };
+
+        audio.onerror = () => {
+          if (wordTimer) clearInterval(wordTimer);
+          resolve(false);
+        };
+
+        audio.play().catch(() => resolve(false));
+      });
+
+      if (!playedSuccessfully) {
+        // If browser/network blocks translate_tts, fall back cleanly to local voice
+        fallbackBrowserSpeech(session);
+        return;
+      }
+    }
+
+    if (session === playbackSessionId) {
+      stopSpeech();
+    }
   }
 
   function renderTicker() {
@@ -1233,7 +1257,7 @@
 
     buildWordSpans(tickerEl, activeText);
     tickerEl.style.animationDuration = `${DEFAULT_SCROLL_DURATION}s`;
-    updateVoiceButtonUI(isSpeaking);
+    updateVoiceButtonUI(isSpeaking && !isPaused);
   }
 
   async function loadDailyNewsTicker() {
@@ -1262,8 +1286,7 @@
       cachedNews.ta = formatTickerText(newsTa);
       lastSignature = signature;
 
-      // Avoid interrupting mid-sentence if currently speaking
-      if (!isSpeaking) {
+      if (!isSpeaking && !isPaused) {
         renderTicker();
       }
     } catch (err) {
@@ -1288,13 +1311,7 @@
       voiceBtn.addEventListener("click", toggleVoicePlayback);
     }
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
     window.addEventListener("beforeunload", stopSpeech);
-
     renderTicker();
     loadDailyNewsTicker();
   }
@@ -1307,6 +1324,7 @@
   setInterval(loadDailyNewsTicker, POLL_INTERVAL_MS);
 })();
 </script>
+
   <!-- Hero Slider Section -->
   <section id="home" class="relative h-[400px] md:h-[580px] overflow-hidden bg-slate-900">
     <div class="slide active-slide h-full relative">
