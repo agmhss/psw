@@ -836,14 +836,137 @@
     </div>
   </section>
 
-  <!-- News Ticker -->
-  <section aria-label="முக்கிய அறிவிப்புகள்">
-    <div class="news-ticker w-full border-y-4 border-amber-400 relative z-30 shadow-md">
-      <div class="news-content">
+ <!-- News Ticker with Tamil / English Toggle -->
+<section aria-label="முக்கிய அறிவிப்புகள்">
+  <div class="news-ticker w-full border-y-4 border-amber-400 relative z-30 shadow-md flex items-center overflow-hidden">
+    <!-- Compact Language Toggle Pill -->
+    <div class="shrink-0 pl-2 pr-2.5 py-1 bg-inherit z-10 flex items-center border-r border-amber-400/50">
+      <button
+        id="news-lang-toggle"
+        type="button"
+        aria-label="Switch news language between Tamil and English"
+        class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-400 text-slate-900 hover:bg-amber-300 active:scale-95 transition cursor-pointer shadow-sm whitespace-nowrap"
+      >
+        EN
+      </button>
+    </div>
+
+    <!-- Scrolling Marquee Track -->
+    <div class="flex-1 overflow-hidden">
+      <div id="live-news-content" class="news-content">
         📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🌟 8A வகுப்பு மாணவர் S.குருமூர்த்தி NMMS தேர்வில் வெற்றி பெற்றுப் பள்ளிக்கு பெருமை சேர்த்துள்ளார்! 🎉
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<script>
+(function () {
+  const SHEET_ID = "1RRjKuAgfWpIRl1ghQijbgua7zCcN64-daqCztjyXVxU";
+  const SHEET_NAME = "Daily_News";
+  const QUERY = encodeURIComponent("SELECT A, B, C, D LIMIT 1");
+  const POLL_INTERVAL_MS = 60000;
+  const STORAGE_KEY = "agmhss_news_lang";
+
+  const FALLBACK_TEXT = {
+    ta: "📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🎉",
+    en: "📢 Announcement: 🏆 Paalai House won the Championship Trophy with 428 points! 🌱 Students planted 474 saplings under the 'Ek Ped Maa Ke Naam' initiative! 🎒 Admissions open for LKG to Class 11 for the 2026-27 academic year! 🎉"
+  };
+
+  let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "ta";
+  let cachedNews = { ta: "", en: "" };
+  let lastSignature = "";
+
+  function formatTickerText(rawText) {
+    const raw = (rawText || "").trim();
+    if (!raw) return "";
+
+    const lines = raw
+      .split(/\r?\n+/)
+      .map(line => line.trim())
+      .filter(Boolean);
+
+    if (lines.length === 0) return "";
+
+    const header = lines[0];
+    const items = lines.slice(1).map(item => `📰 ${item}`);
+
+    return items.length > 0
+      ? `📢 ${header}  ✦  ${items.join("   ✦   ")} 🎉`
+      : `📢 ${header}`;
+  }
+
+  function renderTicker() {
+    const tickerEl = document.getElementById("live-news-content");
+    const toggleBtn = document.getElementById("news-lang-toggle");
+    if (!tickerEl) return;
+
+    // Update button label to show the language it will switch TO
+    if (toggleBtn) {
+      toggleBtn.textContent = currentLang === "ta" ? "EN" : "தமிழ்";
+      toggleBtn.title = currentLang === "ta" ? "Switch to English News" : "தமிழ் செய்திகளுக்கு மாறவும்";
+    }
+
+    const activeText = currentLang === "en"
+      ? (cachedNews.en || cachedNews.ta || FALLBACK_TEXT.en)
+      : (cachedNews.ta || cachedNews.en || FALLBACK_TEXT.ta);
+
+    tickerEl.textContent = activeText;
+  }
+
+  async function loadDailyNewsTicker() {
+    try {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}&tq=${QUERY}&t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return;
+
+      const text = await res.text();
+      const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
+      if (!jsonMatch) return;
+
+      const data = JSON.parse(jsonMatch[1]);
+      const row = data?.table?.rows?.[0]?.c;
+      if (!row) return;
+
+      const dateVal   = row[0]?.f || row[0]?.v || "";
+      const updatedAt = row[1]?.f || row[1]?.v || "";
+      const newsEn    = row[2]?.v || "";
+      const newsTa    = row[3]?.v || "";
+
+      const signature = `${dateVal}|${updatedAt}|${newsEn}|${newsTa}`;
+      if (signature === lastSignature) return;
+
+      cachedNews.en = formatTickerText(newsEn);
+      cachedNews.ta = formatTickerText(newsTa);
+      lastSignature = signature;
+
+      renderTicker();
+    } catch (err) {
+      console.warn("Daily_News ticker sync skipped:", err);
+    }
+  }
+
+  function initTicker() {
+    const toggleBtn = document.getElementById("news-lang-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        currentLang = currentLang === "ta" ? "en" : "ta";
+        localStorage.setItem(STORAGE_KEY, currentLang);
+        renderTicker();
+      });
+    }
+    renderTicker();
+    loadDailyNewsTicker();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTicker);
+  } else {
+    initTicker();
+  }
+  setInterval(loadDailyNewsTicker, POLL_INTERVAL_MS);
+})();
+</script>
 
   <!-- Hero Slider Section -->
   <section id="home" class="relative h-[400px] md:h-[580px] overflow-hidden bg-slate-900">
