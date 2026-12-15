@@ -52,31 +52,6 @@
     .active-slide { display: block; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
     @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
 
-/* News Ticker */
-.news-ticker {
-  background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 50%, #1e3a8a 100%);
-  color: white;
-  overflow: hidden;
-  white-space: nowrap;
-  padding: 12px 0;
-  position: relative;
-}
-.news-content {
-  display: inline-block;
-  padding-left: 100%;
-  animation: ticker 140s linear infinite; /* Slower speed + no blank gap */
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.3px;
-}
-.news-ticker:hover .news-content,
-.news-ticker:active .news-content {
-  animation-play-state: paused;
-}
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-100%); } /* Changed from -200% to -100% */
-}
     /* Scrolling Belt */
     .scrolling-belt { width: 100%; height: 180px; background-image: url("https://lh3.googleusercontent.com/u/0/d/18LE1SmBnxom8krQCNyD-co_CU_R01Jlr"); background-repeat: repeat-x; background-size: contain; background-position: center bottom; animation: march-forward 40s linear infinite; }
     @media (min-width: 768px) { .scrolling-belt { height: 250px; } }
@@ -883,11 +858,61 @@
   }
 </style>
 
-<!-- News Ticker with Tamil/English Toggle (Left) + Voice Play/Pause (Right) -->
+<style>
+  /* News Ticker */
+  .news-ticker {
+    background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 50%, #1e3a8a 100%);
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    position: relative;
+  }
+  .news-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 140s linear infinite;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.4px;
+    will-change: transform;
+  }
+  /* When voice is actively reading, JS controls transform to center the active word */
+  .news-content.voice-syncing {
+    animation: none !important;
+    padding-left: 0 !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .news-ticker:hover .news-content:not(.voice-syncing),
+  .news-ticker:active .news-content:not(.voice-syncing) {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Word-by-word highlight styling for Class 4 readers */
+  .news-word {
+    display: inline-block;
+    padding: 1px 4px;
+    margin: 0 1px;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .news-word.active-word {
+    background-color: #facc15; /* Bright Amber-400 highlight */
+    color: #0f172a;            /* High-contrast Slate-900 text */
+    transform: scale(1.08);
+    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.55);
+  }
+</style>
+
+<!-- News Ticker with Tamil/English Toggle (Left) + Voice Sync Play/Pause (Right) -->
 <section aria-label="முக்கிய அறிவிப்புகள்">
   <div class="news-ticker w-full border-y-4 border-amber-400 relative z-30 shadow-md flex items-center overflow-hidden">
     <!-- Left: Compact Language Toggle -->
-    <div class="shrink-0 pl-2 pr-2.5 py-0.5 z-10 flex items-center border-r border-amber-400/50">
+    <div class="shrink-0 pl-2 pr-2.5 py-0.5 z-10 flex items-center border-r border-amber-400/50 bg-[#1e3a8a]">
       <button
         id="news-lang-toggle"
         type="button"
@@ -899,14 +924,14 @@
     </div>
 
     <!-- Center: Scrolling Marquee Track -->
-    <div class="flex-1 overflow-hidden">
+    <div id="news-track-viewport" class="flex-1 overflow-hidden relative">
       <div id="live-news-content" class="news-content">
         📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🌟 8A வகுப்பு மாணவர் S.குருமூர்த்தி NMMS தேர்வில் வெற்றி பெற்றுப் பள்ளிக்கு பெருமை சேர்த்துள்ளார்! 🎉
       </div>
     </div>
 
     <!-- Right: Compact Voice Play/Pause Button -->
-    <div class="shrink-0 pl-2.5 pr-2 py-0.5 z-10 flex items-center border-l border-amber-400/50">
+    <div class="shrink-0 pl-2.5 pr-2 py-0.5 z-10 flex items-center border-l border-amber-400/50 bg-[#1e3a8a]">
       <button
         id="news-voice-toggle"
         type="button"
@@ -928,6 +953,7 @@
   const QUERY = encodeURIComponent("SELECT A, B, C, D LIMIT 1");
   const POLL_INTERVAL_MS = 60000;
   const STORAGE_KEY = "agmhss_news_lang";
+  const DEFAULT_SCROLL_DURATION = 140; // Set to 140s as requested
 
   const FALLBACK_TEXT = {
     ta: "📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🎉",
@@ -938,6 +964,11 @@
   let cachedNews = { ta: "", en: "" };
   let lastSignature = "";
   let isSpeaking = false;
+
+  // Word-sync tracking state
+  let wordTokens = [];       // [{ span, cleanWord, startChar, endChar }]
+  let fallbackTimer = null;
+  let boundarySupported = false;
 
   function formatTickerText(rawText) {
     const raw = (rawText || "").trim();
@@ -958,12 +989,102 @@
       : `📢 ${header}`;
   }
 
-  // Strip emojis & bullet symbols so the screen reader speaks smoothly
-  function cleanTextForSpeech(text) {
-    return (text || "")
-      .replace(/[\p{Extended_Pictographic}\u2600-\u27BF✦•]/gu, " ")
+  function cleanWordForSpeech(token) {
+    return (token || "")
+      .replace(/[\p{Extended_Pictographic}\u2600-\u27BF✦•|—–]/gu, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  // Render text into individual word <span> elements and build a speech map
+  function buildWordSpans(tickerEl, fullText) {
+    tickerEl.innerHTML = "";
+    wordTokens = [];
+
+    const rawParts = fullText.split(/\s+/).filter(Boolean);
+    let cursor = 0;
+
+    rawParts.forEach((part) => {
+      const span = document.createElement("span");
+      span.className = "news-word";
+      span.textContent = part;
+      tickerEl.appendChild(span);
+      tickerEl.appendChild(document.createTextNode(" "));
+
+      const spoken = cleanWordForSpeech(part);
+      if (spoken) {
+        wordTokens.push({
+          span,
+          cleanWord: spoken,
+          startChar: cursor,
+          endChar: cursor + spoken.length
+        });
+        cursor += spoken.length + 1; // +1 for space in joined speech string
+      }
+    });
+  }
+
+  // Highlight a specific word index and smoothly center it in the ticker viewport
+  function highlightAndCenterWord(index) {
+    const viewport = document.getElementById("news-track-viewport");
+    const tickerEl = document.getElementById("live-news-content");
+    if (!viewport || !tickerEl || wordTokens.length === 0) return;
+
+    const clampedIndex = Math.max(0, Math.min(index, wordTokens.length - 1));
+
+    wordTokens.forEach((item, idx) => {
+      if (idx === clampedIndex) {
+        item.span.classList.add("active-word");
+      } else {
+        item.span.classList.remove("active-word");
+      }
+    });
+
+    const activeSpan = wordTokens[clampedIndex].span;
+    const viewportWidth = viewport.clientWidth;
+    const wordCenter = activeSpan.offsetLeft + activeSpan.offsetWidth / 2;
+
+    // Position the active word directly in the center of the visible ticker bar
+    const targetTranslateX = Math.round(viewportWidth / 2 - wordCenter);
+    tickerEl.style.transform = `translateX(${targetTranslateX}px)`;
+  }
+
+  function clearHighlightAndRestoreScroll() {
+    const tickerEl = document.getElementById("live-news-content");
+    if (fallbackTimer) {
+      clearInterval(fallbackTimer);
+      fallbackTimer = null;
+    }
+    wordTokens.forEach(item => item.span.classList.remove("active-word"));
+    if (tickerEl) {
+      tickerEl.classList.remove("voice-syncing");
+      tickerEl.style.transform = "";
+      tickerEl.style.animationDuration = `${DEFAULT_SCROLL_DURATION}s`;
+    }
+  }
+
+  // Rank available voices to pick the clearest Tamil or Indian English voice
+  function pickBestVoice(synth, lang) {
+    const voices = synth.getVoices();
+    if (!voices.length) return null;
+
+    if (lang === "ta") {
+      return (
+        voices.find(v => /google.*tamil/i.test(v.name)) ||
+        voices.find(v => /valluvar|pallavi/i.test(v.name)) ||
+        voices.find(v => v.lang.toLowerCase() === "ta-in") ||
+        voices.find(v => v.lang.toLowerCase().startsWith("ta")) ||
+        null
+      );
+    }
+
+    return (
+      voices.find(v => /google.*india/i.test(v.name)) ||
+      voices.find(v => /neerja|prabhat|raveena|heera/i.test(v.name)) ||
+      voices.find(v => v.lang.toLowerCase() === "en-in") ||
+      voices.find(v => v.lang.toLowerCase().startsWith("en")) ||
+      null
+    );
   }
 
   function updateVoiceButtonUI(playing) {
@@ -990,6 +1111,7 @@
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
+    clearHighlightAndRestoreScroll();
     updateVoiceButtonUI(false);
   }
 
@@ -1000,42 +1122,97 @@
     }
 
     const synth = window.speechSynthesis;
+    const tickerEl = document.getElementById("live-news-content");
 
-    // If currently speaking -> pause
+    // Pause if actively speaking
     if (synth.speaking && !synth.paused) {
       synth.pause();
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
       updateVoiceButtonUI(false);
       return;
     }
 
-    // If paused -> resume
+    // Resume if paused
     if (synth.paused) {
       synth.resume();
       updateVoiceButtonUI(true);
       return;
     }
 
-    // Otherwise start fresh playback
+    // Start fresh playback
     synth.cancel();
-    const tickerEl = document.getElementById("live-news-content");
-    const spokenText = cleanTextForSpeech(tickerEl ? tickerEl.textContent : "");
-    if (!spokenText) return;
+    if (wordTokens.length === 0) return;
 
-    const utterance = new SpeechSynthesisUtterance(spokenText);
+    const speechText = wordTokens.map(t => t.cleanWord).join(" ");
+    const utterance = new SpeechSynthesisUtterance(speechText);
     utterance.lang = currentLang === "ta" ? "ta-IN" : "en-IN";
-    utterance.rate = 0.95; // Slightly calmer pace for clear student listening
+    utterance.rate = 0.85;  // Clear Class 4 reading speed
+    utterance.pitch = 1.02; // Slightly warmer tone for Tamil clarity
 
-    // Pick best matching Tamil or Indian English voice if installed on device
-    const voices = synth.getVoices();
-    const targetPrefix = currentLang === "ta" ? "ta" : "en-IN";
-    const matchedVoice =
-      voices.find(v => v.lang.toLowerCase().startsWith(targetPrefix.toLowerCase())) ||
-      (currentLang === "en" ? voices.find(v => v.lang.toLowerCase().startsWith("en")) : null);
-    if (matchedVoice) utterance.voice = matchedVoice;
+    const bestVoice = pickBestVoice(synth, currentLang);
+    if (bestVoice) utterance.voice = bestVoice;
 
-    utterance.onstart = () => updateVoiceButtonUI(true);
-    utterance.onend = () => updateVoiceButtonUI(false);
-    utterance.onerror = () => updateVoiceButtonUI(false);
+    boundarySupported = false;
+    let fallbackIndex = 0;
+
+    // Switch ticker from CSS marquee to JS centered-word sync
+    if (tickerEl) {
+      tickerEl.classList.add("voice-syncing");
+    }
+    highlightAndCenterWord(0);
+
+    // Exact word boundary sync (works on desktop Chrome/Edge & supported mobile engines)
+    utterance.onboundary = (event) => {
+      if (event.name !== "word") return;
+      boundarySupported = true;
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+      const charIdx = event.charIndex;
+      const foundIdx = wordTokens.findIndex(
+        t => charIdx >= t.startChar && charIdx <= t.endChar + 1
+      );
+      if (foundIdx !== -1) {
+        fallbackIndex = foundIdx;
+        highlightAndCenterWord(foundIdx);
+      }
+    };
+
+    // Smooth syllable-weighted fallback timer for mobile browsers where onboundary doesn't fire for Tamil
+    utterance.onstart = () => {
+      updateVoiceButtonUI(true);
+      const startTime = Date.now();
+      // Tamil characters are slightly denser per syllable than English characters
+      const msPerChar = currentLang === "ta" ? 92 : 68;
+
+      fallbackTimer = setInterval(() => {
+        if (boundarySupported || synth.paused) return;
+        const elapsed = Date.now() - startTime;
+        const estimatedChar = elapsed / msPerChar;
+
+        while (
+          fallbackIndex < wordTokens.length - 1 &&
+          wordTokens[fallbackIndex].endChar < estimatedChar
+        ) {
+          fallbackIndex++;
+        }
+        highlightAndCenterWord(fallbackIndex);
+      }, 120);
+    };
+
+    utterance.onend = () => {
+      clearHighlightAndRestoreScroll();
+      updateVoiceButtonUI(false);
+    };
+
+    utterance.onerror = () => {
+      clearHighlightAndRestoreScroll();
+      updateVoiceButtonUI(false);
+    };
 
     synth.speak(utterance);
   }
@@ -1054,13 +1231,9 @@
       ? (cachedNews.en || cachedNews.ta || FALLBACK_TEXT.en)
       : (cachedNews.ta || cachedNews.en || FALLBACK_TEXT.ta);
 
-    tickerEl.textContent = activeText;
+    buildWordSpans(tickerEl, activeText);
+    tickerEl.style.animationDuration = `${DEFAULT_SCROLL_DURATION}s`;
     updateVoiceButtonUI(isSpeaking);
-
-    // Keep constant reading speed regardless of news length or language
-    const pixelsPerSecond = 55;
-    const duration = Math.max(40, Math.round(tickerEl.scrollWidth / pixelsPerSecond));
-    tickerEl.style.animationDuration = `${duration}s`;
   }
 
   async function loadDailyNewsTicker() {
@@ -1089,7 +1262,10 @@
       cachedNews.ta = formatTickerText(newsTa);
       lastSignature = signature;
 
-      renderTicker();
+      // Avoid interrupting mid-sentence if currently speaking
+      if (!isSpeaking) {
+        renderTicker();
+      }
     } catch (err) {
       console.warn("Daily_News ticker sync skipped:", err);
     }
@@ -1101,7 +1277,7 @@
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
-        stopSpeech(); // Stop current language speech before switching
+        stopSpeech();
         currentLang = currentLang === "ta" ? "en" : "ta";
         localStorage.setItem(STORAGE_KEY, currentLang);
         renderTicker();
@@ -1112,7 +1288,6 @@
       voiceBtn.addEventListener("click", toggleVoicePlayback);
     }
 
-    // Preload voices on Chrome/Android
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
