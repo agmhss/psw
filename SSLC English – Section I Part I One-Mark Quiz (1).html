@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSLC English – Section I Part I One-Mark Quiz</title>
+<style>
+:root{
+  --p1:#6c5ce7; --p2:#00b894; --p3:#fd79a8; --p4:#fdcb6e; --p5:#0984e3;
+  --ink:#2d3436; --muted:#636e72; --card:#ffffff; --ok:#00b894; --bad:#d63031;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,#a29bfe 0%,#fd79a8 35%,#fdcb6e 70%,#55efc4 100%);
+  background-attachment:fixed; padding:16px; padding-top:calc(16px + env(safe-area-inset-top,0px));
+}
+.screen{display:none; max-width:760px; margin:0 auto}
+.screen.active{display:block; animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--card); border-radius:20px; padding:22px; margin-bottom:16px; box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.hero{text-align:center; background:linear-gradient(120deg,#6c5ce7,#0984e3 50%,#00b894); color:#fff}
+.hero h1{margin:4px 0 6px; font-size:1.55rem}
+.hero p{margin:0; opacity:.92}
+label{display:block; font-weight:600; margin-bottom:14px}
+input,select{
+  width:100%; margin-top:6px; padding:12px 14px; font-size:1rem; border-radius:12px;
+  border:2px solid #dfe6e9; outline:none; background:#fff; color:var(--ink);
+}
+input:focus,select:focus{border-color:var(--p1)}
+.btn{
+  border:none; border-radius:14px; padding:12px 18px; font-size:1rem; font-weight:700;
+  cursor:pointer; color:#fff; background:var(--p5); box-shadow:0 5px 0 rgba(0,0,0,.15);
+  transition:transform .08s, box-shadow .08s; font-family:inherit;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.primary{background:linear-gradient(90deg,#6c5ce7,#0984e3)}
+.btn.big{width:100%; font-size:1.15rem; padding:16px; margin-top:6px}
+.btn.ghost{background:#636e72}
+.btn.hint{background:linear-gradient(90deg,#fdcb6e,#e17055); color:#2d3436}
+.btn.gold{background:linear-gradient(90deg,#f9ca24,#f0932b); color:#2d3436}
+.navrow{display:flex; gap:12px; justify-content:space-between; margin:10px 0; flex-wrap:wrap}
+.navrow .btn{flex:1; min-width:140px}
+.topbar{display:flex; justify-content:space-between; align-items:center; margin:6px 0 10px; flex-wrap:wrap; gap:8px}
+.badge{background:#fff; color:var(--p1); padding:6px 14px; border-radius:999px; font-weight:800; font-size:.9rem; box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.counter{background:rgba(255,255,255,.85); padding:6px 14px; border-radius:999px; font-weight:700}
+.progress{height:14px; background:rgba(255,255,255,.6); border-radius:999px; overflow:hidden; margin-bottom:14px}
+.progress div{height:100%; width:0; background:linear-gradient(90deg,#00b894,#55efc4,#fdcb6e); transition:width .4s}
+.qtext{font-size:1.2rem; font-weight:700; line-height:1.5; margin-bottom:16px}
+.tw{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px; font-style:italic; font-weight:900; color:#d63031}
+.sheet .tw{color:#2d3436}
+.credit{text-align:center; font-weight:700; font-size:.92rem; margin:14px 0 4px; letter-spacing:.3px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sh-credit{text-align:center; font-size:.85rem; color:#636e72; margin-top:18px; border-top:1px solid #dfe6e9; padding-top:8px}
+.opts{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{
+  text-align:left; background:#f6f8ff; border:2px solid #dfe6e9; border-radius:14px;
+  padding:14px; font-size:1rem; cursor:pointer; font-family:inherit; color:var(--ink);
+  transition:transform .1s, background .2s;
+}
+.opt:hover:not(:disabled){transform:scale(1.02); border-color:var(--p1)}
+.opt b{display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--p1); color:#fff; margin-right:8px}
+.opt.correct{background:#d5f5e3; border-color:var(--ok)}
+.opt.correct b{background:var(--ok)}
+.opt.wrong{background:#ffe3e3; border-color:var(--bad); animation:shake .4s}
+.opt.wrong b{background:var(--bad)}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.feedback{margin:14px 0 6px; font-weight:800; min-height:26px; font-size:1.05rem}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)} .feedback.warn{color:#e17055}
+.hintbox{margin-top:10px; background:#fff8e1; border-left:6px solid #fdcb6e; padding:12px 14px; border-radius:10px; font-size:.98rem}
+.muted{color:#fff; text-align:center; font-weight:600; margin:8px 0; text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.big-emoji{font-size:4rem}
+.hero h2{margin:6px 0}
+.breakdown{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; text-align:left}
+@media (max-width:520px){.breakdown{grid-template-columns:1fr}}
+.bk{background:rgba(255,255,255,.22); border-radius:12px; padding:10px 12px; color:#fff}
+.bar2{height:8px; background:rgba(255,255,255,.3); border-radius:99px; overflow:hidden; margin-top:6px}
+.bar2 div{height:100%; background:#fff}
+.sheet-preview{background:#fff; border:2px dashed #b2bec3; border-radius:14px; padding:14px; max-height:440px; overflow:auto; margin:12px 0}
+.sheet,.cert{font-family:"Segoe UI",Arial,sans-serif; color:#2d3436}
+.sh-head{text-align:center; border-bottom:3px solid #6c5ce7; padding-bottom:10px; margin-bottom:12px}
+.sh-head h2{margin:4px 0; color:#6c5ce7}
+.sh-head p{margin:3px 0; font-size:.92rem}
+.sh-cat{background:linear-gradient(90deg,#6c5ce7,#0984e3); color:#fff; padding:6px 12px; border-radius:8px; margin:16px 0 8px}
+.sh-q{margin:8px 0 2px; font-size:1rem}
+.sh-opts{font-size:.95rem; margin-left:18px; line-height:1.7}
+.sh-ans{color:#00864f; font-weight:700; margin:4px 0 6px 18px}
+.sh-line{margin:4px 0 6px 18px; color:#636e72}
+.cert{
+  border:14px solid transparent; border-image:linear-gradient(135deg,#e84393,#fdcb6e,#00b894,#0984e3,#6c5ce7) 1;
+  background:linear-gradient(135deg,#fff7d6,#ffe0f0 45%,#d9f2ff); padding:30px; text-align:center; border-radius:6px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.cert h1{font-family:Georgia,serif; color:#6c5ce7; font-size:2.1rem; margin:6px 0}
+.cert-stars{font-size:1.6rem; letter-spacing:10px; color:#f0932b}
+.cert-name{font-family:Georgia,serif; color:#e84393; font-size:2.2rem; margin:10px 0; border-bottom:2px dashed #e84393; display:inline-block; padding:0 20px}
+.cert-foot{display:flex; justify-content:space-around; margin-top:28px; font-size:.9rem; flex-wrap:wrap; gap:12px}
+.cert-foot small{color:#636e72}
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+#print-area{display:none}
+@media print{
+  body>*:not(#print-area){display:none!important}
+  body{background:#fff!important; padding:0!important}
+  #print-area{display:block!important; padding:10mm}
+  @page{size:A4; margin:10mm}
+  .opt b{background:#6c5ce7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .sh-cat{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<!-- ============ SETUP ============ -->
+<section id="setup" class="screen active">
+  <div class="card hero">
+    <div class="big-emoji">📘🏆</div>
+    <h1>SSLC English · Section I · Part I</h1>
+    <p>Vocabulary & Grammar One-Mark Quiz based on Book Back & Question Papers</p>
+  </div>
+  <div class="card">
+    <label>Student Name
+      <input id="sName" placeholder="Enter your full name" maxlength="60">
+    </label>
+    <label>School Name
+      <input id="sSchool" placeholder="Enter your school name" maxlength="90">
+    </label>
+    <label>District
+      <select id="sDistrict"></select>
+    </label>
+    <label>Choose Category
+      <select id="sCat"></select>
+    </label>
+    <p class="muted" style="color:var(--muted);text-shadow:none;font-weight:500">
+      Each question carries 1 mark. You get two tries per question. Score 70% or more to unlock your certificate.
+    </p>
+    <button class="btn primary big" onclick="startQuiz()">Start Quiz 🚀</button>
+  </div>
+  <div class="credit">Created by S. RAMACHANDRAN, BT ASST ENG, GHS KARAGUR, KRISHNAGIRI DT</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="screen">
+  <div class="topbar">
+    <span id="catBadge" class="badge"></span>
+    <span id="counter" class="counter"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card">
+    <div id="qText" class="qtext"></div>
+    <div id="opts" class="opts"></div>
+    <div id="feedback" class="feedback"></div>
+    <button class="btn hint" onclick="toggleHint()">💡 Show Hint</button>
+    <div id="hint" class="hintbox" hidden></div>
+  </div>
+  <div class="navrow">
+    <button id="backBtn" class="btn ghost" onclick="prevQ()">← Back</button>
+    <button id="nextBtn" class="btn primary" onclick="nextQ()">Next →</button>
+  </div>
+  <p class="muted">Live score: <span id="live">0</span></p>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="result" class="screen">
+  <div class="card hero">
+    <div id="rEmoji" class="big-emoji"></div>
+    <h2 id="rMsg"></h2>
+    <div id="rScore" style="font-size:1.1rem"></div>
+    <div id="rBreak" class="breakdown"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">📄 Worksheet – Print / Save as PDF</h3>
+    <div class="navrow">
+      <button class="btn" onclick="showWS(false)">Worksheet (Questions)</button>
+      <button class="btn" onclick="showWS(true)">Worksheet with Answers</button>
+    </div>
+    <div id="wsPreview" class="sheet-preview" hidden></div>
+    <button id="wsPrint" class="btn primary" hidden onclick="printHTML(currentWS)">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🎓 Certificate</h3>
+    <p id="certNote" style="color:var(--muted)"></p>
+    <div id="certBox" hidden>
+      <div id="certPreview" style="margin-bottom:14px"></div>
+      <button class="btn gold" onclick="printHTML(certHTML())">⬇️ Download Certificate (Save as PDF)</button>
+    </div>
+  </div>
+
+  <div class="credit">Created by S. RAMACHANDRAN, BT ASST ENG, GHS KARAGUR, KRISHNAGIRI DT</div>
+  <div class="navrow">
+    <button class="btn ghost" onclick="review()">↺ Review Answers</button>
+    <button class="btn primary" onclick="restart()">Try Again 🔁</button>
+  </div>
+</section>
+
+<div id="print-area"></div>
+
+<script>
+/* ================= QUESTION BANK (Section I Part I – one mark) =================
+   Format: [category, question, [options], correctIndex, hint] */
+const QS = [
+ // ---------- SYNONYMS ----------
+ ["Synonyms","They continue to *grapple* with the changes.",["settle","fight","move","stop"],1,"'Grapple' means to struggle hard with a problem. Find the word meaning 'struggle'."],
+ ["Synonyms","He has fixed his *gaze* on his icon.",["move","start","stare","touch"],2,"A 'gaze' is a long, steady look. Which word means to look fixedly?"],
+ ["Synonyms","Technology helped him to overcome physical *impairment*.",["disabilities","transitions","health","ignorance"],0,"'Impairment' is a physical weakness or limitation. Which word means a physical disability?"],
+ ["Synonyms","You can imagine how I blushed and how *frightened* I was.",["afraid","pleases","soothing","disturbed"],0,"Look for the word that has the same meaning as 'frightened'."],
+ ["Synonyms","Usually, there will be a great *bustle* in the class room.",["excitement","calamity","riot","playful"],0,"'Bustle' means busy, lively activity. Which word matches that energy?"],
+ ["Synonyms","Stephen Hawking is the world *renowned* physicist.",["famous","special","talented","typical"],0,"'Renowned' means well known and admired by many."],
+ ["Synonyms","Lessons were repeated in *unison*.",["memorizing","shouting loudly","repeating correctly","simultaneous utterance"],3,"'In unison' means all together at the same time."],
+ ["Synonyms","I had counted on the *commotion* to get to my desk.",["confusion","disturbance","unrest","calmness"],1,"A 'commotion' is a noisy, disorderly disturbance in a crowd."],
+
+ // ---------- ANTONYMS ----------
+ ["Antonyms","Technology is also a *boon* to citizens with special needs.",["bonus","blast","block","bane"],3,"A 'boon' is a blessing. Its opposite is a curse, and 'bane' means curse."],
+ ["Antonyms","Your parents were *anxious*.",["relaxed","happy","faultless","ideal"],0,"'Anxious' means worried. What is the opposite of worried?"],
+ ["Antonyms","The words *appear* on my screen and then I can print them out.",["raise","type","vanish","blink"],2,"'Appear' means to come into view. Its opposite means to go out of view."],
+ ["Antonyms","I won't *scold* you, little Franz.",["apologize","praise","compromise","beat"],1,"'Scold' means to criticise angrily. What is the opposite of criticising?"],
+ ["Antonyms","I had the strength to *resist*.",["continue","assist","defy","thwart"],1,"'Resist' means to refuse to give in. What is the opposite of resisting?"],
+ ["Antonyms","We look forward to a more inclusive way of learning, instead of the *cloistered* existence.",["confined","hidden","sheltered","open"],3,"'Cloistered' means shut away from the world. What is the opposite?"],
+ ["Antonyms","India's disabled are *deprived* by attitudinal barriers.",["unprivileged","disadvantaged","depressed","privileged"],3,"'Deprived' means lacking what others have. The opposite is having advantages."],
+ ["Antonyms","It is *essential* that much of his spare time is spent in the performing arts.",["inessential","acknowledged","compelling","fundamental"],0,"'Essential' means absolutely necessary. Its opposite begins with 'in-'."],
+ ["Antonyms","We can now *look forward* to a more inclusive way of learning.",["further","ahead","proceed","backward"],3,"'Look forward' means to anticipate eagerly. The opposite is looking back."],
+ ["Antonyms","Technology impacts the environment, people and the society as a *whole*.",["partial","entire","unabridged","hollow"],0,"'As a whole' means completely. What is the opposite: in part?"],
+
+ // ---------- ABBREVIATIONS ----------
+ ["Abbreviations","Expansion of the abbreviation IMF",["Indian Monetary Fund","International Mutual Fund","International Monetary Fund","Indian Mutual Fund"],2,"It is an 'International' organisation that works with money and loans."],
+ ["Abbreviations","Expansion of the abbreviation PDF",["Portable Document Format","Print Document Format","Press Document Facility","Payable Document Format"],0,"It is a file format used to share documents across devices."],
+ ["Abbreviations","Expansion of the abbreviation WHO",["World Human Organisation","World Health Organisation","World Health Outstation","Washington Health Organisation"],1,"It is the United Nations agency that deals with global health."],
+ ["Abbreviations","Expansion of the abbreviation MRI",["Magnified Resonance Imaging","Magnified Reasoning Imagery","Magnetic Resonance Imaging","Magnetic Resonance Imagery"],2,"A medical scan that uses magnets and radio waves."],
+ ["Abbreviations","Expansion of the abbreviation ISRO",["International Satellite Research Organization","Indian Space Research Organization","Indian Social Reforms Organization","Indian Southern Railway Organization"],1,"It is India's national space agency."],
+ ["Abbreviations","Expansion of the abbreviation CBI",["Central Bureau of Investors","Central Banks of India","Control Bureau of Investigators","Central Bureau of Investigation"],3,"It is India's premier investigating agency."],
+ ["Abbreviations","Expansion of the abbreviation VAT",["Value Application Tax","Valuable Aided Tax","Value Account Tax","Value Added Tax"],3,"It is a tax levied on the value added at each stage of sale."],
+ ["Abbreviations","Expansion of the abbreviation HDTV",["High Definition Television","High Digital Television","High Digital Technology","High Definition Technology"],0,"It refers to television with high picture resolution."],
+ ["Abbreviations","Expansion of the abbreviation VR",["Virtual Reality","Visual Reality","Video Reality","Vision Reality"],0,"A computer-generated 3D world you can feel immersed in."],
+ ["Abbreviations","Expansion of the abbreviation SIM",["Subscriber Information Module","Subscriber Identification Module","Students Identification Module","School Identification Module"],1,"The small chip in a mobile phone that identifies the subscriber."],
+ ["Abbreviations","Expansion of the abbreviation IRCTC",["Indian Railways caring and Tourism Corporation","Indian Roadways catering and Tourism corporation","Indian Railways catering and Tourism corporation","International Railways catering and Tourism corporation"],2,"It manages railway catering and tourism services."],
+ ["Abbreviations","Expansion of the abbreviation GCSE",["Global Certificate of Secondary Education","Global Currency and Stock Economics","General Certificate of Secondary Education","General Certificate of School Education"],2,"A school-leaving examination taken in the United Kingdom."],
+
+ // ---------- PLURALS ----------
+ ["Plurals","Choose the correct plural form of 'radius'",["Radeis","radios","arose","radii"],3,"Words ending in '-us' or '-ius' from Latin often change to '-ii'."],
+ ["Plurals","Choose the correct plural form of 'curriculum'",["curricula","curricular","curriculae","curriculum"],0,"Latin words ending in '-um' change to '-a'."],
+ ["Plurals","Choose the correct plural form of 'knife'",["knifes","knives","knifeses","kniveses"],1,"Words ending in 'f' or 'fe' usually change to '-ves'."],
+ ["Plurals","Choose the correct plural form of 'alumnus'",["alumna","alumnae","alumni","alumnuses"],2,"A masculine Latin word ending in '-us' changes to '-i'."],
+ ["Plurals","Choose the correct plural form of 'lorry'",["lorry","lorries","lorryes","lorrys"],1,"A consonant followed by 'y' changes 'y' to 'ies'."],
+ ["Plurals","Choose the correct plural form of 'photo'",["photo","photoes","photos","photies"],2,"Most nouns simply add 's' in the plural."],
+ ["Plurals","Choose the correct plural form of 'syllabus'",["syllables","syllabus","syllabi","syllabuses"],2,"Latin words ending in '-us' often change to '-i'."],
+ ["Plurals","Choose the correct plural form of 'leaf'",["leaves","leafs","leaf","leafes"],0,"Words ending in 'f' change to '-ves'."],
+ ["Plurals","Choose the correct plural form of 'technology'",["technologys","technologyes","tech","technologies"],3,"A consonant followed by 'y' changes to 'ies'."],
+ ["Plurals","Choose the correct plural form of 'deity'",["deitys","daities","deityes","deities"],3,"Consonant + 'y' becomes 'ies'."],
+ ["Plurals","Choose the correct plural form of 'burglar'",["burglar","burglari","burglare","burglars"],3,"Most nouns simply add 's'."],
+
+ // ---------- PHRASAL VERBS ----------
+ ["Phrasal Verbs","He had ____ his fine Sunday clothes.",["put on","put off","put out","put in"],0,"'Put on' means to wear clothes."],
+ ["Phrasal Verbs","She put on her rain coat and went out. 'Put on' means:",["weighed","took","wore","designed"],2,"Think about what you do with a coat when you go outside."],
+ ["Phrasal Verbs","That helps to ____ the calories.",["burn up","burn off","burn on","burn out"],1,"'Burn off' means to get rid of something by burning or exercising."],
+ ["Phrasal Verbs","He planned to ____ everyone for a meeting.",["break off","clean-up","call on","turn off"],2,"'Call on' means to invite or ask someone to come."],
+ ["Phrasal Verbs","Francis Bennett left the hall and ____ in a rolling armchair.",["sat down","sit on","sat by","sit up"],0,"Use the past tense of 'sit' with 'down' to show lowering oneself into a seat."],
+
+ // ---------- COMPOUND WORDS ----------
+ ["Compound Words","Pair 'SOFT' with the suitable word to form a compound word.",["cotton","ware","play","lashes"],1,"Think of the computer programs that run on a machine."],
+ ["Compound Words","Pair 'BACK' with the suitable word to form a compound word.",["up","on","ware","load"],0,"A copy of your files kept for safety is a ____."],
+ ["Compound Words","Pair 'SUN' with the suitable word to form a compound word.",["hole","hand","post","glasses"],3,"Something you wear to protect your eyes from bright light."],
+ ["Compound Words","Pair 'FARE' with the suitable word to form a compound word.",["game","ride","play","well"],3,"A word used when parting from someone."],
+ ["Compound Words","Pair 'HOUSE' with the suitable word to form a compound word.",["keeping","walking","eating","study"],0,"Managing the affairs of a home."],
+
+ // ---------- WORD FORMATION ----------
+ ["Word Formation","Form a derivative by adding the right suffix to 'communicate'.",["-ion","-ment","-ness","-ly"],0,"The noun form of 'communicate' is 'communication'."],
+ ["Word Formation","Form a derivative by adding the right suffix to 'consume'.",["-less","-able","-ly","-ist"],1,"Something that can be eaten or used up is ____."],
+ ["Word Formation","Form a derivative by adding the right suffix to 'special'.",["-ist","-ment","-ous","-ness"],0,"A person who is an expert in one field is a ____."],
+ ["Word Formation","Complete using the noun form: The boy had to give a proper ____ for being late. (explain)",["explanation","explaining","explained","explanatory"],0,"The noun form of 'explain' ends in '-ation'."],
+ ["Word Formation","Complete using the noun form: They could make ____ about the future. (predict)",["predictions","predictable","predicting","predicted"],0,"The noun form of 'predict' is 'prediction' (plural: predictions)."],
+ ["Word Formation","Complete using the noun form: At one point in life, he had no ____ but to trust his friend. (choose)",["choice","choosing","chosen","chose"],0,"The noun form of 'choose' is 'choice'."],
+ ["Word Formation","Complete using the noun form: The monuments are to be preserved because of their historical ____. (significant)",["significance","significantly","signify","signifying"],0,"Change '-ant' to '-ance' to form the noun."],
+ ["Word Formation","Complete using the noun form: It is very difficult to work with so many ____. (distract)",["distractions","distracted","distracting","distractive"],0,"The plural noun form of 'distract' is 'distractions'."],
+
+ // ---------- IDIOMS ----------
+ ["Idioms","'Babloo was a chicken-hearted person.' Choose the meaning of the idiom.",["brave","kind-hearted","arrogant","cowardly"],3,"A 'chicken-hearted' person gets scared very easily."],
+ ["Idioms","Choose the meaning of the idiomatic phrase 'go far'.",["finish","submit","succeed","visit"],2,"To 'go far' means to do very well in life or work."],
+
+ // ---------- MODALS ----------
+ ["Modals","When I was a child, I ____ climb trees easily but now I can't. (past ability)",["could","can","may","might"],0,"'Could' is used to express past ability."],
+ ["Modals","I ____ win the singing contest. (determination)",["will","would","might","could"],0,"With first-person 'I', 'will' expresses strong determination."],
+ ["Modals","You ____ buy this book. It is worth buying. (advice or suggestion)",["should","must","can","would"],0,"'Should' is used to give advice or a suggestion."],
+ ["Modals","Poongothai ____ speak several languages. (present ability)",["can","could","should","must"],0,"'Can' expresses present ability."],
+ ["Modals","I swear I ____ tell lies again. (promise)",["won't","can't","shouldn't","might not"],0,"'Won't' (will not) expresses a firm promise."],
+ ["Modals","My father ____ play badminton in the evening when he was at college. (past habit)",["used to","can","may","shall"],0,"'Used to' (or 'would') describes a regular past habit."],
+ ["Modals","You ____ do as I say. (command)",["must","may","could","might"],0,"'Must' is used to give a strong command or order."],
+ ["Modals","____ I have another glass of water? (request)",["May","Must","Shall","Will"],0,"'May I...' is a polite way to make a request or ask permission."],
+ ["Modals","Sibi has not practiced hard but he ____ win the race. (possibility)",["might","must","shall","ought to"],0,"'Might' (or 'may') indicates a weak or uncertain possibility."],
+ ["Modals","We ____ to preserve our natural resources. (duty)",["ought","must","should","need"],0,"Notice the word 'to' after the blank: 'ought to' expresses moral duty."],
+
+ // ---------- ARTICLES ----------
+ ["Articles","____ judge found him not guilty.",["The","A","An","No article"],0,"Use 'The' to refer to a specific judge in a court case."],
+ ["Articles","____ Earth goes round the sun.",["The","A","An","No article"],0,"Unique celestial bodies like the Earth and the sun take 'The'."],
+ ["Articles","I live on ____ third floor.",["the","a","an","no article"],0,"Ordinal numbers (first, second, third) take 'the'."],
+ ["Articles","____ leaf fell off the tree. (countable singular)",["A","An","The","No article"],0,"'Leaf' is a singular countable noun starting with a consonant sound."],
+ ["Articles","____ rain can cause flooding. (uncountable general)",["No article","A","An","The"],0,"Uncountable nouns used in a general sense take no article."],
+ ["Articles","____ rice in this supermarket is good.",["The","A","An","No article"],0,"Here 'rice' is made specific ('in this supermarket'), so use 'The'."],
+ ["Articles","Rice is ____ staple food of Asians.",["the","a","an","no article"],0,"'The staple food' identifies a specific primary food."],
+ ["Articles","This is ____ house we saw online.",["the","a","an","no article"],0,"It refers to a specific house already seen online."],
+ ["Articles","It is in ____ nice neighbourhood.",["a","an","the","no article"],0,"First mention of a singular countable noun starting with a consonant sound."],
+ ["Articles","____ bus stop is not too far away.",["The","A","An","No article"],0,"Refers to the specific nearby bus stop."],
+ ["Articles","There is ____ lawn behind the house.",["a","an","the","no article"],0,"'Lawn' begins with a consonant sound and is mentioned for the first time."],
+ ["Articles","There is ____ attic, where we can store things.",["an","a","the","no article"],0,"'Attic' starts with a vowel sound, so use 'an'."],
+ ["Articles","There isn't ____ store room.",["a","an","the","no article"],0,"'Store room' starts with a consonant sound."],
+ ["Articles","I hope this house is ____ better option.",["a","an","the","no article"],0,"'Better' begins with a consonant sound."],
+ ["Articles","There are three rooms, ____ living room, a kitchen and a balcony.",["a","an","the","no article"],0,"Each item in the list takes the indefinite article 'a'."],
+
+ // ---------- PREPOSITIONAL PHRASES ----------
+ ["Prepositional Phrases","Everything falls to the ground ____ earth's gravitational pull.",["in addition to","because of","cause of","in spite of"],1,"'Because of' shows the reason or cause."],
+ ["Prepositional Phrases","The trial was conducted ____ the procedure of law.",["in accordance with","due to","despite of","instead of"],0,"'In accordance with' means following rules or law."],
+ ["Prepositional Phrases","There is a temple right ____ my house.",["in back of","apart from","in front of","along with"],2,"'In front of' shows location opposite or ahead of something."],
+ ["Prepositional Phrases","As a ____ his hard work, he achieved the target.",["instead of","result of","apart from","event of"],1,"'As a result of' connects an effort to its outcome."],
+ ["Prepositional Phrases","Failure is often the ____ negligence.",["effect of","consequence of","reason of","spite of"],1,"'Consequence of' means the negative result of an action."],
+ ["Prepositional Phrases","Children are given toys ____ sweets on Children's Day.",["on top of","in addition to","due to","instead of"],1,"'In addition to' means besides or as well as."],
+ ["Prepositional Phrases","The parents must be informed ____ any indiscipline conduct of their wards.",["because of","in case of","in spite of","according to"],1,"'In case of' means if a particular situation happens."],
+ ["Prepositional Phrases","He didn't turn up ____ his busy schedule.",["consequence of","due to","except for","in front of"],1,"'Due to' gives the reason why he could not attend."],
+ ["Prepositional Phrases","Global warming is ____ the greenhouse emission.",["an effect of","in spite of","in addition to","instead of"],0,"Global warming happens as 'an effect of' greenhouse emissions."],
+ ["Prepositional Phrases","____ several warnings, he continued to swim.",["Due to","In spite of","Because of","Owing to"],1,"'In spite of' shows contrast (ignoring the warnings)."],
+ ["Prepositional Phrases","____ the weatherman, we can expect more cold weather this week.",["According to","Owing to","Instead of","Along with"],0,"'According to' is used when citing a source of information."],
+ ["Prepositional Phrases","We have to give importance to Physical Education ____ all the academic subjects.",["along with","because of","instead of","owing to"],0,"'Along with' means together with."],
+ ["Prepositional Phrases","We stayed at home ____ the bad weather.",["because of","instead of","according to","along with"],0,"'Because of' explains why they stayed indoors."],
+ ["Prepositional Phrases","I can't accept your invitation ____ a previous engagement.",["owing to","instead of","according to","along with"],0,"'Owing to' means because of."],
+ ["Prepositional Phrases","I wish I were going to the party ____ my brother.",["instead of","because of","according to","in the event of"],0,"'Instead of' means in place of someone else."],
+ ["Prepositional Phrases","The match will be stopped ____ heavy rain.",["in the event of","according to","instead of","along with"],0,"'In the event of' means if heavy rain occurs."],
+
+ // ---------- TENSES ----------
+ ["Tenses","Saravanan always ____ (go) for a walk in the morning.",["goes","go","went","is going"],0,"'Always' indicates a daily habit -> Simple Present ('goes')."],
+ ["Tenses","We ____ (gather) here for a meeting and the chairperson is yet to arrive.",["have gathered","gathered","will gather","gather"],0,"An action completed just now with present relevance -> Present Perfect."],
+ ["Tenses","Aruna ____ eagerly ____ (wait) to meet her friend since morning.",["has been waiting","is waiting","waited","waits"],0,"'Since morning' indicates an action continuing from past to present -> Present Perfect Continuous."],
+ ["Tenses","Sheeba ____ (move) to a new house next week.",["is moving","moved","has moved","moves"],0,"A planned near-future event -> Present Continuous ('is moving')."],
+ ["Tenses","Naseera ____ (attend) music classes regularly.",["attends","attend","attended","is attending"],0,"'Regularly' shows a routine -> Simple Present."],
+ ["Tenses","Ilakiya and Adhira ____ (enjoy) each other's company very much.",["enjoy","enjoys","enjoying","has enjoyed"],0,"Plural subject ('Ilakiya and Adhira') takes plural verb 'enjoy'."],
+ ["Tenses","Mani ____ (work) in this school for five years.",["has been working","worked","works","is working"],0,"'For five years' shows duration up to now -> Present Perfect Continuous."],
+ ["Tenses","It ____ (pour) outside now.",["is pouring","pours","poured","has poured"],0,"'Now' indicates an action happening at the moment -> Present Continuous."],
+ ["Tenses","I ____ (go) to her place on foot.",["went","go","gone","going"],0,"Simple past form of 'go' is 'went'."],
+ ["Tenses","The children ____ (play) in the ground when the teacher arrived.",["were playing","played","are playing","have played"],0,"An ongoing past action interrupted by another past action -> Past Continuous."],
+ ["Tenses","They ____ (request) him when the manager arrived.",["were requesting","request","are requesting","will request"],0,"Past continuous tense ('were requesting') fits the ongoing past situation."],
+ ["Tenses","If you ____ (work) hard, you would have won the relay match.",["had worked","worked","work","have worked"],0,"Third conditional ('would have won') requires Past Perfect ('had worked')."],
+ ["Tenses","Joanna and Joy ____ already ____ (leave) for Ooty, when the others reached the station.",["had / left","have / left","were / leaving","will / leave"],0,"The earlier of two past actions uses Past Perfect ('had already left')."],
+ ["Tenses","We all ____ (sing) in the choir last week.",["sang","sing","sung","are singing"],0,"'Last week' is a past time marker -> Simple Past ('sang')."],
+ ["Tenses","Nancy ____ (ask) for help.",["asked","asks","asking","has ask"],0,"Simple past form of 'ask' is 'asked'."],
+ ["Tenses","The people ____ (wait) for the train.",["were waiting","waits","has waited","is waiting"],0,"Plural subject 'people' takes 'were waiting' in past continuous."],
+ ["Tenses","We ____ not ____ (go) to the market, in case it rains.",["will / go","shall / went","are / gone","did / go"],0,"Future simple negative: 'will not go'."],
+ ["Tenses","Keerthi ____ (do) his work by next week.",["will have done","did","does","is doing"],0,"'By next week' points to completion before a future time -> Future Perfect."],
+ ["Tenses","The peon ____ (ring) the bell by the time I reach the school.",["will have rung","rang","rings","is ringing"],0,"'By the time...' with a future reference requires Future Perfect."],
+ ["Tenses","I ____ (visit) my sister's house next April if I go to Uttarakhand.",["shall visit","visited","have visited","visiting"],0,"First conditional future main clause: 'shall visit' / 'will visit'."],
+ ["Tenses","If you listen carefully, you ____ (understand) my point.",["will understand","understood","have understood","understanding"],0,"First conditional ('If + present') takes 'will + verb'."],
+ ["Tenses","By next year, I ____ (live) in Chennai for fifteen years.",["shall have been living","lived","am living","live"],0,"'By next year... for fifteen years' -> Future Perfect Continuous."],
+ ["Tenses","The new edition of this book ____ (come) out shortly.",["will come","came","has come","coming"],0,"'Shortly' indicates simple future -> 'will come'."],
+ ["Tenses","She hopes you ____ (help) her.",["will help","helped","helping","helps"],0,"'Hopes' looks ahead to a future action -> 'will help'."],
+
+ // ---------- LINKERS / CONJUNCTIONS ----------
+ ["Linkers & Conjunctions","I rang up ____ he didn't speak to me.",["but","and","so","for"],0,"'But' shows contrast between calling and not getting a reply."],
+ ["Linkers & Conjunctions","Slow ____ steady wins the race.",["and","but","or","so"],0,"'And' joins two paired qualities."],
+ ["Linkers & Conjunctions","Finish your work ____ you will not be sent home.",["or","and","but","so"],0,"'Or' introduces the consequence of not finishing."],
+ ["Linkers & Conjunctions","The child was ill ____ he was admitted in the hospital.",["so","but","or","though"],0,"'So' introduces the result of the illness."],
+ ["Linkers & Conjunctions","He is rich ____ he is hard-working.",["for","but","or","unless"],0,"'For' (meaning 'because') gives the reason for his wealth."],
+ ["Linkers & Conjunctions","____ you work hard, you cannot secure good marks.",["Unless","If","Though","Since"],0,"'Unless' means 'if not'."],
+ ["Linkers & Conjunctions","Wait ____ I return.",["till","while","since","as"],0,"'Till' (until) marks the time up to which one should wait."],
+ ["Linkers & Conjunctions","He is honest ____ he is poor.",["though","so","for","and"],0,"'Though' introduces a contrasting fact."],
+ ["Linkers & Conjunctions","____ John is very weak, he is not able to walk fast.",["As","Though","But","Unless"],0,"'As' (meaning 'because') states the reason."],
+ ["Linkers & Conjunctions","I will return home ____ sunset.",["after","while","unless","though"],0,"'After' indicates sequence in time."],
+ ["Linkers & Conjunctions","My uncle entered my house ____ I was doing my homework.",["while","till","unless","so"],0,"'While' connects two simultaneous actions."],
+ ["Linkers & Conjunctions","Sheeba is ____ a singer and a dancer.",["both","either","neither","not only"],0,"'Both ... and' is the correlative pair."],
+ ["Linkers & Conjunctions","____ Jane nor Ram has attended the function.",["Neither","Either","Both","Not only"],0,"'Neither ... nor' is the negative correlative pair."],
+ ["Linkers & Conjunctions","____ did the teacher enter the class than the boys stood up.",["No sooner","Scarcely","Hardly","As soon as"],0,"'No sooner ... than' is the exact correlative pair."],
+ ["Linkers & Conjunctions","Scarcely had they gone out ____ it started raining.",["when","than","then","while"],0,"'Scarcely ... when' is the correct correlative pair."],
+ ["Linkers & Conjunctions","The car is ____ economical but also feels good to drive.",["not only","both","neither","either"],0,"'Not only ... but also' is the correlative pair."],
+ ["Linkers & Conjunctions","Call me ____ you need money.",["in case","so that","in order that","unless"],0,"'In case' means if the situation arises."],
+ ["Linkers & Conjunctions","I forgot ____ I had to meet the Principal.",["that","whether","if","unless"],0,"'That' introduces the noun clause object of 'forgot'."],
+ ["Linkers & Conjunctions","____ he is ninety years old, he is in the pink of health.",["Though","When","Since","Because"],0,"'Though' highlights the contrast between age and good health."],
+ ["Linkers & Conjunctions","It is raining. Take an umbrella ____ you will get drenched.",["or else","and","but","so"],0,"'Or else' warns of the negative result."],
+ ["Linkers & Conjunctions","They faced many hardships; ____, they are always cheerful.",["nevertheless","although","otherwise","unless"],0,"'Nevertheless' means 'in spite of that'."],
+ ["Linkers & Conjunctions","Jaya teaches not only English ____ Science.",["but also","and","or","as well"],0,"'Not only ... but also' completes the pair."],
+ ["Linkers & Conjunctions","Either Raghu ____ Bala will have to buy vegetables from the market.",["or","nor","and","but"],0,"'Either ... or' is the correlative pair."],
+ ["Linkers & Conjunctions","No sooner did I enter the house ____ it started drizzling.",["than","when","then","after"],0,"'No sooner' is always followed by 'than'."],
+ ["Linkers & Conjunctions","____ he was honest, he was punished.",["Though","But","So","For"],0,"'Though' joins two contrasting ideas in a complex sentence."],
+ ["Linkers & Conjunctions","Walk carefully ____ you will fall down.",["otherwise","unless","though","since"],0,"'Otherwise' shows what will happen if you don't walk carefully."],
+ ["Linkers & Conjunctions","My mother called me ____ I was playing football.",["while","or","unless","than"],0,"'While' shows an action in progress when another happened."],
+ ["Linkers & Conjunctions","My salary is low; ____, I find the work interesting.",["nevertheless","similarly","therefore","otherwise"],0,"'Nevertheless' introduces a positive contrast."],
+ ["Linkers & Conjunctions","The passengers rushed to board the bus ____ it arrived.",["as soon as","as long as","unless","until"],0,"'As soon as' means immediately when."],
+
+ // ---------- PRONOUNS ----------
+ ["Pronouns","____ is an excellent opportunity.",["This","These","Those","Them"],0,"Singular verb 'is' requires singular demonstrative pronoun 'This'."],
+ ["Pronouns","____ of these two students can solve this question.",["Either","None","All","Many"],0,"'Either' is used when referring to one or the other of two people."],
+ ["Pronouns","____ books have been written by a great Indian writer.",["These","This","That","It"],0,"Plural noun 'books' takes plural demonstrative 'These'."],
+ ["Pronouns","____ have come to know the truth.",["We","He","She","It"],0,"Plural verb 'have' requires a plural subject pronoun like 'We' or 'They'."],
+ ["Pronouns","____ of the students have passed the exam.",["Most","Each","Every","Either"],0,"Plural verb 'have' agrees with 'Most' (or 'All'/'Many')."],
+ ["Pronouns","____ of your friends can guide you.",["Any","Every","Much","Little"],0,"'Any' works with plural countable 'friends'."],
+ ["Pronouns","____ is your story based on your real life.",["This","These","Those","They"],0,"Singular 'story' and 'is' require 'This'."],
+ ["Pronouns","All your friends will guide ____.",["you","your","yours","yourself"],0,"Use the object pronoun 'you' after the verb 'guide'."],
+ ["Pronouns","____ of his family members would come to visit you.",["None","No","Every","Much"],0,"'None of...' is the standard pronoun structure before 'his family members'."],
+ ["Pronouns","____ of those books will be helpful to you.",["Some","Each","Every","Either"],0,"'Some of those books' is grammatically natural."],
+ ["Pronouns","____ is your bag; you can take it anytime.",["That","Those","These","Them"],0,"Singular 'bag' and 'is' require 'That' or 'This'."],
+ ["Pronouns","He ____ is responsible for the downfall of his life.",["himself","herself","itself","themselves"],0,"Emphatic pronoun matching 'He' is 'himself'."],
+
+ // ---------- SUBJECT-VERB AGREEMENT ----------
+ ["Subject-Verb Agreement","Sunita ____ a great artist.",["is","are","were","have"],0,"Singular subject 'Sunita' takes singular verb 'is'."],
+ ["Subject-Verb Agreement","Children ____ playing.",["are","is","was","has"],0,"Plural subject 'Children' takes plural verb 'are'."],
+ ["Subject-Verb Agreement","Geeta and Sita ____ won the prize.",["have","has","is","was"],0,"Two subjects joined by 'and' take plural 'have'."],
+ ["Subject-Verb Agreement","Two and two ____ four.",["makes","make","are making","have made"],0,"Arithmetical sums are treated as a single unit -> 'makes' (or 'make')."],
+ ["Subject-Verb Agreement","Her cousins as well as she ____ hard working.",["are","is","was","has"],0,"With 'as well as', the verb agrees with the first subject ('Her cousins' -> plural 'are')."],
+ ["Subject-Verb Agreement","Thirty litres of milk ____ too much for payasam.",["is","are","were","have"],0,"A specific quantity/measurement taken as a whole takes a singular verb ('is')."],
+ ["Subject-Verb Agreement","He and not she ____ to blame.",["is","are","were","have"],0,"The verb agrees with the affirmative subject 'He' -> 'is'."],
+ ["Subject-Verb Agreement","News ____ never too late.",["is","are","were","have"],0,"'News' looks plural but is singular in meaning -> 'is'."],
+ ["Subject-Verb Agreement","*Around the World in Eighty Days* ____ an adventure novel.",["is","are","were","have"],0,"Book titles are singular -> 'is'."],
+ ["Subject-Verb Agreement","It is I, who ____ to write.",["am","is","are","was"],0,"The relative pronoun 'who' refers to 'I', so the verb is 'am'."],
+ ["Subject-Verb Agreement","The quality of dal ____ not good.",["is","are","were","have"],0,"The head noun is singular 'quality' -> 'is'."],
+ ["Subject-Verb Agreement","The horse and carriage ____ at the door.",["is","are","were","have"],0,"Two nouns expressing a single idea take a singular verb ('is')."],
+ ["Subject-Verb Agreement","My friend and teacher ____ come.",["has","have","are","were"],0,"One article ('My') before two nouns refers to the same person -> singular 'has'."],
+ ["Subject-Verb Agreement","____ your father and mother at home?",["Are","Is","Was","Has"],0,"Plural subject ('father and mother') takes 'Are'."],
+ ["Subject-Verb Agreement","Honour and glory ____ his reward.",["is","are","were","have"],0,"Paired nouns expressing a single idea take singular 'is'."],
+ ["Subject-Verb Agreement","The ship with its crew ____ sailing good.",["is","are","were","have"],0,"With 'with', the verb agrees with the first noun ('The ship' -> singular 'is')."],
+ ["Subject-Verb Agreement","*Gulliver's Travels* ____ an excellent story.",["is","are","were","have"],0,"Titles of books take a singular verb ('is')."],
+ ["Subject-Verb Agreement","Neither food nor water ____ found here.",["is","are","were","have"],0,"Singular subjects joined by 'neither...nor' take singular 'is'."],
+ ["Subject-Verb Agreement","Mathematics ____ a branch of study.",["is","are","were","have"],0,"Names of subjects ending in '-ics' take singular 'is'."],
+ ["Subject-Verb Agreement","Fifteen minutes ____ allowed to read the question paper.",["is","are","were","have"],0,"A fixed period of time considered as one unit takes singular 'is'."],
+
+ // ---------- NON-FINITES ----------
+ ["Non-Finites","____ on the flute, Krishna returned it.",["Having played","Played","Playing","To play"],0,"Perfect participle 'Having played' shows an action completed before returning the flute."],
+ ["Non-Finites","We wish she continues ____ healthy.",["being","be","been","to being"],0,"'Continues' can be followed by the gerund/participle 'being'."],
+ ["Non-Finites","The doctor advised him against ____ in the sun.",["wandering","wander","wandered","to wander"],0,"Prepositions like 'against' are followed by a gerund (-ing form)."],
+ ["Non-Finites","I like ____ rasam.",["drinking","drink","drank","drunk"],0,"'Like' takes the gerund 'drinking' (or 'to drink')."],
+ ["Non-Finites","____ the scissors I returned it to her.",["Having used","Using","Used","Use"],0,"'Having used' shows the action was completed first."],
+
+ // ---------- GRAMMAR IN VOCABULARY ----------
+ ["Grammar in Vocabulary","This is Varun ____ father is an architect.",["who","whose","which","whom"],1,"Choose the relative pronoun that shows possession."],
+ ["Grammar in Vocabulary","Both the minister ____ the officers visited the affected areas.",["but","and","so","or"],1,"'Both ... and' is a correlative pair."],
+ ["Grammar in Vocabulary","Each of them ____ lovable.",["is","are","were","has"],0,"'Each' is always singular, so it takes a singular verb."],
+ ["Grammar in Vocabulary","Paper is made ____ wood.",["of","for","off","in"],0,"Use 'made of' to show the material used."],
+ ["Grammar in Vocabulary","Water ____ at 100° Celsius.",["boil","boiled","boils","boiles"],2,"A general truth uses the present tense with a singular subject."],
+ ["Grammar in Vocabulary","Francis Bennett ____ in solitude.",["lunching","are lunching","was lunching","were lunching"],2,"A singular subject with a past continuous action uses 'was' + verb-ing."]
+];
+
+const CATS = [
+  "Synonyms",
+  "Antonyms",
+  "Abbreviations",
+  "Plurals",
+  "Phrasal Verbs",
+  "Compound Words",
+  "Word Formation",
+  "Idioms",
+  "Modals",
+  "Articles",
+  "Prepositional Phrases",
+  "Tenses",
+  "Linkers & Conjunctions",
+  "Pronouns",
+  "Subject-Verb Agreement",
+  "Non-Finites",
+  "Grammar in Vocabulary"
+];
+const DISTRICTS = ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanniyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"];
+const LETTERS = ["a","b","c","d"];
+
+/* ================= STATE ================= */
+let S = { name:"", school:"", district:"", cat:"All", list:[], idx:0, ans:[], finished:false };
+let currentWS = "";
+
+/* ================= SETUP ================= */
+(function init(){
+  const d = document.getElementById("sDistrict");
+  d.innerHTML = '<option value="">-- Select District --</option>' + DISTRICTS.map(x=>`<option>${x}</option>`).join("");
+  const c = document.getElementById("sCat");
+  c.innerHTML = `<option value="All">All Categories (${QS.length} questions)</option>` +
+    CATS.map(x=>`<option value="${x}">${x} (${QS.filter(q=>q[0]===x).length})</option>`).join("");
+})();
+
+function mark(s){ return esc(s).replace(/\*([^*]+)\*/g, '<span class="tw"><u><b><i>$1</i></b></u></span>'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startQuiz(){
+  const name = document.getElementById("sName").value.trim();
+  const school = document.getElementById("sSchool").value.trim();
+  const district = document.getElementById("sDistrict").value;
+  const cat = document.getElementById("sCat").value;
+  if(!name || !school || !district){
+    sfxWrong();
+    alert("Please enter your name, school name and select your district.");
+    return;
+  }
+  ctx();
+  S.name=name; S.school=school; S.district=district; S.cat=cat;
+  S.list = QS.filter(q=> cat==="All" || q[0]===cat);
+  S.ans = S.list.map(()=>({attempts:[], done:false, first:false}));
+  S.idx = 0; S.finished=false;
+  show("quiz");
+  render();
+}
+
+/* ================= QUIZ ================= */
+function render(){
+  const q = S.list[S.idx], a = S.ans[S.idx], total = S.list.length;
+  document.getElementById("catBadge").textContent = "📚 " + q[0];
+  document.getElementById("counter").textContent = `Question ${S.idx+1} of ${total}`;
+  document.getElementById("bar").style.width = ((S.idx+1)/total*100) + "%";
+  document.getElementById("qText").innerHTML = (S.idx+1) + ". " + mark(q[1]);
+  document.getElementById("live").textContent = S.ans.filter(x=>x.first).length + " / " + total;
+
+  // options
+  const box = document.getElementById("opts");
+  box.innerHTML = q[2].map((o,i)=>{
+    let cls = "opt";
+    if(a.attempts.includes(i)) cls += (i===q[3]) ? " correct" : " wrong";
+    if(a.done && i===q[3]) cls += " correct";
+    return `<button class="${cls}" ${a.done?"disabled":""} onclick="pick(${i})"><b>${LETTERS[i]}</b>${esc(o)}</button>`;
+  }).join("");
+
+  // feedback
+  const fb = document.getElementById("feedback");
+  if(a.done && a.first){ fb.className="feedback ok"; fb.textContent="✅ Correct! +1 mark"; }
+  else if(a.done && !a.first && a.attempts.length){ fb.className="feedback warn"; fb.textContent="👍 Correct on the next try! (0 mark – first try only scores)"; }
+  else if(a.done){ fb.className="feedback bad"; fb.textContent="❌ The correct answer is " + LETTERS[q[3]] + ") " + q[2][q[3]]; }
+  else if(a.attempts.length===1){ fb.className="feedback warn"; fb.textContent="🔁 Next try! Think again…"; }
+  else { fb.className="feedback"; fb.textContent=""; }
+
+  // hint reset
+  document.getElementById("hint").hidden = true;
+  document.getElementById("hint").innerHTML = "💡 " + esc(q[4]);
+
+  document.getElementById("backBtn").disabled = S.idx===0;
+  document.getElementById("nextBtn").textContent = (S.idx===total-1) ? "Finish 🏁" : "Next →";
+  document.getElementById("bar").parentElement.style.background = "rgba(255,255,255,.6)";
+}
+
+function pick(i){
+  const q = S.list[S.idx], a = S.ans[S.idx];
+  if(a.done) return;
+  ctx();
+  a.attempts.push(i);
+  if(i===q[3]){
+    a.done = true;
+    a.first = a.attempts.length===1;
+    sfxCorrect();
+  } else if(a.attempts.length>=2){
+    a.done = true;
+    sfxWrong();
+  } else {
+    sfxNextTry();
+  }
+  render();
+}
+
+function toggleHint(){
+  const h = document.getElementById("hint");
+  h.hidden = !h.hidden;
+  if(!h.hidden) sfxNext();
+}
+
+function nextQ(){
+  sfxNext();
+  if(S.idx < S.list.length-1){ S.idx++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else finish();
+}
+
+function prevQ(){
+  if(S.idx>0){ sfxNext(); S.idx--; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+}
+
+/* ================= RESULT ================= */
+function finish(){
+  S.finished = true;
+  const total = S.list.length;
+  const score = S.ans.filter(x=>x.first).length;
+  const pct = Math.round(score/total*100);
+  S.score = score; S.pct = pct;
+
+  let emoji, msg, level;
+  if(pct>=90){ emoji="🏆"; msg="Outstanding! You are a vocabulary & grammar champion!"; level=90; }
+  else if(pct>=70){ emoji="🎉"; msg="Excellent work! Great command of English!"; level=70; }
+  else if(pct>=50){ emoji="⭐"; msg="Good effort! Keep practising!"; level=50; }
+  else { emoji="🌱"; msg="Don't give up! Revise and try again!"; level=20; }
+
+  document.getElementById("rEmoji").textContent = emoji;
+  document.getElementById("rMsg").textContent = msg;
+  document.getElementById("rScore").innerHTML = `<b>${name()}</b> scored <b>${score} / ${total}</b> = <b>${pct}%</b>`;
+
+  // breakdown by category
+  const cats = [...new Set(S.list.map(q=>q[0]))];
+  document.getElementById("rBreak").innerHTML = cats.map(c=>{
+    const idxs = S.list.map((q,i)=>q[0]===c?i:-1).filter(i=>i>=0);
+    const sc = idxs.filter(i=>S.ans[i].first).length;
+    const p = Math.round(sc/idxs.length*100);
+    return `<div class="bk"><b>${c}</b><br>${sc} / ${idxs.length} (${p}%)<div class="bar2"><div style="width:${p}%"></div></div></div>`;
+  }).join("");
+
+  // certificate availability
+  const ok = pct>=70;
+  document.getElementById("certBox").hidden = !ok;
+  document.getElementById("certNote").textContent = ok
+    ? "Congratulations! You unlocked your certificate. Preview it below and download as PDF."
+    : `Score 70% or more to unlock your certificate. You need ${Math.ceil(total*0.7)} correct first-try answers (you have ${score}).`;
+  if(ok) document.getElementById("certPreview").innerHTML = certHTML();
+
+  // worksheet default
+  document.getElementById("wsPreview").hidden = true;
+  document.getElementById("wsPrint").hidden = true;
+
+  show("result");
+  setTimeout(()=>{ applause(level); startShower(level); }, 300);
+}
+
+function name(){ return esc(S.name); }
+
+function review(){
+  S.idx = 0; show("quiz"); render();
+}
+
+function restart(){
+  show("setup");
+}
+
+/* ================= WORKSHEETS ================= */
+function sheetHead(title){
+  return `<div class="sh-head">
+    <h2>SSLC English · Section I Part I (Vocabulary & Grammar)</h2>
+    <p><b>${esc(title)}</b> · One-Mark Questions · Book Back & PYQ Practice</p>
+    <p>Name: ${name()} &nbsp;|&nbsp; School: ${esc(S.school)} &nbsp;|&nbsp; District: ${esc(S.district)}</p>
+    <p>Date: ${new Date().toLocaleDateString("en-IN")} &nbsp;|&nbsp; Marks: ${S.list.length} × 1 = ${S.list.length}</p>
+  </div>`;
+}
+
+function buildSheet(withAns){
+  let html = sheetHead(withAns ? "Worksheet with Answers" : "Worksheet (Questions)");
+  let n = 0;
+  const cats = [...new Set(S.list.map(q=>q[0]))];
+  cats.forEach(c=>{
+    html += `<div class="sh-cat">${c}</div>`;
+    S.list.filter(q=>q[0]===c).forEach(q=>{
+      n++;
+      html += `<div class="sh-q"><b>${n}.</b> ${mark(q[1])}</div>`;
+      html += `<div class="sh-opts">${q[2].map((o,i)=>`${LETTERS[i]}) ${esc(o)}`).join(" &nbsp;&nbsp; ")}</div>`;
+      html += withAns
+        ? `<div class="sh-ans">Answer: ${LETTERS[q[3]]}) ${esc(q[2][q[3]])}</div>`
+        : `<div class="sh-line">Answer: ______________________</div>`;
+    });
+  });
+  return html;
+}
+
+function showWS(withAns){
+  currentWS = `<div class="sheet">${buildSheet(withAns)}</div>`;
+  const pv = document.getElementById("wsPreview");
+  pv.innerHTML = currentWS;
+  pv.hidden = false;
+  document.getElementById("wsPrint").hidden = false;
+}
+
+/* ================= CERTIFICATE ================= */
+function certHTML(){
+  const date = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+  return `<div class="cert">
+    <div class="cert-stars">★ ✦ ★ ✦ ★</div>
+    <h1>Certificate of Achievement</h1>
+    <p>This certificate is proudly presented to</p>
+    <div class="cert-name">${name()}</div>
+    <p>of <b>${esc(S.school)}</b>, ${esc(S.district)} District</p>
+    <p>for scoring <b>${S.pct}%</b> (${S.score} / ${S.list.length}) in the<br>
+      <b>SSLC English · Section I Part I · One-Mark Quiz</b></p>
+    <div class="cert-foot">
+      <div>${date}<br><small>Date of Award</small></div>
+      <div style="font-size:2.2rem">🏆<br><small>Excellence Award</small></div>
+      <div>______________________<br><small>Signature</small></div>
+    </div>
+  </div>`;
+}
+
+/* ================= PRINT / SAVE AS PDF ================= */
+function printHTML(html){
+  if(!html) return;
+  const pa = document.getElementById("print-area");
+  pa.innerHTML = html;
+  setTimeout(()=>window.print(), 60);
+}
+
+/* ================= SOUND EFFECTS (synthesised, no files) ================= */
+let AC = null;
+function ctx(){
+  if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if(AC.state==="suspended") AC.resume();
+  return AC;
+}
+function tone(f, d=0.2, type="sine", v=0.15, t0=0){
+  try{
+    const c = ctx(), s = c.currentTime + t0;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.exponentialRampToValueAtTime(v, s+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, s+d);
+    o.connect(g).connect(c.destination);
+    o.start(s); o.stop(s+d+0.05);
+  }catch(e){}
+}
+function clap(t0=0){
+  try{
+    const c = ctx(), len = Math.floor(c.sampleRate*0.06);
+    const buf = c.createBuffer(1, len, c.sampleRate), data = buf.getChannelData(0);
+    for(let i=0;i<len;i++) data[i] = (Math.random()*2-1)*(1-i/len);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const f = c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1400;
+    const g = c.createGain(); g.gain.value = 0.7;
+    src.connect(f).connect(g).connect(c.destination);
+    src.start(c.currentTime + t0);
+  }catch(e){}
+}
+function sfxCorrect(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.25,"triangle",0.2,i*0.1)); }
+function sfxNextTry(){ tone(440,0.15,"square",0.07); tone(330,0.2,"square",0.07,0.18); }
+function sfxWrong(){ tone(180,0.4,"sawtooth",0.09); }
+function sfxNext(){ tone(900,0.05,"sine",0.08); }
+function applause(level){
+  const n = level>=90?18:level>=70?14:level>=50?9:4;
+  for(let i=0;i<n;i++) clap(i*0.11 + Math.random()*0.05);
+  if(level>=70){
+    [523,659,784,1047,1319].forEach((f,i)=>tone(f,0.45,"triangle",0.2,1.0+i*0.12));
+  } else if(level>=50){
+    tone(523,0.5,"sine",0.15,1.0); tone(659,0.5,"sine",0.15,1.2);
+  } else {
+    tone(392,0.5,"sine",0.12,1.0);
+  }
+}
+
+/* ================= APPRECIATION SHOWERS (canvas) ================= */
+const fx = document.getElementById("fx"), fc = fx.getContext("2d");
+function resizeFx(){ fx.width = innerWidth; fx.height = innerHeight; }
+addEventListener("resize", resizeFx); resizeFx();
+let parts = [], animId = null;
+const COLORS = ["#6c5ce7","#00b894","#fd79a8","#fdcb6e","#0984e3","#e17055"];
+function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+function makePart(pool, initial){
+  const isEm = !pool.conf || Math.random()<0.4;
+  return {
+    x: Math.random()*fx.width,
+    y: initial ? Math.random()*fx.height : -30,
+    vy: 1.5 + Math.random()*2.8,
+    s: Math.random()*10,
+    r: Math.random()*6,
+    vr: (Math.random()-0.5)*0.12,
+    em: isEm ? rnd(pool.em) : null,
+    size: isEm ? 26 + Math.random()*10 : 9 + Math.random()*8,
+    c: rnd(COLORS)
+  };
+}
+
+function startShower(level){
+  const pool =
+    level>=90 ? {em:["🏆","⭐","✨","🎉","🥇"], conf:true} :
+    level>=70 ? {em:["💙","💚","🎉","🌟","🎊"], conf:true} :
+    level>=50 ? {em:["⭐","🌟","💫","✨"], conf:false} :
+                {em:["🌱","🍃","✨","🌸"], conf:false};
+  parts = [];
+  const count = level>=50 ? 130 : 70;
+  for(let i=0;i<count;i++) parts.push(makePart(pool,true));
+  const end = performance.now() + 4800;
+  cancelAnimationFrame(animId);
+  const loop = (t)=>{
+    fc.clearRect(0,0,fx.width,fx.height);
+    parts.forEach(p=>{
+      p.y += p.vy;
+      p.x += Math.sin(p.y/30 + p.s)*0.9;
+      p.r += p.vr;
+      if(p.y > fx.height+30) Object.assign(p, makePart(pool,false));
+      fc.save();
+      fc.translate(p.x,p.y); fc.rotate(p.r);
+      if(p.em){
+        fc.font = p.size+"px serif"; fc.textAlign="center"; fc.textBaseline="middle";
+        fc.fillText(p.em,0,0);
+      } else {
+        fc.fillStyle = p.c;
+        fc.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+      }
+      fc.restore();
+    });
+    if(t < end) animId = requestAnimationFrame(loop);
+    else fc.clearRect(0,0,fx.width,fx.height);
+  };
+  animId = requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
