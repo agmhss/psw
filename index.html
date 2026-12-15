@@ -901,11 +901,11 @@
     transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
   .news-word.active-word {
-    background-color: #facc15; /* Bright Amber-400 highlight */
-    color: #0f172a;            /* High-contrast Slate-900 text */
-    transform: scale(1.08);
-    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.55);
-  }
+  background-color: #bbf7d0; /* Pale green (Tailwind green-200) */
+  color: #064e3b;            /* Deep emerald-900 text for sharp readability */
+  transform: scale(1.08);
+  box-shadow: 0 2px 10px rgba(187, 247, 208, 0.65);
+}
 </style>
 
 <!-- News Ticker with Tamil/English Toggle (Left) + Voice Sync Play/Pause (Right) -->
@@ -954,8 +954,9 @@
   const STORAGE_KEY = "agmhss_news_lang";
   const DEFAULT_SCROLL_DURATION = 140;
 
-  // Slower, comfortable Class 4 reading speed (0.78 = ~22% slower than normal speech)
+  // Class 4 comfortable voice speed & audio-output latency compensation
   const SPEECH_PLAYBACK_RATE = 0.78;
+  const SYNC_DELAY_SEC = 0.85; // Holds highlight back ~0.85s so voice & highlight land together
 
   const FALLBACK_TEXT = {
     ta: "📢 முக்கிய அறிவிப்பு: 🏆 நம் பள்ளியில் பாலை இல்லம் 428 புள்ளிகள் பெற்று சாம்பியன் பட்டத்தை வென்றது! 🌱 மத்திய அரசின் 'தாயின் பெயரில் ஒரு மரம்' திட்டத்தின் மூலம் நம் பள்ளி மாணவர்கள் 474 மரக்கன்றுகளை நட்டு சான்றிதழ் பெற்றுள்ளனர்! 🎒 எல்.கே.ஜி முதல் 11-ஆம் வகுப்பு வரை 2026-27 கல்வி ஆண்டிற்கான புதிய மாணவர் சேர்க்கை நடைபெறுகிறது! 🎉",
@@ -992,12 +993,10 @@
       .trim();
   }
 
-  // Estimate spoken duration weight of a word (ignores silent Tamil pulli '்' & vowel signs)
   function getSpokenWeight(word) {
-    // Strip zero-duration combining marks (Tamil pulli \u0BCD and dependent vowel signs)
+    // Strip zero-duration Tamil combining marks (pulli \u0BCD and vowel modifiers)
     const baseChars = word.replace(/[\u0BBE-\u0BCD\u0BD7]/g, "");
-    // Add extra pause weight if word ends with comma, colon, or sentence period
-    const punctuationPause = /[,:;]$/.test(word) ? 2.5 : /[.!?।]$/.test(word) ? 4.0 : 0;
+    const punctuationPause = /[,:;]$/.test(word) ? 3.0 : /[.!?।]$/.test(word) ? 4.5 : 0;
     return Math.max(1.5, baseChars.length) + punctuationPause;
   }
 
@@ -1028,7 +1027,7 @@
     if (!viewport || !tickerEl || wordTokens.length === 0) return;
 
     const clamped = Math.max(0, Math.min(index, wordTokens.length - 1));
-    if (clamped === lastHighlightedIdx) return; // Avoid redundant DOM updates
+    if (clamped === lastHighlightedIdx) return;
     lastHighlightedIdx = clamped;
 
     wordTokens.forEach((item, idx) => {
@@ -1066,12 +1065,12 @@
     if (playing) {
       iconEl.textContent = "⏸";
       if (labelEl) labelEl.textContent = currentLang === "ta" ? "நிறுத்து" : "Pause";
-      btnEl.classList.add("bg-amber-400", "text-slate-900");
+      btnEl.classList.add("bg-green-200", "text-emerald-950");
       btnEl.classList.remove("bg-white/15", "text-amber-300");
     } else {
       iconEl.textContent = "🔊";
       if (labelEl) labelEl.textContent = currentLang === "ta" ? "கேள்" : "Listen";
-      btnEl.classList.remove("bg-amber-400", "text-slate-900");
+      btnEl.classList.remove("bg-green-200", "text-emerald-950");
       btnEl.classList.add("bg-white/15", "text-amber-300");
     }
   }
@@ -1091,7 +1090,6 @@
     updateVoiceButtonUI(false);
   }
 
-  // Split into shorter phrase chunks (~110 chars) so timing stays tightly synced per sentence
   function buildSpeechChunks(tokens, maxChars = 110) {
     const chunks = [];
     let currentWords = [];
@@ -1144,16 +1142,16 @@
 
     const weights = wordTokens.map(t => getSpokenWeight(t.cleanWord));
     const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-    const msPerWeight = currentLang === "ta" ? 135 : 95;
+    const msPerWeight = currentLang === "ta" ? 155 : 105;
     const estimatedTotalMs = totalWeight * msPerWeight;
-    const startTime = Date.now();
+    const startTime = Date.now() + SYNC_DELAY_SEC * 1000;
 
     highlightAndCenterWord(0);
 
     function tickFallback() {
       if (session !== playbackSessionId) return;
       if (!isPaused) {
-        const elapsed = Date.now() - startTime;
+        const elapsed = Math.max(0, Date.now() - startTime);
         const progress = Math.min(0.999, elapsed / estimatedTotalMs);
         let acc = 0;
         for (let i = 0; i < weights.length; i++) {
@@ -1213,7 +1211,7 @@
 
       const playedSuccessfully = await new Promise((resolve) => {
         const audio = new Audio(ttsUrl);
-        audio.playbackRate = SPEECH_PLAYBACK_RATE; // Slower 0.78x pace for Class 4 students
+        audio.playbackRate = SPEECH_PLAYBACK_RATE;
         activeAudio = audio;
 
         let wordSchedule = [];
@@ -1221,11 +1219,11 @@
         audio.onloadedmetadata = () => {
           if (session !== playbackSessionId) return;
 
-          // Trim silent lead-in (~0.16s) and trailing silence (~0.22s) inherent in TTS clips
           const rawDuration = audio.duration || 1;
-          const leadIn = Math.min(0.16, rawDuration * 0.08);
-          const trailOut = Math.min(0.22, rawDuration * 0.10);
-          const activeSpeechSpan = Math.max(0.2, rawDuration - leadIn - trailOut);
+          // Account for initial TTS silence + speaker buffer lag
+          const leadIn = Math.min(0.42, rawDuration * 0.14);
+          const trailOut = Math.min(0.20, rawDuration * 0.08);
+          const activeSpeechSpan = Math.max(0.25, rawDuration - leadIn - trailOut);
 
           const weights = chunk.wordIndices.map(idx => getSpokenWeight(wordTokens[idx].cleanWord));
           const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
@@ -1240,14 +1238,18 @@
           highlightAndCenterWord(wordSchedule[0].globalWordIdx);
         };
 
-        // 60fps requestAnimationFrame loop locked directly to audio.currentTime
         function syncFrame() {
           if (session !== playbackSessionId) return;
           if (!isPaused && activeAudio && wordSchedule.length > 0) {
-            const t = activeAudio.currentTime;
+            // Subtract SYNC_DELAY_SEC (scaled by playbackRate) so highlight waits for actual audio output
+            const effectiveTime = Math.max(
+              0,
+              activeAudio.currentTime - SYNC_DELAY_SEC * SPEECH_PLAYBACK_RATE
+            );
+
             let activeIdx = wordSchedule[0].globalWordIdx;
             for (let i = 0; i < wordSchedule.length; i++) {
-              if (t >= wordSchedule[i].startTimeSec) {
+              if (effectiveTime >= wordSchedule[i].startTimeSec) {
                 activeIdx = wordSchedule[i].globalWordIdx;
               } else {
                 break;
