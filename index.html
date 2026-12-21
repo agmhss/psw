@@ -690,8 +690,15 @@
         #schoolEventsWidgetCard .sc-footer { padding: 8px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #64748b; }
         @media(max-width:480px) {
           #schoolEventsWidgetCard .sc-title-wrap h2 { font-size: 13.5px; }
-          #schoolEventsWidgetCard .sc-scroll-box { height: 340px; padding: 12px 14px; }
-          #schoolEventsWidgetCard .sc-wa-body { font-size: 13px; }
+          #schoolEventsWidgetCard .sc-scroll-box {
+            height: calc(7 * 1.75em + 20px);
+            max-height: calc(7 * 1.75em + 20px);
+            padding: 10px 14px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+          }
+          #schoolEventsWidgetCard .sc-wa-body { font-size: 13px; padding-bottom: 16px; }
         }
       </style>
 
