@@ -3,48 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Marks Lookup | AGMHSS Patteeswaram</title>
+  <title>AGMHSS Patteeswaram Results | 2026–27</title>
   <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --bg-page: #f0f4f8;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --pass: #15803d;
+      --pass-bg: #dcfce7;
+      --low: #b91c1c;
+      --low-bg: #fee2e2;
+    }
+
     * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { margin: 0; padding: 20px; background: #f4f6f8; color: #000; }
-    .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 24px; border: 1px solid #d1d5db; border-radius: 8px; }
-    h1 { margin: 0; text-align: center; font-size: 1.25rem; letter-spacing: 0.3px; }
-    .sub { text-align: center; font-size: 0.92rem; color: #374151; margin: 6px 0 22px; }
-    .search-box { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
-    input { padding: 10px 14px; font-size: 1rem; border: 1.5px solid #000; border-radius: 4px; width: 270px; }
-    button { padding: 10px 20px; font-size: 1rem; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
-    button:hover { opacity: 0.88; }
-    button.secondary { background: #fff; color: #000; border: 1.5px solid #000; }
-    #status { text-align: center; font-weight: 600; margin: 12px 0; min-height: 22px; color: #374151; }
-    .meta { border: 1.5px solid #000; padding: 12px 14px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 0.95rem; background: #fafafa; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.93rem; }
-    th, td { border: 1px solid #000; padding: 9px 8px; text-align: center; vertical-align: middle; }
-    th { background: #e5e7eb; font-weight: 700; }
-    td small { font-size: 0.78rem; color: #374151; display: inline-block; margin-top: 2px; }
-    .mark-pass { color: #15803d; font-weight: 700; }
-    .mark-low { color: #b91c1c; font-weight: 700; }
-    .legend { font-size: 0.82rem; color: #374151; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .actions { text-align: right; margin-top: 16px; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Header */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+    .brand .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Search & Filter Panel */
+    .panel {
+      background: var(--bg-soft);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .panel-lead {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .panel-grid {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    #emisInput {
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      width: 220px;
+      background: #fff;
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+    #emisInput:focus {
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Exam Checkboxes */
+    .exams-group {
+      flex: 1;
+      min-width: 260px;
+    }
+    .exams-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .exams-head span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .toggle-all {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .toggle-all:hover { text-decoration: underline; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .chip input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .chip:has(input:checked) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    #status {
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+      min-height: 22px;
+      margin: 8px 0;
+    }
+    #status.error { color: var(--low); }
+
+    /* Results Section */
+    .results-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+    .results-title h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .results-title span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .student-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .student-bar strong { color: var(--primary-dark); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    thead tr {
+      background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 100%);
+      color: #fff;
+    }
+    th {
+      padding: 13px 12px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      padding-left: 18px;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #eff6ff; }
+    td {
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    td.subject-name {
+      font-weight: 700;
+      color: #1e293b;
+    }
+    td.subject-name small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mark-pill {
+      display: inline-block;
+      min-width: 40px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .mark-pass {
+      color: var(--pass);
+      background: var(--pass-bg);
+    }
+    .mark-low {
+      color: var(--low);
+      background: var(--low-bg);
+    }
+    .mark-dash {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .sci-break {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    tr.total-row {
+      background: linear-gradient(90deg, #eff6ff, #e0f2fe) !important;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    tr.total-row td {
+      border-top: 2px solid #93c5fd;
+      color: #0f172a;
+    }
+
+    /* Footer Bar */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .btn-print {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1.5px solid #1e293b;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-print:hover { background: #f1f5f9; }
+
+    @media (max-width: 640px) {
+      .container { padding: 18px; }
+      #emisInput { width: 100%; }
+      .btn-primary { width: 100%; }
+    }
+
     @media print {
       body { background: #fff; padding: 0; }
-      .container { border: none; max-width: 100%; padding: 0; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
       .no-print { display: none !important; }
-      .meta { background: #fff; }
-      th { background: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .mark-pill, tr.total-row, .student-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM</h1>
-    <div class="sub">
-      அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம் &mdash; மாணவர் மதிப்பெண் விவரம் / Student Marks Portal (2026–27)
+    <div class="brand">
+      <div class="badge" aria-hidden="true">&#9733;</div>
+      <div>
+        <h1>AGMHSS Patteeswaram Results</h1>
+        <div class="sub">அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம் &mdash; 2026–27</div>
+      </div>
     </div>
 
-    <div class="search-box no-print">
-      <input type="text" id="emisInput" placeholder="Enter EMIS Number (e.g. 2022402773)" inputmode="numeric" />
-      <button onclick="fetchMarks()">View Marks / பார்க்க</button>
+    <div class="panel no-print">
+      <p class="panel-lead">Enter your <strong>EMIS Number</strong> and choose the exams to view your marks comparison.</p>
+      <div class="panel-grid">
+        <div class="field-group">
+          <label for="emisInput">EMIS Number</label>
+          <input type="text" id="emisInput" placeholder="e.g. 2024778227" inputmode="numeric" />
+        </div>
+
+        <div class="exams-group">
+          <div class="exams-head">
+            <span>Select Exams</span>
+            <button type="button" class="toggle-all" onclick="toggleAllExams()">Select / Clear All</button>
+          </div>
+          <div class="chips" id="examCheckboxes">
+            <label class="chip"><input type="checkbox" value="I Mid-Term" checked /> I Mid-Term</label>
+            <label class="chip"><input type="checkbox" value="Quarterly" checked /> Quarterly</label>
+            <label class="chip"><input type="checkbox" value="II Mid-Term" checked /> II Mid-Term</label>
+            <label class="chip"><input type="checkbox" value="Half-Yearly" checked /> Half-Yearly</label>
+            <label class="chip"><input type="checkbox" value="Final Exam" checked /> Final Exam</label>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="fetchMarks()">Show Results</button>
+      </div>
     </div>
 
     <div id="status"></div>
@@ -54,99 +411,175 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzEw9MAf-q6Oh4PW06OmsAUE8EsFn2DjG30SUR4h5q69pT5lu9N5acVSqBSGGcUENzG/exec';
 
+    const SUBJECTS = [
+      { key: 'tamil',   en: 'TAMIL',          ta: 'தமிழ்' },
+      { key: 'english', en: 'ENGLISH',        ta: 'ஆங்கிலம்' },
+      { key: 'maths',   en: 'MATHS',          ta: 'கணிதம்' },
+      { key: 'science', en: 'SCIENCE',        ta: 'அறிவியல்' },
+      { key: 'social',  en: 'SOCIAL SCIENCE', ta: 'சமூக அறிவியல்' }
+    ];
+
+    let lastData = null;
+
     document.getElementById('emisInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') fetchMarks();
     });
 
+    // Live-filter columns whenever exam checkboxes change after results are loaded
+    document.querySelectorAll('#examCheckboxes input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (lastData) renderResult(lastData);
+      });
+    });
+
+    function toggleAllExams() {
+      const boxes = [...document.querySelectorAll('#examCheckboxes input[type="checkbox"]')];
+      const allChecked = boxes.every(b => b.checked);
+      boxes.forEach(b => (b.checked = !allChecked));
+      if (lastData) renderResult(lastData);
+    }
+
+    function getSelectedExams() {
+      return [...document.querySelectorAll('#examCheckboxes input[type="checkbox"]:checked')]
+        .map(b => b.value);
+    }
+
     function formatMark(val) {
-      if (val === '' || val === null || val === undefined || val === '-') return '-';
+      if (val === '' || val === null || val === undefined || val === '-') {
+        return `<span class="mark-dash">-</span>`;
+      }
       const str = String(val).trim();
       const num = Number(str);
       if (!isNaN(num)) {
         const cls = num < 35 ? 'mark-low' : 'mark-pass';
-        return `<span class="${cls}">${str}</span>`;
+        return `<span class="mark-pill ${cls}">${str}</span>`;
       }
       // Absent (AA / A)
-      return `<span class="mark-low">${str}</span>`;
+      return `<span class="mark-pill mark-low">${str}</span>`;
     }
 
     async function fetchMarks() {
       const emis = document.getElementById('emisInput').value.trim();
       const status = document.getElementById('status');
       const area = document.getElementById('resultArea');
+
       if (!emis) {
+        status.className = 'error';
         status.textContent = 'Please enter a valid EMIS Number.';
         area.style.display = 'none';
         return;
       }
 
-      status.textContent = 'Loading marks... / மதிப்பெண்கள் தேடப்படுகிறது...';
+      if (getSelectedExams().length === 0) {
+        status.className = 'error';
+        status.textContent = 'Please select at least one exam.';
+        area.style.display = 'none';
+        return;
+      }
+
+      status.className = '';
+      status.textContent = 'Fetching results... / மதிப்பெண்கள் பெறப்படுகிறது...';
       area.style.display = 'none';
 
       try {
         const res = await fetch(`${API_URL}?emis=${encodeURIComponent(emis)}`);
         const data = await res.json();
         if (!data.ok) {
-          status.textContent = data.error || 'No record found for this EMIS Number.';
+          lastData = null;
+          status.className = 'error';
+          status.textContent = data.error || 'No marks found for this EMIS Number.';
           return;
         }
+        lastData = data;
         status.textContent = '';
         renderResult(data);
       } catch (err) {
-        status.textContent = 'Error connecting to server. Please try again.';
+        lastData = null;
+        status.className = 'error';
+        status.textContent = 'Unable to connect to the server. Please try again.';
       }
     }
 
     function renderResult(d) {
       const area = document.getElementById('resultArea');
-      const rows = d.exams.map(ex => {
-        const hasSplit = ex.scienceTheory !== undefined && ex.scienceTheory !== '' && ex.scienceTheory !== null;
-        const sciCell = hasSplit
-          ? `${formatMark(ex.science)}<br><small>(T: ${formatMark(ex.scienceTheory)} + P: ${formatMark(ex.sciencePractical)})</small>`
-          : `${formatMark(ex.science)}`;
+      const selected = getSelectedExams();
+
+      if (selected.length === 0) {
+        area.innerHTML = `<p style="text-align:center;color:#b91c1c;font-weight:600;">Select at least one exam above to display marks.</p>`;
+        area.style.display = 'block';
+        return;
+      }
+
+      // Map exam records by name for quick lookup
+      const examMap = {};
+      (d.exams || []).forEach(ex => { examMap[ex.exam] = ex; });
+
+      const headerCells = selected.map(name => `<th>${name}</th>`).join('');
+
+      const subjectRows = SUBJECTS.map(sub => {
+        const cells = selected.map(examName => {
+          const ex = examMap[examName];
+          if (!ex) return `<td><span class="mark-dash">-</span></td>`;
+          const val = ex[sub.key];
+          if (sub.key === 'science' && ex.scienceTheory !== undefined && ex.scienceTheory !== '' && ex.scienceTheory !== null) {
+            return `<td>
+              ${formatMark(val)}
+              <span class="sci-break">T: ${ex.scienceTheory} + P: ${ex.sciencePractical ?? '-'}</span>
+            </td>`;
+          }
+          return `<td>${formatMark(val)}</td>`;
+        }).join('');
 
         return `
           <tr>
-            <td><strong>${ex.exam}</strong></td>
-            <td>${formatMark(ex.tamil)}</td>
-            <td>${formatMark(ex.english)}</td>
-            <td>${formatMark(ex.maths)}</td>
-            <td>${sciCell}</td>
-            <td>${formatMark(ex.social)}</td>
-            <td><strong>${ex.total !== '' && ex.total !== undefined ? ex.total : '-'}</strong></td>
+            <td class="subject-name">${sub.en}<small>${sub.ta}</small></td>
+            ${cells}
           </tr>
         `;
       }).join('');
 
+      const totalCells = selected.map(examName => {
+        const ex = examMap[examName];
+        const total = ex && ex.total !== '' && ex.total !== undefined && ex.total !== null ? ex.total : '-';
+        return `<td>${total}</td>`;
+      }).join('');
+
       area.innerHTML = `
-        <div class="meta">
-          <div><strong>Name / பெயர்:</strong> ${d.name || '-'}</div>
-          <div><strong>EMIS No:</strong> ${d.emis}</div>
-          <div><strong>Class & Sec / வகுப்பு:</strong> ${d.className || '-'} ${d.section || ''}</div>
+        <div class="results-title">
+          <h2>Marks Comparison</h2>
+          <span>(${selected.join(' / ')})</span>
         </div>
+
+        <div class="student-bar">
+          <div><strong>Name:</strong> ${d.name || '-'}</div>
+          <div><strong>EMIS No:</strong> ${d.emis}</div>
+          <div><strong>Class &amp; Sec:</strong> ${d.className || '-'}${d.section ? ' - ' + d.section : ''}</div>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Exam<br><small>தேர்வு</small></th>
-                <th>Tamil<br><small>தமிழ்</small></th>
-                <th>English<br><small>ஆங்கிலம்</small></th>
-                <th>Maths<br><small>கணிதம்</small></th>
-                <th>Science<br><small>அறிவியல்</small></th>
-                <th>Social<br><small>சமூக அறிவியல்</small></th>
-                <th>Total<br><small>மொத்தம்</small></th>
+                <th>Subject</th>
+                ${headerCells}
               </tr>
             </thead>
-            <tbody>${rows}</tbody>
+            <tbody>
+              ${subjectRows}
+              <tr class="total-row">
+                <td>TOTAL / மொத்தம்</td>
+                ${totalCells}
+              </tr>
+            </tbody>
           </table>
         </div>
-        <div class="legend">
-          <span>
-            Color Key: <span class="mark-pass">35 & above</span> &nbsp;|&nbsp; <span class="mark-low">Below 35 / Absent</span>
-          </span>
-        </div>
-        <div class="actions no-print">
-          <button class="secondary" onclick="window.print()">Print A4</button>
+
+        <div class="footer-bar">
+          <div class="legend">
+            <span><span class="dot" style="background:#15803d;"></span><strong style="color:#15803d;">35 &amp; above</strong></span>
+            <span><span class="dot" style="background:#b91c1c;"></span><strong style="color:#b91c1c;">Below 35 / Absent</strong></span>
+          </div>
+          <button class="btn-print no-print" onclick="window.print()">Print A4</button>
         </div>
       `;
       area.style.display = 'block';
