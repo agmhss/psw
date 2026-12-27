@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THIRAN Assessment Portal | AGMHSS Patteeswaram</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0ea5e9;
+      --bg-card: #ffffff;
+      --bg-soft: #f0fdfa;
+      --text: #0f172a;
+      --muted: #475569;
+      --pass: #15803d;
+      --pass-bg: #dcfce7;
+      --low: #b91c1c;
+      --low-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px;
+      background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 50%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Header */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .brand .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Search & Filter Panel */
+    .panel {
+      background: var(--bg-soft);
+      border: 1px solid #ccfbf1;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .panel-lead {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .panel-grid {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    #emisInput {
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      width: 220px;
+      background: #fff;
+      outline: none;
+    }
+    #emisInput:focus {
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
+    }
+
+    /* Exam Checkboxes */
+    .exams-group {
+      flex: 1;
+      min-width: 260px;
+    }
+    .exams-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .exams-head span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .toggle-all {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .toggle-all:hover { text-decoration: underline; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .chip input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .chip:has(input:checked) {
+      border-color: var(--primary);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    .btn-primary {
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    #status {
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+      min-height: 22px;
+      margin: 8px 0;
+    }
+    #status.error { color: var(--low); }
+
+    /* Results Section */
+    .results-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+    .results-title h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .results-title span { font-size: 0.85rem; color: var(--muted); }
+
+    .student-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      background: linear-gradient(90deg, #f0fdfa, #f8fafc);
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      align-items: center;
+    }
+    .student-bar strong { color: var(--primary-dark); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .status-yes { background: var(--warn-bg); color: var(--warn); }
+    .status-no  { background: var(--pass-bg); color: var(--pass); }
+    .status-na  { background: #e2e8f0; color: #334155; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    thead tr {
+      background: linear-gradient(90deg, #0f766e 0%, #0ea5e9 100%);
+      color: #fff;
+    }
+    th {
+      padding: 13px 12px;
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      padding-left: 18px;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #f0fdfa; }
+    td {
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+    }
+    td.subject-name { font-weight: 700; color: #1e293b; }
+    td.subject-name small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+
+    .mark-pill {
+      display: inline-block;
+      min-width: 40px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    .mark-pass { color: var(--pass); background: var(--pass-bg); }
+    .mark-low  { color: var(--low); background: var(--low-bg); }
+    .mark-dash { color: #94a3b8; font-weight: 600; }
+
+    tr.total-row {
+      background: linear-gradient(90deg, #f0fdfa, #e0f2fe) !important;
+      font-weight: 800;
+    }
+    tr.total-row td { border-top: 2px solid #5eead4; color: #0f172a; }
+    tr.pct-row td { font-weight: 700; color: var(--primary-dark); background: #f8fafc; }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .btn-print {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1.5px solid #1e293b;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #f1f5f9; }
+
+    @media (max-width: 640px) {
+      .container { padding: 18px; }
+      #emisInput, .btn-primary { width: 100%; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      thead tr, .mark-pill, tr.total-row, .student-bar, .status-pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <div class="badge" aria-hidden="true">T</div>
+      <div>
+        <h1>AGMHSS Patteeswaram &mdash; THIRAN Portal</h1>
+        <div class="sub">அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம் &mdash; திறன் மதிப்பீடு (2026–27)</div>
+      </div>
+    </div>
+
+    <div class="panel no-print">
+      <p class="panel-lead">Enter your <strong>EMIS Number</strong> and choose the THIRAN assessments to view progress.</p>
+      <div class="panel-grid">
+        <div class="field-group">
+          <label for="emisInput">EMIS Number</label>
+          <input type="text" id="emisInput" placeholder="e.g. 2029263916" inputmode="numeric" />
+        </div>
+
+        <div class="exams-group">
+          <div class="exams-head">
+            <span>Select Assessments</span>
+            <button type="button" class="toggle-all" onclick="toggleAllExams()">Select / Clear All</button>
+          </div>
+          <div class="chips" id="examCheckboxes">
+            <label class="chip"><input type="checkbox" value="Baseline Assessment" checked /> Baseline</label>
+            <label class="chip"><input type="checkbox" value="Quarterly (Internal)" checked /> Quarterly (Internal)</label>
+            <label class="chip"><input type="checkbox" value="Half-Yearly" checked /> Half-Yearly</label>
+            <label class="chip"><input type="checkbox" value="Jan Test" checked /> Jan Test</label>
+            <label class="chip"><input type="checkbox" value="Feb Test" checked /> Feb Test</label>
+            <label class="chip"><input type="checkbox" value="Mar Test" checked /> Mar Test</label>
+            <label class="chip"><input type="checkbox" value="Endline Test (April)" checked /> Endline (Apr)</label>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="fetchMarks()">Show Progress</button>
+      </div>
+    </div>
+
+    <div id="status"></div>
+    <div id="resultArea" style="display:none;"></div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzkBLXYEHscRkzo-yYGXAnltydkhGX_iITA_O9JIkWilMU_ng_VIeKHVjQfFBl1jMib/exec';
+
+    const SUBJECTS = [
+      { key: 'maths',   en: 'MATHS',   ta: 'கணிதம்' },
+      { key: 'english', en: 'ENGLISH', ta: 'ஆங்கிலம்' },
+      { key: 'tamil',   en: 'TAMIL',   ta: 'தமிழ்' }
+    ];
+
+    let lastData = null;
+
+    document.getElementById('emisInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') fetchMarks();
+    });
+
+    document.querySelectorAll('#examCheckboxes input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (lastData) renderResult(lastData);
+      });
+    });
+
+    function toggleAllExams() {
+      const boxes = [...document.querySelectorAll('#examCheckboxes input[type="checkbox"]')];
+      const allChecked = boxes.every(b => b.checked);
+      boxes.forEach(b => (b.checked = !allChecked));
+      if (lastData) renderResult(lastData);
+    }
+
+    function getSelectedExams() {
+      return [...document.querySelectorAll('#examCheckboxes input[type="checkbox"]:checked')]
+        .map(b => b.value);
+    }
+
+    function formatMark(val, passMark) {
+      if (val === '' || val === null || val === undefined || val === '-') {
+        return `<span class="mark-dash">-</span>`;
+      }
+      const str = String(val).trim();
+      const num = Number(str);
+      if (!isNaN(num)) {
+        const cls = num >= passMark ? 'mark-pass' : 'mark-low';
+        return `<span class="mark-pill ${cls}">${str}</span>`;
+      }
+      return `<span class="mark-pill mark-low">${str}</span>`;
+    }
+
+    function formatPct(val) {
+      if (val === '' || val === null || val === undefined) return '-';
+      const num = Number(val);
+      if (!isNaN(num)) {
+        // Google Sheets returns 0.883 for 88.3%
+        return num <= 1 ? (num * 100).toFixed(1) + '%' : num.toFixed(1) + '%';
+      }
+      return String(val);
+    }
+
+    function formatStatusBadge(status) {
+      const s = String(status || '').trim();
+      if (!s) return `<span class="status-pill status-na">-</span>`;
+      if (s.toUpperCase() === 'YES') return `<span class="status-pill status-yes">Yes (Needs Support)</span>`;
+      if (s.toUpperCase() === 'NO') return `<span class="status-pill status-no">No</span>`;
+      return `<span class="status-pill status-na">${s}</span>`;
+    }
+
+    async function fetchMarks() {
+      const emis = document.getElementById('emisInput').value.trim();
+      const status = document.getElementById('status');
+      const area = document.getElementById('resultArea');
+
+      if (!emis) {
+        status.className = 'error';
+        status.textContent = 'Please enter a valid EMIS Number.';
+        area.style.display = 'none';
+        return;
+      }
+
+      status.className = '';
+      status.textContent = 'Fetching THIRAN progress... / திறன் மதிப்பெண் பெறப்படுகிறது...';
+      area.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_URL}?emis=${encodeURIComponent(emis)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          lastData = null;
+          status.className = 'error';
+          status.textContent = data.error || 'No THIRAN record found for this EMIS Number.';
+          return;
+        }
+        lastData = data;
+        status.textContent = '';
+        renderResult(data);
+      } catch (err) {
+        lastData = null;
+        status.className = 'error';
+        status.textContent = 'Unable to connect to the server. Please try again.';
+      }
+    }
+
+    function renderResult(d) {
+      const area = document.getElementById('resultArea');
+      const selected = getSelectedExams();
+      const passMark = Number(d.baselinePassMark) || 17;
+
+      if (selected.length === 0) {
+        area.innerHTML = `<p style="text-align:center;color:#b91c1c;font-weight:600;">Select at least one assessment above to display scores.</p>`;
+        area.style.display = 'block';
+        return;
+      }
+
+      const examMap = {};
+      (d.exams || []).forEach(ex => { examMap[ex.exam] = ex; });
+
+      const headerCells = selected.map(name => `<th>${name}</th>`).join('');
+
+      const subjectRows = SUBJECTS.map(sub => {
+        const cells = selected.map(examName => {
+          const ex = examMap[examName];
+          if (!ex) return `<td><span class="mark-dash">-</span></td>`;
+          return `<td>${formatMark(ex[sub.key], passMark)}</td>`;
+        }).join('');
+        return `
+          <tr>
+            <td class="subject-name">${sub.en}<small>${sub.ta}</small></td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      const totalCells = selected.map(examName => {
+        const ex = examMap[examName];
+        const total = ex && ex.total !== '' && ex.total !== undefined && ex.total !== null ? ex.total : '-';
+        return `<td>${total}</td>`;
+      }).join('');
+
+      const pctCells = selected.map(examName => {
+        const ex = examMap[examName];
+        return `<td>${ex ? formatPct(ex.percentage) : '-'}</td>`;
+      }).join('');
+
+      area.innerHTML = `
+        <div class="results-title">
+          <h2>THIRAN Progress Comparison</h2>
+          <span>(${selected.join(' / ')})</span>
+        </div>
+
+        <div class="student-bar">
+          <div><strong>Name:</strong> ${d.name || '-'}</div>
+          <div><strong>EMIS No:</strong> ${d.emis}</div>
+          <div><strong>Class &amp; Sec:</strong> ${d.className || '-'}${d.section ? ' - ' + d.section : ''}</div>
+          <div><strong>Thiran Plus:</strong> ${formatStatusBadge(d.thiranPlus)}</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                ${headerCells}
+              </tr>
+            </thead>
+            <tbody>
+              ${subjectRows}
+              <tr class="total-row">
+                <td>TOTAL / மொத்தம்</td>
+                ${totalCells}
+              </tr>
+              <tr class="pct-row">
+                <td>PERCENTAGE / சதவீதம்</td>
+                ${pctCells}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-bar">
+          <div class="legend">
+            <span><span class="dot" style="background:#15803d;"></span><strong style="color:#15803d;">&ge; ${passMark}</strong></span>
+            <span><span class="dot" style="background:#b91c1c;"></span><strong style="color:#b91c1c;">&lt; ${passMark}</strong></span>
+            <span>(Baseline criteria: Class 2–5 &gt;15 | Class 6–9 &gt;16)</span>
+          </div>
+          <button class="btn-print no-print" onclick="window.print()">Print A4</button>
+        </div>
+      `;
+      area.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
