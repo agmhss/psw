@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marks Lookup | AGMHSS Patteeswaram</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f4f6f8; color: #000; }
+    .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 24px; border: 1px solid #d1d5db; border-radius: 8px; }
+    h1 { margin: 0; text-align: center; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .sub { text-align: center; font-size: 0.92rem; color: #374151; margin: 6px 0 22px; }
+    .search-box { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+    input { padding: 10px 14px; font-size: 1rem; border: 1.5px solid #000; border-radius: 4px; width: 270px; }
+    button { padding: 10px 20px; font-size: 1rem; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    button:hover { opacity: 0.88; }
+    button.secondary { background: #fff; color: #000; border: 1.5px solid #000; }
+    #status { text-align: center; font-weight: 600; margin: 12px 0; min-height: 22px; color: #374151; }
+    .meta { border: 1.5px solid #000; padding: 12px 14px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 0.95rem; background: #fafafa; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.93rem; }
+    th, td { border: 1px solid #000; padding: 9px 8px; text-align: center; vertical-align: middle; }
+    th { background: #e5e7eb; font-weight: 700; }
+    td small { font-size: 0.78rem; color: #374151; display: inline-block; margin-top: 2px; }
+    .mark-pass { color: #15803d; font-weight: 700; }
+    .mark-low { color: #b91c1c; font-weight: 700; }
+    .legend { font-size: 0.82rem; color: #374151; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .actions { text-align: right; margin-top: 16px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .meta { background: #fff; }
+      th { background: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM</h1>
+    <div class="sub">
+      அண்ணா அரசு மாதிரி மேல்நிலைப் பள்ளி, பட்டீஸ்வரம் &mdash; மாணவர் மதிப்பெண் விவரம் / Student Marks Portal (2026–27)
+    </div>
+
+    <div class="search-box no-print">
+      <input type="text" id="emisInput" placeholder="Enter EMIS Number (e.g. 2022402773)" inputmode="numeric" />
+      <button onclick="fetchMarks()">View Marks / பார்க்க</button>
+    </div>
+
+    <div id="status"></div>
+    <div id="resultArea" style="display:none;"></div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzEw9MAf-q6Oh4PW06OmsAUE8EsFn2DjG30SUR4h5q69pT5lu9N5acVSqBSGGcUENzG/exec';
+
+    document.getElementById('emisInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') fetchMarks();
+    });
+
+    function formatMark(val) {
+      if (val === '' || val === null || val === undefined || val === '-') return '-';
+      const str = String(val).trim();
+      const num = Number(str);
+      if (!isNaN(num)) {
+        const cls = num < 35 ? 'mark-low' : 'mark-pass';
+        return `<span class="${cls}">${str}</span>`;
+      }
+      // Absent (AA / A)
+      return `<span class="mark-low">${str}</span>`;
+    }
+
+    async function fetchMarks() {
+      const emis = document.getElementById('emisInput').value.trim();
+      const status = document.getElementById('status');
+      const area = document.getElementById('resultArea');
+      if (!emis) {
+        status.textContent = 'Please enter a valid EMIS Number.';
+        area.style.display = 'none';
+        return;
+      }
+
+      status.textContent = 'Loading marks... / மதிப்பெண்கள் தேடப்படுகிறது...';
+      area.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_URL}?emis=${encodeURIComponent(emis)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          status.textContent = data.error || 'No record found for this EMIS Number.';
+          return;
+        }
+        status.textContent = '';
+        renderResult(data);
+      } catch (err) {
+        status.textContent = 'Error connecting to server. Please try again.';
+      }
+    }
+
+    function renderResult(d) {
+      const area = document.getElementById('resultArea');
+      const rows = d.exams.map(ex => {
+        const hasSplit = ex.scienceTheory !== undefined && ex.scienceTheory !== '' && ex.scienceTheory !== null;
+        const sciCell = hasSplit
+          ? `${formatMark(ex.science)}<br><small>(T: ${formatMark(ex.scienceTheory)} + P: ${formatMark(ex.sciencePractical)})</small>`
+          : `${formatMark(ex.science)}`;
+
+        return `
+          <tr>
+            <td><strong>${ex.exam}</strong></td>
+            <td>${formatMark(ex.tamil)}</td>
+            <td>${formatMark(ex.english)}</td>
+            <td>${formatMark(ex.maths)}</td>
+            <td>${sciCell}</td>
+            <td>${formatMark(ex.social)}</td>
+            <td><strong>${ex.total !== '' && ex.total !== undefined ? ex.total : '-'}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      area.innerHTML = `
+        <div class="meta">
+          <div><strong>Name / பெயர்:</strong> ${d.name || '-'}</div>
+          <div><strong>EMIS No:</strong> ${d.emis}</div>
+          <div><strong>Class & Sec / வகுப்பு:</strong> ${d.className || '-'} ${d.section || ''}</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exam<br><small>தேர்வு</small></th>
+                <th>Tamil<br><small>தமிழ்</small></th>
+                <th>English<br><small>ஆங்கிலம்</small></th>
+                <th>Maths<br><small>கணிதம்</small></th>
+                <th>Science<br><small>அறிவியல்</small></th>
+                <th>Social<br><small>சமூக அறிவியல்</small></th>
+                <th>Total<br><small>மொத்தம்</small></th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span>
+            Color Key: <span class="mark-pass">35 & above</span> &nbsp;|&nbsp; <span class="mark-low">Below 35 / Absent</span>
+          </span>
+        </div>
+        <div class="actions no-print">
+          <button class="secondary" onclick="window.print()">Print A4</button>
+        </div>
+      `;
+      area.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
